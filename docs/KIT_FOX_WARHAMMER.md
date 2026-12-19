@@ -15,6 +15,24 @@ Joe Grant Bell 著《MechAssault: Prima’s Official Strategy Guide》，[版权
 
 [GameFAQs 的 Mech Database v2.2](https://gamefaqs.gamespot.com/xbox/559823-mechassault/faqs/20443) 在 Kit Fox 条目写 **Warhammer Missile 1x**。[Bowman Guide](https://gamefaqs.gamespot.com/xbox/559823-mechassault/faqs/21934) 明说 Kit Fox 只有一具 **Hammer** 发射器。Prima 在 Kit Fox、[Bowman](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=19)、[Summoner](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=20)、[Prometheus](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=22) 名下分别列 Hammer 1、2、1、2 具，与社区表中 Warhammer 的数量一致。本记录按同一武器对照，引用时保留各自拼写。
 
+## 第五关桥下的开火录像
+
+**目前能追踪到的是一束绿色短光。没有看清 Hammer 弹体从机体上哪一个开口出射。** 画面中小机甲是敌人，右下角武器栏属于前景的玩家。即使能辨认激光的方向，也不能推定导弹一定在对侧。
+
+[攻略 PDF 第 51 页](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=51)标出 Kit Fox，[第 52 页](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=52)正文和落桥提示也使用 Kit Fox，同页另一条旁注却写 Uller。地点、过场、单束绿色连射都支持 Kit Fox 的判断。录像中没有显示敌机名称，仍保留这一限制。[第 53 页](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=53)另有一台 Belial，不能把下游的战斗算作桥下敌机的另一轮开火。
+
+下表按录像进度计时。Twitch 的四条速通记录均登记为 Xbox、未使用模拟器，无法从画面核实光盘修订号。录制画面左边的速通计时器与播放器进度不同。
+
+| 来源和回放时间 | 可复查的画面 |
+| --- | --- |
+| [Twitch 251852122](https://www.twitch.tv/videos/251852122?t=0h15m7s) · [速通记录](https://www.speedrun.com/ma/runs/y8q73d1y) · 15:07.633–15:07.934 | 画面左上桥墩旁的敌机边缘闪白，15:07.767 可见分开的白点，15:07.867 已拉成绿色短束。画面右上方的两条橙黄亮迹在这轮开火前就已存在。 |
+| [Twitch 747544615](https://www.twitch.tv/videos/747544615?t=0h11m20s) · [速通记录](https://www.speedrun.com/ma/runs/mr48n38z) · 11:20.001–11:23.584 | 11:20.734 船上方已出现成对亮迹，随后画面切黑。11:21.417 两道亮迹已在敌机右上方，不能跨镜头确认其来源。11:23.501 可看见一束绿色短光离开右下方的敌机。 |
+| [Twitch 311357817](https://www.twitch.tv/videos/311357817?t=0h14m53s) · [速通记录](https://www.speedrun.com/ma/runs/zq3vkw1y) · 14:53–14:58 | 敌机向左岸转身，轮廓与玩家雷达重叠。14:57.505–14:57.688 的亮点没有脱离机身。 |
+| [Twitch 1441696729](https://www.twitch.tv/videos/1441696729?t=0h12m10s) · [速通记录](https://www.speedrun.com/ma/runs/zpdwx6gz) · 12:10–12:16 | 玩家经过有悬挂炮台的窄桥。绿色交叉火力不能直接归给基地旁的 Kit Fox。 |
+| [Internet Archive · xbox mechassault Walkthrough Gameplay](https://archive.org/details/xbox-mechassault-w/xbox+Mechassault+w.mp4?start=2804) · 46:18–46:53 | 文件为 `xbox Mechassault w.mp4`，画面水印 EightBitHD，硬件未核实。46:24 的蓝白双球从玩家双臂飞出。46:44.700 敌机靠画面右侧的臂端附近闪白绿光，46:44.833–46:44.900 可见绿色短束向下移动。46:47.600 和 46:48.400 的黄点随敌机横移，未见独立飞行轨迹。 |
+
+取帧时保持原画幅、HUD 和水印。Twitch 以播放列表的分段起始时间加视频帧相对于该段首帧的显示时间差计时。Internet Archive 的正面交火段按每秒 60 帧取显示时间为 168278/60 至 168296/60 秒的连续 19 帧。以上结论只限所查片段。
+
 ## Prima 数据
 
 [PDF 第 13 页总表](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=13)列 Kit Fox 为 30 吨，速度 40，热容 100，冷却率 10，总装甲 4,236。[第 15 页机型卡](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15)的 Armor 为 2,750。两处数值分别保留。第 15 页 Hammer 的 1,417 和 83 是连续开火十秒的伤害与热量。Pulse Laser 对应 600 和 84。

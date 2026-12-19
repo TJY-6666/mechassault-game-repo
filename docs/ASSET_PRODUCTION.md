@@ -11,6 +11,7 @@
 | [2003 追加内容](https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp/blob/3bab7520d2fd44a71aff5cad0197b2f1eb6ffa9e/docs/DLC_AND_GRINDER.md#L9-L16) | 查出 4 台后续追加机，见机甲表 | 作为拆分 DLC 的二手依据 |
 | [改版变更日志](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt) | 只对照改动前列出的数值。改版新增机、武器和配装未纳入 | 日志可能与其他版本混用，不能当作原版手册 |
 | [武器组与节点说明](https://github.com/lowlevelmetal/OpenMA/blob/c736d0f08717ab27b3496c8ff233acb322378e06/docs/parity/G43-weapon-groups.md#L91-L96) | 有独立发射节点的记录 | 不是逐机挂位表 |
+| [初代战役录像核对](KIT_FOX_WARHAMMER.md) | 四段 Twitch 速通和一段 Internet Archive 录像，复查第五关水道、桥下交火及船只爆炸 | 桥下敌机的绿色连射可见，未拍清 Hammer 从机身出射的过程。敌机名称未显示 |
 | [初代录像链接](https://www.youtube.com/watch?v=eygrbj4DB-4) | [索引](https://github.com/xemu-project/xemu-website/issues/197#issuecomment-2781295580)将其列在初代名下，并另列二代 | 未能播放。未证实使用 Xbox 原机、初版或 Kit Fox |
 | [社区录像频道](https://www.youtube.com/@MechAssaultCommunity) | [公开排期](https://github.com/asbestosx/asbestosx#game-nights)包括 MA1 Rebalance 和二代 | 需筛除改版与续作，不能直接作本体证据 |
 
@@ -28,7 +29,8 @@
 - [x] 区分本体候选、追加机、改版和二代。核对每项武器数据及对应机型。
 - [x] 取得指定攻略，核对版权页、Kit Fox 机型卡及 Hammer 武器表。
 - [ ] 对其余机型逐页登记印刷页、PDF 页、附录和战役专属装备。逐项查证英文命名、级别、速度单位、装甲和特殊能力。
-- [ ] 先找 Kit Fox 可复查的连续开火录像，填写版本、来源、时间码、视角和机体位置。再按其他机型逐个验证。若原版画面无法分辨，仍记未知。
+- [x] 记录第五关的桥下敌机、来源、时间码、视角及多处亮点。将射击方向与物理挂位分开登记。
+- [ ] 继续找能识别 Kit Fox 和 Hammer 的近景开火录像。若原版画面无法分辨，仍记未知。
 - [ ] 存档前复查证据与字段是否一一对应。资料不足时不做模型、概念图、挂架或付费任务。
 
 ## 附录 · 既有工具记录（当前不提交任务）

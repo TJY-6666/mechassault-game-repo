@@ -34,4 +34,5 @@ npm test
 - [x] 按社区统计整理[机甲数据](MECH_INVENTORY.md)和[武器清单](WEAPON_INVENTORY.md)。本体候选 20 台机甲、10 种机载武器，另列 4 台 DLC 及仅在追加机型中出现的 Flamer。两项设备分开计算。
 - [x] 检查其他社区资料的版本差异，保留 Timber Wolf 热容冲突和四款机型的级别差异。详见[核验记录](ASSET_PRODUCTION.md)。
 - [x] 下载 Prima 初代攻略，核对 PDF 第 15 页（印刷第 12 页）的 Kit Fox 及第 11 页（印刷第 8 页）的 Hammer 配图。第 25、34 页插图与机型卡方向相反。详见[证据记录](KIT_FOX_WARHAMMER.md)。
-- [ ] 取得可确认版本和机型的连续开火画面。YouTube 请求仍返回 403，暂未确认 Kit Fox 导弹的出射位置或时间码。
+- [x] 对照四段 Twitch 速通和 Internet Archive 初代录像，登记[第五关桥下的开火时间码](KIT_FOX_WARHAMMER.md)。能追踪的绿色短束符合 Pulse Laser 的表现，成对黄光及贴身亮点没有可核实的导弹出射过程。
+- [ ] 找到能同时确认 Kit Fox、Hammer 武器选择以及弹体脱离机身的画面，复核导弹的安装部位与侧别。
