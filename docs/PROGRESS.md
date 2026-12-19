@@ -6,7 +6,9 @@
 - [x] 按攻略第 15 页中栏制作 [Uller 前斜视图](../art/Uller/concepts/Uller.png)与[原图对照页](../art/Uller/concepts/Review.html)。
 - [x] 用户确认前斜视图，分别制作正、背、左、右四张独立图。
 - [x] 核对臂舱方向、关节高度、脚底与留白，记录[四视图偏差及资料缺口](../art/Uller/Hi3D/README.md)。
-- [ ] 等待用户审核[四视图](../art/Uller/Hi3D/Review.html)。尚未提交 Hi3D，也未生成 Uller 的 3D 模型。
+- [x] 用户已通过 [四视图](../art/Uller/Hi3D/Review.html)。保留提交 `8d13444` 的四张原图。
+- [x] 核实[官方价格和多视图参数](ASSET_PRODUCTION.md#hi3d-四图重建)，完成[本地表单校验](../tools/hi3d/preflight.mjs)。官方 MCP 返回的提交工具只支持单张 URL，选用支持四张本地图片的官方 API。
+- [ ] 完成 Hi3D 账户鉴权和余额核对，确认本次付费授权后提交一个任务。当前无任务 ID、扣费或 Uller 3D 成品。
 
 ## 既有工程
 

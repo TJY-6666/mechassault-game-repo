@@ -1,6 +1,6 @@
 # 初代资料来源与核查清单
 
-当前按用户指定的 [Uller](../art/Uller/concepts/README.md) 机型卡制作。[四视图](../art/Uller/Hi3D/README.md)待审核，侧背补绘仅作建模参考。保留已完成的 Kit Fox 和独立的 Pulse Laser。进度见[清单](PROGRESS.md)，页码与配装见[图鉴索引](PRIMA_INDEX.md)。
+当前按用户指定的 [Uller](../art/Uller/concepts/README.md) 机型卡制作。[四视图](../art/Uller/Hi3D/README.md)已通过，侧背补绘仅作建模参考。保留已完成的 Kit Fox 和独立的 Pulse Laser。进度见[清单](PROGRESS.md)，页码与配装见[图鉴索引](PRIMA_INDEX.md)。
 
 ## 证据与适用范围
 
@@ -34,16 +34,22 @@
 - [ ] 继续找能识别 Kit Fox 和 Hammer 的近景开火录像。若原版画面无法分辨，仍记未知。
 - [ ] 把未证实的物理挂位与图上可见开口分开记录。每次付费任务须单独确认。
 
-## 附录 · 既有工具记录（当前不提交任务）
+## Hi3D 四图重建
 
-当前会话没有 Hi3D MCP。访问[官方价格页](https://docs.hi3d.ai/en/api/getting-started/pricing)受限。以下只核对了公开客户端的[参数定义](https://github.com/mathmagical-community/hi3d-cli/blob/632f9436cbef2fc215c397fc048479ed8b00c84d/packages/mcp/src/tools.ts#L76-L100)、[静态目录](https://github.com/mathmagical-community/hi3d-cli/blob/632f9436cbef2fc215c397fc048479ed8b00c84d/packages/core/src/catalog.ts#L1-L101)和[提交顺序](https://github.com/mathmagical-community/hi3d-cli/blob/632f9436cbef2fc215c397fc048479ed8b00c84d/packages/core/src/ops.ts#L95-L130)。未确认它与旧任务使用的服务端一致。目录按每积分 0.02 美元估算，**不构成当前报价**。客户端在提交后才给 estimated_credits，禁止用试提交查询费用。
+已连接[官方 MCP](https://docs.hi3d.ai/zh/api/guides/mcp)并读取工具定义。服务端 `hitem3d-3d-generator` 1.0.0 在本次未登录连接中仅列出 `submit_3d_task_direct` 和 `query_3d_task`。前者只收一个 `image_url`，未提供四图上传字段。工具发现成功不能证明账户已登录。
 
-| 目录模型 / 档位 | 每次积分 | 目录折算美元 | 适用判断 |
+[图生 3D API](https://docs.hi3d.ai/zh/api/api-reference/list/create-task)支持同一任务上传 2–4 张图，必须含正面，每张不超过 20 MB。按前、后、左、右依次传四个 `multi_images` 文件，位图为 `1111`。服务方未单独定义左右参照系，沿用项目机体自身的左右。[Uller 方案](../art/Uller/Hi3D/README.md#四图重建方案)采用直接上传。接口未列出独立的私密开关、自动游戏拓扑、4K 贴图或按部件分材质选项。[条款第 4.4 节](https://docs.hi3d.ai/zh/api/resources/terms-of-use)约定未经允许不公开用户作品，并包含改进模型和训练的使用许可。
+
+[国际版 API 定价](https://docs.hi3d.ai/zh/api/getting-started/pricing)按 0.020 美元每积分计算。以下含几何、纹理及 PBR。[旧客户端静态表](https://github.com/mathmagical-community/hi3d-cli/blob/632f9436cbef2fc215c397fc048479ed8b00c84d/packages/core/src/catalog.ts#L1-L101)的 v3 价格已与官网不符。实际消耗按任务记录核对。
+
+| 模型与档位 | 积分 | 美元 | 取舍 |
 | --- | ---: | ---: | --- |
-| hitem3dv2.1 / 1536fast | 25 | 0.50 | 有 PBR，孔边和小关节保真度未测 |
-| hitem3dv2.1 / 1536pro | 45 | 0.90 | 结构较简单的外壳可评估 |
-| hi3dv3.0 / 2048quality | 105 | 2.10 | 未核实实时价格及输出质量 |
-| hi3dv3.0 / 2048master | 455 | 9.10 | 仅在明确需要高模烘焙且收益足够时另议 |
+| hi3dv3.0 / 2048flash | 15 | 0.30 | 仅支持单图，无法提交已通过的四图 |
+| hitem3dv2.1 / 1536fast | 25 | 0.50 | 可用四图，较低分辨率下小型机械件的保真度待测 |
+| hitem3dv2.1 / 1536pro | 45 | 0.90 | 可用四图，与 v3 Quality 同价 |
+| hi3dv3.0 / 2048quality | 45 | 0.90 | 本次选用，重点保留关节和两臂的结构差异 |
+| hi3dv3.0 / 2048master | 145 | 2.90 | 推荐面数更高，尚无证据显示本机值得额外开销 |
 
-- 多视图参数仅作工具记录。输入上限四张 PNG，单张 ≤20 MiB。用 multi_images，先确认槽位顺序和 multi_images_bit，避免按文件名排序猜左右。建议 `request_type=all`、`format=glb`、`pbr=true`、`shading=0.5` 作为去光照起点。不得将私有原图放在公开 URL。
-- 客户端的 face 为 100,000–5,000,000，单位只写 faces。两档 v3 目录建议分别 200 万、500 万。**未确定是否三角面，先不填数字。**
+- [模型说明](https://docs.hi3d.ai/zh/api/getting-started/introduction)中的 2048³ 指几何生成分辨率。参数 `face` 可取 100,000–5,000,000，Quality 推荐 200 万、Master 推荐 500 万，官方未明确是否按三角面计数。本次省略该可选字段，后续另行优化。
+- 账户鉴权需通过[令牌接口](https://docs.hi3d.ai/zh/api/api-reference/list/get-token)向 `api.hitem3d.ai` 发送 Basic 请求头。只在受限的云环境个人密钥中设置完整的 `HI3D_MCP_AUTH` 值。生成前先核对[余额](https://docs.hi3d.ai/zh/api/api-reference/list/query-balance)和本次用户授权。禁止在仓库和日志保存密钥、令牌或签名下载链接。
+- [官方 FAQ](https://docs.hi3d.ai/zh/api/getting-started/faq)说明创建成功即扣费。保存任务 ID，使用[原任务查询](https://docs.hi3d.ai/zh/api/api-reference/list/query-task)跟踪状态并核对 `credits_consumed`。链接有效期一小时，过期后重新查询。同一任务不重复提交。

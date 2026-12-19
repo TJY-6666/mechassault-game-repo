@@ -1,0 +1,21 @@
+{
+  "approvedViewsCommit": "8d13444",
+  "sha256": {
+    "front.png": "7b536d971ab9f8b4b37a6fa2cc2b6ffed4613d3ccb64b43e825c153fe7fb3338",
+    "back.png": "298d71bc46f9d692dfc1588602e0941c85f121ddd7996e26a3103204d3893bed",
+    "left.png": "67d10379cdc11f2fc60872ff8813f69d15d986f00771ba138e01684770927e52",
+    "right.png": "8e202d867d67df35c78caf2e6ef296e5001d1a4ea0e98414c2e8fbcd685cf827"
+  },
+  "fields": {
+    "model": "hi3dv3.0",
+    "resolution": "2048quality",
+    "request_type": "3",
+    "format": "2",
+    "pbr": "1",
+    "rmbg": "1",
+    "shading": "0.5",
+    "multi_images_bit": "1111"
+  },
+  "estimatedCredits": { "geometry": 30, "texture": 10, "pbr": 5 },
+  "targetTrianglesAfterOptimization": [60000, 100000]
+}
