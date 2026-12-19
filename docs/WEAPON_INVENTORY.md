@@ -8,6 +8,10 @@
 
 **Hammer Missile**　[Prima 攻略及对应机型](KIT_FOX_WARHAMMER.md)使用此名，社区表记为 Warhammer Missile。攻略的三级溅射伤害为 375、545、715。下表保留社区 Splash damage 原字段的 0，不能据此排除爆炸伤害。
 
+## Uller 的武器记录
+
+用户指定的 [Prima 机型卡](PRIMA_INDEX.md)列 Laser ×2 和 Crossbow SRM ×1。随盒说明书另写 Pulse Laser 与 Crossbow Missiles。暂按机型卡保留可见臂舱的形状，未分配开火节点。既有 Pulse Laser 模型独立保存。
+
 ## 本体候选
 
 | 武器 | 分类 | 覆盖 | 直接伤害 | 开火热量 | 射程 | 溅射伤害 | 每串发数 | 引信直伤 |

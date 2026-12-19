@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uller · 原图与审核图</title>
+<style>
+:root{color-scheme:dark;--paper:#f4f1e9;--muted:#afb6ba;--rule:#394148;--accent:#97c9ff}
+*{box-sizing:border-box}
+body{margin:0;background:#14191e;color:var(--paper);font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(1210px,95%);margin:auto;padding:24px 12px}
+header,nav,.bar,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+small,.index{font:bold 12px/1.6 monospace;letter-spacing:.09em;color:var(--accent)}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.2;margin:0;letter-spacing:-.04em}
+h1 span{font-size:16px;letter-spacing:0;font-weight:500;color:#c4cbd1;margin-left:.5em}
+p{margin:0}
+nav{padding:16px 0;gap:7px}
+button{background:transparent;color:var(--paper);font:inherit;font-size:14px;padding:7px 16px;cursor:pointer;border:1px solid #46535f;border-radius:5px}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:#0d2132;background:var(--accent);border-color:var(--accent);font-weight:650}
+#hint{font-size:13px;color:var(--muted);margin-left:auto}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;overflow:hidden;border:1px solid var(--rule);border-radius:6px;background:#20272e}
+figcaption{padding:10px 15px;display:flex;align-items:baseline;gap:10px}
+figcaption a{margin-left:auto;font-size:13px;text-decoration:none;color:var(--muted)}
+figcaption a:hover{color:var(--accent);text-decoration:underline}
+.frame{aspect-ratio:1;background:#000;position:relative;overflow:hidden;touch-action:pan-y}
+.frame img{position:absolute;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+
+#draft{background:#ddd}
+.bar{padding:16px 0 18px;align-items:flex-start;flex-wrap:nowrap}
+.bar .index{white-space:nowrap;padding-top:4px}
+footer{color:var(--muted);border-top:1px solid var(--rule);padding-top:14px;font-size:13px;justify-content:space-between}
+footer a{color:var(--accent)}
+@media(max-width:720px){
+ main{padding:18px 5px}header{gap:8px;align-items:flex-start}header p{font-size:13px}
+ nav{padding:10px 0;gap:5px}button{font-size:13px;padding:7px 10px}#hint{display:none}
+ section{gap:8px}figcaption{flex-wrap:wrap;gap:1px 5px;padding:6px 9px;font-size:13px}
+ figcaption a{width:100%;font-size:12px}.bar{font-size:14px;padding:12px 0}
+}
+</style>
+<main>
+<header>
+<div><small>MECHASSAULT　 /　 XBOX 2002</small><h1>Uller <span>前斜视图审核</span></h1></div>
+<p>30 吨　·　Laser ×2　·　Crossbow SRM ×1</p>
+</header>
+<nav aria-label="查看部位"><span id="hint">按数字键 1–5 切换部位，Esc 返回全身</span></nav>
+<section>
+<figure>
+<figcaption><span class="index">01</span>攻略原图<a href="Prima-p15.jpg" download="Prima-p15.jpg">下载 JPG</a></figcaption>
+<div class="frame"><img id="source" src="Prima-p15.jpg" alt="攻略第 15 页中栏的 Uller 原图"></div>
+</figure>
+<figure>
+<figcaption><span class="index">02</span>制作审核图<a href="Uller.png" download="Uller.png">下载 PNG</a></figcaption>
+<div class="frame"><img id="draft" src="Uller.png" alt="按原图制作的 Uller 前斜视图"></div>
+</figure>
+</section>
+<div class="bar"><span class="index">核对</span><p id="note" aria-live="polite"></p></div>
+<footer><p>以攻略第 15 页中栏为准。随盒说明书另列 Pulse Laser 和 Chaff。两书均未标注具体挂点。</p>
+<p><a href="https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15">机型卡</a>　/　<a href="https://archive.org/download/xboxmanual_MechAssault/MechAssault.pdf#page=5">随盒说明书</a></p></footer>
+</main>
+<script>
+// Coordinates refer to the two images. Regions are for visual comparison only.
+const views = [
+  ['全身', 1, [.5, .5], [.5, .5], '对照蓝白涂装、两座竖向格栅、低置双臂和宽髋。原图中的迈步姿态改为双脚前后落地。'],
+  ['驾驶舱', 2.1, [.50, .216], [.508, .216], '圆顶驾驶舱和上部窄窗连为一体。两侧格栅都有横向叶片，蓝色前甲有浅色纵条。'],
+  ['机体右臂', 2.9, [.16, .48], [.166, .46], '画面左侧的横向方舱由短连杆悬吊。上方短圆口与下方前伸细管在原图中均可见。'],
+  ['机体左臂', 2.9, [.835, .38], [.84, .39], '画面右侧的竖向方舱有两处错位的开口。原图缺少挂点标注，不依据开口数量推算发射器数量。'],
+  ['腿与足部', 1.68, [.466, .734], [.46, .732], '近侧腿有蓝色外扩胫甲和向前伸出的宽中趾。关节内部、磨损与接缝依可见轮廓补绘。']
+];
+const images = [...document.querySelectorAll('.frame img')];
+const nav = document.querySelector('nav');
+const buttons = views.map(([name], i) => {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.onclick = () => selectView(i);
+  nav.insertBefore(button, document.getElementById('hint'));
+  return button;
+});
+function selectView(i) {
+  const [, zoom, source, draft, note] = views[i];
+  buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  images.forEach((img, j) => {
+    const [x, y] = j ? draft : source;
+    const size = zoom;
+    const ratio = j ? 1 : 199 / 219;
+    img.style.width = img.style.height = (size * 100) + '%';
+    img.style.left = (50 - (.5 + (x - .5) * ratio) * size * 100) + '%';
+    img.style.top = (50 - y * size * 100) + '%';
+  });
+  document.getElementById('note').textContent = note;
+}
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (/^[1-5]$/.test(e.key)) selectView(Number(e.key) - 1);
+  if (e.key === 'Escape') selectView(0);
+});
+selectView(0);
+</script>
+</html>

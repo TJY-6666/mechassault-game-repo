@@ -1,6 +1,6 @@
 # MechAssault · Xbox 初代机甲
 
-先看 [Kit Fox 的 Warhammer Missile](KIT_FOX_WARHAMMER.md) · [武器参数](WEAPON_INVENTORY.md) · [来源与复核方法](ASSET_PRODUCTION.md)
+[攻略机型卡与页码](PRIMA_INDEX.md) · [Uller](../art/Uller/concepts/README.md) · [Kit Fox 的 Warhammer Missile](KIT_FOX_WARHAMMER.md) · [武器参数](WEAPON_INVENTORY.md) · [来源与复核方法](ASSET_PRODUCTION.md)
 
 [社区 Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta) 的 MA1 / stock 共 24 项。依照[追加内容记录](https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp/blob/3bab7520d2fd44a71aff5cad0197b2f1eb6ffa9e/docs/DLC_AND_GRINDER.md#L15-L16)单列四款后发机型。其余 20 项为 2002 年本体核对范围。未证明覆盖所有战役、隐藏或非玩家单位。
 

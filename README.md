@@ -1,4 +1,10 @@
-# Kit Fox & Pulse Laser
+# MechAssault · Xbox 初代机甲与武器
+
+**Uller**　[前斜审核图](art/Uller/concepts/Uller.png) · [离线原图对照](art/Uller/concepts/Review.html) · [制作说明](art/Uller/concepts/README.md) · [Prima 机甲索引](docs/PRIMA_INDEX.md)
+
+制作依据为用户上传的攻略第 15 页中栏。Kit Fox 已完成并保留现有工程。
+
+## Kit Fox & Pulse Laser
 
 A Blender asset workshop for the **wasteland Kit Fox** and the **PL-01 Pulse Laser**. The Kit Fox work follows the model from four reference views through Hi3D reconstruction, rigid joint assembly and a two-step walk. The Pulse Laser is a separate hard-surface model.
 

@@ -2,7 +2,7 @@
 
 ## 从这里继续
 
-当前任务优先核对 2002 年 Xbox 初代资料，从 [Kit Fox 的 Warhammer Missile](docs/KIT_FOX_WARHAMMER.md) 开始。使用可追溯的英文名称。保留未知字段，不添加自拟名称、造型、尺寸、挂载推断或新概念图。
+用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。当前制作 **Uller**，依据用户上传的 Prima 攻略 PDF 第 15 页中栏。先看[前斜视图与核对说明](art/Uller/concepts/README.md)，按[制作进度](docs/PROGRESS.md)与最新用户反馈继续。沿用原名，未知挂位保留待核。
 
 [资料与版本](docs/ASSET_PRODUCTION.md) · [机甲](docs/MECH_INVENTORY.md) · [武器](docs/WEAPON_INVENTORY.md) · [进度](docs/PROGRESS.md)
 
@@ -42,7 +42,8 @@
 ```text
 请用中文继续工作，先说明使用的技能、MCP 和工具，核对 git status 与用户改动。
 阅读 README.md、HANDOFF.md、docs/PROGRESS.md 和 art/KitFox/Walk/使用说明.txt。
-继续从初代攻略和可核实的实机录像核查 Kit Fox 的 Warhammer Missile，
+Kit Fox 已完成，请勿重做。继续用户指定的 Uller，先核对前斜视图的确认状态。
+原图与审核图在 art/Uller/concepts/。通过后再做四张独立正交图。
 记录来源、版本、页码或时间码。数量与位置分开。排除二代与改版，另列 DLC。
 不要自拟名称或设计。不恢复废弃原型，不修改已有母版，不提交付费任务。
 ```

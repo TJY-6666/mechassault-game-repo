@@ -1,11 +1,20 @@
-# 资产进度 · 研究与母版复检
+# 资产进度 · Uller
 
-**当前先核查 [Kit Fox 的 Warhammer Missile](KIT_FOX_WARHAMMER.md)。** 研究基线为 GitHub main 的 `e744c22`，云端分支 work 开始时与其一致。Windows 本地工作区未挂载。未恢复废弃原型，未改动既有模型、图像、动画或依赖声明。
+**Kit Fox 已完成。当前按用户指定制作 Uller。**
+
+- [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
+- [x] 按攻略第 15 页中栏制作 [Uller 前斜视图](../art/Uller/concepts/Uller.png)与[原图对照页](../art/Uller/concepts/Review.html)。
+- [ ] 用户确认前斜视图后再做正、背、左、右四张独立图。
+- [ ] 核查四视图一致性并交用户审核。尚未提交 Hi3D 任务。
+
+## 既有工程
+
+研究基线为 GitHub main 的 `e744c22`，云端分支 work 开始时与其一致。Windows 本地工作区未挂载。未恢复废弃原型，未改动既有模型、图像、动画或依赖声明。
 
 | 已有项目资产 | 证据 | 仍需处理 |
 | --- | --- | --- |
 | 废土 Kit Fox 静态源 | [原图](../art/KitFox/concepts/KitFox-Wasteland-01.png)与四张独立输入已核图。Hi3D Blender 文件有一个主体网格，GLB 有 1,977,718 个三角面，网页压缩版面数相同 | 留作源，不能把 web 文件当低模 |
-| 废土 Kit Fox 动画 | [母版第 11 帧](review/KitFox-frame11.png)、[12 秒样片](../art/KitFox/Walk/KitFox-Walk.mp4)。12 个外壳、14 个连接与液压件、17 骨，26 件均单骨满权重 | 步态待用户评价。尚无实时 LOD、碰撞或武器挂点 |
+| 废土 Kit Fox 动画 | [母版第 11 帧](review/KitFox-frame11.png)、[12 秒样片](../art/KitFox/Walk/KitFox-Walk.mp4)。12 个外壳、14 个连接与液压件、17 骨，26 件均单骨满权重 | 用户确认已完成，不重做。尚无实时 LOD、碰撞或武器挂点 |
 | 早期静态研究 | 静态 GLB 150,176 三角面，15 个组件 | 归档保留，不作废土质量基准 |
 | PL-01 Pulse Laser | [母版检查图](review/PL-01.png)。Blender 424 个实体、一个接触组、未报告开边。导出 7 个网格节点、66 个图元、15 种材质、96,240 三角面 | 静态外观，无 UV 贴图、动作、独立挂点和发射点。为武器预算上限的约 2.41 倍，保留原件 |
 
