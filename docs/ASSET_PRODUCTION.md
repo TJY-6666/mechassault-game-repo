@@ -6,7 +6,7 @@
 
 | 资料 | 当前核对结果 | 限制 |
 | --- | --- | --- |
-| [指定攻略 PDF](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15) | 原有说明指向 PDF 第 15 页右栏的 Kit Fox 斜视图。下载请求被云网络拦截，HTTP 403 | 未读到正文、扉页与版本信息。文件名中的 2004 不能证明它只覆盖 2002 本体 |
+| [指定攻略 PDF](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15) | 下载并核对 Prima 初代攻略，版权页为 2004。PDF 第 15 页（印刷第 12 页）右栏列出 Kit Fox 的 Hammer Missile 和 Pulse Laser 各一 | 插图没有挂位标注。书中存在镜像排版，游戏修订号未明 |
 | [MAC Launcher Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta) | 发布包校验值匹配。读取 Resources/Manual/catalog.js 的机甲统计，选择 game=MA1、ed=stock。manual.js 将该项标为 Vanilla，数量为 mounts，热量与伤害按单管 | 社区统计，不提供挂载侧别，也没有给出对应光盘修订号 |
 | [2003 追加内容](https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp/blob/3bab7520d2fd44a71aff5cad0197b2f1eb6ffa9e/docs/DLC_AND_GRINDER.md#L9-L16) | 查出 4 台后续追加机，见机甲表 | 作为拆分 DLC 的二手依据 |
 | [改版变更日志](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt) | 只对照改动前列出的数值。改版新增机、武器和配装未纳入 | 日志可能与其他版本混用，不能当作原版手册 |
@@ -16,6 +16,8 @@
 
 ## 可重查的对照结果
 
+指定攻略 PDF 共 110 页、8,804,838 字节，SHA-256 为 `e334bcc6147f527d2549247d3861276f12f7e2ecd37df020f27472bbe4ab6c58`。已检索正文并复核相关图版。[Kit Fox 专页](KIT_FOX_WARHAMMER.md)列出图片方向、攻略表格和 GameFAQs 交叉检查结果。
+
 1. 发布包 MACLauncher-0.1.6-macOS-arm64.zip 的 SHA-256 为 `af62aef8df25810f08381f39eb7446c0ae61be59b615cca2842156ddcee6b320`。发行页本次核验的版本标签为 macos-v0.1.6-beta。未执行下载包。
 2. 对 24 台机甲，从变更日志按参考名查找五个字段变更前的数值，分别与 Field Manual 比较。Max health 对比 Front torso HP，Leg health 对比左腿 HP，另外比较速度、热容量和冷却率。去除 Corvus 热容的重复行后有 96 组数值可比，95 组相等，Timber Wolf 热容冲突。只是数值对照，不能推断正躯 HP 等于整机生命值。
 3. 20 台本体候选合计 55 组机型与武器组合，数量相加为 120。4 台追加机合计 11 组、18 处。设备另计。所有组合目前均无合格的物理位置证据。
@@ -24,7 +26,8 @@
 
 - [x] 移除工作区中自拟命名、配装、尺寸、外观和动作设想。保留原有工程。
 - [x] 区分本体候选、追加机、改版和二代。核对每项武器数据及对应机型。
-- [ ] 取得指定攻略并核实版本，逐页登记印刷页、PDF 页、附录和战役专属装备。逐项查证英文命名、级别、速度单位、装甲和特殊能力。
+- [x] 取得指定攻略，核对版权页、Kit Fox 机型卡及 Hammer 武器表。
+- [ ] 对其余机型逐页登记印刷页、PDF 页、附录和战役专属装备。逐项查证英文命名、级别、速度单位、装甲和特殊能力。
 - [ ] 先找 Kit Fox 可复查的连续开火录像，填写版本、来源、时间码、视角和机体位置。再按其他机型逐个验证。若原版画面无法分辨，仍记未知。
 - [ ] 存档前复查证据与字段是否一一对应。资料不足时不做模型、概念图、挂架或付费任务。
 

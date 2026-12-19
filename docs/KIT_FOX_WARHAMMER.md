@@ -1,16 +1,35 @@
-# Kit Fox 及 Warhammer Missile
+# Kit Fox · Hammer Missile / Warhammer Missile
 
-**结论**　初代社区资料列出 Warhammer Missile ×1。没有找到将这件武器明确对应到左臂、右臂、肩部或躯干的原版证据。此前的左臂判断已撤回。Pulse Laser 的位置同样待核。
+**初代 Xbox 的 Kit Fox 有一具 Hammer 导弹发射器。具体装在机体哪一侧、哪一部位仍未证实。** 先前的左臂判断已撤回。Pulse Laser 的位置也待核。
 
-## 攻略页码线索
+## 攻略与画面
 
-[仓库原有说明](../art/KitFox/使用说明.txt)第 19–20 行指向[攻略 PDF 第 15 页右栏](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15)，注明该处有 **Kit Fox 斜视图**。这是 PDF 阅读器页序，印刷页码待核。尚未直接读到该页，不能确定其图注是否标识 Warhammer Missile，也不能把它当作武器性能说明所在页。
+Joe Grant Bell 著《MechAssault: Prima’s Official Strategy Guide》，[版权页](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=2)标注 © 2004 Prima Games，ISBN 0-7615-3989-1。对象为 2002 年发行的 Xbox 初代游戏。书的年份不能确定对应哪次游戏修订。下表先列 PDF 页序，再列页脚印刷页码。
 
-[废土版概念提示词](../art/KitFox/concepts/KitFox-Wasteland-01-prompt.txt)第 3 行仅将攻略插图用于外轮廓与比例。项目模型的左右舱形状和行走样片不能证明原版的发射点。尚无可核验的原机开火截图或时间码。
+| PDF / 印刷页 | 可核对的内容 | 对挂位的意义 |
+| --- | --- | --- |
+| [15 / 12](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15) 右栏及 [14 / 11](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=14) 图例 | Kit Fox 列 Pulse Laser、Hammer Missile 各一，特殊设备为 Jump Jets 和 Null Signature。多件同名武器会标括号和数量 | 静态斜视图无武器指示线。表内按能量、实弹、导弹分类排序，顺序不表示机体左右 |
+| [25 / 22](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=25)、[34 / 31](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=34) | 与机型页同姿势的橙色插图左右翻转。PDF 中三幅图的水平缩放分别为 +147.83、−372.82、−285.05 | 翻转会交换画面中两臂的位置。即使选定一个朝向，图上也没有标明哪个开口发射导弹 |
+| [11 / 8](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=11) 下半页 | Hammer Missiles 一节有两张带 HUD 的战斗图。文字说明不追踪，按住扳机的时间决定引信时长 | 截图没有标注 Kit Fox，也看不清导弹离架的瞬间 |
+| [51–52 / 48–49](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=51) | 第五关 Sailing Away，在 Land Shortcut 后的基地有敌方 Kit Fox 启动并攻击的文字说明 | 这是找录像的线索。图中玩家驾驶的机甲不能据此标作 Kit Fox |
 
-## 参数
+[GameFAQs 的 Mech Database v2.2](https://gamefaqs.gamespot.com/xbox/559823-mechassault/faqs/20443) 在 Kit Fox 条目写 **Warhammer Missile 1x**。[Bowman Guide](https://gamefaqs.gamespot.com/xbox/559823-mechassault/faqs/21934) 明说 Kit Fox 只有一具 **Hammer** 发射器。Prima 在 Kit Fox、[Bowman](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=19)、[Summoner](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=20)、[Prometheus](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=22) 名下分别列 Hammer 1、2、1、2 具，与社区表中 Warhammer 的数量一致。本记录按同一武器对照，引用时保留各自拼写。
 
-来源为 [MAC Launcher 的 Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta)，筛选 MA1 → Vanilla → Kit Fox。该表来自玩家社区，尚未同 2002 年光盘、攻略页或原机画面逐项核对。保留源表数值，不补单位。
+## Prima 数据
+
+[PDF 第 13 页总表](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=13)列 Kit Fox 为 30 吨，速度 40，热容 100，冷却率 10，总装甲 4,236。[第 15 页机型卡](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15)的 Armor 为 2,750。两处数值分别保留。第 15 页 Hammer 的 1,417 和 83 是连续开火十秒的伤害与热量。Pulse Laser 对应 600 和 84。
+
+[图例与主表](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=4)及[十秒统计表](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=6)中的 Hammer Missile 数据如下。溅射栏依次为伤害和作用范围，装填时间以毫秒计。
+
+| 等级 | 基础伤害 | 溅射 | 装填时间 | 弹药上限 | 射程 | 单发热量 | 弹速 | 十秒伤害 | 十秒热量 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 50 | 375/20 | 3000 | 无限 | 450 | 25 | 600 | 1417 | 83 |
+| 2 | 50 | 545/24 | 3000 | 6 | 450 | 25 | 600 | 1983 | 83 |
+| 3 | 50 | 715/28 | 3000 | 3 | 450 | 25 | 600 | 2550 | 83 |
+
+## 社区字段
+
+[MAC Launcher 的 Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta) 选择 MA1 → Vanilla → Kit Fox。下表保留来源字段。该来源省略了机型卡中的 Null Signature。
 
 | 项目 | 记录 |
 | --- | --- |
@@ -19,7 +38,7 @@
 | 正躯 / 单臂 / 单腿 HP | 2750 / 743 / 859 |
 | 武器 | Warhammer Missile ×1、Pulse Laser ×1 |
 | 设备 | Jump Jets ×1，一级热量 15，二、三级无记录 |
-| 未确定 | 两种武器的安装位置、可见开口数、跳喷口数量、其他特殊能力 |
+| 未确定 | 两种武器的安装位置、可见开口数、跳喷口数量 |
 
 | Warhammer Missile 字段 | 一级 | 二级 | 三级 |
 | --- | ---: | ---: | ---: |
@@ -30,9 +49,7 @@
 | 每串发数 Shots per burst | 1 | 1 | 1 |
 | 引信直接伤害 Fused direct damage | 50 | 50 | 50 |
 
-六项在三级间相同，不能据此断言升级无效。未核实引信时间、触发方式、再射间隔、爆炸半径、锁定方式或总伤。不能将 5 和 50 直接相加。表中溅射为 0 也不足以排除其他独立伤害事件。
-
-同一资料中，Bowman 和 Prometheus 各列两处 Warhammer Missile，Summoner 列一处，三者的六项三级数据均与 Kit Fox 相同。**这是同源一致性检查**，不能代替独立证据。
+社区表的 Direct damage 为 5，Fused direct damage 为 50。两者不可直接相加。社区 Splash damage 字段在三级中均为 0，Prima 的溅射数值则随等级上升。两份表的字段含义未完全对应，不能用前者推断没有范围伤害。攻略未给出引信时长的精确上限。
 
 ## 版本排查
 
@@ -48,7 +65,7 @@
 
 1. [Field Manual](ASSET_PRODUCTION.md) 的槽位只有 name、family、mounts。×1 仅代表一处挂载。每串 1 发是另一字段，二者都不能说明外观开口数或左右。
 2. [OpenMA 的武器组说明](https://github.com/lowlevelmetal/OpenMA/blob/c736d0f08717ab27b3496c8ff233acb322378e06/docs/parity/G43-weapon-groups.md#L91-L96)将武器组和发射节点关联，但没有给出 Kit Fox 的具体分配。社区插图和本仓库的 Hi3D 四视图都不能证明原版位置。
-3. [初代录像线索](https://www.youtube.com/watch?v=eygrbj4DB-4)来自 [xemu 社区通关索引](https://github.com/xemu-project/xemu-website/issues/197#issuecomment-2781295580)。目前仅核对了索引，未知是否包含 Kit Fox，不能当成原机实录或填入时间码。
+3. [初代录像线索](https://www.youtube.com/watch?v=eygrbj4DB-4)来自 [xemu 社区通关索引](https://github.com/xemu-project/xemu-website/issues/197#issuecomment-2781295580)。当前实例请求视频返回 HTTP 403，没有取得画面。另查 [GameFAQs 图集](https://gamefaqs.gamespot.com/xbox/559823-mechassault/media)，未找到可确认机型和发射点的截图。
 4. 待取得能辨认版本、选机名称和 HUD 的连续录像。按驾驶员左右判定，正面镜头需反转画面侧别。对照同角度的 Warhammer 与 Pulse Laser，记录首次可见出射点、下一帧弹道、第二次发射和转体后的相对位置。仅见尾迹、准星或命中点时继续保留未知。
 
 [机甲与挂载表](MECH_INVENTORY.md) · [武器参数表](WEAPON_INVENTORY.md) · [资料与核验进度](ASSET_PRODUCTION.md)

@@ -6,6 +6,8 @@
 
 保留来源中的名称、级别及数值。质量和速度分别对应 File mass、Top speed，来源未注明单位。HP 依次为正躯、单臂、单腿，左右数值相同。背躯原字段全为 1，实际含义待核。× 为挂载数量，位置按机体自身方向判定。「—」表示该资料未列出，不能据此排除其他能力。
 
+[Prima 攻略第 15 页](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15)在 Kit Fox 名下列出 Jump Jets 和 Null Signature。下面的设备栏沿用社区原表，仅列出有数量记录的项目。导弹在攻略中称为 Hammer Missile。
+
 ## 2002 年本体候选
 
 | 机型 | 级别 | 质量 | 速度 | 热容 | 冷却率 | HP 躯/臂/腿 | 武器 | 设备 | 物理位置 |
@@ -46,4 +48,4 @@
 
 - **Timber Wolf 热容**　主表保留 Field Manual 的 164。[改版日志](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt#L861-L876)中改动前的数值为 154。两者均为社区来源。
 - **级别**　Field Manual 把 Mad Dog、Vulture、Bowman 和 Catapult 列作 Medium。[改版日志](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt#L650-L741)把它们排在 Heavy 下。保留表中原值，待用 2002 年选机画面或手册核对，不采用其他作品的吨位分级。
-- **特殊能力与范围**　护盾、干扰、隐匿的逐机归属和持续时间尚缺直接证据。Elemental、Hybrid Armor 等未出现在这份 stock 机甲表中，不从改版补入。
+- **特殊能力与范围**　其余机型的护盾、干扰、隐匿及持续时间需逐机核实。Elemental、Hybrid Armor 等未出现在这份 stock 机甲表中，不从改版补入。
