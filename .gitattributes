@@ -6,4 +6,4 @@
 *.ico binary
 *.mp4 binary
 *.ps1 text eol=crlf
-/RIFTGUARD.html -text -diff linguist-generated=true
+/RIFTGUARD.html text eol=lf -diff linguist-generated=true
