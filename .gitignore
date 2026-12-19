@@ -17,16 +17,11 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
-# Windows launcher output, QA captures and self-contained model viewers
-/RIFTGUARD.exe
-/qa/*.jpg
-/qa/check.html
+# Generated offline viewers and the private Hi3D job note
 /art/**/Inspect.html
 /art/KitFox/Hi3D/说明.txt
 
 # Blender preview stills with local render metadata
-/art/*-front.png
-/art/*-rear.png
 /art/KitFox/KitFox*.png
 /art/KitFox/Hi3D/*-preview.png
 /art/PulseLaser/PulseLaser*.png

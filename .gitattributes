@@ -2,8 +2,4 @@
 *.blend binary
 *.glb binary
 *.png binary
-*.jpg binary
-*.ico binary
 *.mp4 binary
-*.ps1 text eol=crlf
-/RIFTGUARD.html text eol=lf -diff linguist-generated=true

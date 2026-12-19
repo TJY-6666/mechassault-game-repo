@@ -1,90 +1,49 @@
-# RIFTGUARD
+# Kit Fox & Pulse Laser
 
-A short, original third-person mech game for Windows. All six campaign missions are available from the start. The game also has endless survival, two-player co-op and first-to-three local duels.
+A Blender asset workshop for the **wasteland Kit Fox** and the **PL-01 Pulse Laser**. The Kit Fox work follows the model from four reference views through Hi3D reconstruction, rigid joint assembly and a two-step walk. The Pulse Laser is a separate hard-surface model.
 
-## Kit Fox workshop
+[Watch the 12-second walk](art/KitFox/Walk/KitFox-Walk.mp4) · [Open the animation project](art/KitFox/Walk/KitFox-Walk.blend) · [中文交接文档](HANDOFF.md)
 
-The wasteland Kit Fox walk cycle is a separate animation study. The playable build still uses Rook, Kite, Anvil and Vesper.
+## Kit Fox
 
-- [12-second walk review with sound](art/KitFox/Walk/KitFox-Walk.mp4) · [Blender rig](art/KitFox/Walk/KitFox-Walk.blend) · [Animated GLB](art/KitFox/Walk/KitFox-Walk.glb)
-- [中文项目交接与新对话提示词](HANDOFF.md) · [Rebuild the walk](tools/kf-walk/README.md)
+| Front | Back | Left | Right |
+| :---: | :---: | :---: | :---: |
+| ![Front view](art/KitFox/Hi3D/front.png) | ![Back view](art/KitFox/Hi3D/back.png) | ![Left view](art/KitFox/Hi3D/left.png) | ![Right view](art/KitFox/Hi3D/right.png) |
 
-To generate the local 3D viewers, run `npm ci` followed by `npm run viewers`. Open `art/KitFox/Walk/Inspect.html` for slow motion, free orbit and frame stepping.
+These are the reference images used for reconstruction. For the finished motion, see the video or the animated model below.
 
-## Start playing
-
-Extract the ZIP if you received an archive. Open **RIFTGUARD.html** in Edge or Chrome on your computer. The HTML contains all game code, 3D models, fonts and sounds. It runs offline and requires WebGL 2. If you built the optional Windows launcher, double-click **RIFTGUARD.exe** to open the game in an Edge app window.
-
-Start with **Rook** and press **Deploy** to enter Dust Line. Hold right click to track the nearest visible threat in front of you and left click to fire. Release the trigger to cool down. Switch to weapon 3 for long sightlines and use the shield when exposed.
-
-Select **Operations** to change mission or mode. Choose **Local co-op** and a second mech for two pilots on one screen. The first connected standard gamepad controls pilot 2 in split-screen or pilot 1 when solo. Shared keyboard controls also work, subject to the keyboard's simultaneous-key limit. In co-op, move within nine meters of a disabled partner to reduce their reboot time from 30 seconds to about three. A simultaneous team wipe ends the mission.
-
-## Controls
-
-| Action | Pilot 1 | Pilot 2 | Standard gamepad |
-| --- | --- | --- | --- |
-| Move | WASD | Arrows | Left stick |
-| Look | Mouse | I J K L | Right stick |
-| Fire | Left click | U | RT |
-| Track a target | Hold right click | O | LT |
-| Switch | 1, 2, 3, wheel, Q | Y | Y or bumpers |
-| Jump jets | Hold Space | N | A |
-| Dash or ram | Left Shift | Right Shift | B |
-| Special | E | H | X |
-| Pause | P or Esc | P | Start |
-
-Use **F** for fullscreen and **M** to toggle sound. If mouse capture is unavailable, hold the middle button and drag to aim. Solo keyboard controls also include the arrow keys for aiming, R for firing and C for tracking.
-
-## Combat
-
-| Frame | Role | Special system |
-| --- | --- | --- |
-| Rook | Balanced mid-range mech | Aegis shield cuts damage by 90% for four seconds |
-| Kite | Fast scout with the longest jump time | Phase cloak hides you from tracking until you fire or five seconds pass |
-| Anvil | Slow, heavily armored siege platform | Hull forge repairs up to 25% armor while halving incoming damage |
-| Vesper | Long-range precision mech | Cold surge clears heat and suspends heat gain for five seconds |
-
-Each frame has three weapon slots. Check **Field guide → Combat systems** for the selected frame's abilities. Weapon groups have separate firing delays and share a heat meter. Thrust pauses normal cooling and adds 13 percentage points of heat per second. Release the jets and stop firing to cool down. Overheating locks fire and jet thrust until heat drops below 33%.
-
-Pick up gold chevrons to upgrade the selected weapon up to level three. A green cross repairs armor and clears heat. Weapon upgrades last for the current run. Low buildings can be jumped, and destructible structures open new routes when they collapse. Look for the rotor drones above street level and the sentry towers guarding the grid.
-
-| Operation | Task |
+| Task | Files |
 | --- | --- |
-| Dust Line | Clear the two patrols in Ochre Basin. |
-| Dead Air | Break all three red uplinks to cut off reinforcements. |
-| White Signal | Stay inside each blue ring for six seconds. |
-| Last Ferry | Protect the central beacon for three waves. |
-| Black Circuit | Defeat both wardens. Their escorts are optional. |
-| Daybreak | Destroy both power towers, then jump over Crown's expanding shock waves. |
+| Review the design | [Wasteland concept](art/KitFox/concepts/KitFox-Wasteland-01.png) and [four-view prompts](art/KitFox/Hi3D/prompts.txt) |
+| Inspect the unsplit Hi3D mesh | [Original GLB](art/KitFox/Hi3D/KitFox-Hi3D.glb), [packed Blender file](art/KitFox/Hi3D/KitFox-Hi3D.blend) and [lighter web preview](art/KitFox/Hi3D/KitFox-Hi3D-web.glb) |
+| Edit the walk | [Blender rig](art/KitFox/Walk/KitFox-Walk.blend) and [action guide](art/KitFox/Walk/使用说明.txt) |
+| Preview or import motion | [Animated GLB](art/KitFox/Walk/KitFox-Walk.glb) with a two-second forward cycle |
+| Rebuild the rig or film | [Blender, Python and rendering scripts](tools/kf-walk/README.md) |
+| Inspect the earlier static study | [KitFox.blend](art/KitFox/KitFox.blend), [KitFox.glb](art/KitFox/KitFox.glb) and [posing notes](art/KitFox/使用说明.txt) |
 
-The settings menu has difficulty, render quality, look sensitivity, camera shake and audio controls. Difficulty applies to the next deployment. Choose **Fast** for reduced rendering cost. Settings, selected loadout, campaign clears and best survival wave are stored locally where browser storage is available. File location, browser profile and browser privacy settings can affect local saves. There are no network servers, online multiplayer or cloud saves.
+The animated master contains 12 rigid body parts, 14 joint and actuator objects, 17 bones and two packed 8K textures. Open it in Blender 4.5 LTS and press Space to play. The action editor contains forward and in-place versions. The GLB stores the forward motion on rigid nodes.
 
-## Workshop
+## Pulse Laser
 
-- [Reference research and design decisions](RESEARCH.md)
-- [Blender models and regeneration](art/README.md)
-- [Gameplay and interface](src/)
-- [Launcher source](launcher/Launcher.cs)
+Open [PulseLaser.blend](art/PulseLaser/PulseLaser.blend) to edit the model or [PulseLaser.glb](art/PulseLaser/PulseLaser.glb) to inspect the export. The [construction script](art/PulseLaser/sculpt.py) and [Blender geometry checks](art/PulseLaser/check.py) sit alongside the asset. The weapon has no firing logic or attachment to the animated mech.
 
-The four mechs, Mote rotor drone and Sentry were modeled in Blender 4.5.3. The runtime uses Three.js, WebGL 2, a canvas HUD and Web Audio. Its procedural arenas, combat, objectives, effects and score are original. RIFTGUARD is independent of MechAssault and has no imported game assets.
+## Offline 3D viewers
 
-### Build and verify
+The video and Blender files can be opened directly after download. To build interactive viewers, use Node.js 24 and npm from the repository root.
 
-Use Node.js 24 and npm. The distributed HTML is already built. Installing dependencies is only needed to edit or retest the project.
-
-```powershell
+```sh
 npm ci
-npm run build
-node art/validate.mjs
-node --test qa/nav.test.mjs
-node qa/simulation.mjs
-node qa/world.mjs
+npm run viewers
 npm test
 ```
 
-The QA scripts use local Chrome or Edge through playwright-core. The optional Windows launcher can be rebuilt with `launcher/build.ps1`. The bundle embeds license notices for Three.js, Barlow and Barlow Condensed. The portable Blender application and npm dependencies are omitted from the ZIP.
+Open the generated HTML files locally in a WebGL 2 browser. Each viewer embeds its own model. In the walk viewer, drag to orbit, scroll to zoom, press Space to pause and use the left and right arrows to step through frames.
 
-### Verification
+| Viewer | Generated file |
+| --- | --- |
+| Wasteland walk | `art/KitFox/Walk/Inspect.html` |
+| Static Hi3D reconstruction | `art/KitFox/Hi3D/Inspect.html` |
+| Earlier Kit Fox study | `art/KitFox/Inspect.html` |
+| Pulse Laser | `art/PulseLaser/Inspect.html` |
 
-The release passed the offline Edge smoke test with no console errors or network requests. The Windows launcher opened the hangar. There are 37 automated combat scenarios covering solo missions, survival, duels, co-op recovery, hull and beacon losses, heat, special abilities, salvage and demolition. The navigation tests and WebGL scene checks cover all three sectors. The gamepad mapping has been simulated. No physical controller was tested.
-
+`npm run build` is an alias for `npm run viewers`. The Node tests validate the two static study exports. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers, local render stills and ZIPs are excluded from Git.

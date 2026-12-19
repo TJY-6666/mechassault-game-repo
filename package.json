@@ -1,13 +1,18 @@
 {
-  "name": "riftguard",
+  "name": "kitfox-pulse-laser-workshop",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node qa/test.mjs",
+    "build": "npm run viewers",
+    "test": "node art/KitFox/validate.mjs && node art/PulseLaser/validate.mjs",
     "viewers": "node art/KitFox/Walk/viewer.mjs && node art/KitFox/Hi3D/viewer.mjs && node art/KitFox/viewer.mjs && node art/PulseLaser/viewer.mjs"
   },
-  "dependencies": {"three":"0.180.0","@fontsource/barlow-condensed":"^5.2.5","@fontsource/barlow":"^5.2.5","@fontsource/space-grotesk":"^5.2.5"},
-  "devDependencies": {"esbuild":"^0.27.0","playwright-core":"^1.57.0"}
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0"
+  }
 }
