@@ -1,0 +1,40 @@
+# Local tools, dependencies, jobs, reference downloads and credentials
+/.tools/
+/tmp/
+node_modules/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+*.zip
+*.blend[0-9]*
+*.blend@
+__pycache__/
+*.py[cod]
+Thumbs.db
+.DS_Store
+
+# Windows launcher output, QA captures and self-contained model viewers
+/RIFTGUARD.exe
+/qa/*.jpg
+/qa/check.html
+/art/**/Inspect.html
+/art/KitFox/Hi3D/说明.txt
+
+# Blender preview stills with local render metadata
+/art/*-front.png
+/art/*-rear.png
+/art/KitFox/KitFox*.png
+/art/KitFox/Hi3D/*-preview.png
+/art/PulseLaser/PulseLaser*.png
+
+# Offline model preparation and verification outputs
+/tools/kf-walk/solids/
+/tools/kf-walk/*.npy
+/tools/kf-walk/bones.json
+/tools/kf-walk/*.png
+/tools/kf-walk/audio/*.wav
+/art/KitFox/Walk/frames/
