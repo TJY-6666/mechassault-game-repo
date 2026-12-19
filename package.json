@@ -1,0 +1,13 @@
+{
+  "name": "riftguard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node qa/test.mjs",
+    "viewers": "node art/KitFox/Walk/viewer.mjs && node art/KitFox/Hi3D/viewer.mjs && node art/KitFox/viewer.mjs && node art/PulseLaser/viewer.mjs"
+  },
+  "dependencies": {"three":"0.180.0","@fontsource/barlow-condensed":"^5.2.5","@fontsource/barlow":"^5.2.5","@fontsource/space-grotesk":"^5.2.5"},
+  "devDependencies": {"esbuild":"^0.27.0","playwright-core":"^1.57.0"}
+}

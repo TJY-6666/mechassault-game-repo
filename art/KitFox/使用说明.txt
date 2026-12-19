@@ -1,0 +1,22 @@
+﻿KX-30   /   KIT FOX
+轻型双足机甲外观研究
+
+直接查看
+双击 Inspect.html。模型已内嵌，可离线打开。拖动旋转，滚轮缩放，右键拖动平移，双击复位。按 1 到 6 切换视角，W 切换线框，F 进入全屏。
+
+调整姿势
+用 Blender 4.5 或兼容版本打开 KitFox.blend。默认显示相机构图，按住鼠标中键拖动即可环绕查看。可在三维视图右上角点击两个圆重叠的图标，切换叠加层。
+在右上角大纲视图中搜索 CTRL，选中相应的空物体后，将鼠标移回三维视图按 R 旋转。Alt + R 清除所选控制物体的旋转。
+KX-30 | Master 控制整机。Chassis 控制髋部和上身，Carapace 控制上身。Humerus、Pod 分别控制上臂和前臂，Femur、Tibia、Foot 分别控制大腿、小腿和脚掌。L、R 按机甲自身左右区分。
+这是可手动摆姿的刚性父子层级。模型没有自动步态、关节限位或碰撞约束。较大幅度的改姿可能需要同步调整线缆。
+Studio 集合中保留了四台相机。KitFox.png 和 KitFox_Rear.png 是前后斜视图，KitFox_Front.png 和 KitFox_Side.png 为同一比例的正投影视图。
+
+导出文件
+KitFox.glb 包含 15 组刚性部件、18 种材质及关节层级。GLB 使用 Y 向上、Z 向前。外部查看器会使用自己的照明，金属反射和颜色可能与 Blender 渲染图略有不同。
+model.py 是生成模型的独立 Blender 脚本。重建时在新的后台 Blender 进程中运行，并使用空目录，以免覆盖同名输出。直接查看和编辑无须运行脚本。
+
+参考
+外形参考了《MechAssault》攻略 PDF 第 15 页右栏的 Kit Fox 斜视图。背甲、接缝、涂装、标识和关节外观均为独立设计。
+https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15
+
+

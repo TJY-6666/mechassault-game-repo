@@ -1,0 +1,7 @@
+numpy==2.4.1
+opencv-python==4.13.0.90
+scipy==1.18.1
+mapbox-earcut==2.1.0
+moderngl==5.13.0
+glcontext==3.2.0
+imageio-ffmpeg==0.8.2

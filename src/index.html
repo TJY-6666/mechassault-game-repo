@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RIFTGUARD</title>
+<link rel="icon" href="data:image/png;base64,__ICON__"><style>__CSS__</style></head>
+<body>
+<canvas id="world" aria-label="Riftguard 3D game"></canvas>
+<canvas id="hud"></canvas>
+<div id="hangar" hidden>
+ <header>
+ <div class="brand"><svg viewBox="0 0 54 43" fill="currentColor"><path d="M15 3H51L45 17 34 22 41 39H28L21 20 34 14 35 12H12ZM10 17H21L12 39H1Z"/></svg><b>RIFTGUARD</b></div>
+ <nav><button data-go="home" class="active">Hangar</button><button data-go="missions">Operations</button><button data-go="controls">Field guide</button></nav>
+ <div class="tools"><button data-go="mute" title="Audio (M)"></button><button data-go="fullscreen" title="Fullscreen (F)"></button><button data-go="settings" title="Settings"></button></div>
+ </header>
+ <section class="dossier">
+ <div class="micro orange" id="role"></div>
+ <h1 id="name"></h1>
+ <div class="stats" id="stats"></div>
+ <div class="sub"><i></i>Loadout<span></span></div>
+ <div id="weapons"></div>
+ </section>
+ <div class="roster">
+ <div class="sub"><i></i>Choose mech<span></span><small id="count"></small></div>
+ <div id="frames"></div>
+ </div>
+ <div class="rotate" id="spin"></div>
+ <div class="mission">
+ <button id="mission" data-go="missions"></button>
+ <button class="primary" data-go="deploy" id="deploy">Deploy <span>❯❯</span></button>
+ </div>
+</div>
+<div id="overlay" hidden><section class="sheet" role="dialog" aria-modal="true" aria-label="Riftguard menu" id="sheet"></section></div>
+<div id="loader"><div class="brand">RIFTGUARD</div><div class="loading"></div><span id="status">STARTING HANGAR</span></div>
+<script>__JS__</script></body></html>
