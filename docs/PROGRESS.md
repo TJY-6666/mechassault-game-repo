@@ -4,8 +4,9 @@
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
 - [x] 按攻略第 15 页中栏制作 [Uller 前斜视图](../art/Uller/concepts/Uller.png)与[原图对照页](../art/Uller/concepts/Review.html)。
-- [ ] 用户确认前斜视图后再做正、背、左、右四张独立图。
-- [ ] 核查四视图一致性并交用户审核。尚未提交 Hi3D 任务。
+- [x] 用户确认前斜视图，分别制作正、背、左、右四张独立图。
+- [x] 核对臂舱方向、关节高度、脚底与留白，记录[四视图偏差及资料缺口](../art/Uller/Hi3D/README.md)。
+- [ ] 等待用户审核[四视图](../art/Uller/Hi3D/Review.html)。尚未提交 Hi3D，也未生成 Uller 的 3D 模型。
 
 ## 既有工程
 

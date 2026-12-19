@@ -2,7 +2,7 @@
 
 ## 从这里继续
 
-用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。当前制作 **Uller**，依据用户上传的 Prima 攻略 PDF 第 15 页中栏。先看[前斜视图与核对说明](art/Uller/concepts/README.md)，按[制作进度](docs/PROGRESS.md)与最新用户反馈继续。沿用原名，未知挂位保留待核。
+用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。当前制作 **Uller**，依据用户上传的 Prima 攻略 PDF 第 15 页中栏。[前斜图](art/Uller/concepts/README.md)已确认，下一步按用户对[四视图](art/Uller/Hi3D/README.md)的反馈继续。可打开[逐张审核页](art/Uller/Hi3D/Review.html)切换方向。武器挂位待核，尚未提交 Hi3D。
 
 [资料与版本](docs/ASSET_PRODUCTION.md) · [机甲](docs/MECH_INVENTORY.md) · [武器](docs/WEAPON_INVENTORY.md) · [进度](docs/PROGRESS.md)
 
@@ -42,8 +42,8 @@
 ```text
 请用中文继续工作，先说明使用的技能、MCP 和工具，核对 git status 与用户改动。
 阅读 README.md、HANDOFF.md、docs/PROGRESS.md 和 art/KitFox/Walk/使用说明.txt。
-Kit Fox 已完成，请勿重做。继续用户指定的 Uller，先核对前斜视图的确认状态。
-原图与审核图在 art/Uller/concepts/。通过后再做四张独立正交图。
+Kit Fox 已完成，请勿重做。继续用户指定的 Uller，先核对四视图的确认状态。
+攻略原图与已确认的前斜图在 art/Uller/concepts/。四张独立图与检查记录在 art/Uller/Hi3D/。
 记录来源、版本、页码或时间码。数量与位置分开。排除二代与改版，另列 DLC。
 不要自拟名称或设计。不恢复废弃原型，不修改已有母版，不提交付费任务。
 ```

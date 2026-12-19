@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uller · 四视图审核</title>
+<style>
+:root{color-scheme:dark;--edge:#35414b;--blue:#9bcaff;--secondary:#b7c2cd}
+*{box-sizing:border-box}
+body{margin:0;background:#12181d;color:#f6f6f2;font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(1160px,94%);margin:0 auto;padding:24px 0}
+header,footer,nav,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+h1,h2,p,figure{margin:0}
+h1{font-size:38px;line-height:1.2;letter-spacing:-1px}
+h1 span{margin-left:14px;font-weight:500;font-size:16px;letter-spacing:0;color:var(--secondary)}
+small,#index{font:600 12px/2 monospace;letter-spacing:.1em;color:var(--blue)}
+section{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin:18px 0;align-items:center}
+figure{position:relative;width:min(100%,max(450px,100svh - 190px));justify-self:center;aspect-ratio:1;background:var(--paper,#edecef);border-radius:5px;overflow:hidden}
+#frame{position:absolute;inset:0}
+#frame.fitted{inset:4.3%}
+img{width:100%;height:100%;display:block}
+#lines{position:absolute;inset:0;pointer-events:none}
+#lines span{position:absolute;left:0;width:100%;border-top:1px dashed #008ad9}
+#lines b{position:absolute;top:-11px;padding:0 7px;background:#113352;color:white;font-size:12px;font-weight:500}
+nav{gap:7px}
+button,a{color:inherit;font:inherit;font-size:14px;border-radius:5px}
+button{border:1px solid #4e5c68;cursor:pointer;padding:9px 10px;background:transparent}
+nav button{flex:1 1 42%}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#132636;font-weight:650}
+#detail{border-top:1px solid var(--edge);margin:24px 0 0;padding:19px 0}
+h2{font-size:26px;line-height:1.4;margin-bottom:10px}
+#note{min-height:6.6em}
+#note,footer,.hint{color:var(--secondary)}
+.tools{justify-content:space-between;gap:6px}
+.tools button{font-size:13px;padding:8px}
+a{color:var(--blue);text-underline-offset:4px}
+footer{padding-top:14px;border-top:1px solid var(--edge);font-size:13px}
+.hint{margin-top:14px;font-size:13px}
+@media(max-width:850px){
+  main{width:min(94%,660px);padding:12px 0}
+  h1{font-size:30px}header{gap:2px;padding-bottom:8px}
+  section{grid-template-columns:1fr;gap:12px;margin:12px 0}
+  figure{width:min(100%,max(300px,100svh - 300px))}
+  nav button{flex:1 1 auto;padding:7px 4px}
+  #detail{margin:10px 0 0;padding:8px 0 12px}
+  h2{display:inline;font-size:19px;margin-left:8px}
+  #note{min-height:0;margin-top:4px;font-size:14px}
+  .hint{display:none}
+}
+</style>
+<main>
+<header>
+<div><small>MECHASSAULT　 /　 XBOX 2002</small><h1>Uller<span>四视图审核</span></h1></div>
+<small>PNG　1254 × 1254</small>
+</header>
+<section>
+<figure>
+<div id="frame">
+<img id="view" alt="Uller 正面">
+<div id="lines" hidden aria-hidden="true"></div>
+</div>
+</figure>
+<aside>
+<nav aria-label="观察方向"></nav>
+<div id="detail" aria-live="polite">
+<span id="index"></span><h2></h2><p id="note"></p>
+</div>
+<div class="tools">
+<button id="toggle" aria-pressed="false" aria-controls="lines">基准线</button>
+<button id="fit" aria-pressed="false" aria-controls="frame" title="预览主体高度约为画面 88% 时的构图">留白预览</button>
+<a id="download" download>下载 PNG ↓</a>
+</div>
+<p class="hint">按 1–4 或 ← → 切换，按 G 显示基准线。</p>
+</aside>
+</section>
+<footer>
+<p>左右按驾驶员视角区分。背部和侧面遮挡处根据前斜图推定，具体武器挂位待核。</p>
+<p id="caption">基准线取自正面图，下载的原图不含标注。</p>
+</footer>
+</main>
+<script>
+const views = [
+  ['正面','front','机体右臂的宽舱在画面左边，左臂的竖舱在画面右边。留意圆顶、双格栅和三趾足。'],
+  ['背面','back','竖舱在画面左边，宽舱在右边。攻略未展示完整背部，中央散热格栅、两座塔的背板与膝后细节均为推定。'],
+  ['机体左侧','left','机鼻朝左。近侧竖舱有两根短管。下方露出的长管属于远侧右臂，在这张图里比右视图低约 8 像素。'],
+  ['机体右侧','right','机鼻朝右。近侧宽舱有浅色嵌板，下方长管伸过机鼻。切换到左侧对照关节和脚掌。']
+];
+const sources = ['front.png','back.png','left.png','right.png'];
+const q = s => document.querySelector(s);
+let current = 0;
+const buttons = views.map(([label], i) => {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.onclick = () => show(i);
+  q('nav').append(button);
+  return button;
+});
+function show(i) {
+  current = (i + views.length) % views.length;
+  const [label, name, note] = views[current];
+  buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(j === current)));
+  q('#view').src = q('#download').href = sources[current];
+  q('#view').alt = 'Uller ' + label;
+  q('figure').style.setProperty('--paper',['#ecebed','#efeef1','#efeef3','#f0f0f2'][current]);
+  q('#download').download = name + '.png';
+  q('#index').textContent = '0' + (current + 1) + ' / 04';
+  q('h2').textContent = label;
+  q('#note').textContent = note;
+}
+for (const [label, y] of [['肩',330],['髋',598],['膝',795],['足底',1223]]) {
+  const line = document.createElement('span');
+  line.style.top = (y / 1254 * 100) + '%';
+  const name = document.createElement('b');
+  name.textContent = label;
+  line.append(name);
+  q('#lines').append(line);
+}
+q('#toggle').onclick = () => {
+  const lines = q('#lines');
+  lines.hidden = !lines.hidden;
+  q('#toggle').setAttribute('aria-pressed', String(!lines.hidden));
+};
+q('#fit').onclick = () => {
+  const active = q('#frame').classList.toggle('fitted');
+  q('#fit').setAttribute('aria-pressed', String(active));
+  q('#caption').textContent = active
+    ? '预览中主体占高约 88%，下载原图占高约 96%。'
+    : '基准线取自正面图，下载的原图不含标注。';
+};
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.altKey || e.ctrlKey) return;
+  if (/^[1-4]$/.test(e.key)) show(Number(e.key)-1);
+  if (e.key === 'ArrowLeft') show(current-1);
+  if (e.key === 'ArrowRight') show(current+1);
+  if (e.key.toLowerCase() === 'g') q('#toggle').click();
+});
+show(0);
+</script>
+</html>

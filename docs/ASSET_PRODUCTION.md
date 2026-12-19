@@ -1,6 +1,6 @@
 # 初代资料来源与核查清单
 
-当前按用户指定的 [Uller](../art/Uller/concepts/README.md) 机型卡制作。保留已完成的 Kit Fox 和独立的 Pulse Laser。进度见[清单](PROGRESS.md)，页码与配装见[图鉴索引](PRIMA_INDEX.md)。
+当前按用户指定的 [Uller](../art/Uller/concepts/README.md) 机型卡制作。[四视图](../art/Uller/Hi3D/README.md)待审核，侧背补绘仅作建模参考。保留已完成的 Kit Fox 和独立的 Pulse Laser。进度见[清单](PROGRESS.md)，页码与配装见[图鉴索引](PRIMA_INDEX.md)。
 
 ## 证据与适用范围
 

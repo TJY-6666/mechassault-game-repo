@@ -1,8 +1,8 @@
 # MechAssault · Xbox 初代机甲与武器
 
-**Uller**　[前斜审核图](art/Uller/concepts/Uller.png) · [离线原图对照](art/Uller/concepts/Review.html) · [制作说明](art/Uller/concepts/README.md) · [Prima 机甲索引](docs/PRIMA_INDEX.md)
+**Uller**　[逐张审核四视图](art/Uller/Hi3D/Review.html) · [四张 PNG 与核对记录](art/Uller/Hi3D/README.md) · [前斜图与攻略原图对照](art/Uller/concepts/Review.html) · [Prima 机甲索引](docs/PRIMA_INDEX.md)
 
-制作依据为用户上传的攻略第 15 页中栏。Kit Fox 已完成并保留现有工程。
+制作依据为用户上传的攻略第 15 页中栏。Uller 前斜图已确认，四视图待审核，尚未提交 Hi3D。Kit Fox 已完成并保留现有工程。
 
 ## Kit Fox & Pulse Laser
 
