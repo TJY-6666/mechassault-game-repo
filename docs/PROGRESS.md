@@ -1,13 +1,13 @@
 # 资产进度 · 研究与母版复检
 
-**下一步是恢复手册访问。** 研究基线为 GitHub main 的 `e744c22`，云端分支 work 开始时与其一致。Windows 本地工作区未挂载。未恢复废弃原型，未改动既有模型、图像、动画或依赖声明。
+**当前先核查 [Kit Fox 的 Warhammer Missile](KIT_FOX_WARHAMMER.md)。** 研究基线为 GitHub main 的 `e744c22`，云端分支 work 开始时与其一致。Windows 本地工作区未挂载。未恢复废弃原型，未改动既有模型、图像、动画或依赖声明。
 
 | 已有项目资产 | 证据 | 仍需处理 |
 | --- | --- | --- |
 | 废土 Kit Fox 静态源 | [原图](../art/KitFox/concepts/KitFox-Wasteland-01.png)与四张独立输入已核图。Hi3D Blender 文件有一个主体网格，GLB 有 1,977,718 个三角面，网页压缩版面数相同 | 留作源，不能把 web 文件当低模 |
-| 废土 Kit Fox 动画 | [母版第 11 帧](review/KitFox-frame11.png)、[12 秒样片](../art/KitFox/Walk/KitFox-Walk.mp4)。12 个外壳、14 个连接与液压件、17 骨，26 件均单骨满权重 | 步态待用户评价。另做实时拓扑、UV 烘焙、关节限位、瞄准、挂点、LOD、碰撞和动作库 |
+| 废土 Kit Fox 动画 | [母版第 11 帧](review/KitFox-frame11.png)、[12 秒样片](../art/KitFox/Walk/KitFox-Walk.mp4)。12 个外壳、14 个连接与液压件、17 骨，26 件均单骨满权重 | 步态待用户评价。尚无实时 LOD、碰撞或武器挂点 |
 | 早期静态研究 | 静态 GLB 150,176 三角面，15 个组件 | 归档保留，不作废土质量基准 |
-| PL-01 Pulse Laser | [母版检查图](review/PL-01.png)。Blender 424 个实体、一个接触组、未报告开边。导出 7 个网格节点、66 个图元、15 种材质、96,240 三角面 | 静态外观，无 UV 贴图、动作、独立挂点和发射点。为武器预算上限的约 2.41 倍，按[适配方案](WEAPON_INVENTORY.md)另做副本 |
+| PL-01 Pulse Laser | [母版检查图](review/PL-01.png)。Blender 424 个实体、一个接触组、未报告开边。导出 7 个网格节点、66 个图元、15 种材质、96,240 三角面 | 静态外观，无 UV 贴图、动作、独立挂点和发射点。为武器预算上限的约 2.41 倍，保留原件 |
 
 ## 可复查的验证结果
 
@@ -28,10 +28,9 @@ npm test
 
 其它电脑用 Blender 4.5.3 在新进程中运行 `blender -b --factory-startup --python-exit-code 1 -P tools/kf-walk/audit.py`。脚本会打开母版替换进程内场景，不应在有未保存编辑的会话中执行。
 
-## 研究与审批记录
+## 原版资料进度
 
-- [x] 复查[视觉基准](ART_DIRECTION.md)、实际网格、贴图、动作和 PL-01。工具检查未发现可调用的 Hi3D MCP。
-- [x] 初步建立[24 个机型的索引](MECH_INVENTORY.md)、[11 种武器的索引](WEAPON_INVENTORY.md)、设备缺项、[排期与 A–J 检查表](ASSET_PRODUCTION.md)。交叉核对社区表的机型、装备数量和三级武器数据。来源 F 发布包 SHA-256 为 `af62aef8df25810f08381f39eb7446c0ae61be59b615cca2842156ddcee6b320`。
-- [ ] [手册](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf)下载遇云网络 403。收到 PDF 或配置生效后先核对书名、版本、总页数，再通读和补页码。手册和原版实机录像均未核完，不能声称全书覆盖。
-- [ ] [CP-01 简报](../art/Weapons/CinderPod/Research/BRIEF.md)仅供研究。完成 A 后生成一张完整独立概念图送审。概念、四视图、付费、模型四次审批分别记录。未生成新图或模型，未上传或消耗积分。
-- [ ] 连接 Hi3D 后重新读取当前 schema、面数定义、私密选项和单次报价。未验证 4K、重拓扑和当前实际费用。
+- [x] 复核[已有资产](ART_DIRECTION.md)，分开记录仓库模型与初代游戏资料。未修改既有母版或提交付费生成。
+- [x] 按社区统计整理[机甲数据](MECH_INVENTORY.md)和[武器清单](WEAPON_INVENTORY.md)。本体候选 20 台机甲、10 种机载武器，另列 4 台 DLC 及仅在追加机型中出现的 Flamer。两项设备分开计算。
+- [x] 检查其他社区资料的版本差异，保留 Timber Wolf 热容冲突和四款机型的级别差异。详见[核验记录](ASSET_PRODUCTION.md)。
+- [ ] 取得攻略全文和原版实机录像。目前没有可用的正文页码或发射时间码。Warhammer Missile 及其他武器的物理位置均待核。

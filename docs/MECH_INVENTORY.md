@@ -1,76 +1,49 @@
-# 机甲生产清单 · 初代 Xbox 研究索引
+# MechAssault · Xbox 初代机甲
 
-**状态：待核书。** [指定手册 PDF](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf) 下载返回 403，尚未通读。以下覆盖社区原版表的全部 24 项，不能据此宣称覆盖全书。表中的「待核」指手册印刷页和 PDF 页均未知。战役专用机、敌方单位、装甲步兵与非玩家武装仍需另查。
+先看 [Kit Fox 的 Warhammer Missile](KIT_FOX_WARHAMMER.md) · [武器参数](WEAPON_INVENTORY.md) · [来源与复核方法](ASSET_PRODUCTION.md)
 
-## 如何读表
+[社区 Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta) 的 MA1 / stock 共 24 项。依照[追加内容记录](https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp/blob/3bab7520d2fd44a71aff5cad0197b2f1eb6ffa9e/docs/DLC_AND_GRINDER.md#L15-L16)单列四款后发机型。其余 20 项为 2002 年本体核对范围。未证明覆盖所有战役、隐藏或非玩家单位。
 
-- **来源 F**　[MAC Launcher macOS 0.1.6 beta 的 Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta)，包中 Resources/Manual/catalog.js 的 mechs，限定 `game=MA1` 且 `ed=stock`。manual.js 将此项标为 Vanilla。未采用 Rebalance、MA2 或其它系列设定。质量、最高速度、热容、冷却率按原字段列出，不补单位。HP 为正躯、单臂、单腿，左右相等。背躯字段全为 1，意义未核，不能解读成背击必杀。
-- **来源 D**　[追加内容记录](https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp/blob/3bab7520d2fd44a71aff5cad0197b2f1eb6ffa9e/docs/DLC_AND_GRINDER.md#L15-L16)标出 4 个后发机型，另 20 个暂列首发候选。轻 8、中 6、重 6、突击 4 是 F 的分组。[模组变更记录](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt#L650-L741)把两款 60 和两款 65 质量机放入重型，暂保留差异，等手册裁定。
-- **挂载**　编号见[武器表](WEAPON_INVENTORY.md)，× 表示挂点数量，不表示弹数或同时开火数。J 为跳喷、A 为 AMS，F 中各记 1 个系统。未列出意味着该表未给出，不据此否定其它能力。干扰、隐匿、护盾及其持续时间须逐机核页。
-- **生产状态**　「待研」仅指仓库无对应独立项目资产。现有 Kit Fox 的行走样片待审，早期静态造型不计作第二台。参考名只用于核对角色需求，原创资产使用自己的编号和设计。
+保留来源中的名称、级别及数值。质量和速度分别对应 File mass、Top speed，来源未注明单位。HP 依次为正躯、单臂、单腿，左右数值相同。背躯原字段全为 1，实际含义待核。× 为挂载数量，位置按机体自身方向判定。「—」表示该资料未列出，不能据此排除其他能力。
 
-## F 数据与项目状态
+## 2002 年本体候选
 
-| 参考名 | 级别 / 质量 | 速度 | 热容 / 冷却 | HP 躯 / 臂 / 腿 | 武器与设备 | 书页 | 生产 |
-| --- | --- | ---: | --- | --- | --- | --- | --- |
-| Kit Fox | 轻 / 30 | 40 | 100 / 10 | 2750/743/859 | M3×1、E2×1、J×1 | 待核 | 高模步态待审 |
-| Uller | 轻 / 30 | 40 | 100 / 10 | 2750/743/859 | A×1、M1×1、E1×2、J×1 | 待核 | 待研 |
-| Corvus (DLC) | 轻 / 35 | 42 | 107 / 10 | 2600/703/773 | E2×2、J×1、B2×1 | 待核 | 待研 |
-| Cougar | 轻 / 35 | 40 | 107 / 10 | 2714/733/837 | E2×2、M2×2、B2×1、J×1 | 待核 | 待研 |
-| Hackman | 轻 / 35 | 45 | 107 / 10 | 2946/796/911 | M1×2、B3×1 | 待核 | 待研 |
-| Owens | 轻 / 35 | 45 | 107 / 10 | 2946/796/911 | B1×2、M1×2 | 待核 | 待研 |
-| Puma | 轻 / 35 | 40 | 107 / 10 | 2714/733/837 | E3×1、B1×2、M1×2、J×1 | 待核 | 待研 |
-| Raven (DLC) | 轻 / 35 | 42 | 107 / 10 | 2600/703/773 | E1×1、B1×2、M1×1 | 待核 | 待研 |
-| Belial | 中 / 50 | 35 | 129 / 10 | 3214/868/962 | E2×1、M1×1、B3×2、J×1 | 待核 | 待研 |
-| Uziel | 中 / 50 | 35 | 129 / 12 | 3214/868/962 | A×1、B1×1、M1×1、E3×2、J×1 | 待核 | 待研 |
-| Mad Dog | 中 / 60 | 35 | 143 / 12 | 3571/965/1046 | M1×4、E2×2、B2×1 | 待核 | 待研 |
-| Vulture | 中 / 60 | 30 | 143 / 12 | 3571/965/1046 | A×1、E1×2、B1×1、M2×4 | 待核 | 待研 |
-| Bowman | 中 / 65 | 25 | 150 / 17 | 3750/1013/1087 | A×1、E1×2、M3×2、B1×2、J×1 | 待核 | 待研 |
-| Catapult | 中 / 65 | 25 | 150 / 19 | 3750/1014/1087 | E2×4、M2×4、J×1 | 待核 | 待研 |
-| Hellbringer (DLC) | 重 / 70 | 30 | 157 / 10 | 3929/1061/1127 | M2×1、B2×2、E4×1、J×1 | 待核 | 待研 |
-| Loki (DLC) | 重 / 70 | 37 | 157 / 18 | 3929/1061/1127 | M1×3、B2×2、E2×2 | 待核 | 待研 |
-| Summoner | 重 / 70 | 30 | 157 / 18 | 3929/1062/1127 | M3×1、B2×2、E2×4、J×1 | 待核 | 待研 |
-| Thor | 重 / 70 | 30 | 157 / 10 | 3929/1061/1127 | E1×2、B1×4、M1×2、J×1 | 待核 | 待研 |
-| Mad Cat | 重 / 75 | 30 | 164 / 13 | 4107/1110/1166 | B1×2、M2×4、E3×2 | 待核 | 待研 |
-| Timber Wolf | 重 / 75 | 30 | 164 / 10 | 4107/1110/1166 | M1×4、E2×2、B3×2 | 待核 | 待研 |
-| Atlas | 突击 / 100 | 25 | 200 / 17 | 6000/1621/1621 | A×1、M2×2、B2×4、E2×4 | 待核 | 待研 |
-| Prometheus | 突击 / 100 | 25 | 200 / 10 | 5500/1486/1486 | A×1、E1×3、M3×2、B3×2 | 待核 | 待研 |
-| Ragnarok | 突击 / 100 | 25 | 200 / 11 | 5035/1361/1358 | S1×1、M2×4、B3×2 | 待核 | 待研 |
-| Ymir | 突击 / 100 | 25 | 200 / 10 | 5035/1361/1358 | S1×1、B2×4、E3×2 | 待核 | 待研 |
+| 机型 | 级别 | 质量 | 速度 | 热容 | 冷却率 | HP 躯/臂/腿 | 武器 | 设备 | 物理位置 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kit Fox | Light | 30 | 40 | 100 | 10 | 2750/743/859 | Warhammer Missile ×1、Pulse Laser ×1 | Jump Jets ×1 | 待核 |
+| Uller | Light | 30 | 40 | 100 | 10 | 2750/743/859 | Crossbow Missile ×1、Laser ×2 | AMS ×1、Jump Jets ×1 | 待核 |
+| Cougar | Light | 35 | 40 | 107 | 10 | 2714/733/837 | Pulse Laser ×2、Javelin Missile ×2、Autocannon ×1 | Jump Jets ×1 | 待核 |
+| Hackman | Light | 35 | 45 | 107 | 10 | 2946/796/911 | Crossbow Missile ×2、Gauss Rifle ×1 | — | 待核 |
+| Owens | Light | 35 | 45 | 107 | 10 | 2946/796/911 | Machine Gun ×2、Crossbow Missile ×2 | — | 待核 |
+| Puma | Light | 35 | 40 | 107 | 10 | 2714/733/837 | PPC ×1、Machine Gun ×2、Crossbow Missile ×2 | Jump Jets ×1 | 待核 |
+| Belial | Medium | 50 | 35 | 129 | 10 | 3214/868/962 | Pulse Laser ×1、Crossbow Missile ×1、Gauss Rifle ×2 | Jump Jets ×1 | 待核 |
+| Uziel | Medium | 50 | 35 | 129 | 12 | 3214/868/962 | Machine Gun ×1、Crossbow Missile ×1、PPC ×2 | AMS ×1、Jump Jets ×1 | 待核 |
+| Mad Dog | Medium | 60 | 35 | 143 | 12 | 3571/965/1046 | Crossbow Missile ×4、Pulse Laser ×2、Autocannon ×1 | — | 待核 |
+| Vulture | Medium | 60 | 30 | 143 | 12 | 3571/965/1046 | Laser ×2、Machine Gun ×1、Javelin Missile ×4 | AMS ×1 | 待核 |
+| Bowman | Medium | 65 | 25 | 150 | 17 | 3750/1013/1087 | Laser ×2、Warhammer Missile ×2、Machine Gun ×2 | AMS ×1、Jump Jets ×1 | 待核 |
+| Catapult | Medium | 65 | 25 | 150 | 19 | 3750/1014/1087 | Pulse Laser ×4、Javelin Missile ×4 | Jump Jets ×1 | 待核 |
+| Summoner | Heavy | 70 | 30 | 157 | 18 | 3929/1062/1127 | Warhammer Missile ×1、Autocannon ×2、Pulse Laser ×4 | Jump Jets ×1 | 待核 |
+| Thor | Heavy | 70 | 30 | 157 | 10 | 3929/1061/1127 | Laser ×2、Machine Gun ×4、Crossbow Missile ×2 | Jump Jets ×1 | 待核 |
+| Mad Cat | Heavy | 75 | 30 | 164 | 13 | 4107/1110/1166 | Machine Gun ×2、Javelin Missile ×4、PPC ×2 | — | 待核 |
+| Timber Wolf | Heavy | 75 | 30 | 164 | 10 | 4107/1110/1166 | Crossbow Missile ×4、Pulse Laser ×2、Gauss Rifle ×2 | — | 待核 |
+| Atlas | Assault | 100 | 25 | 200 | 17 | 6000/1621/1621 | Javelin Missile ×2、Autocannon ×4、Pulse Laser ×4 | AMS ×1 | 待核 |
+| Prometheus | Assault | 100 | 25 | 200 | 10 | 5500/1486/1486 | Laser ×3、Warhammer Missile ×2、Gauss Rifle ×2 | AMS ×1 | 待核 |
+| Ragnarok | Assault | 100 | 25 | 200 | 11 | 5035/1361/1358 | Lava Gun ×1、Javelin Missile ×4、Gauss Rifle ×2 | — | 待核 |
+| Ymir | Assault | 100 | 25 | 200 | 10 | 5035/1361/1358 | Lava Gun ×1、Autocannon ×4、PPC ×2 | — | 待核 |
 
-## 角色与结构草案
+## 2003 年追加内容
 
-**除第一行现有结构外，以下为原创工程假设。** F 不给真实长宽高、关节、武器左右位置或战术职责。用装配包络估算中心高度，不从质量换算尺寸。宽度是中立站姿含武器的外宽目标，不含展开喷口。每个方案先做干涉检查再确定绝对尺寸。臂位均按驾驶员方向。排程见[生产清单](ASSET_PRODUCTION.md)。
+2 月追加 Raven、Corvus，5 月追加 Hellbringer、Loki。
 
-| 参考角色 | 用途与运动重点 | 高度 / 外宽占高 | 承载结构、腿式与装甲 | 挂位和功能识别点 |
-| --- | --- | --- | --- | --- |
-| Kit Fox | 轻型跳跃侧击，当前只有步行 | 约 8 m / 70%（实测首姿） | 舱体回转、髋鼓、反膝长腿、三趾足，胫前护板 | 已有右长管、左短箱。拟右 E2、左 M3，背部 J 待验证 |
-| Uller | 跳跃掩护、低空换位 | 8 m / 67% | 窄舱梁、反膝、护髋侧板 | 两臂 E1、腹侧 M1、背脊 A 与双侧喷口错开 |
-| Corvus | 短停精射后跃离 | 8.2 m / 60% | 单梁腰、长反膝、外置缓冲撑 | 右 B2 承力座、左双 E2，背下喷口避开膝轨 |
-| Cougar | 跳跃到高位作远近转换 | 8.4 m / 73% | 开口肩架、反膝、膝销护圈 | 双肩 M2、右臂 B2、左臂双 E2，背部排焰槽 |
-| Hackman | 高速远射后转移 | 8.3 m / 65% | 低腰、前膝直小腿、斜胸板 | 右 B3 长托架、左双 M1 平衡，布线走内侧 |
-| Owens | 近距绕行与压制 | 8.1 m / 63% | 窄髋、前膝、短侧裙 | 双臂各 B1、双肩各 M1，低位弹箱避开扭腰 |
-| Puma | 短跃突入与蓄能交替 | 8.5 m / 69% | 双梁胸、反膝、分瓣胫甲 | 右 E3、左双 B1、侧腰 M1，J 下方留热隔板 |
-| Raven | 快速侦察与近防 | 8 m / 58% | 扁舱、轻反膝、传感器护眉 | 右 E1、左双 B1、胸侧 M1，低矮观察桅杆 |
-| Belial | 中型远程交叉火力 | 9.4 m / 71% | 深腰环、反膝、抗扭肩箱 | 两臂 B3，胸侧 E2 与 M1，J 收进后肩梁 |
-| Uziel | 转体双能量齐射 | 9.3 m / 72% | 对称肩叉、反膝、前倾护胸 | 两臂 E3、左右胸 B1/M1，上置 A、下置 J |
-| Mad Dog | 近程弹幕推进 | 9.6 m / 80% | 横担式肩梁、反膝、重护踝 | 双肩各双 M1、右 B2、左双 E2，箱盖外开 |
-| Vulture | 防空掩护与远程截击 | 9.8 m / 82% | 双托架、反膝、腰侧隔爆板 | 左右 M2 各二、双臂 E1、腹 B1、中央 A |
-| Bowman | 越障后延时区域压制 | 9.8 m / 78% | 高位隔舱、反膝、宽足 | 两侧 M3、两臂复合 E1/B1，A 天线避开 J |
-| Catapult | 跳跃换位与持续远射 | 9.7 m / 81% | 倾斜弹架、反膝、后托护板 | 两肩各双 M2，臂端各双 E2，腰后 J |
-| Hellbringer | 抵近破障、转向撤收 | 10.4 m / 75% | 双层胸甲、前膝、耐热护腿 | 双 B2 分臂、腹 E4、单肩 M2，J 与燃料隔舱 |
-| Loki | 快速重装突破 | 10.2 m / 74% | 纵梁舱、前膝、重胫甲 | 双臂各 B2/E2，背侧三联 M1，弹仓后抽 |
-| Summoner | 垂直换位与封锁 | 10.5 m / 80% | 偏置背梁、前膝、厚踝环 | 单肩 M3、臂端 B2 和双 E2，J 分置腰后 |
-| Thor | 近身持续火力 | 10.5 m / 77% | 双供弹框、前膝、厚胸盾 | 臂端各双 B1，胸 E1、肩 M1，J 隔开供弹路径 |
-| Mad Cat | 远距能量与导弹轮换 | 10.7 m / 84% | 双侧承载梁、短反膝、厚髋盾 | 双臂 E3、双肩各双 M2、双 B1 胸架，背部热井 |
-| Timber Wolf | 远近火力转换 | 10.6 m / 83% | 外置抗扭架、反膝、宽跟 | 双臂 B3，侧 M1 各二，胸 E2 两座 |
-| Atlas | 突击前推、持续压制 | 12 m / 80% | 深腹回转箱、前膝、双层足垫 | 双臂各双 B2、胸四 E2、肩 M2 与中央 A |
-| Prometheus | 慢速阵地精射 | 12 m / 81% | 深肩台、前膝、腹部陶瓷隔板 | 臂端 B3、肩 M3、胸三 E1、上架 A |
-| Ragnarok | 特殊热武器攻坚 | 11.8 m / 87% | 承压腹舱、双缸前膝、隔热足板 | 中央 S1、两臂 B3、肩 M2 各二，隔离热流 |
-| Ymir | 重型近距齐射与冷却 | 11.9 m / 85% | 宽腰、双缸前膝、重侧裙 | 中央 S1、两肩 E3、臂端各双 B2，分离热井 |
+| 机型 | 级别 | 质量 | 速度 | 热容 | 冷却率 | HP 躯/臂/腿 | 武器 | 设备 | 物理位置 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Corvus | Light | 35 | 42 | 107 | 10 | 2600/703/773 | Pulse Laser ×2、Autocannon ×1 | Jump Jets ×1 | 待核 |
+| Raven | Light | 35 | 42 | 107 | 10 | 2600/703/773 | Laser ×1、Machine Gun ×2、Crossbow Missile ×1 | — | 待核 |
+| Hellbringer | Heavy | 70 | 30 | 157 | 10 | 3929/1061/1127 | Javelin Missile ×1、Autocannon ×2、Flamer ×1 | Jump Jets ×1 | 待核 |
+| Loki | Heavy | 70 | 37 | 157 | 18 | 3929/1061/1127 | Crossbow Missile ×3、Autocannon ×2、Pulse Laser ×2 | — | 待核 |
 
-### 核书后关闭的缺口
+## 有待裁定的差异
 
-- [ ] 建立目录、图表、战役、多人及附录逐页索引，逐个确认参考名、别名、等级、特殊能力与装甲规则。标明印刷页与文件页，书中没有的字段标为「书未载」。
-- [ ] 分别查 Elemental、Hybrid Armor、驾驶员、头目、炮塔与载具。社区模组中的新增单位不自动入库。登记额外角色或明确排除依据。
-- [ ] 对照原版实机录像的前侧、背面、急停、开火和受损画面核实腿式、挂点、跳喷、相机视野。记录视频出处和时间码。只据可见特征修订工程约束。
+- **Timber Wolf 热容**　主表保留 Field Manual 的 164。[改版日志](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt#L861-L876)中改动前的数值为 154。两者均为社区来源。
+- **级别**　Field Manual 把 Mad Dog、Vulture、Bowman 和 Catapult 列作 Medium。[改版日志](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt#L650-L741)把它们排在 Heavy 下。保留表中原值，待用 2002 年选机画面或手册核对，不采用其他作品的吨位分级。
+- **特殊能力与范围**　护盾、干扰、隐匿的逐机归属和持续时间尚缺直接证据。Elemental、Hybrid Armor 等未出现在这份 stock 机甲表中，不从改版补入。

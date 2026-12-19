@@ -4,11 +4,11 @@ A Blender asset workshop for the **wasteland Kit Fox** and the **PL-01 Pulse Las
 
 [Watch the 12-second walk](art/KitFox/Walk/KitFox-Walk.mp4) · [Open the animation project](art/KitFox/Walk/KitFox-Walk.blend) · [中文交接文档](HANDOFF.md)
 
-## 资产库与生产进度
+## MechAssault（Xbox，2002）资料核对
 
-[机甲清单](docs/MECH_INVENTORY.md) · [武器清单](docs/WEAPON_INVENTORY.md) · [制作顺序与审批](docs/ASSET_PRODUCTION.md) · [美术准则](docs/ART_DIRECTION.md) · [验证记录](docs/PROGRESS.md)
+[Kit Fox 与 Warhammer Missile](docs/KIT_FOX_WARHAMMER.md) · [机甲与装备](docs/MECH_INVENTORY.md) · [武器参数](docs/WEAPON_INVENTORY.md) · [来源与版本](docs/ASSET_PRODUCTION.md) · [核查进度](docs/PROGRESS.md)
 
-目前使用初代社区资料建立候选索引，手册全文与实机录像尚待复核。第一件新增候选是[灰烬左臂弹舱](art/Weapons/CinderPod/Research/BRIEF.md)，处于研究阶段。现有资产检查图见 [Kit Fox 行走母版](docs/review/KitFox-frame11.png)和 [PL-01](docs/review/PL-01.png)。
+初代与后续 DLC 分表。社区资料提供挂载数量，武器的机体位置须另外查证。[仓库模型](docs/ART_DIRECTION.md)与原版研究分开记录。
 
 用 Blender 4.5.3 在独立进程执行 `blender -b --factory-startup --python-exit-code 1 -P tools/kf-walk/audit.py` 可直接复检母版的刚性权重、根位移、支撑期踝点、液压行程和双动作一致性，不需重建。
 

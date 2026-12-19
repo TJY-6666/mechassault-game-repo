@@ -2,17 +2,17 @@
 
 ## 从这里继续
 
-当前主线是 **Hi3D 废土版 Kit Fox**。第一阶段已经完成高模拆件、刚性绑定和行走样片，步态等待审核。Pulse Laser 是独立的外观模型，尚未装配到机甲上。仓库目前只包含模型、动画和配套工具，游戏引擎尚未选定。
+当前任务优先核对 2002 年 Xbox 初代资料，从 [Kit Fox 的 Warhammer Missile](docs/KIT_FOX_WARHAMMER.md) 开始。使用可追溯的英文名称。保留未知字段，不添加自拟名称、造型、尺寸、挂载推断或新概念图。
+
+[资料与版本](docs/ASSET_PRODUCTION.md) · [机甲](docs/MECH_INVENTORY.md) · [武器](docs/WEAPON_INVENTORY.md) · [进度](docs/PROGRESS.md)
+
+## 仓库已有工程
+
+废土 Kit Fox 的高模拆件、刚性绑定和行走样片已完成，步态待审核。Pulse Laser 仍为独立的外观模型。以下工程仅作项目记录，不能证明原版武器位置。
 
 1. 先看 [12 秒行走样片](art/KitFox/Walk/KitFox-Walk.mp4)。第 4–7 秒看侧面重心转移，第 7–9 秒看脚掌着地和液压杆伸缩。
 2. 要调整动作，打开 [KitFox-Walk.blend](art/KitFox/Walk/KitFox-Walk.blend)。使用 Blender 4.5.3 LTS，按空格播放，按 Shift + Alt + Z 显示骨架叠加层。[操作说明](art/KitFox/Walk/使用说明.txt)介绍了动作切换与时间轴。
 3. 要检查武器外观，打开 [PulseLaser.blend](art/PulseLaser/PulseLaser.blend) 或 [PulseLaser.glb](art/PulseLaser/PulseLaser.glb)。
-
-## 当前研究与生产顺序
-
-先读[进度记录](docs/PROGRESS.md)与[生产清单](docs/ASSET_PRODUCTION.md)。现有 24 个机型、11 种武器取自社区资料，未完成手册全文、页码和实机录像复核。优先取得用户指定的 PDF，补齐[机甲](docs/MECH_INVENTORY.md)和[武器](docs/WEAPON_INVENTORY.md)清单。保留资料来源与原创假设的分界。
-
-首件候选为 [CP-01 灰烬弹舱](art/Weapons/CinderPod/Research/BRIEF.md)。按[美术准则](docs/ART_DIRECTION.md)一次推进一件。研究完成后只生成一张概念图等待审批。四张独立正交图终审、单次费用授权、到件模型验收分别确认。当前没有已获授权的付费任务。先完成资产与必要绑定，游戏引擎、地图和战斗系统后置。
 
 ## 区分三个 Kit Fox 版本
 
@@ -22,7 +22,7 @@
 | [art/KitFox/Hi3D/](art/KitFox/Hi3D/) | 四视图、提示词、原始静态 GLB 和带贴图的 Blender 文件。后两者是重建脚本的输入。文件名带 `-web` 的 GLB 仅供静态预览。 |
 | [art/KitFox/KitFox.blend](art/KitFox/KitFox.blend) | 早期造型研究，可手动摆姿。此版本与废土版骨架不同。 |
 
-视觉方向以[废土概念图](art/KitFox/concepts/KitFox-Wasteland-01.png)和[四视图](art/KitFox/Hi3D/)为准。保留磨损橙漆、厚重装甲、反关节、外露液压杆和不对称武器舱。后续新增机甲时，先审核概念图，再准备正、背、左、右四张独立全身图。已有文件可以直接使用，新的付费 Hi3D 任务需单独确认。
+保留已有[概念图](art/KitFox/concepts/KitFox-Wasteland-01.png)和[重建输入](art/KitFox/Hi3D/)。未授权新的付费任务。
 
 ## 动作与导出
 
@@ -42,8 +42,7 @@
 ```text
 请用中文继续工作，先说明使用的技能、MCP 和工具，核对 git status 与用户改动。
 阅读 README.md、HANDOFF.md、docs/PROGRESS.md 和 art/KitFox/Walk/使用说明.txt。
-主线是废土 Kit Fox，检查原始视频和行走 GLB。步态仍待评审，若有反馈先处理。
-保留母版、Hi3D 的四张原始输入和独立 Pulse Laser，只在副本中试装或优化。
-继续阶段 A，从指定攻略和初代实机录像核实资产清单，按 docs/ASSET_PRODUCTION.md
-推进一件原创资产。不要恢复废弃原型。概念、四视图、单次付费与到件模型须逐项审批。
+继续从初代攻略和可核实的实机录像核查 Kit Fox 的 Warhammer Missile，
+记录来源、版本、页码或时间码。数量与位置分开。排除二代与改版，另列 DLC。
+不要自拟名称或设计。不恢复废弃原型，不修改已有母版，不提交付费任务。
 ```
