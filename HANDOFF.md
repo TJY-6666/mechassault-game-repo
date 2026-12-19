@@ -8,6 +8,12 @@
 2. 要调整动作，打开 [KitFox-Walk.blend](art/KitFox/Walk/KitFox-Walk.blend)。使用 Blender 4.5.3 LTS，按空格播放，按 Shift + Alt + Z 显示骨架叠加层。[操作说明](art/KitFox/Walk/使用说明.txt)介绍了动作切换与时间轴。
 3. 要检查武器外观，打开 [PulseLaser.blend](art/PulseLaser/PulseLaser.blend) 或 [PulseLaser.glb](art/PulseLaser/PulseLaser.glb)。
 
+## 当前研究与生产顺序
+
+先读[进度记录](docs/PROGRESS.md)与[生产清单](docs/ASSET_PRODUCTION.md)。现有 24 个机型、11 种武器取自社区资料，未完成手册全文、页码和实机录像复核。优先取得用户指定的 PDF，补齐[机甲](docs/MECH_INVENTORY.md)和[武器](docs/WEAPON_INVENTORY.md)清单。保留资料来源与原创假设的分界。
+
+首件候选为 [CP-01 灰烬弹舱](art/Weapons/CinderPod/Research/BRIEF.md)。按[美术准则](docs/ART_DIRECTION.md)一次推进一件。研究完成后只生成一张概念图等待审批。四张独立正交图终审、单次费用授权、到件模型验收分别确认。当前没有已获授权的付费任务。先完成资产与必要绑定，游戏引擎、地图和战斗系统后置。
+
 ## 区分三个 Kit Fox 版本
 
 | 路径 | 用途 |
@@ -34,22 +40,10 @@
 ## 新对话提示词
 
 ```text
-Continue the Kit Fox and Pulse Laser asset project at
-https://github.com/TJY-6666/mechassault-game-repo.
-
-Reply in Chinese. State which skills you will use, check git status, then read
-README.md, HANDOFF.md and art/KitFox/Walk/使用说明.txt. Preserve existing edits.
-
-The active master is art/KitFox/Walk/KitFox-Walk.blend. Review the walk video
-and animated GLB in that folder. Keep the static Hi3D source, its four input
-views and the independent Pulse Laser model intact. Preserve the weathered
-orange armor, reverse knees, moving hydraulics and heavy foot contacts.
-Use separate copies for experiments. Do not start paid generation jobs.
-
-The first walk is awaiting review. Address any gait feedback first. If the
-next task is engine selection, compare Unreal Engine 5 and Unity for a PC
-third-person mech prototype using the actual assets. Cover Blender import,
-rigid-node animation, root motion, independent torso aiming, destructible
-scenery, performance and iteration time. Separate measured results from
-estimates. Present a recommendation before starting engine-specific work.
+请用中文继续工作，先说明使用的技能、MCP 和工具，核对 git status 与用户改动。
+阅读 README.md、HANDOFF.md、docs/PROGRESS.md 和 art/KitFox/Walk/使用说明.txt。
+主线是废土 Kit Fox，检查原始视频和行走 GLB。步态仍待评审，若有反馈先处理。
+保留母版、Hi3D 的四张原始输入和独立 Pulse Laser，只在副本中试装或优化。
+继续阶段 A，从指定攻略和初代实机录像核实资产清单，按 docs/ASSET_PRODUCTION.md
+推进一件原创资产。不要恢复废弃原型。概念、四视图、单次付费与到件模型须逐项审批。
 ```
