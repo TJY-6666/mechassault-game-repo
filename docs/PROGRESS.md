@@ -33,4 +33,4 @@ npm test
 - [x] 复核[已有资产](ART_DIRECTION.md)，分开记录仓库模型与初代游戏资料。未修改既有母版或提交付费生成。
 - [x] 按社区统计整理[机甲数据](MECH_INVENTORY.md)和[武器清单](WEAPON_INVENTORY.md)。本体候选 20 台机甲、10 种机载武器，另列 4 台 DLC 及仅在追加机型中出现的 Flamer。两项设备分开计算。
 - [x] 检查其他社区资料的版本差异，保留 Timber Wolf 热容冲突和四款机型的级别差异。详见[核验记录](ASSET_PRODUCTION.md)。
-- [ ] 取得攻略全文和原版实机录像。目前没有可用的正文页码或发射时间码。Warhammer Missile 及其他武器的物理位置均待核。
+- [ ] 取得攻略全文和原版实机录像。[原有说明](../art/KitFox/使用说明.txt)提供了 Kit Fox 插图线索（PDF 第 15 页右栏），尚未核对原页、印刷页码和发射时间码。Warhammer Missile 及其他武器的物理位置均待核。

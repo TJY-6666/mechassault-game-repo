@@ -2,6 +2,12 @@
 
 **结论**　初代社区资料列出 Warhammer Missile ×1。没有找到将这件武器明确对应到左臂、右臂、肩部或躯干的原版证据。此前的左臂判断已撤回。Pulse Laser 的位置同样待核。
 
+## 攻略页码线索
+
+[仓库原有说明](../art/KitFox/使用说明.txt)第 19–20 行指向[攻略 PDF 第 15 页右栏](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15)，注明该处有 **Kit Fox 斜视图**。这是 PDF 阅读器页序，印刷页码待核。尚未直接读到该页，不能确定其图注是否标识 Warhammer Missile，也不能把它当作武器性能说明所在页。
+
+[废土版概念提示词](../art/KitFox/concepts/KitFox-Wasteland-01-prompt.txt)第 3 行仅将攻略插图用于外轮廓与比例。项目模型的左右舱形状和行走样片不能证明原版的发射点。尚无可核验的原机开火截图或时间码。
+
 ## 参数
 
 来源为 [MAC Launcher 的 Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta)，筛选 MA1 → Vanilla → Kit Fox。该表来自玩家社区，尚未同 2002 年光盘、攻略页或原机画面逐项核对。保留源表数值，不补单位。

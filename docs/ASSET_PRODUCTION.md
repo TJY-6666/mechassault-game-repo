@@ -6,7 +6,7 @@
 
 | 资料 | 当前核对结果 | 限制 |
 | --- | --- | --- |
-| [指定攻略 PDF](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf) | 本次请求被云网络拦截，HTTP 403 | 未读到正文、扉页与版本信息。文件名中的 2004 不能证明它只覆盖 2002 本体 |
+| [指定攻略 PDF](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15) | 原有说明指向 PDF 第 15 页右栏的 Kit Fox 斜视图。下载请求被云网络拦截，HTTP 403 | 未读到正文、扉页与版本信息。文件名中的 2004 不能证明它只覆盖 2002 本体 |
 | [MAC Launcher Field Manual](https://github.com/asbestosx/mac-launcher-releases/releases/tag/macos-v0.1.6-beta) | 发布包校验值匹配。读取 Resources/Manual/catalog.js 的机甲统计，选择 game=MA1、ed=stock。manual.js 将该项标为 Vanilla，数量为 mounts，热量与伤害按单管 | 社区统计，不提供挂载侧别，也没有给出对应光盘修订号 |
 | [2003 追加内容](https://github.com/CaiusCodes/MechAssault-Xbox-PC-Recomp/blob/3bab7520d2fd44a71aff5cad0197b2f1eb6ffa9e/docs/DLC_AND_GRINDER.md#L9-L16) | 查出 4 台后续追加机，见机甲表 | 作为拆分 DLC 的二手依据 |
 | [改版变更日志](https://github.com/EliteHeroes/Mechassault-Mod-Pack/blob/b222af3a5442b1df078f9ec46aa413efb771fb17/Change%20Notes.txt) | 只对照改动前列出的数值。改版新增机、武器和配装未纳入 | 日志可能与其他版本混用，不能当作原版手册 |
