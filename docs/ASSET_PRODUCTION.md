@@ -36,7 +36,11 @@
 
 ## Hi3D 四图重建
 
-已连接[官方 MCP](https://docs.hi3d.ai/zh/api/guides/mcp)并读取工具定义。服务端 `hitem3d-3d-generator` 1.0.0 在本次未登录连接中仅列出 `submit_3d_task_direct` 和 `query_3d_task`。前者只收一个 `image_url`，未提供四图上传字段。工具发现成功不能证明账户已登录。
+Uller 实际通过 [Hi3D OAuth MCP](https://agent.hi3d.ai/mcp) 登录后上传四张本地图片，用四个文件令牌取得 `quote_generation` 报价。v3.0 Quality、私密、PBR 和纹理、GLB 已完成一次，消耗 45 积分。[结果与实测](../art/Uller/Hi3D/README.md#检查记录)已归档，后续审阅无需调用付费接口。
+
+### 早期未登录测试与 REST 备选方案
+
+曾连接[官方 MCP](https://docs.hi3d.ai/zh/api/guides/mcp)并读取工具定义。服务端 `hitem3d-3d-generator` 1.0.0 在早期未登录连接中仅列出 `submit_3d_task_direct` 和 `query_3d_task`。前者只收一个 `image_url`，未提供四图上传字段。工具发现成功不能证明账户已登录。
 
 [图生 3D API](https://docs.hi3d.ai/zh/api/api-reference/list/create-task)支持同一任务上传 2–4 张图，必须含正面，每张不超过 20 MB。按前、后、左、右依次传四个 `multi_images` 文件，位图为 `1111`。服务方未单独定义左右参照系，沿用项目机体自身的左右。[Uller 方案](../art/Uller/Hi3D/README.md#四图重建方案)采用直接上传。接口未列出独立的私密开关、自动游戏拓扑、4K 贴图或按部件分材质选项。[条款第 4.4 节](https://docs.hi3d.ai/zh/api/resources/terms-of-use)约定未经允许不公开用户作品，并包含改进模型和训练的使用许可。
 
@@ -50,6 +54,6 @@
 | hi3dv3.0 / 2048quality | 45 | 0.90 | 本次选用，重点保留关节和两臂的结构差异 |
 | hi3dv3.0 / 2048master | 145 | 2.90 | 推荐面数更高，尚无证据显示本机值得额外开销 |
 
-- [模型说明](https://docs.hi3d.ai/zh/api/getting-started/introduction)中的 2048³ 指几何生成分辨率。参数 `face` 可取 100,000–5,000,000，Quality 推荐 200 万、Master 推荐 500 万，官方未明确是否按三角面计数。本次省略该可选字段，后续另行优化。
-- 账户鉴权需通过[令牌接口](https://docs.hi3d.ai/zh/api/api-reference/list/get-token)向 `api.hitem3d.ai` 发送 Basic 请求头。只在受限的云环境个人密钥中设置完整的 `HI3D_MCP_AUTH` 值。生成前先核对[余额](https://docs.hi3d.ai/zh/api/api-reference/list/query-balance)和本次用户授权。禁止在仓库和日志保存密钥、令牌或签名下载链接。
+- [模型说明](https://docs.hi3d.ai/zh/api/getting-started/introduction)中的 2048³ 指几何生成分辨率。参数 `face` 可取 100,000–5,000,000，Quality 推荐 200 万、Master 推荐 500 万，官方未明确是否按三角面计数。REST 方案省略该可选字段，后续另行优化。
+- REST 接口鉴权需通过[令牌接口](https://docs.hi3d.ai/zh/api/api-reference/list/get-token)向 `api.hitem3d.ai` 发送 Basic 请求头。只在受限的云环境个人密钥中设置完整的 `HI3D_MCP_AUTH` 值。生成前先核对[余额](https://docs.hi3d.ai/zh/api/api-reference/list/query-balance)和本次用户授权。禁止在仓库和日志保存密钥、令牌或签名下载链接。
 - [官方 FAQ](https://docs.hi3d.ai/zh/api/getting-started/faq)说明创建成功即扣费。保存任务 ID，使用[原任务查询](https://docs.hi3d.ai/zh/api/api-reference/list/query-task)跟踪状态并核对 `credits_consumed`。链接有效期一小时，过期后重新查询。同一任务不重复提交。

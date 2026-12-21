@@ -1,10 +1,10 @@
-# Kit Fox 与 Pulse Laser 项目交接
+# Uller、Kit Fox 与 Pulse Laser 项目交接
 
 ## 从这里继续
 
-用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。当前制作 **Uller**，依据用户上传的 Prima 攻略 PDF 第 15 页中栏。[前斜图](art/Uller/concepts/README.md)和[四视图](art/Uller/Hi3D/README.md)均已通过。武器挂位待核，尚未提交 Hi3D。
+用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。当前制作 **Uller**，依据用户上传的 Prima 攻略 PDF 第 15 页中栏。[前斜图](art/Uller/concepts/README.md)和[四视图](art/Uller/Hi3D/README.md)均已通过。武器挂位待核。用户授权的单次 45 积分任务已完成，禁止重复提交。
 
-下一步按[四图重建方案](art/Uller/Hi3D/README.md#四图重建方案)核对凭据、余额和单次付费授权。用 `node tools/hi3d/preflight.mjs` 离线验证输入。在[进度](docs/PROGRESS.md)记录任务状态。创建后只查询该任务，不因排队或客户端超时重复提交。
+**下一步等用户审核 [Uller 静态模型](art/Uller/Hi3D/README.md)。** 用 `node art/Uller/Hi3D/viewer.mjs` 生成同目录 `Inspect.html`，按 R 对照。建议在副本上恢复左臂两个短口，封闭两座肩塔背板，清理两处漂浮碎片。原始 GLB 和带贴图的 Blender 工程保留。模型通过前不进入机械拆件、减面或绑定阶段。
 
 [资料与版本](docs/ASSET_PRODUCTION.md) · [机甲](docs/MECH_INVENTORY.md) · [武器](docs/WEAPON_INVENTORY.md) · [进度](docs/PROGRESS.md)
 
@@ -35,7 +35,7 @@
 
 ## 预览与重建
 
-从新克隆的仓库根目录执行 `npm ci`、`npm run viewers`，再打开 `art/KitFox/Walk/Inspect.html`。空格暂停，方向键逐帧检查。四个预览入口见 [README](README.md)。`npm test` 只校验早期静态机甲和独立武器。
+从新克隆的仓库根目录执行 `npm ci`、`npm run viewers`，再打开 `art/KitFox/Walk/Inspect.html`。空格暂停，方向键逐帧检查。五个预览入口见 [README](README.md)。`npm test` 只校验早期静态机甲和独立武器。
 
 [行走制作脚本](tools/kf-walk/README.md)包含拆件、步态求解、骨架烘焙、导出和渲染流程。重建会覆盖同名文件，请在副本中执行。`glb.py` 读取上一次脚本烘焙的矩阵，手动编辑 Blender 关键帧后需先更新烘焙数据或直接从 Blender 导出。
 
@@ -44,7 +44,7 @@
 ```text
 请用中文继续工作，先说明使用的技能、MCP 和工具，核对 git status 与用户改动。
 阅读 README.md、HANDOFF.md、docs/PROGRESS.md 和 art/KitFox/Walk/使用说明.txt。
-Kit Fox 已完成，请勿重做。Uller 四张视图均已通过，先核对单次授权、余额与已有任务。
+Kit Fox 已完成，请勿重做。Uller 付费生成已完成，等待用户审核静态模型。不要重提任务。
 攻略原图与已确认的前斜图在 art/Uller/concepts/。四张独立图与检查记录在 art/Uller/Hi3D/。
 记录来源、版本、页码或时间码。数量与位置分开。排除二代与改版，另列 DLC。
 不要自拟名称或设计。不恢复废弃原型，不修改已有母版。未经用户单独授权不得扣费。

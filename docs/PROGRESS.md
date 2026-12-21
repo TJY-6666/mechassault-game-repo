@@ -7,8 +7,10 @@
 - [x] 用户确认前斜视图，分别制作正、背、左、右四张独立图。
 - [x] 核对臂舱方向、关节高度、脚底与留白，记录[四视图偏差及资料缺口](../art/Uller/Hi3D/README.md)。
 - [x] 用户已通过 [四视图](../art/Uller/Hi3D/Review.html)。保留提交 `8d13444` 的四张原图。
-- [x] 核实[官方价格和多视图参数](ASSET_PRODUCTION.md#hi3d-四图重建)，完成[本地表单校验](../tools/hi3d/preflight.mjs)。官方 MCP 返回的提交工具只支持单张 URL，选用支持四张本地图片的官方 API。
-- [ ] 完成 Hi3D 账户鉴权和余额核对，确认本次付费授权后提交一个任务。当前无任务 ID、扣费或 Uller 3D 成品。
+- [x] 核实[官方价格和多视图参数](ASSET_PRODUCTION.md#hi3d-四图重建)，完成[本地表单校验](../tools/hi3d/preflight.mjs)。
+- [x] 核对 OAuth 鉴权和余额，按用户授权通过 Hi3D MCP 提交一次私密四图生成。消耗 45 积分，已下载并校验 [GLB](../art/Uller/Hi3D/Uller-Hi3D.glb)。
+- [x] 导入 [Blender](../art/Uller/Hi3D/Uller-Hi3D.blend)，核对 1,978,990 个三角面与两张 8K 贴图。完成[模型检查、渲染和 360° 对照查看器](../art/Uller/Hi3D/README.md)。
+- [ ] 用户审核静态模型。记录左臂重复长管、肩塔背板、两处小碎片和局部 UV 拉伸。通过后再处理机械拆件，保留母版。
 
 ## 既有工程
 
@@ -42,7 +44,7 @@ npm test
 
 ## 原版资料进度
 
-- [x] 复核[已有资产](ART_DIRECTION.md)，分开记录仓库模型与初代游戏资料。未修改既有母版或提交付费生成。
+- [x] 复核[已有资产](ART_DIRECTION.md)，分开记录仓库模型与初代游戏资料。未修改既有母版。
 - [x] 按社区统计整理[机甲数据](MECH_INVENTORY.md)和[武器清单](WEAPON_INVENTORY.md)。本体候选 20 台机甲、10 种机载武器，另列 4 台 DLC 及仅在追加机型中出现的 Flamer。两项设备分开计算。
 - [x] 检查其他社区资料的版本差异，保留 Timber Wolf 热容冲突和四款机型的级别差异。详见[核验记录](ASSET_PRODUCTION.md)。
 - [x] 下载 Prima 初代攻略，核对 PDF 第 15 页（印刷第 12 页）的 Kit Fox 及第 11 页（印刷第 8 页）的 Hammer 配图。第 25、34 页插图与机型卡方向相反。详见[证据记录](KIT_FOX_WARHAMMER.md)。
