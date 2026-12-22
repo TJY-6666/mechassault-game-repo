@@ -1,8 +1,10 @@
 # MechAssault · Xbox 初代机甲与武器
 
-**Uller**　[实模渲染](art/Uller/Hi3D/renders/Uller.png) · [检查报告与 360° 查看器说明](art/Uller/Hi3D/README.md) · [Blender](art/Uller/Hi3D/Uller-Hi3D.blend) · [GLB](art/Uller/Hi3D/Uller-Hi3D.glb) · [逐张查看四视图](art/Uller/Hi3D/Review.html) · [前斜图与攻略原图对照](art/Uller/concepts/Review.html) · [Prima 机甲索引](docs/PRIMA_INDEX.md)
+**Uller**　[机械拆件与预览操作](art/Uller/Mechanical/README.md) · [Blender](art/Uller/Mechanical/Uller-Mechanical.blend) · [GLB](art/Uller/Mechanical/Uller-Mechanical.glb) · [组装](art/Uller/Mechanical/renders/Uller.png) · [拆件](art/Uller/Mechanical/renders/exploded.png) · [关节试姿](art/Uller/Mechanical/renders/pose.png)
 
-制作依据为用户上传的攻略第 15 页中栏。Uller 前斜图和四视图均已通过。Hi3D 已生成一次，静态模型待审核。重点看左臂多出的长管与肩塔背面的格栅。Kit Fox 已完成并保留现有工程。
+按用户上传的攻略第 15 页中栏和已确认的四视图制作。Uller 整体外形已通过，已恢复左臂两个短口和两座肩塔的封闭背板，完成 49 件高模装配。原始母版、Kit Fox 与 Pulse Laser 保留。
+
+[原始静态母版](art/Uller/Hi3D/README.md) · [逐张查看四视图](art/Uller/Hi3D/Review.html) · [前斜图与攻略对照](art/Uller/concepts/Review.html) · [Prima 机甲索引](docs/PRIMA_INDEX.md)
 
 ## Kit Fox & Pulse Laser
 
@@ -55,10 +57,11 @@ Open the generated HTML files locally in a WebGL 2 browser. Each viewer embeds i
 
 | Viewer | Generated file |
 | --- | --- |
-| Uller · 按 R 对照四视图 | `art/Uller/Hi3D/Inspect.html` |
+| Uller · A 组装、E 拆件、P 试姿 | `art/Uller/Mechanical/Inspect.html` |
+| Uller 原始模型 · 按 R 对照四视图 | `art/Uller/Hi3D/Inspect.html` |
 | Wasteland walk | `art/KitFox/Walk/Inspect.html` |
 | Static Hi3D reconstruction | `art/KitFox/Hi3D/Inspect.html` |
 | Earlier Kit Fox study | `art/KitFox/Inspect.html` |
 | Pulse Laser | `art/PulseLaser/Inspect.html` |
 
-`npm run build` is an alias for `npm run viewers`. The Node tests validate the two static study exports. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.
+`npm run build` is an alias for `npm run viewers`. The Node tests validate the two static study exports and the Uller mechanical assembly. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.

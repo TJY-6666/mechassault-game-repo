@@ -1,12 +1,14 @@
 // Build the static inspection pages from local assets only.
 // No server or network connection is needed to view the result.
 import { build } from 'esbuild'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 
-export async function buildInspection(moduleURL, { name, subtitle, file, meshopt = false, references = false }) {
+export async function buildInspection(moduleURL, { name, subtitle, file, meshopt = false, references = false, mechanical = false, hosted = null }) {
 const dir = fileURLToPath(new URL('.', moduleURL))
+const chunkSize=4000000
+const bytes=readFileSync(resolve(dir,file))
 const dependency = name => readFileSync(resolve(dir, '../../../node_modules', name))
 const titleFont = dependency('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2').toString('base64')
 const licenses = (meshopt ? 'meshoptimizer. Copyright (C) 2016-2024, by Arseny Kapoulkine. MIT License (terms below).\n' : '') + ['three', '@fontsource/barlow-condensed']
@@ -19,9 +21,28 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 ${meshopt ? "import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'" : ''}
 
+${mechanical ? readFileSync(resolve(dir,'modes.js'),'utf8') : ''}
+async function download(){
+  const data=new Uint8Array(${bytes.length})
+  let index=0,received=0
+  async function worker(){
+    while(index*${chunkSize}<data.length){
+      const n=index++, offset=n*${chunkSize}
+      const response=await fetch('uller-'+n+'.bin')
+      if(!response.ok)throw Error('HTTP '+response.status)
+      const piece=new Uint8Array(await response.arrayBuffer())
+      if(piece.length!==Math.min(${chunkSize},data.length-offset))throw Error('Incomplete download')
+      data.set(piece,offset)
+      received+=piece.length
+      status.textContent=received===data.length?'正在载入 8K 贴图…':'正在载入 Uller · '+Math.round(received*100/data.length)+'%'
+    }
+  }
+  await Promise.all(Array.from({length:4},worker))
+  return data
+}
 const $ = id => document.getElementById(id)
 const canvas = $('surface'), status = $('status')
-const views = [[${references ? '-0.60' : '0.57'},0.21,1],[0,0,1],[1,0,0],[-1,0,0],[0,0,-1],[0,1,0.000001]]
+const views = [[${mechanical ? '0.60' : references ? '-0.60' : '0.57'},0.21,1],[0,0,1],[1,0,0],[-1,0,0],[0,0,-1],[0,1,0.000001]]
 
 // Project just the ground-level faces to make a soft contact patch.
 // This stays outside the model and its projected bounds.
@@ -73,9 +94,9 @@ async function main(){
 
   const scene = new T.Scene()
   const payload = $('asset')
-  const data = Uint8Array.fromBase64
+  const data = ${hosted ? 'await download()' : 'null'} ?? (Uint8Array.fromBase64
     ? Uint8Array.fromBase64(payload.textContent)
-    : Uint8Array.from(atob(payload.textContent), c => c.charCodeAt(0))
+    : Uint8Array.from(atob(payload.textContent), c => c.charCodeAt(0)))
   payload.remove()
   const gltf = await new GLTFLoader()${meshopt ? '.setMeshoptDecoder(MeshoptDecoder)' : ''}.parseAsync(data.buffer, '')
   const model = gltf.scene
@@ -108,6 +129,23 @@ async function main(){
     }
     points.push(xyz)
     indices.push(node.geometry.index?.array)
+  })
+  let mode=0
+  if(${mechanical})installModes(model,id=>{
+    mode=id
+    pivot.updateMatrixWorld(true)
+    let j=0
+    model.traverse(node=>{
+      if(!node.isMesh)return
+      const attr=node.geometry.attributes.position, xyz=points[j++]
+      for(let i=0;i<attr.count;i++)
+        p.fromBufferAttribute(attr,i).applyMatrix4(node.matrixWorld).toArray(xyz,3*i)
+    })
+    camera.position.sub(controls.target)
+    controls.target.set(0,0,0)
+    camera.zoom=1
+    controls.update()
+    requestDraw()
   })
   const shadow=contactShadow(points,indices,size)
   scene.add(shadow)
@@ -173,7 +211,7 @@ async function main(){
   function draw(){
     pending=false
     fit()
-    shadow.visible=!wire&&!clay&&up.y<0.99998
+    shadow.visible=mode===0&&!wire&&!clay&&up.y<0.99998
     shadow.material.opacity=0.9*T.MathUtils.smoothstep(up.y,0.08,0.9)
     if(wire){
       // Render a depth-only-looking opaque surface first to conceal edges on the reverse.
@@ -306,7 +344,7 @@ async function main(){
 }
 main().catch(error=>{
   status.hidden=false
-  status.textContent='无法显示模型。请使用支持 WebGL 2 的 Edge 或 Chrome 浏览器。'
+  status.textContent='无法显示模型，请刷新重试，并检查 WebGL 2 支持。'
   console.error(error)
 })
 `
@@ -315,7 +353,7 @@ const page = String.raw`<!doctype html>
 <html lang="zh-Hans">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' 'wasm-unsafe-eval';style-src 'unsafe-inline';font-src data:;img-src data: blob:;connect-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' 'wasm-unsafe-eval';style-src 'unsafe-inline';font-src data:;img-src 'self' data: blob:;connect-src 'self' data: blob:">
 <title>Hi3D / ${name.toUpperCase()} · ${subtitle}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 3 9 7H15L22 3 20 14 12 22 4 14ZM5 12 10 14 12 19 14 14 19 12' stroke='%23ffab58' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -400,10 +438,24 @@ nav button[aria-pressed=true]:hover{background:#ffc385;color:#0a1c22}
  .split #surface{left:0;top:50%;width:100%;height:50%}
 }
 @media(max-width:360px){.title>span{display:none}}
+#modes{display:flex;gap:3px;background:#08141dbf;padding:3px;border:1px solid var(--line);border-radius:8px}
+#modes button{min-height:32px;padding:0 13px;font-size:13px}
+#modes button[aria-pressed=true]{background:var(--accent);color:#091726;font-weight:bold}
+@media(max-width:1080px){header:has(#modes) small{display:none}}
+@media(max-width:850px){
+ header:has(#modes){flex-wrap:wrap;padding:8px 0;gap:7px}
+ #modes{order:3;flex:1 0 100%}
+ #modes button{flex:1;min-height:29px}
+}
 </style>
 <body>
 <header>
  <div class="title"><span><svg viewBox="0 0 24 24"><path d="M2 3 9 7H15L22 3 20 14 12 22 4 14ZM5 12 10 14 12 19 14 14 19 12"/></svg>Hi3D</span><h1>${name.toUpperCase()}</h1><small>${subtitle}</small></div>
+ ${mechanical ? `<div id="modes" role="group" aria-label="模型状态">
+  <button data-mode="0" aria-pressed="true" title="中立站姿 (A)">组装</button>
+  <button data-mode="1" aria-pressed="false" title="展开机械部件 (E)">拆件</button>
+  <button data-mode="2" aria-pressed="false" title="关节试转 (P)">试姿</button>
+ </div>` : ''}
  <div class="tools">
    <button id="compare" ${references ? '' : 'hidden'} title="并排对照已通过的四视图 (R)" aria-label="参考图对照" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 2v20M2 16l5-5 5 5"/></svg><span>对照</span></button>
    <button id="clay" title="切换无贴图灰模 (C)" aria-label="切换灰模" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3c-6 1-7 13 0 18M17 7l-2 1m4 3-5 2m4 2-4 2"/></svg><span>灰模</span></button>
@@ -413,7 +465,7 @@ nav button[aria-pressed=true]:hover{background:#ffc385;color:#0a1c22}
 </header>
 <main>
  <div id="panel"><img id="reference" alt=""><span>已通过的参考图</span></div>
- <span id="modelTag">Hi3D 模型</span>
+ <span id="modelTag">${mechanical ? "拆件模型" : "Hi3D 模型"}</span>
  <canvas id="surface" aria-label="${name} 三维模型，可拖动旋转、滚轮缩放或右键拖动平移"></canvas>
  <div id="status" role="status">正在载入模型…</div>
 </main>
@@ -444,14 +496,27 @@ const result = await build({
   write:false, bundle:true, minify:true, format:'iife', platform:'browser',
   target:'es2021', legalComments:'inline'
 })
-const encode = filename => readFileSync(resolve(dir, filename)).toString('base64')
+const target=hosted || dir
+if(hosted){
+  mkdirSync(target,{recursive:true})
+  for(let i=0;i<bytes.length;i+=chunkSize){
+    writeFileSync(resolve(target,'uller-'+(i/chunkSize)+'.bin'),bytes.subarray(i,i+chunkSize))
+  }
+}
+const reference=side=>{
+  const path=resolve(dir,mechanical?'../Hi3D':'.',side+'.png')
+  const image=readFileSync(path)
+  if(!hosted)return 'data:image/png;base64,'+image.toString('base64')
+  writeFileSync(resolve(target,side+'.png'),image)
+  return side+'.png'
+}
 const refs = references ? ['front','left','right','back'].map((side,i) =>
-  `<script id="ref${i+1}" type="image/png">data:image/png;base64,${encode(side+'.png')}</script>`).join('\n') : ''
+  `<script id="ref${i+1}" type="image/png">${reference(side)}</script>`).join('\n') : ''
 const skin = references ? page.replaceAll('ffab58','8ecaff').replaceAll('f39245','70bfff').replaceAll('ffc385','b9deff') : page
 const html = skin.replace('__TITLE_FONT__', titleFont)
   .replace('__REFERENCES__', () => refs)
-  .replace('__ASSET__', () => encode(file))
+  .replace('__ASSET__', () => hosted ? '' : bytes.toString('base64'))
   .replace('__JAVASCRIPT__', () => result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))
-writeFileSync(resolve(dir, 'Inspect.html'), html+'\n<!--\n'+licenses+'\n-->\n')
-console.log(name, 'Inspect.html', (Buffer.byteLength(html) / 1048576).toFixed(2), 'MiB')
+writeFileSync(resolve(target, hosted?'index.html':'Inspect.html'), html+'\n<!--\n'+licenses+'\n-->\n')
+console.log(name, hosted?'index.html':'Inspect.html', (Buffer.byteLength(html) / 1048576).toFixed(2), 'MiB')
 }
