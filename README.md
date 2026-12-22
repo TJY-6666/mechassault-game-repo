@@ -1,5 +1,9 @@
 # MechAssault · Xbox 初代机甲与武器
 
+**Uller 行走**　[12 秒有声样片](art/Uller/Walk/Uller-Walk.mp4) · [步态与预览操作](art/Uller/Walk/README.md) · [Blender](art/Uller/Walk/Uller-Walk.blend) · [动画 GLB](art/Uller/Walk/Uller-Walk-LOD0.glb) · [脚掌和液压杆](art/Uller/Walk/Suspension.png)
+
+每两秒走两步。四级模型均含前进和原地两个动作。运行 `npm run walk` 后通过 HTTP 提供 `tmp/uller-walk`，可切换跟随视角、慢放和逐帧检查脚掌接地及臂腿液压。
+
 **Uller 机械绑定**　[骨架与液压控制说明](art/Uller/Rig/README.md) · [Blender](art/Uller/Rig/Uller-Rig.blend) · [带动作的 GLB](art/Uller/Rig/Uller-Rig-LOD0.glb) · [臂部特写](art/Uller/Rig/renders/arm.png) · [腿部特写](art/Uller/Rig/renders/leg.png)
 
 四级模型共用刚性骨架，附 12 秒的关节检查动作。运行 `npm run rig` 后通过 HTTP 提供 `tmp/uller-rig`，或使用 `npm run rig -- --offline` 在绑定目录生成单文件预览。
@@ -72,4 +76,4 @@ Open the generated HTML files locally in a WebGL 2 browser. Each viewer embeds i
 | Earlier Kit Fox study | `art/KitFox/Inspect.html` |
 | Pulse Laser | `art/PulseLaser/Inspect.html` |
 
-`npm run build` builds the six offline viewers and two HTTP previews for [Uller LODs](art/Uller/GameReady/README.md) and [Uller rigging](art/Uller/Rig/README.md). The Node tests validate the two static studies, Uller assembly, LODs, collision file, skeletal weights and joint animation. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.
+`npm run build` builds the six offline viewers and three HTTP previews for [Uller LODs](art/Uller/GameReady/README.md), [rigging](art/Uller/Rig/README.md) and [walking](art/Uller/Walk/README.md). The Node tests validate the two static studies, Uller assembly, LODs, collision file, skeletal weights, joint animation, foot contact and walk cycles. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.
