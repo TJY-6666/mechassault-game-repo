@@ -1,6 +1,10 @@
 # MechAssault · Xbox 初代机甲与武器
 
-**Uller**　[机械拆件与预览操作](art/Uller/Mechanical/README.md) · [Blender](art/Uller/Mechanical/Uller-Mechanical.blend) · [GLB](art/Uller/Mechanical/Uller-Mechanical.glb) · [组装](art/Uller/Mechanical/renders/Uller.png) · [拆件](art/Uller/Mechanical/renders/exploded.png) · [关节试姿](art/Uller/Mechanical/renders/pose.png)
+**Uller 游戏版**　[四级 LOD 与高模对照说明](art/Uller/GameReady/README.md) · [Blender](art/Uller/GameReady/Uller-LODs.blend) · [LOD0](art/Uller/GameReady/LOD0/Uller-LOD0.glb) · [碰撞体](art/Uller/GameReady/Collision/Uller-Collision.glb) · [近景渲染](art/Uller/GameReady/renders/LOD0.png)
+
+运行 `npm run lod` 并用 HTTP 服务提供 `tmp/uller-game` 目录，即可旋转比较高模与四级游戏版。近景版共 94,968 个三角面，保留拆件高模的 49 个节点，使用一套 4K 材质。
+
+**Uller 高模**　[机械拆件与预览操作](art/Uller/Mechanical/README.md) · [Blender](art/Uller/Mechanical/Uller-Mechanical.blend) · [GLB](art/Uller/Mechanical/Uller-Mechanical.glb) · [组装](art/Uller/Mechanical/renders/Uller.png) · [拆件](art/Uller/Mechanical/renders/exploded.png) · [关节试姿](art/Uller/Mechanical/renders/pose.png)
 
 按用户上传的攻略第 15 页中栏和已确认的四视图制作。Uller 整体外形已通过，已恢复左臂两个短口和两座肩塔的封闭背板，完成 49 件高模装配。原始母版、Kit Fox 与 Pulse Laser 保留。
 
@@ -64,4 +68,4 @@ Open the generated HTML files locally in a WebGL 2 browser. Each viewer embeds i
 | Earlier Kit Fox study | `art/KitFox/Inspect.html` |
 | Pulse Laser | `art/PulseLaser/Inspect.html` |
 
-`npm run build` is an alias for `npm run viewers`. The Node tests validate the two static study exports and the Uller mechanical assembly. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.
+`npm run build` builds the six offline viewers and the [Uller LOD comparison](art/Uller/GameReady/README.md). Serve the latter from `tmp/uller-game` over HTTP. The Node tests validate the two static studies, Uller assembly, LODs and collision file. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.

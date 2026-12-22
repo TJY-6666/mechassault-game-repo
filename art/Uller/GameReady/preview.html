@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' blob:">
+<title>Uller · 游戏模型对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b121b;color:#ecf4ff;font:14px/1.45 system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header,footer,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer{justify-content:space-between;padding:14px 20px;border-bottom:1px solid #2b3c4e}
+footer{border-top:1px solid #2b3c4e;border-bottom:0}
+b{letter-spacing:.11em;font:bold 24px/1 system-ui;color:#fff}
+small{font-size:13px;color:#a5b9ce}
+button{cursor:pointer;color:#d0e1ef;background:#142131;border:1px solid #36495f;padding:9px 15px;border-radius:7px;font:600 14px/1.25 system-ui}
+button:hover{background:#29445e}
+button[aria-pressed=true]{background:#87d6ff;color:#071621;border-color:#aff0ff}
+main{position:relative;min-height:0;flex:1;background:radial-gradient(ellipse,#304962,#182838 66%,#0e1926)}
+canvas,#poster{position:absolute;width:100%;height:100%;display:block;object-fit:contain;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#poster{pointer-events:none;background:#253745}
+aside,output{position:absolute;top:12px;left:14px;color:#e9f5ff;background:#091421de;padding:6px 10px;border-radius:6px;font-size:13px;pointer-events:none}
+#before{left:auto;right:calc(50% + 14px)}
+.split #after{left:calc(50% + 14px)}
+.split:before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#9fcffe55}
+output{top:auto;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
+[hidden]{display:none!important}
+#detail{font-variant-numeric:tabular-nums}
+@media(max-width:780px){
+header,footer{padding:10px 12px;gap:8px}
+nav,.row{gap:5px}button{padding:8px 10px;font-size:13px}
+small,aside{font-size:12px}b{font-size:20px}
+}
+@media(max-width:600px){
+header,footer{justify-content:center}
+footer button{padding:8px 6px}header .row,footer small{width:100%;justify-content:center;text-align:center}
+aside{padding:4px 7px;left:8px;top:7px}
+.split #before{left:8px;top:7px;right:auto}
+.split #after{left:8px;top:calc(50% + 7px)}
+.split:before{left:0;top:50%;height:1px;width:100%}
+#detail{font-size:12px}
+}
+</style>
+<header>
+  <div class="row"><b>ULLER</b><small>游戏模型对照</small></div>
+  <nav id="levels" aria-label="模型精度">
+    <button data-key="Master">高模</button>
+    <button data-key="LOD0" aria-pressed="true">LOD0</button>
+    <button data-key="LOD1">LOD1</button>
+    <button data-key="LOD2">LOD2</button>
+    <button data-key="LOD3">LOD3</button>
+  </nav>
+</header>
+<main id="stage">
+  <canvas id="view" aria-label="Uller 旋转预览"></canvas>
+  <img id="poster" alt="LOD0 静态渲染" src="data:image/png;base64,__POSTER__">
+  <aside id="before" hidden>高模 · 2,014,326 面</aside><aside id="after" hidden></aside>
+  <output id="status">正在启动 3D 预览</output>
+</main>
+<footer>
+  <div><div id="detail"></div><small>拖动旋转 · 滚轮缩放 · 右键平移</small></div>
+  <nav aria-label="查看方式">
+    <button id="compare">对比高模</button>
+    <button id="wire">线框</button>
+    <button id="hull">碰撞体</button>
+    <button id="reset">复位</button>
+    <button id="save" disabled>下载 GLB</button>
+  </nav>
+</footer>
+<script>__SCRIPT__</script>
+</html>
