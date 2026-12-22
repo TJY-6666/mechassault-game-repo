@@ -4,9 +4,11 @@
 
 用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。当前制作 **Uller**，依据用户上传的 Prima 攻略 PDF 第 15 页中栏。[前斜图](art/Uller/concepts/README.md)和[四视图](art/Uller/Hi3D/README.md)均已通过。武器挂位待核。用户授权的单次 45 积分任务已完成，禁止重复提交。
 
-用户已确认 Uller 整体外形，要求先修左臂和肩塔、再拆件。在副本修好两处，清除碎片，完成[高模拆件](art/Uller/Mechanical/README.md)与试姿。保留原始母版。运行 `node art/Uller/Mechanical/viewer.mjs` 后在同目录打开 Inspect.html。A 组装、E 拆件、P 试姿、R 对照。预览服务休眠后若未启动，按游戏版文档重新提供 3000 端口服务。只提供生成的预览目录。
+用户已确认 Uller 整体外形，要求先修左臂和肩塔、再拆件。在副本修好两处，清除碎片，完成[高模拆件](art/Uller/Mechanical/README.md)与试姿。保留原始母版。运行 `node art/Uller/Mechanical/viewer.mjs` 后在同目录打开 Inspect.html。A 组装、E 拆件、P 试姿、R 对照。预览服务休眠后若未启动，按绑定文档重新提供 3000 端口服务。只提供生成的预览目录。
 
-用户已通过拆件。[游戏版](art/Uller/GameReady/README.md)已生成四级 LOD、独立凸包、烘焙贴图和对照预览。运行 `npm run lod` 后用 HTTP 服务提供 tmp/uller-game。LOD0 共 94,968 面，保留 49 个节点，其中 25 个带网格。准备绑定时在副本上核查膝踝间隙与连杆，固定件已经合批。尚未做骨架、全行程碰撞测试或引擎切换。
+用户已通过拆件。[游戏版](art/Uller/GameReady/README.md)已生成四级 LOD、独立凸包、烘焙贴图和对照预览。运行 `npm run lod` 后用 HTTP 服务提供 tmp/uller-game。LOD0 共 94,968 面，保留 49 个节点，其中 25 个带网格。用户已通过减面与 LOD。
+
+当前为 [Uller 刚性绑定](art/Uller/Rig/README.md)。四级绑定副本共用 42 个导出骨骼节点，LOD0 增加后腿支柱后为 95,672 面。打开 Uller-Rig.blend 操作脚部 IK、肩与臂舱、腰部和后坐控制器。保留检查动作，制作正式动作时另存。运行 `npm run rig` 后只提供 tmp/uller-rig 目录。网页可跟踪左右臂、腿部销轴，B 开关骨骼。已通过逐帧检查，正式步态和引擎接入待做。
 
 [资料与版本](docs/ASSET_PRODUCTION.md) · [机甲](docs/MECH_INVENTORY.md) · [武器](docs/WEAPON_INVENTORY.md) · [进度](docs/PROGRESS.md)
 
@@ -37,7 +39,7 @@
 
 ## 预览与重建
 
-从新克隆的仓库根目录执行 `npm ci`、`npm run viewers`，再打开 `art/KitFox/Walk/Inspect.html`。空格暂停，方向键逐帧检查。六个预览入口见 [README](README.md)。`npm test` 校验 Uller 拆件、游戏版和碰撞 GLB、早期静态机甲和独立武器。
+从新克隆的仓库根目录执行 `npm ci`、`npm run viewers`，再打开 `art/KitFox/Walk/Inspect.html`。空格暂停，方向键逐帧检查。六个预览入口见 [README](README.md)。`npm test` 校验 Uller 绑定、拆件、游戏版和碰撞 GLB、早期静态机甲和独立武器。
 
 [行走制作脚本](tools/kf-walk/README.md)包含拆件、步态求解、骨架烘焙、导出和渲染流程。重建会覆盖同名文件，请在副本中执行。`glb.py` 读取上一次脚本烘焙的矩阵，手动编辑 Blender 关键帧后需先更新烘焙数据或直接从 Blender 导出。
 
@@ -46,7 +48,7 @@
 ```text
 请用中文继续工作，先说明使用的技能、MCP 和工具，核对 git status 与用户改动。
 阅读 README.md、HANDOFF.md、docs/PROGRESS.md 和 art/KitFox/Walk/使用说明.txt。
-Kit Fox 已完成，请勿重做。Uller 高模拆件已通过，游戏版 LOD 已制作，先读 art/Uller/GameReady/README.md。不要重提任务。
+Kit Fox 已完成，请勿重做。Uller 减面与 LOD 已通过，机械绑定和检查动作已制作，先读 art/Uller/Rig/README.md。不要重提任务。
 攻略原图与已确认的前斜图在 art/Uller/concepts/。四张独立图与检查记录在 art/Uller/Hi3D/。
 记录来源、版本、页码或时间码。数量与位置分开。排除二代与改版，另列 DLC。
 不要自拟名称或设计。不恢复废弃原型，不修改已有母版。未经用户单独授权不得扣费。

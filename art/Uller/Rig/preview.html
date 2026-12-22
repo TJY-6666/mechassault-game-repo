@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' blob:">
+<title>Uller · 机械骨骼联动</title>
+<style>
+@font-face{font-family:Barlow;src:url(data:font/woff2;base64,__FONT__) format('woff2');font-weight:700}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sky:#87d6ff;--gold:#ffd385;--muted:#a5b9ce;--line:#2b4054}
+[hidden]{display:none!important}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;color:#eef6ff;background:#0b121b;font:14px/1.4 system-ui,sans-serif}
+header,footer,.row,nav,.playback{display:flex;align-items:center;gap:8px}
+header,footer{padding:13px max(18px,env(safe-area-inset-right)) 13px max(18px,env(safe-area-inset-left))}
+header{border-bottom:1px solid var(--line);justify-content:space-between}
+b{font:700 32px/1 Barlow,sans-serif;letter-spacing:.065em}
+header span{color:#bdd3e6;border-left:1px solid #43596e;padding-left:12px;margin-left:4px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;cursor:pointer;min-height:36px;padding:7px 12px;font:600 13px/1.25 system-ui,sans-serif;color:#d6e8f6;background:#142131;border:1px solid #36495f;border-radius:7px}
+button:disabled{cursor:wait;opacity:.54}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.2)}}
+button[aria-pressed=true],#play{background:var(--sky);color:#081928;border-color:#aff0ff}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+main{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#395975 0,#1e3449 50%,#0d1824 100%)}
+canvas,#poster{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#view{pointer-events:auto;cursor:grab;touch-action:none}
+#view:active{cursor:grabbing}
+#poster{background:#253745}
+#status{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:#091421ea;padding:10px 14px;border-radius:8px;white-space:nowrap}
+#status button{margin-left:10px}
+nav{position:absolute;top:14px;left:18px;padding:3px;gap:2px;border:1px solid #49647c;border-radius:9px;background:#0d1d2dda}
+nav button{min-height:30px;background:none;border:none;padding:6px 12px;border-radius:6px}
+#reset{position:absolute;top:14px;right:18px;background:#0d1d2dda}
+#hint,#legend{position:absolute;bottom:14px;pointer-events:none;color:#b4cbdf;font-size:12px;text-shadow:0 1px 4px #07111b}
+#hint{right:18px}
+#legend{left:18px;display:flex;gap:14px;align-items:center}
+#legend span{display:flex;gap:6px;align-items:center}
+#legend span:before{content:"";display:block;width:8px;height:8px;border-radius:50%;background:#73efff;box-shadow:0 0 0 1px #142132}
+#legend span:last-child:before{background:var(--gold)}
+#stroke{display:flex;align-items:center;gap:4px;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;background:#081521e6;border:1px solid #49647c;border-radius:9px;padding:4px 12px 4px 4px;color:#cad9e6}
+#stroke strong{width:54px;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
+#stroke button{font-size:12px;min-height:30px;padding:6px 10px}
+#stroke span{margin-left:5px}
+footer{border-top:1px solid var(--line);padding-bottom:max(13px,env(safe-area-inset-bottom));gap:16px;flex-wrap:wrap}
+.playback{gap:5px}
+.playback button{padding:7px 10px}
+#timeline{margin:0;flex:1;cursor:pointer;min-width:80px;height:20px;accent-color:var(--sky)}
+#time{font-variant-numeric:tabular-nums;color:#c5d7e8;font-size:13px}
+#time strong{color:#fff}
+#play[aria-label="播放"] .pause,#play[aria-label="暂停"] .play{display:none}
+#play svg{fill:currentColor;stroke:none}
+#phase{color:var(--sky);font-size:13px;white-space:nowrap;min-width:4em}
+@media(max-width:840px){
+header,footer{padding:10px 12px}
+footer{gap:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+nav{top:10px;left:12px}
+#reset{top:10px;right:12px}
+#hint{display:none}
+#legend{left:12px;bottom:10px}
+}
+@media(max-width:630px){
+#legend:has(~ #stroke:not([hidden])){bottom:59px;left:50%;transform:translateX(-50%);background:#081521b3;padding:3px 7px;border-radius:5px}
+header span{font-size:12px;margin-left:0;padding-left:8px}
+b{font-size:26px}
+button{font-size:12px;padding:7px 9px;gap:4px}
+nav button{padding:6px 9px}
+header .row,header{gap:6px}
+#timeline{order:-1;flex:1 0 100%}
+footer{justify-content:space-between;row-gap:5px}
+.playback button{padding:7px}
+#time{font-size:12px}
+#phase{font-size:12px}
+#play{min-width:36px}
+}
+@media(max-width:460px){
+nav{gap:0;left:8px}
+nav button{padding:6px}
+#reset{right:8px}
+}
+@media(max-width:400px){
+header button svg,#reset svg{display:none}
+#time{font-size:11px}
+footer{column-gap:6px}
+.playback button{padding:6px}
+}
+@media(max-width:355px){
+header,footer{padding-right:7px;padding-left:7px}
+header button{padding:6px}nav button{padding:6px 4px}
+#phase{display:none}
+}
+@media(max-height:480px) and (min-width:540px){
+header,footer{padding-block:5px}
+nav{flex-direction:column;align-items:stretch;left:8px;top:8px}
+#legend{left:auto;right:10px;bottom:9px;flex-direction:column;gap:4px;align-items:start}
+#hint{display:none}
+}
+</style>
+<header>
+  <div class="row"><b>ULLER</b><span>机械骨骼联动</span></div>
+  <div class="row">
+    <button id="bones" aria-pressed="false" title="显示或隐藏骨骼 (B)" disabled>
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="11" cy="6" r="3"/><circle cx="20" cy="14" r="2.5"/><path d="M6.5 15 10 9m3.5-1 4.5 4"/></svg>骨骼
+    </button>
+    <button id="save" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 GLB</button>
+  </div>
+</header>
+<main id="stage">
+  <canvas id="view" aria-label="Uller 机械关节动画，拖动旋转，滚轮或双指缩放"></canvas>
+  <canvas id="overlay" aria-hidden="true" hidden></canvas>
+  <img id="poster" src="data:image/png;base64,__POSTER__" alt="Uller 游戏版静态渲染">
+  <nav aria-label="观察角度">
+    <button disabled data-view="home" aria-pressed="true">全身</button>
+    <button disabled data-view="side">侧面</button>
+    <button disabled data-view="back">背面</button>
+    <button disabled data-view="hydro">臂部液压</button>
+    <button disabled data-view="leg">腿部液压</button>
+  </nav>
+  <button disabled id="reset" title="恢复起始角度和动作 (R)"><svg viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2.6 7"/></svg>复位</button>
+  <div id="legend" hidden><span>关节</span><span>液压杆</span></div>
+  <div id="hint" hidden>拖动旋转 · 滚轮缩放 · 右键平移</div>
+  <div id="stroke" hidden title="相较起始姿态，液压杆两端销轴间距的变化">
+    <button data-side="L" aria-pressed="true">左侧</button><button data-side="R" aria-pressed="false">右侧</button>
+    <span>销轴间距变化</span><strong id="extension"></strong>
+  </div>
+  <div id="status"><output id="message">正在准备预览…</output><button id="retry" hidden>重试</button></div>
+</main>
+<footer>
+  <div class="playback">
+    <button id="play" aria-label="暂停" title="播放或暂停 (空格)" disabled>
+      <svg viewBox="0 0 24 24"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5Zm9 0h5v16h-5Z"/></svg>
+    </button>
+    <button id="prev" title="上一帧 (←)" aria-label="上一帧" disabled><svg viewBox="0 0 24 24"><path d="M5 4v16M19 5 9 12l10 7Z"/></svg></button>
+    <button id="next" title="下一帧 (→)" aria-label="下一帧" disabled><svg viewBox="0 0 24 24"><path d="M19 4v16M5 5l10 7-10 7Z"/></svg></button>
+    <button id="slow" aria-pressed="false" title="四分之一速度" disabled>0.25×</button>
+  </div>
+  <span id="phase"></span>
+  <input type="range" id="timeline" aria-label="动作时间轴" min="0" max="1" step="1" value="0" disabled>
+  <div id="time"><strong id="elapsed">0.00</strong> / <span id="duration">0.00</span> 秒</div>
+</footer>
+<script type="application/octet-stream" id="inline">__DATA__</script>
+<script>__SCRIPT__</script>
+</html>

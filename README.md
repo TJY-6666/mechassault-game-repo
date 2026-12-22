@@ -1,5 +1,9 @@
 # MechAssault · Xbox 初代机甲与武器
 
+**Uller 机械绑定**　[骨架与液压控制说明](art/Uller/Rig/README.md) · [Blender](art/Uller/Rig/Uller-Rig.blend) · [带动作的 GLB](art/Uller/Rig/Uller-Rig-LOD0.glb) · [臂部特写](art/Uller/Rig/renders/arm.png) · [腿部特写](art/Uller/Rig/renders/leg.png)
+
+四级模型共用刚性骨架，附 12 秒的关节检查动作。运行 `npm run rig` 后通过 HTTP 提供 `tmp/uller-rig`，或使用 `npm run rig -- --offline` 在绑定目录生成单文件预览。
+
 **Uller 游戏版**　[四级 LOD 与高模对照说明](art/Uller/GameReady/README.md) · [Blender](art/Uller/GameReady/Uller-LODs.blend) · [LOD0](art/Uller/GameReady/LOD0/Uller-LOD0.glb) · [碰撞体](art/Uller/GameReady/Collision/Uller-Collision.glb) · [近景渲染](art/Uller/GameReady/renders/LOD0.png)
 
 运行 `npm run lod` 并用 HTTP 服务提供 `tmp/uller-game` 目录，即可旋转比较高模与四级游戏版。近景版共 94,968 个三角面，保留拆件高模的 49 个节点，使用一套 4K 材质。
@@ -68,4 +72,4 @@ Open the generated HTML files locally in a WebGL 2 browser. Each viewer embeds i
 | Earlier Kit Fox study | `art/KitFox/Inspect.html` |
 | Pulse Laser | `art/PulseLaser/Inspect.html` |
 
-`npm run build` builds the six offline viewers and the [Uller LOD comparison](art/Uller/GameReady/README.md). Serve the latter from `tmp/uller-game` over HTTP. The Node tests validate the two static studies, Uller assembly, LODs and collision file. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.
+`npm run build` builds the six offline viewers and two HTTP previews for [Uller LODs](art/Uller/GameReady/README.md) and [Uller rigging](art/Uller/Rig/README.md). The Node tests validate the two static studies, Uller assembly, LODs, collision file, skeletal weights and joint animation. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.

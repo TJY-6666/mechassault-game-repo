@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "npm run viewers && npm run lod",
-    "test": "node art/KitFox/validate.mjs && node art/PulseLaser/validate.mjs && node art/Uller/Mechanical/validate.mjs && node art/Uller/GameReady/validate.mjs",
+    "build": "npm run viewers && npm run lod && npm run rig",
+    "test": "node art/KitFox/validate.mjs && node art/PulseLaser/validate.mjs && node art/Uller/Mechanical/validate.mjs && node art/Uller/GameReady/validate.mjs && node art/Uller/Rig/validate.mjs",
     "viewers": "node art/KitFox/Walk/viewer.mjs && node art/KitFox/Hi3D/viewer.mjs && node art/KitFox/viewer.mjs && node art/PulseLaser/viewer.mjs && node art/Uller/Hi3D/viewer.mjs && node art/Uller/Mechanical/viewer.mjs",
-    "lod": "node art/Uller/GameReady/viewer.mjs"
+    "lod": "node art/Uller/GameReady/viewer.mjs",
+    "rig": "node art/Uller/Rig/viewer.mjs"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.5",
