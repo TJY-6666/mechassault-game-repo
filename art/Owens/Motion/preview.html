@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; font-src data:; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' blob:">
+<title>Owens · 动作库</title>
+<style>
+__STYLE__
+#workbench{display:flex;position:relative;min-height:0;flex:1}
+#workspace{display:flex;flex-direction:column;flex:1;min-width:0}
+#library{padding:16px 15px 12px;width:236px;overflow:auto;scrollbar-width:thin;background:linear-gradient(158deg,#122030,#0b141e 44%);border-right:1px solid var(--line)}
+.topline{justify-content:space-between;margin-bottom:12px;font-size:16px}
+#count{margin-left:4px;color:var(--sky);font:700 17px/1 Barlow,sans-serif;vertical-align:.5px}
+#all{justify-content:flex-start;width:100%;padding:9px 11px;gap:8px}
+#total{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums;font-size:12px}
+#groups>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#groups h2{display:flex;align-items:center;gap:12px;margin:16px 0 7px;grid-column:1/-1;color:var(--muted);font:500 12px/1.3 system-ui,sans-serif;letter-spacing:.12em}
+#groups h2:after{content:'';height:1px;flex:1;background:#2b4054aa}
+#groups button{padding-inline:5px}
+@media(min-width:761px){
+#groups button:last-child:nth-child(even){grid-column:1/-1}
+}
+#groups [aria-current=true][aria-pressed=false]{border-color:#74cdf9a6;color:#99deff;background:#14314b}
+#library p{color:#91a6bb;font-size:12px;text-align:center;margin:14px 0 0}
+#now{position:relative;min-height:48px;padding:6px 18px;border-bottom:1px solid var(--line);background:#101d2a;gap:12px}
+#now:after{content:"";position:absolute;bottom:-1px;left:0;height:2px;width:var(--progress,0);background:var(--sky)}
+#phase{display:block;margin-left:auto;color:#a4b9cc;text-align:right}
+#mode{padding:3px 8px;color:var(--sky);font-size:12px;border-radius:5px;border:1px solid #396182;font-weight:600;white-space:nowrap}
+#current{font-size:16px;white-space:nowrap}
+#following{font-size:12px;color:#93a9bf;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#show,#hide{display:none}
+@media(min-width:761px) and (max-height:815px){
+#library{padding:12px}
+#groups button{min-height:32px;padding-block:5px}
+#groups h2{margin:11px 0 3px}
+}
+@media(min-width:761px) and (max-width:960px){
+#library{width:210px;padding-inline:12px}
+nav{top:10px;left:12px}
+nav button{padding:6px 8px}
+#reset{top:10px;right:12px}
+#hint{display:none}
+#legend{left:12px;bottom:10px}
+}
+@media(max-width:760px){
+#now{padding:6px 12px;gap:9px}
+#show,#hide{display:flex}
+#show{background:#173955;color:#a7e1ff;border-color:#4c7da1}
+#hide{padding:7px 9px}
+#dismiss{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2;border:none;border-radius:0;background:#020911b3}
+#library{display:none;z-index:3;position:absolute;inset:0 auto 0 0;width:min(92%,372px)}
+#library.open{display:block}
+#groups>div{grid-template-columns:repeat(3,1fr)}
+#groups>div:has(button:nth-child(5):last-child){grid-template-columns:repeat(2,1fr)}
+#groups h2{margin:12px 0 4px}
+#groups button{padding:8px 3px}
+#current{font-size:14px}
+}
+@media(max-width:510px){
+#following{display:none}
+#now{gap:7px;padding-inline:8px}
+#phase{font-size:12px}
+#mode{font-size:11px}
+}
+@media(max-height:480px) and (min-width:540px){
+#now{position:relative;min-height:32px;padding-block:3px}
+#show{min-height:26px;padding-block:3px}
+#current{font-size:13px}
+#mode{padding-block:1px}
+#timeline{order:0;flex:1}
+footer{flex-wrap:nowrap}
+}
+</style>
+<header>
+  <div class="row"><b>OWENS</b><span id="title">机械动作预览</span></div>
+  <div class="row">
+    <button id="film" hidden title="播放带音效的动作样片">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8.5 15 12l-5 3.5Z"/></svg>样片
+    </button>
+    <button id="bones" aria-pressed="false" title="显示或隐藏骨骼 (B)" disabled>
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="11" cy="6" r="3"/><circle cx="20" cy="14" r="2.5"/><path d="M6.5 15 10 9m3.5-1 4.5 4"/></svg>骨骼
+    </button>
+    <button id="save" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 GLB</button>
+  </div>
+</header>
+<section id="workbench">
+  <button id="dismiss" aria-label="收起动作库" hidden></button>
+  <aside id="library" aria-label="动作库">
+    <div class="row topline"><strong>动作库 <span id="count"></span></strong>
+      <button id="hide" aria-label="收起动作库"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <button disabled id="all" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M2 5h19M2 12h10M2 19h7M16 13l5 3.5-5 3.5Z"/></svg>
+      全套连播 <span id="total"></span>
+    </button>
+    <div id="groups"></div>
+    <p>选择单个动作可循环查看</p>
+  </aside>
+  <div id="workspace">
+    <div class="row" id="now">
+      <button id="show" aria-controls="library" aria-expanded="false" disabled>动作库 <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <small id="mode">连播</small>
+      <strong id="current">准备中</strong>
+      <span id="following"></span>
+      <span id="phase"><strong id="number">01</strong> / <span id="endFrame"></span> 帧</span>
+    </div>
+<main id="stage">
+  <canvas id="view" aria-label="Owens 动作动画，拖动旋转，滚轮或双指缩放"></canvas>
+  <canvas id="overlay" aria-hidden="true" hidden></canvas>
+  <img id="poster" src="data:image/png;base64,__POSTER__" alt="Owens 游戏版静态渲染">
+  <nav aria-label="观察角度">
+    <button disabled data-view="home" aria-pressed="true">全身</button>
+    <button disabled data-view="side">侧面</button>
+    <button disabled data-view="back">背面</button>
+    <button disabled data-view="follow" title="第三人称跟随视角">跟随</button>
+    <button disabled data-view="leg">腿部液压</button>
+  </nav>
+  <button disabled id="reset" title="恢复起始角度和动作 (R)"><svg viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2.6 7"/></svg>复位</button>
+  <div id="legend" hidden><span>关节</span><span>液压杆</span></div>
+  <div id="hint" hidden>拖动旋转 · 滚轮缩放 · 右键平移</div>
+  <div id="stroke" hidden title="相较启动首帧，液压杆两端销轴间距的变化">
+    <button data-side="L" aria-pressed="true">左侧</button><button data-side="R" aria-pressed="false">右侧</button>
+    <span>销轴间距变化</span><strong id="extension"></strong>
+  </div>
+  <div id="status"><output id="message">正在准备预览…</output><button id="retry" hidden>重试</button></div>
+</main>
+<footer>
+  <div class="playback">
+    <button id="play" aria-label="暂停" title="播放或暂停 (空格)" disabled>
+      <svg viewBox="0 0 24 24"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5Zm9 0h5v16h-5Z"/></svg>
+    </button>
+    <button id="prev" title="上一帧 (←)" aria-label="上一帧" disabled><svg viewBox="0 0 24 24"><path d="M5 4v16M19 5 9 12l10 7Z"/></svg></button>
+    <button id="next" title="下一帧 (→)" aria-label="下一帧" disabled><svg viewBox="0 0 24 24"><path d="M19 4v16M5 5l10 7-10 7Z"/></svg></button>
+    <button id="slow" aria-pressed="false" title="四分之一速度" disabled>0.25×</button>
+  </div>
+  <input type="range" id="timeline" aria-label="动作时间轴" min="0" max="1" step="1" value="0" disabled>
+  <div id="time"><strong id="elapsed">0.00</strong> / <span id="duration">0.00</span> 秒</div>
+</footer>
+  </div>
+</section>
+<dialog id="screen" aria-label="Owens 动作样片">
+  <div class="row"><span>Owens · 动作样片</span><button id="closeFilm">返回 3D</button></div>
+  <div id="buffer"><output id="loadingFilm">准备样片…</output><button id="retryFilm" hidden>重试</button></div>
+  <video id="movie" controls playsinline hidden aria-label="Owens 动作，含音效"></video>
+</dialog>
+<script type="application/octet-stream" id="inline">__DATA__</script>
+<script>__SCRIPT__</script>
+</html>

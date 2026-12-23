@@ -164,8 +164,7 @@ void main(){
         ).save(path)
 
 
-def encode(studio, wav):
-    output = OUT / "Uller-Motion.mp4"
+def encode(studio, wav, output=OUT / "Uller-Motion.mp4", stills=None):
     temporary = output.with_suffix(".part.mp4")
     dimensions = f"{studio.size[0]}x{studio.size[1]}"
     enc = [
@@ -209,13 +208,14 @@ def encode(studio, wav):
         "+faststart",
         str(temporary),
     ]
-    stills = {235: "Uller-Motion.png", 1011: "Airborne.png"}
+    if stills is None:
+        stills = {235: "Uller-Motion.png", 1011: "Airborne.png"}
     with subprocess.Popen(enc, stdin=subprocess.PIPE) as proc:
         for frame in range(len(studio.seq.pose)):
             pixels = studio.draw(frame)
             proc.stdin.write(pixels)
             if frame in stills:
-                studio.still(pixels, OUT / stills[frame])
+                studio.still(pixels, output.parent / stills[frame])
             if not frame % 60:
                 stamp(frame)
     if proc.returncode:

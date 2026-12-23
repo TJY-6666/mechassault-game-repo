@@ -1,0 +1,154 @@
+"""Inspect final GLBs directly. Reconstruct local tracks, rigid skin and actual sole envelope."""
+
+import json
+import sys
+
+import numpy as np
+import profile_owens as cfg
+
+# isort: split
+from assets import parts
+from sequence import LIB, evaluate
+
+sys.path.insert(1, str(cfg.ROOT / "tools/uller/motion/film"))
+from playback import Sequence
+
+
+def check(level):
+    path = cfg.OUT / f"Owens-Motion-LOD{level}.glb"
+    m = Sequence(path, LIB)
+    doc = m.doc
+    blocks, ref, textures = parts(cfg, level)
+    assert (
+        doc["materials"] == ref["materials"]
+        and len(doc["images"]) == len(textures) == 3
+    )
+    assert all(m.buffer(i["bufferView"]) == v for i, v in zip(doc["images"], textures))
+    assert len(m.names) == len(set(m.names)) == 51
+    assert (
+        len(doc["skins"])
+        == len(doc["meshes"])
+        == len(doc["meshes"][0]["primitives"])
+        == 1
+    )
+    assert len(m.indices) == sum(len(f) * 3 for _, _, f in blocks)
+    start = 0
+    for name, v, _ in blocks:
+        group = m.vertices[start : start + len(v)]
+        assert np.array_equal(v, group[:, :12]) and np.all(
+            group[:, -1] == m.names.index(name)
+        )
+        start += len(v)
+    assert start == len(m.vertices)
+    assert len(m.strikes) == 19
+    assert len(m.pose) == 1074
+    motions = {a["name"]: a for a in doc["animations"]}
+    assert list(motions) == [c["name"] for c in LIB["clips"]]
+    frames = 0
+    seam = contact = alignment = slip = error = 0.0
+    low, high = 2.0, 0.0
+    states = {}
+    allposes = []
+    index = m.names.index
+    for c in LIB["clips"]:
+        name = c["name"]
+        clip = motions[name]
+        n = c["frames"]
+        assert all(
+            len(m.read(ch["input"])) == n + 1
+            and np.allclose(m.read(ch["input"]).ravel(), np.arange(n + 1) / 30)
+            for ch in clip["samplers"]
+        )
+        pose = m.sample(clip, n)
+        frames += n + 1
+        local = np.linalg.inv(pose[:, 0, None]) @ pose
+        for flag, i in [("from", 0), ("to", -1)]:
+            key = c[flag]
+            seam = max(
+                seam, float(abs(states.setdefault(key, local[i]) - local[i]).max())
+            )
+        if level == 0:
+            allposes.append(pose)
+        skin = pose @ m.bind
+        assert np.max(abs(np.linalg.det(skin[:, :, :3, :3]) - 1)) < 2e-5
+        expected = [evaluate(c, k) for k in range(n + 1)]
+        for s in cfg.SIDES:
+
+            def bone(key, pose=pose, s=s):
+                return pose[:, index(key + s)]
+
+            a, b = bone("Cylinder"), bone("Piston")
+            pin1, pin2 = bone("UpperPin"), bone("LowerPin")
+            axis = b[:, :3, 3] - a[:, :3, 3]
+            length = np.linalg.norm(axis, axis=1)
+            ratio = length / np.linalg.norm(
+                cfg.world("UpperPin" + s) - cfg.world("LowerPin" + s)
+            )
+            low = min(low, float(min(ratio)))
+            high = max(high, float(max(ratio)))
+            alignment = max(
+                alignment,
+                *[
+                    float(np.abs(val).max())
+                    for val in (
+                        a[:, :3, 3] - pin1[:, :3, 3],
+                        b[:, :3, 3] - pin2[:, :3, 3],
+                        axis / length[:, None] - a[:, :3, 1],
+                        axis / length[:, None] + b[:, :3, 1],
+                    )
+                ],
+            )
+            foot = skin[:, index("Foot" + s)]
+            v = m.vertices[m.vertices[:, -1] == index("Foot" + s), :3].astype(float)
+            sole = v[v[:, 1] < v[:, 1].min() + 0.045]
+            gap = foot[:, 1, :3] @ sole.T + foot[:, 1, 3, None] - cfg.GROUND
+            lift = np.array([p.feet[s][2] for p in expected])
+            contact = max(contact, float(abs(gap.min(1) - lift).max()))
+            for k in np.where((lift[1:] + lift[:-1]) < 1e-8)[0]:
+                if name == "Walk In Place":
+                    continue
+                # A rotating shoe uses successive ground contacts. Track translation
+                # of a planted sole only across intervals without a rolling pivot.
+                if abs(foot[k + 1, :3, :3] - foot[k, :3, :3]).max() < 1e-5:
+                    slip = max(
+                        slip, float(abs(foot[k + 1, :3, 3] - foot[k, :3, 3]).max())
+                    )
+            ankle = local[:, index("Foot" + s), :3, 3]
+            error = max(
+                error,
+                float(abs(ankle - np.array([p.feet[s][0] for p in expected])).max()),
+            )
+            if level == 0:
+                for label in ("Thigh", "Shin", "Foot"):
+                    j = index(label + s)
+                    assert np.allclose(
+                        skin[:, j, :3, 3] + skin[:, j, :3, :3] @ cfg.world(label + s),
+                        pose[:, j, :3, 3],
+                        atol=1e-6,
+                    )
+    result = {
+        "frames": frames,
+        "seam": seam,
+        "sole": contact,
+        "flatSlip": slip,
+        "pinAxis": alignment,
+        "ratio": [low, high],
+        "ik": error,
+        "footfalls": len(m.strikes),
+    }
+    print(level, result, flush=True)
+    if level == 0:
+        np.savez(
+            cfg.CACHE / "checked.npz",
+            names=m.names,
+            transforms=np.concatenate(allposes) @ m.bind,
+        )
+    assert seam < 2e-5 and alignment < 1e-5 and error < 4e-6
+    assert slip < 3e-6 and contact < [5e-6, 0.0008, 0.0013, 0.0025][level]
+    assert low > 0.84 and high < 1.17
+    return result
+
+
+if __name__ == "__main__":
+    results = [check(i) for i in range(4)]
+    (cfg.OUT / "checks.json").write_text(json.dumps(results, indent=2) + "\n")

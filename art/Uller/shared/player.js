@@ -137,7 +137,7 @@ function runwayTexture(renderer, width, length) {
   return map
 }
 
-function addFloor(renderer, scene, feet) {
+function addFloor(renderer, scene, feet, ground) {
   const width = 2.56, length = 1.392
   const map = runwayTexture(renderer,width,length)
   const surface = new T.PlaneGeometry(14,14)
@@ -151,21 +151,23 @@ function addFloor(renderer, scene, feet) {
   // Keep contact darkening local to the specific heel/toe that is loaded.
   // The key light handles the moving projected shadow of the whole mech.
   metal.onBeforeCompile = shader => {
+    shader.uniforms.groundY = {value:ground}
     shader.uniforms.sole = {value:feet.map(pin => pin.world)}
     shader.vertexShader = 'varying vec2 floorXZ;\n' + shader.vertexShader.replace(
       '#include <begin_vertex>', '#include <begin_vertex>\nfloorXZ = vec2(position.x,-position.y);'
     )
     shader.fragmentShader = `
       varying vec2 floorXZ;
+      uniform float groundY;
       uniform vec3 sole[4];
       float occlusion(vec3 pos) {
         vec2 d = (floorXZ - pos.xz) / vec2(.158,.134);
-        float lift = smoothstep(.002,.047,pos.y + .501);
-        return exp(-dot(d,d) * (1.65 - .8*lift)) * (.9 - .62*lift) * (1. - smoothstep(.05,.21,pos.y+.501));
+        float lift = smoothstep(.002,.047,pos.y - groundY);
+        return exp(-dot(d,d) * (1.65 - .8*lift)) * (.9 - .62*lift) * (1. - smoothstep(.05,.21,pos.y-groundY));
       }
     ` + shader.fragmentShader.replace('#include <opaque_fragment>', `
       float ao = max(max(occlusion(sole[0]),occlusion(sole[1])),max(occlusion(sole[2]),occlusion(sole[3])));
-      float clearance = min(min(sole[0].y,sole[1].y),min(sole[2].y,sole[3].y)) + .501;
+      float clearance = min(min(sole[0].y,sole[1].y),min(sole[2].y,sole[3].y)) - groundY;
       ao = max(ao,(.27 - .21 * smoothstep(.02,.21,clearance)) * exp(-dot(floorXZ,floorXZ)*9.));
       outgoingLight *= 1. - ao;
       diffuseColor.a *= 1. - smoothstep(.85,3.25,length(floorXZ));
@@ -174,7 +176,7 @@ function addFloor(renderer, scene, feet) {
   }
   const floor = new T.Mesh(surface,metal)
   floor.rotation.x = -Math.PI/2
-  floor.position.y = -.501
+  floor.position.y = ground
   floor.receiveShadow = true
   scene.add(floor)
   return { map, width, length }
@@ -388,7 +390,7 @@ function prepareFilm() {
   }
 }
 
-async function start({fps,init,change,tick,jumpClearance}, connectFilm) {
+async function start({fps,init,change,tick,jumpClearance,ground=-.501,footX=[.18,-.162],footZ=[-.15,.027],cameraViews={},armHydraulics=true}, connectFilm) {
   const renderer = new T.WebGLRenderer({ canvas, antialias:true, alpha:true })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
@@ -412,7 +414,7 @@ async function start({fps,init,change,tick,jumpClearance}, connectFilm) {
   })
   const left = bones.get('FootL'), right = bones.get('FootR')
   const root = bones.get('Root')
-  if (!skin || !root || !left || !right) throw Error('Incomplete Uller skeleton')
+  if (!skin || !root || !left || !right) throw Error('Incomplete mechanical skeleton')
   const sequence = makeSequence(model,root,animations,fps)
   // Initialize the pin references once. Switching clips must not redefine them.
   sequence.select([animations[0].name])
@@ -421,24 +423,26 @@ async function start({fps,init,change,tick,jumpClearance}, connectFilm) {
   // the slight roll at touchdown and lift-off. Use the same pins for shadows.
   const feet = [left,right].flatMap(bone => {
     const inverse = skin.boneInverses[skin.bones.indexOf(bone)]
-    const x = bone === left ? .18 : -.162
-    return [-.15,.027].map(z => ({
-      bone, local: new T.Vector3(x,-.501,z).applyMatrix4(inverse), world: new T.Vector3()
+    const x = footX[bone === left ? 0 : 1]
+    return footZ.map(z => ({
+      bone, local: new T.Vector3(x,ground,z).applyMatrix4(inverse), world: new T.Vector3()
     }))
   })
   // Distances use the exported pin centers. Normalize to the first frame
-  // because the Uller asset has no calibrated scale in meters.
-  const trackers = { hydro: {}, leg: {} }
+  // because the asset has no calibrated scale in meters.
+  const trackers = {}
   for (const [key, from, to] of [['hydro','Link','Rod'], ['leg','Cylinder','Piston']]) {
+    if (!armHydraulics && key === 'hydro') continue
+    trackers[key] = {}
     for (const side of ['L','R']) {
       const a = bones.get(from+side), b = bones.get(to+side)
-      if (!a || !b) throw Error('Missing Uller linkage '+key+side)
+      if (!a || !b) throw Error('Missing linkage '+key+side)
       const base = a.getWorldPosition(new T.Vector3()).distanceTo(b.getWorldPosition(new T.Vector3()))
-      if (!base) throw Error('Zero length Uller linkage '+key+side)
+      if (!base) throw Error('Zero length linkage '+key+side)
       trackers[key][side] = {a,b,base}
     }
   }
-  const floor = addFloor(renderer,scene,feet)
+  const floor = addFloor(renderer,scene,feet,ground)
   const camera = new T.PerspectiveCamera(22,1,.015,26)
   const controls = new OrbitControls(camera,canvas)
   const drawOverlay = makeOverlay(bones,camera)
@@ -448,7 +452,7 @@ async function start({fps,init,change,tick,jumpClearance}, connectFilm) {
   controls.zoomToCursor = true
   const presets = {
     home: [2.62,.875,2.14], side: [3.45,.24,.02], back: [0,.57,-3.4],
-    follow: [0,.88,-1.74], hydro: [3,.28,1.6], leg: [1.8,.3,-3]
+    follow: [0,.88,-1.74], hydro: [3,.28,1.6], leg: [1.8,.3,-3], ...cameraViews
   }
   const buttons = document.querySelectorAll('[data-view]')
   let view, width, height, frames, names, time = 0, lastFrame = -1, stamp = 0, queued = 0

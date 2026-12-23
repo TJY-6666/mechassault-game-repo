@@ -40,7 +40,7 @@ class Sequence:
         self.nodes = self.doc["nodes"]
         skin = self.doc["skins"][0]
         self.names = [self.nodes[i]["name"] for i in skin["joints"]]
-        assert skin["joints"] == list(range(42))
+        assert skin["joints"] == list(range(len(self.names)))
         self.bind = (
             self.read(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
         )

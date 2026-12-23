@@ -22,6 +22,7 @@ with sync_playwright() as pw:
         ],
     )
     p = browser.new_page(viewport={"width": 1060, "height": 720})
+    p.set_default_timeout(120000)
     p.on("pageerror", lambda exc: errors.append(str(exc)))
     p.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     p.goto(url)
@@ -62,6 +63,8 @@ with sync_playwright() as pw:
         p.screenshot(path=os.environ["CAPTURE"] + "/lod-split.png")
     p.click("#hull")
     wait("LOD3", hull=True, split=True)
+    p.click("#compare")
+    wait("LOD3", hull=True)
     p.click("#wire")
     assert p.get_attribute("#wire", "aria-pressed") == "true"
     p.set_viewport_size({"width": 390, "height": 844})

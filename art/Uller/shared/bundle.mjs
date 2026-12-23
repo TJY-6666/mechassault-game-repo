@@ -30,9 +30,9 @@ function finishedFilm(name) {
   }
 }
 
-export async function buildViewer(url, project, poster) {
+export async function buildViewer(url, project, poster, mech='Uller') {
   const root = fileURLToPath(new URL('.', url))
-  const stem = 'Uller-' + project
+  const stem = mech + '-' + project
   const id = stem.toLowerCase()
   const read = file => readFileSync(resolve(root, file))
   const offline = process.argv[2] === '--offline'
@@ -63,7 +63,7 @@ export async function buildViewer(url, project, poster) {
   const licenses = ['three', '@fontsource/barlow-condensed']
     .map(name => dep(name + '/LICENSE').toString()).join('\n').replaceAll('--', '- -')
   const page = read('preview.html').toString()
-    .replace('__STYLE__', read('../shared/player.css').toString())
+    .replace('__STYLE__', read('../../Uller/shared/player.css').toString())
     .replace('__FONT__', titleFont.toString('base64'))
     .replace('__POSTER__', read(poster).toString('base64'))
     .replace('__DATA__', () => offline ? bytes.toString('base64') : '')

@@ -133,7 +133,10 @@ class Mix(Stage):
             pan = self.cam.pan(s.frame, np.r_[s.point, 0.42])
             pitch = (1.023 if s.side else 0.977) * self.vary(0.96, 1.03)
             strength = s.weight
-            if s.frame == self.seq.at("Heavy Landing").first:
+            if any(
+                a.name == "Heavy Landing" and a.first == s.frame
+                for a in self.seq.actions
+            ):
                 pitch *= 0.8
                 strength *= 0.8
             else:
@@ -180,6 +183,8 @@ class Mix(Stage):
         self.ticks(at + 0.23, 0.69, 0.51, -0.09)
         # Air displacement accompanies lift and pressure release. No
         # assumptions are made about individual jet or weapon sockets.
+        if not any(a.name == "Airborne" for a in self.seq.actions):
+            return
         at = start("Airborne")
         self.ticks(at - 0.25, 0.69, 0.67, -0.12)
         t = clock(1.8)

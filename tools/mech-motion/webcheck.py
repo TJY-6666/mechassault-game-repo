@@ -1,0 +1,138 @@
+"""Run the motion inspector against a real GLB, in the preview and the offline file."""
+
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+name, url = sys.argv[1:3]
+art = Path(__file__).resolve().parents[2] / "art" / name / "Motion"
+lib = json.loads((art / "motion.json").read_text())
+mistakes = []
+shots = os.getenv("CAPTURE")
+
+
+def run(browser, offline):
+    page = browser.new_page(viewport={"width": 1100, "height": 750})
+    page.set_default_timeout(110000)
+    page.on("pageerror", lambda err: mistakes.append(str(err)))
+    page.on(
+        "console", lambda m: print(m.type, m.text[:110]) if m.type == "error" else None
+    )
+    if offline:
+        local = "http://localhost/Inspect.html"
+
+        def serve(route):
+            if route.request.url == local and route.request.is_navigation_request():
+                route.fulfill(
+                    path=art / "Inspect.html", content_type="text/html; charset=utf-8"
+                )
+            else:
+                mistakes.append(route.request.url[:120])
+                route.abort()
+
+        page.route("**/*", serve)
+        page.goto(local)
+        page.context.set_offline(True)
+    else:
+        page.goto(url)
+
+    def shot(s):
+        if shots and not offline:
+            page.screenshot(path=shots + "/motion-" + s + ".png")
+
+    page.wait_for_selector("#poster", state="hidden")
+    page.wait_for_selector("#status", state="hidden")
+    print("3D loaded", offline, flush=True)
+    page.click("#play")
+    shot("main")
+    assert page.locator("[data-clip]").count() == len(lib["clips"])
+    assert (
+        float(page.inner_text("#duration"))
+        == sum(
+            next(c["frames"] for c in lib["clips"] if c["name"] == n)
+            for n in lib["playlist"]
+        )
+        / 30
+    )
+    for spec in lib["clips"]:
+        page.click('[data-clip="' + spec["name"] + '"]')
+        assert int(page.get_attribute("#timeline", "max")) == spec["frames"] - 1
+        assert page.inner_text("#current") == spec["label"]
+    page.click('[data-clip="Walk Forward"]')
+    page.click("#play")
+    page.locator("#timeline").evaluate(
+        "el=>{el.value='19'; el.dispatchEvent(new Event('input'))}"
+    )
+    page.click("#next")
+    page.wait_for_function('document.querySelector("#timeline").value==="20"')
+    page.click("#prev")
+    page.wait_for_function('document.querySelector("#timeline").value==="19"')
+    page.click('[data-view="leg"]')
+    assert page.is_visible("#stroke")
+    shot("piston")
+    page.click('[data-side="R"]')
+    page.click("#bones")
+    assert page.is_visible("#legend") and "%" in page.inner_text("#extension")
+    shot("bones")
+    for view in ["side", "back", "follow", "home"]:
+        page.click('[data-view="' + view + '"]')
+    with page.expect_download() as download:
+        page.click("#save")
+    path = art / (name + "-Motion-LOD0.glb")
+    assert download.value.suggested_filename == path.name
+    assert (
+        hashlib.sha256(download.value.path().read_bytes()).digest()
+        == hashlib.sha256(path.read_bytes()).digest()
+    )
+    if offline or "--silent" in sys.argv:
+        assert not page.is_visible("#film")
+    else:
+        page.click("#film")
+        page.wait_for_function('document.querySelector("#movie").readyState>=2')
+        duration = page.locator("#movie").evaluate("m=>m.duration")
+        assert (
+            abs(
+                duration
+                - float(
+                    sum(
+                        next(c["frames"] for c in lib["clips"] if c["name"] == n)
+                        for n in lib["playlist"]
+                    )
+                    / 30
+                )
+            )
+            < 0.06
+        )
+        page.wait_for_function('document.querySelector("#movie").currentTime>.1')
+        page.click("#closeFilm")
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.click("#show")
+    page.click('[data-clip="Aim"]')
+    assert page.inner_text("#current") == "转腰瞄准"
+    page.click("#play")
+    page.click("#bones")
+    shot("mobile")
+    assert page.evaluate("document.body.scrollWidth<=innerWidth")
+    assert not mistakes, mistakes
+    print("PASS all actions, frame controls, linkage, download, phone", flush=True)
+    page.close()
+
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch(
+        executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"),
+        args=[
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader",
+            "--no-proxy-server",
+        ],
+    )
+    if "--offline-only" not in sys.argv:
+        run(b, False)
+    if "--online-only" not in sys.argv:
+        run(b, True)
+    b.close()

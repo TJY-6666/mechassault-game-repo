@@ -6,7 +6,7 @@
 
 | 文件 | 三角面 | 嵌入贴图 | 平均轮廓 IoU | 查看 |
 | --- | ---: | ---: | ---: | --- |
-| [LOD0](LOD0/Owens-LOD0.glb) | 97,440 | 3 × 4096² | 99.79% | [近景](renders/LOD0.png) |
+| [LOD0](LOD0/Owens-LOD0.glb) | 97,440 | 3 × 4096² | 99.85% | [近景](renders/LOD0.png) |
 | [LOD1](LOD1/Owens-LOD1.glb) | 49,212 | 3 × 2048² | 99.79% | [中景](renders/LOD1.png) |
 | [LOD2](LOD2/Owens-LOD2.glb) | 20,312 | 3 × 1024² | 99.60% | [远景](renders/LOD2.png) |
 | [LOD3](LOD3/Owens-LOD3.glb) | 8,820 | 3 × 512² | 98.99% | [最远](renders/LOD3.png) |
