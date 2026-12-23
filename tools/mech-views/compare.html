@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>$name · 图卡对照</title>
+<style>
+:root{color-scheme:dark;--base:#101115;--line:#383841;--sub:#c1c0cc;--gold:#f8d569}
+*{box-sizing:border-box}
+body{background:var(--base);margin:0;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;color:#f4f3f7}
+main{margin:0 auto;width:min(1220px,94%,145svh);padding:22px 0}
+header,aside,footer,nav,figcaption,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,aside,figcaption,footer{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--line)}
+small,.index{font:600 12px/1.4 monospace;color:var(--gold);letter-spacing:.05em}
+h1,figure,p{margin:0}h1{font-size:clamp(32px,4vw,46px);line-height:1.2;letter-spacing:-.03em}
+h1 span{font-size:16px;color:var(--sub);margin-left:15px;letter-spacing:0}
+aside{padding:15px 0}
+button,a{font:inherit;color:inherit;cursor:pointer;text-underline-offset:4px}
+button{background:transparent;border-radius:5px;border:1px solid #585663;padding:7px 16px}
+button:hover,button:focus-visible{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:#191611;font-weight:bold;border-color:transparent}
+a{color:var(--sub)}a:hover,.primary{color:var(--gold)}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frame{display:grid;place-items:center;overflow:hidden;aspect-ratio:1;position:relative;background:black;border-radius:7px}
+img{width:100%;height:100%;object-fit:contain;position:absolute;transition:transform .25s}
+section[data-part="1"] img{transform:translateY(38%) scale(2.05)}
+section[data-part="2"] img{transform:translateY(-39%) scale(2.05)}
+figcaption{padding:11px 0 17px}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--sub);font-size:14px}
+footer b{color:var(--gold);margin-right:9px}
+.links{gap:20px}
+@media(max-width:710px){main{padding:14px 0}aside{gap:8px}nav{gap:6px}section{gap:6px}button{padding:6px 11px}figcaption{align-items:flex-start;flex-direction:column;gap:4px;font-size:13px}aside p{font-size:13px}small,.index{font-size:11px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+</style>
+<main>
+<header>
+<div><small>MECHASSAULT　/　XBOX 2002　·　$order / 18</small><h1>$name<span>图卡对照</span></h1></div>
+<div class="links">$links</div>
+</header>
+<aside><nav aria-label="对照位置">
+<button aria-pressed="true">整机</button><button aria-pressed="false">上身</button><button aria-pressed="false">腿部</button>
+</nav><p>$group　·　$tons 吨　　$arms　·　$equip</p></aside>
+<section data-part="0">
+<figure><div class="frame"><img alt="Prima 攻略原始图卡" src="$img"></div>
+<figcaption><span>Prima 攻略原图</span><span class="index">PDF $page · $pos</span></figcaption></figure>
+<figure><div class="frame"><img alt="$name 前斜图" src="$concept"></div>
+<figcaption><span>建模参考 · 前斜图</span><a href="$concept" download="$name.png">下载前斜图 ↓</a></figcaption></figure>
+</section>
+<footer><p><b>核对要点</b>$note</p><p>右图按左图补绘，遮挡处和材质细节为推定。</p></footer>
+</main>
+<script>
+const buttons = [...document.querySelectorAll('button')];
+buttons.forEach((button,i) => button.onclick = () => {
+  document.querySelector('section').dataset.part = i
+  buttons.forEach(b=>b.setAttribute('aria-pressed', String(b===button)))
+})
+</script>
+</html>

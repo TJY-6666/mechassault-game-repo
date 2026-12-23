@@ -41,6 +41,11 @@ def build():
     with ZipFile(BUNDLE, "w") as archive:
         for path in ASSETS[:4]:
             archive.write(path, path.name)
+    if (SOURCE.parent / "concepts" / "README.md").exists():
+        site = site.replace(
+            "<!-- 原书对照 -->",
+            '<a href="../" id="original">攻略原图与前斜图对照 →</a>',
+        )
     site = site.replace(
         "<!-- 在线下载四张原图 -->",
         f'<a id="bundle" href="{BUNDLE.name}" download>打包下载正、背、左、右四张原图 ↓</a>',

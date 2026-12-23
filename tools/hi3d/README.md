@@ -19,3 +19,7 @@ python tools/hi3d/test_shells.py
 `python tools/hi3d/test_quote_check.py` 可离线复测预算边界、重复计费、过期报价、配置和机体不符等情况。使用 Python 3.11 或更高版本。
 
 `python tools/hi3d/quote_check.py 机体名 临时报价文件` 读取服务返回的 estimated_points、available_points、can_submit、expires_at 和 parameters，并核对队列、原图、已登记扣费和剩余预算。仅传入这些字段，保持文件在仓库外。无需传入报价 ID 或文件令牌。检查本身不会提交任务，提交前还需核对服务端任务和本地提交记录。遇到不明确的提交结果，应查询原任务。
+
+## 制作图和母版投影的外轮廓
+
+`python tools/hi3d/compare_views.py art/Hackman/Hi3D` 对比浅色背景的四视图和 renders 里有透明通道的四张正交渲染。按暗部估算脚底与机体范围，按背景亮度分离参考图前景。两套二值区域均填充内部封闭间隙，按高度等比归一化、左右居中，计算轮廓交并比和相对参考面积的缺失与多出比例。明亮边缘、接地阴影会影响估算。该检查只衡量外轮廓，射口、活塞、材质和关节仍需另检。
