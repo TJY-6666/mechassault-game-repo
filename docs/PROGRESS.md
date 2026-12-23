@@ -7,7 +7,8 @@
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
 - [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。本机尚未提交 Hi3D，实扣 0 积分。
 - [x] 复核第二关基地和第三关西桥的 [9 张实机原帧](../art/Owens/concepts/Review.html#footage)。新增横移、瞄准和顶部闪光的时间码。机枪与导弹的具体出口仍待核。审阅图未修改。
-- [ ] 用户确认前斜图后才可制作四张独立视图。四视图、当次付费和重建外形分别确认。
+- [x] 用户已确认前斜图。提交 `1d79f41` 保留正、背、左、右四张独立 PNG、[审阅页](../art/Owens/Hi3D/Review.html)和[复检结果](../art/Owens/Hi3D/README.md)。在线版、离线版与四图压缩包均已复检。
+- [ ] 等待用户确认这四张图，随后列出 Hi3D 参数、预期质量与实时报价。当次付费和重建外形分别确认。
 
 ## Uller · 既有基准
 

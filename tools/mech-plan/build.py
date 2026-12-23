@@ -60,6 +60,8 @@ def load_data():
                         raise ValueError(f"Missing record for {name}: {link}")
                     if link.endswith(".html"):
                         url = "/" + name.lower().replace(" ", "-") + "/"
+                        if link.endswith("/Hi3D/Review.html"):
+                            url += "views/"
         else:
             order, status = "—", "模型已保留"
             if name == "Uller":

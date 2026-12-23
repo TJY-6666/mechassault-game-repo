@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**目标已启动，已交付 0 / 18 台。** 当前为 Owens [前斜图审阅](../art/Owens/concepts/Review.html)，等待用户确认。新目标实扣 0 积分。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 0 / 18 台。** Owens 前斜图已通过，等待用户确认[四张独立视图](../art/Owens/Hi3D/Review.html)。新目标实扣 0 积分。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -22,7 +22,7 @@
 
 | 序号 | 批次 | 机体 | PDF 页 | 当前阶段 | 本机复核重点 | 交付记录 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 轻型 | Owens | 16 | 前斜图待确认 | 双侧高位舱、细长折腿与分趾足。攻略与说明书的干扰设备记载不同。 | [审阅](../art/Owens/concepts/Review.html) |
+| 01 | 轻型 | Owens | 16 | 四视图待确认 | 核对右侧橙色条纹、双舱背板和后折腿。背面有补绘，具体射口待核。 | [四视图](../art/Owens/Hi3D/Review.html) · [记录](../art/Owens/Hi3D/README.md) |
 | 02 | 轻型 | Hackman | 16 | 待制作 | 与 Owens 并排检查臂舱差异、高斯武器空间和隐匿设备。 | — |
 | 03 | 轻型 | Cougar | 16 | 待制作 | 核对低矮轮廓、三类武器外形与起跳收腿空间。 | — |
 | 04 | 轻型 | Puma | 17 | 待制作 | 复核 PPC 与双机枪配置、腿部行程和跳跃姿态。 | — |
