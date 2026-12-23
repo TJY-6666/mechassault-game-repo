@@ -1,10 +1,10 @@
-"""复检 Owens 360° 查看器。只允许本机临时服务器，单文件版仅允许首次导航。"""
+"""复检机甲 360° 查看器。只允许本机临时服务器，单文件版仅允许首次导航。"""
 
+import argparse
 import base64
 import hashlib
 import os
 import re
-import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,28 +13,39 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[3]
-TEST = "--test-uller" in sys.argv
-NAME = "Uller" if TEST else "Owens"
-SITE = ROOT / ("tmp/owens-static-test" if TEST else "tmp/owens-static")
-OFFLINE = ROOT / ("tmp/owens-static-test.html" if TEST else "tmp/Owens-360.html")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--test-uller", action="store_true")
+parser.add_argument("--mechanical", action="store_true")
+parser.add_argument("--name", default="Owens")
+options = parser.parse_args()
+TEST = options.test_uller
+NAME = "Uller" if TEST else options.name
+if not re.fullmatch(r"[A-Za-z]+(?: [A-Za-z]+)*", NAME):
+    parser.error("机体名格式不正确")
+SLUG = NAME.lower().replace(" ", "-")
+BASE = "/owens" if TEST else "/" + SLUG
+SITE = ROOT / ("tmp/owens-static-test" if TEST else f"tmp/{SLUG}-static")
+OFFLINE = ROOT / ("tmp/owens-static-test.html" if TEST else f"tmp/{NAME}-360.html")
 MODEL = ROOT / "art" / NAME / "Hi3D"
-ASSEMBLY = "--mechanical" in sys.argv
+ASSEMBLY = options.mechanical
 if ASSEMBLY:
     assert not TEST
-    SITE = ROOT / "tmp/owens-assembly"
-    OFFLINE = ROOT / "tmp/Owens-Mechanical.html"
-ROUTE = "/owens/mechanical" if ASSEMBLY else "/owens/360"
+    SITE = ROOT / f"tmp/{SLUG}-assembly"
+    OFFLINE = ROOT / f"tmp/{NAME}-Mechanical.html"
+ROUTE = BASE + ("/mechanical" if ASSEMBLY else "/360")
 VIEWS = ("front", "left", "right", "back")
 
 
 def validate_assets():
     source = (
-        MODEL.parent / "Mechanical/Owens-Mechanical.glb"
+        MODEL.parent / f"Mechanical/{NAME}-Mechanical.glb"
         if ASSEMBLY
         else MODEL / f"{NAME}-Hi3D.glb"
     )
     glb = source.read_bytes()
-    prefix = f"{'assembly' if ASSEMBLY else NAME.lower()}-{hashlib.sha256(glb).hexdigest()[:12]}-"
+    prefix = (
+        f"{'assembly' if ASSEMBLY else SLUG}-{hashlib.sha256(glb).hexdigest()[:12]}-"
+    )
     page = (SITE / "index.html").read_text()
     assert prefix in page
     if not TEST:
@@ -125,9 +136,13 @@ def check(browser, offline, origin):
         assert page.locator("aside a").evaluate_all(
             "a=>a.map(e=>new URL(e.href).pathname+e.hash)"
         ) == (
-            ["/owens/360/", "/owens/views/", "/progress.html"]
+            [BASE + "/360/", BASE + "/views/", "/progress.html"]
             if ASSEMBLY
-            else ["/owens/views/", "/owens/fit/", "/owens/#footage", "/progress.html"]
+            else [
+                BASE + "/views/",
+                *(["/owens/fit/", "/owens/#footage"] if BASE == "/owens" else []),
+                "/progress.html",
+            ]
         )
         page.mouse.move(430, 320)
         page.mouse.down()

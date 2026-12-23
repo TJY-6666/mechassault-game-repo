@@ -19,7 +19,6 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parents[3]
-WORK = ROOT / "tmp/owens-master"
 
 
 def require(ok, reason):
@@ -275,9 +274,16 @@ def main():
     parser.add_argument(
         "--test-uller", action="store_true", help="只用 Uller 原始 GLB 做隔离测试"
     )
+    parser.add_argument("--name", default="Owens", help="art 下的机体目录")
     args = parser.parse_args()
-    name = "Uller" if args.test_uller else "Owens"
-    work = WORK / "uller-test" if args.test_uller else WORK
+    name = "Uller" if args.test_uller else args.name
+    require(all(w.isalpha() for w in name.split(" ")), "机体名格式不正确")
+    slug = name.lower().replace(" ", "-")
+    work = (
+        ROOT
+        / "tmp"
+        / ("owens-master/uller-test" if args.test_uller else slug + "-master")
+    )
     glb = ROOT / "art" / name / "Hi3D" / (name + "-Hi3D.glb")
     blend = (work if args.test_uller else glb.parent) / glb.with_suffix(".blend").name
     source_data = source(glb)

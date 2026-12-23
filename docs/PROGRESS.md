@@ -18,7 +18,8 @@
 
 ## 第一批轻型机甲 · Hackman
 
-- [ ] 核对攻略第 16 页中栏、说明书机体表与同底盘差异。另建前斜图和四张独立视图。
+- [x] 提交 `c157a31` 对照[攻略图卡与配装](../art/Hackman/Research/README.md)，完成[前斜图](../art/Hackman/concepts/README.md)与[四张独立视图](../art/Hackman/Hi3D/README.md)。在线及离线审阅、下载与四图表单已复检。
+- [x] 已按同价预算提交一次私密 PBR 任务，报价 45。见[任务记录](../art/Hackman/Hi3D/README.md#hi3d-重建与积分)，重连时仅查询原任务。
 
 ## Uller · 既有基准
 

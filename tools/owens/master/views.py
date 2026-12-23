@@ -1,5 +1,6 @@
 """在内存中复开静态母版并渲染正交投影，对比原始建模四图。"""
 
+import argparse
 from pathlib import Path
 
 import bpy
@@ -8,9 +9,14 @@ from mathutils import Vector
 
 
 def main():
-    root = Path(__file__).resolve().parents[3] / "art/Owens/Hi3D"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--name", default="Owens")
+    name = parser.parse_args().name
+    if not all(w.isalpha() for w in name.split(" ")):
+        parser.error("机体名格式不正确")
+    root = Path(__file__).resolve().parents[3] / "art" / name / "Hi3D"
     bpy.ops.wm.open_mainfile(
-        filepath=str(root / "Owens-Hi3D.blend"), use_scripts=False, load_ui=False
+        filepath=str(root / f"{name}-Hi3D.blend"), use_scripts=False, load_ui=False
     )
     scene = bpy.context.scene
     camera = scene.camera

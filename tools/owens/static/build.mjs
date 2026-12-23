@@ -7,7 +7,10 @@ import { buildInspection } from '../../inspection.mjs'
 
 const root = fileURLToPath(new URL('../../../', import.meta.url))
 const testing = process.argv.includes('--test-uller')
-const name = testing ? 'Uller' : 'Owens'
+const arg = process.argv.indexOf('--name')
+const name = testing ? 'Uller' : arg < 0 ? 'Owens' : process.argv[arg + 1]
+if (!name || !/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(name)) throw Error('机体名格式不正确')
+const slug = name.toLowerCase().replaceAll(' ', '-')
 const source = resolve(root, 'art', name, 'Hi3D')
 const file = name + '-Hi3D.glb'
 const glb = readFileSync(resolve(source, file))
@@ -23,17 +26,17 @@ if (!Number.isInteger(triangles) || triangles <= 0) throw Error('三角面数量
 if ([...manifest.buffers, ...(manifest.images ?? [])].some(b => b.uri && !b.uri.startsWith('data:'))) {
   throw Error('母版依赖外部文件，无法打包为离线预览')
 }
-const prefix = name.toLowerCase() + '-' + createHash('sha256').update(glb).digest('hex').slice(0, 12) + '-'
+const prefix = slug + '-' + createHash('sha256').update(glb).digest('hex').slice(0, 12) + '-'
 const subtitle = (testing ? '测试样本' : '静态母版') + ' · ' + triangles.toLocaleString('en-US') + ' 三角面'
-const output = resolve(root, testing ? 'tmp/owens-static-test' : 'tmp/owens-static')
-const offline = resolve(root, testing ? 'tmp/owens-static-test.html' : 'tmp/Owens-360.html')
+const output = resolve(root, testing ? 'tmp/owens-static-test' : 'tmp/' + slug + '-static')
+const offline = resolve(root, testing ? 'tmp/owens-static-test.html' : 'tmp/' + name + '-360.html')
 mkdirSync(resolve(root,'tmp'), {recursive:true})
 const work = mkdtempSync(resolve(root, 'tmp/owens-static-build-'))
 const inputs = resolve(work, 'assets'), hosted = resolve(work, 'hosted')
 const extra = `
-/* Owens 侧图居中，取消旧机型视图偏移。 */
+/* 侧图居中，取消旧机型视图偏移。 */
 #reference{transform:none!important;width:min(100cqh,100cqw)}
-:root{--accent:#ffae67}
+:root{--accent:${name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
 nav button[aria-pressed=true]:hover{background:#ffc385}
 @media(max-width:940px){.title small{display:none}}
 @media(min-width:651px) and (max-width:940px){.hint.desktop,.hint.touch{display:none}}
@@ -51,8 +54,8 @@ aside a:hover,aside a:focus-visible{color:var(--accent);text-decoration:underlin
 `
 const shortcuts = `<aside aria-label="相关资料">
   <a href="./../views/">四视图</a>
-  <a href="../fit/">关节预研</a>
-  <a href="../#footage">实机对照</a>
+${name === 'Owens' || testing ? `  <a href="../fit/">关节预研</a>
+  <a href="../#footage">实机对照</a>` : ''}
   <a href="../../progress.html">全部进度</a>
 </aside>`
 
