@@ -1,4 +1,24 @@
-# Owens · 四张独立建模参考图
+# Owens · 原始三维母版与四视图
+
+[GLB 原件](Owens-Hi3D.glb) · [Blender 4.5.3](Owens-Hi3D.blend) · [拓扑报告](geometry.json) · [工程复查](blender.json) · [关节定位](../Fit/README.md)
+
+![用原始 GLB 生成的前斜视图](renders/Owens.png)
+
+## 重建复查
+
+- GLB 为 51,358,104 字节，SHA-256 为 `013e5a1f52d24892d0bdfaecd0616ccf3914d400e94acdd2401204a1a7d22c7a`。一个静态网格，共 1,015,633 顶点、1,980,810 三角面。主体占 1,980,584 面。余下三片分别为 182、24、20 面，位于左脚趾、右腿膝部附近及左侧髋盖。位置合并后未检出边界边、非流形边、绕序冲突或零面积面。
+- 原尺寸为宽 1.00008、深 0.53052、高 0.98577。尚未指定世界单位。Blender 工程复开后逐项核对顶点、三角形索引和 5,942,430 个面角的 UV。两张 8192² JPEG 的字节与原件一致。基础色使用 sRGB，粗糙度和金属度分别在第二张图的绿、蓝通道。原模没有单独法线贴图。
+- 对照[正面](renders/front.png)、[背面](renders/back.png)、[机体左侧](renders/left.png)与[机体右侧](renders/right.png)。保留机体右侧橙黑条纹、中央顶舱、前端三角排列的圆环、两侧上下六角短口、封闭背板与后折腿。原模比参考图更明亮，座舱两侧多出深色侧窗，侧面鼻尖和踝甲轮廓有偏差。两舱顶各有三处不应出现的浅黄圆环，前方液压杆与胫甲相连。修整只在机械拆件副本上进行。
+- 预览通过 WebGL 实际绘制、四向并排对照、灰模、线框、旋转、缩放、触屏与窄屏检查。单文件版在本机服务上仅放行初次 HTML 加载，禁用后续资源请求。复建方式见[母版说明](../../../tools/owens/master/README.md)。
+
+```sh
+node tools/owens/static/build.mjs
+python tools/owens/static/check.py
+```
+
+输出为 tmp/owens-static/ 和 tmp/Owens-360.html。网页按 R 对照，C 灰模，W 线框，F 全屏。按 1–6 切换前斜、正、左、右、背、俯视。
+
+## 四张独立建模参考图
 
 [交互审阅](Review.html) · [正面](front.png) · [背面](back.png) · [机体左侧](left.png) · [机体右侧](right.png) · [已通过的前斜图](../concepts/Owens.png) · [资料和实机帧](../Research/README.md)
 

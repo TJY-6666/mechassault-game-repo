@@ -43,3 +43,11 @@ python tools/owens/fit/check.py
 ```
 
 网页版从 tmp/owens-fit/ 部署到 /owens/fit/。离线版 tmp/Owens-Fit.html 内嵌四图和轨迹。两版均测试了四个视角、五种屏宽、触屏操作、播放与逐帧控制。工程只有标定参考图和骨架，不能据此验收实体拆件、动作或碰撞。
+
+## 实体母版对齐
+
+[坐标与误差](alignment/alignment.json) · [正面](alignment/front.png) · [背面](alignment/back.png) · [左侧](alignment/left.png) · [右侧](alignment/right.png)
+
+采用实际 GLB 正交投影与参考图比较，未非均匀拉伸。按正、背、左、右顺序，轮廓交并比为 91.01%、91.21%、91.75%、91.19%。95% 轮廓点的双向距离分别不超过 22.8、20.0、14.2、15.7 像素。两脚最低点相差约机高的 0.027%。此项衡量外轮廓，不能验证武器出射位置。
+
+`python tools/owens/fit/align.py` 需要 NumPy、SciPy、trimesh 和 Pillow。四个正交深度图、诊断图、12 个点与 9 个候选切面保存在 tmp/owens-alignment/。腰轴高度采用前后深度接缝。因膝踝的直切面会截断轴盖，在拆件工程中采用曲面。
