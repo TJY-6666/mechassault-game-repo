@@ -1,0 +1,34 @@
+{
+  "LOD0": {
+    "RingHigh.L": 0.33119,
+    "RingLow.L": 0.33448,
+    "RingMiddle.L": 0.33155,
+    "RingHigh.R": 0.34628,
+    "RingLow.R": 0.34684,
+    "RingMiddle.R": 0.35128
+  },
+  "LOD1": {
+    "RingHigh.L": 0.3291,
+    "RingLow.L": 0.33438,
+    "RingMiddle.L": 0.33411,
+    "RingHigh.R": 0.34353,
+    "RingLow.R": 0.34962,
+    "RingMiddle.R": 0.35104
+  },
+  "LOD2": {
+    "RingHigh.L": 0.3308,
+    "RingLow.L": 0.33457,
+    "RingMiddle.L": 0.32901,
+    "RingHigh.R": 0.33702,
+    "RingLow.R": 0.34612,
+    "RingMiddle.R": 0.34945
+  },
+  "LOD3": {
+    "RingHigh.L": 0.34237,
+    "RingLow.L": 0.34172,
+    "RingMiddle.L": 0.34829,
+    "RingHigh.R": 0.35271,
+    "RingLow.R": 0.35224,
+    "RingMiddle.R": 0.32878
+  }
+}
