@@ -1,4 +1,4 @@
-"""Owens 35.8 秒地面机动样片。镜头沿用同一测试场地，按双肩宽度调整特写。"""
+"""同底盘 35.8 秒地面机动样片。镜头沿用同一测试场地，按双肩宽度调整特写。"""
 
 import argparse
 import json
@@ -17,7 +17,7 @@ def main():
     args.add_argument("--test", type=int, nargs="+")
     args.add_argument("--width", type=int, default=1440)
     params = args.parse_args()
-    path = cfg.OUT / "Owens-Motion-LOD0.glb"
+    path = cfg.OUT / f"{cfg.MODEL}-Motion-LOD0.glb"
     seq = Sequence(path, json.loads((cfg.OUT / "motion.json").read_text()))
     assert len(seq.names) == 51 and len(seq.pose) == 1074
     seq.print_schedule()
@@ -40,10 +40,23 @@ def main():
         (-53, 14.5, 4.38, 5.14, 6.36),
         (-62, 15.9, 4.76, 5.15, 6.53),
     )
+    if cfg.MODEL == "Hackman":
+        seq.recoil_cues = [(cfg.GAUSS_FRAME, 0.0, 0.69, 0.76)]
+        camera.MOVES[0] = (
+            "Startup",
+            (46, 17, 3.9, 3.85, 10.8),
+            (28, 18, 4.9, 3.97, 10.5),
+        )
+        camera.MOVES[8] = ("Aim", (41, 14, 4.7, 5.3, 7.35), (14, 16, 5.4, 5.6, 6.9))
+        camera.MOVES[9] = (
+            "Recoil",
+            (37, 11, 4.5, 5.1, 7.7),
+            (50, 13, 4.85, 5.18, 7.15),
+        )
     cam = camera.Camera(seq)
     scratch = cfg.CACHE / "film"
     scratch.mkdir(exist_ok=True)
-    wav = scratch / "Owens.wav"
+    wav = scratch / f"{cfg.MODEL}.wav"
     if not params.test:
         render.soundtrack(seq, cam, wav)
     studio = render.Studio(seq, cam, scratch, params.width)
@@ -54,8 +67,8 @@ def main():
         render.encode(
             studio,
             wav,
-            cfg.OUT / "Owens-Motion.mp4",
-            {224: "Owens-Motion.png", 181: "Hydraulics.png"},
+            cfg.OUT / f"{cfg.MODEL}-Motion.mp4",
+            {224: f"{cfg.MODEL}-Motion.png", 181: "Hydraulics.png"},
         )
 
 

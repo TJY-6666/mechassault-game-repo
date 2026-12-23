@@ -53,10 +53,12 @@ def tracks(rig, samples):
 
 def main():
     bpy.ops.wm.open_mainfile(
-        filepath=str(cfg.GAME / "Owens-LODs.blend"), load_ui=False, use_scripts=False
+        filepath=str(cfg.GAME / f"{cfg.MODEL}-LODs.blend"),
+        load_ui=False,
+        use_scripts=False,
     )
     sc = bpy.context.scene
-    sc.name = "Owens | Motion"
+    sc.name = f"{cfg.MODEL} | Motion"
     sc.render.fps = cfg.FPS
     sc.render.fps_base = 1.0
     cols = [bpy.data.collections["LOD" + str(i)] for i in range(4)]
@@ -93,7 +95,7 @@ def main():
         print(name, len(q), err, flush=True)
         assert err < 3e-6
     sequence = compose(sc, samples)
-    review = editor.action("Owens Motion Review", tracks(rig, sequence))
+    review = editor.action(f"{cfg.MODEL} Motion Review", tracks(rig, sequence))
     rig.animation_data.action = review
     sc.frame_start = 1
     sc.frame_end = len(sequence) - 1
@@ -112,7 +114,7 @@ def main():
         blocks, doc, images = parts(cfg, i)
         editor.attach(col, rig, blocks, materials[i])
         skin.write(
-            cfg.OUT / f"Owens-Motion-LOD{i}.glb",
+            cfg.OUT / f"{cfg.MODEL}-Motion-LOD{i}.glb",
             cfg.FPS,
             blocks,
             doc,
@@ -138,12 +140,12 @@ def main():
         camera.location = view + Vector((pose[0, 0, 3], -pose[0, 2, 3], 0))
         camera.keyframe_insert("location", frame=i + 1)
     sc.frame_set(1)
-    sc.render.filepath = "//Owens-Motion.png"
+    sc.render.filepath = f"//{cfg.MODEL}-Motion.png"
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     bpy.ops.file.pack_all()
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(
-        filepath=str(cfg.OUT / "Owens-Motion.blend"), compress=True
+        filepath=str(cfg.OUT / f"{cfg.MODEL}-Motion.blend"), compress=True
     )
     print(sc.frame_end, "frames", len(clips), "clips", len(names), "joints")
 

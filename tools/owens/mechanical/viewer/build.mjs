@@ -7,19 +7,21 @@ import { buildInspection } from '../../../inspection.mjs'
 import { verify } from './verify.mjs'
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url))
-const file = 'Owens-Mechanical.glb'
-const model = resolve(root, 'art/Owens/Mechanical', file)
+const name = process.env.OWENS_VARIANT ?? 'Owens'
+if (!['Owens', 'Hackman'].includes(name)) throw Error('不支持的底盘型号')
+const file = name + '-Mechanical.glb'
+const model = resolve(root, 'art', name, 'Mechanical', file)
 const glb = readFileSync(model)
 verify(glb)
 const prefix = 'assembly-' + createHash('sha256').update(glb).digest('hex').slice(0, 12) + '-'
-const output = resolve(root, 'tmp/owens-assembly')
-const offline = resolve(root, 'tmp/Owens-Mechanical.html')
+const output = resolve(root, 'tmp', name.toLowerCase() + '-assembly')
+const offline = resolve(root, 'tmp', name + '-Mechanical.html')
 mkdirSync(resolve(root,'tmp'), {recursive:true})
 const work = mkdtempSync(resolve(root, 'tmp/owens-assembly-build-'))
 const stage = resolve(work, 'Mechanical'), hosted = resolve(work, 'hosted')
 const styles = `
 #reference{transform:none!important;width:min(100cqh,100cqw)}
-:root{--accent:#ffae67}
+:root{--accent:${name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
 nav button[aria-pressed=true]:hover{background:#ffc385}
 #modes button[aria-pressed=true]:hover{color:#091726;background:#ffc385}
 @media(max-width:650px){nav button{padding:0 1px}}
@@ -43,7 +45,7 @@ function customize(path, web) {
   if (web && !original.includes('uller-')) throw Error('请核对共享查看器的资源命名规则')
   return original
     .replaceAll('uller-', prefix)
-    .replaceAll(' Uller ', ' Owens ')
+    .replaceAll(' Uller ', ' ' + name + ' ')
     .replaceAll(' 8K ', '')
     .replaceAll('已通过的参考图', '四视图参考')
     .replaceAll('并排对照已通过的四视图', '并排对照四视图')
@@ -54,11 +56,11 @@ function customize(path, web) {
 try {
   mkdirSync(stage)
   symlinkSync(model, resolve(stage, file))
-  symlinkSync(resolve(root, 'art/Owens/Hi3D'), resolve(work, 'Hi3D'))
+  symlinkSync(resolve(root, 'art', name, 'Hi3D'), resolve(work, 'Hi3D'))
   const modes = fileURLToPath(new URL('./modes.js', import.meta.url))
   writeFileSync(resolve(stage, 'modes.js'), 'import {installModes} from ' + JSON.stringify(modes))
   const url = pathToFileURL(resolve(stage, 'build.mjs'))
-  const options = {name:'Owens', file, subtitle:'机械拆件 · 40 件', references:true, mechanical:true}
+  const options = {name, file, subtitle:'机械拆件 · 40 件', references:true, mechanical:true}
   await buildInspection(url, {...options, hosted})
   await buildInspection(url, options)
   const html = customize(resolve(hosted,'index.html'), true)

@@ -30,7 +30,7 @@ function finishedFilm(name) {
   }
 }
 
-export async function buildViewer(url, project, poster, mech='Uller') {
+export async function buildViewer(url, project, poster, mech='Uller', template='preview.html') {
   const root = fileURLToPath(new URL('.', url))
   const stem = mech + '-' + project
   const id = stem.toLowerCase()
@@ -62,7 +62,9 @@ export async function buildViewer(url, project, poster, mech='Uller') {
   const titleFont = dep('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2')
   const licenses = ['three', '@fontsource/barlow-condensed']
     .map(name => dep(name + '/LICENSE').toString()).join('\n').replaceAll('--', '- -')
-  const page = read('preview.html').toString()
+  const page = read(template).toString()
+    .replaceAll('__NAME__', mech)
+    .replaceAll('__TITLE__', mech.toUpperCase())
     .replace('__STYLE__', read('../../Uller/shared/player.css').toString())
     .replace('__FONT__', titleFont.toString('base64'))
     .replace('__POSTER__', read(poster).toString('base64'))

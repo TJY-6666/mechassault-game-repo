@@ -15,7 +15,7 @@ from playback import Sequence
 
 
 def check(level):
-    path = cfg.OUT / f"Owens-Motion-LOD{level}.glb"
+    path = cfg.OUT / f"{cfg.MODEL}-Motion-LOD{level}.glb"
     m = Sequence(path, LIB)
     doc = m.doc
     blocks, ref, textures = parts(cfg, level)

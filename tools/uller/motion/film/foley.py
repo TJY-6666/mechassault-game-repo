@@ -167,9 +167,15 @@ class Mix(Stage):
         def start(name):
             return self.seq.at(name).first / FPS
 
-        for offset, pan in [(0.33, -0.22), (0.90, 0.22)]:
+        cues = getattr(self.seq, "recoil_cues", None)
+        sounds = (
+            [(frame / FPS, pan, strength) for frame, pan, strength, _ in cues]
+            if cues is not None
+            else [(0.33, -0.22, 0.46), (0.90, 0.22, 0.46)]
+        )
+        for offset, pan, strength in sounds:
             at = start("Recoil") + offset
-            self.impulse(at, 0.46, pan)
+            self.impulse(at, strength, pan)
             self.ticks(at + 0.1, 1.3, 0.55, pan)
             self.ticks(at + 0.29, 0.92, 0.37, pan)
             self.valve(at + 0.145, 0.042, 0.32, pan)

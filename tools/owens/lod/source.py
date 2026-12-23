@@ -8,14 +8,15 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from variant import MODEL, ROOT, SLUG
+
 SHARED = ROOT / "tools/uller/lod"
 # Shared kernels import their model adapter as 'source'. Keep this directory first.
 sys.path[1:1] = [str(SHARED), str(ROOT / "tools")]
 sys.dont_write_bytecode = True
 from hi3d.inspect_glb import accessor, textures, unpack
 
-MODEL = "Owens"
 BASE = ROOT / "art" / MODEL
 MASTER = BASE / "Mechanical" / f"{MODEL}-Mechanical.glb"
 OUT = BASE / "GameReady"
@@ -68,7 +69,7 @@ def open_glb(path):
 doc, buf, read = open_glb(MASTER)
 SHA = sha256(MASTER.read_bytes()).hexdigest()
 # A rebuilt master must never reuse the previous source's vertex AO samples.
-CACHE = ROOT / "tmp/owens-lod" / SHA[:16]
+CACHE = ROOT / f"tmp/{SLUG}-lod" / SHA[:16]
 STAGING = CACHE / "output"
 nodes = {n["name"]: n for n in doc["nodes"]}
 parent = {

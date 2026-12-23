@@ -2,15 +2,19 @@
 
 import json
 import os
+import sys
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
 
-root = Path(__file__).resolve().parents[3] / "art/Owens"
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from variant import ART, MODEL
+
+root = ART
 out = root / "GameReady"
 bpy.ops.wm.open_mainfile(
-    filepath=str(root / "Mechanical/Owens-Mechanical.blend"),
+    filepath=str(root / f"Mechanical/{MODEL}-Mechanical.blend"),
     load_ui=False,
     use_scripts=False,
 )
@@ -22,7 +26,7 @@ for col in list(sc.collection.children):
     if not col.all_objects:
         bpy.data.collections.remove(col)
 bpy.ops.outliner.orphans_purge(do_recursive=True)
-sc.name = "Owens LODs"
+sc.name = f"{MODEL} LODs"
 sets = {}
 for key in ["LOD0", "LOD1", "LOD2", "LOD3", "Collision"]:
     col = bpy.data.collections.new(key)
@@ -30,7 +34,7 @@ for key in ["LOD0", "LOD1", "LOD2", "LOD3", "Collision"]:
     sets[key] = col
     old = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(
-        filepath=str(out / key / f"Owens-{key}.glb"),
+        filepath=str(out / key / f"{MODEL}-{key}.glb"),
         merge_vertices=True,
         import_shading="NORMALS",
     )
@@ -80,9 +84,9 @@ sc["Display"] = (
     "Enable one collection at a time for viewport and render. Collision is a separate wire proxy."
 )
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(out / "Owens-LODs.blend"), compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{MODEL}-LODs.blend"), compress=True)
 bpy.ops.wm.open_mainfile(
-    filepath=str(out / "Owens-LODs.blend"), load_ui=False, use_scripts=False
+    filepath=str(out / f"{MODEL}-LODs.blend"), load_ui=False, use_scripts=False
 )
 sc = bpy.context.scene
 sets = {name: bpy.data.collections[name] for name in sets}
@@ -93,7 +97,7 @@ for name, c in sets.items():
     assert sum(len(ob.data.polygons) for ob in actual) == stats[name]["triangles"]
     assert c.hide_render == c.hide_viewport == (name != "LOD0")
 assert sum(bool(im.packed_file) for im in bpy.data.images) == 12
-print("复开 Owens 四级及碰撞集合通过", flush=True)
+print(f"复开 {MODEL} 四级及碰撞集合通过", flush=True)
 for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
     select(k)
     aim((-1.75, -2.9, 0.69), 1.22)

@@ -114,6 +114,22 @@ def split(s, axis, value, *, distance=None, curve=None, cap=1):
     return out
 
 
+def cut(s, axis, value, *, distance=None, curve=None, **kwargs):
+    # 选取最接近目标的位置，并避免在原有顶点上生成极短的边。
+    d = s[0][:, axis] - value if distance is None else distance(*s[0].T)
+    values = np.sort(np.r_[d[abs(d) < 0.095], -0.095, 0.095])
+    k = np.argmax(np.diff(values))
+    offset = float((values[k] + values[k + 1]) / 2)
+    return split(
+        s,
+        axis,
+        value + offset,
+        distance=lambda *args: d - offset,
+        curve=(lambda a, b: curve(a, b) + offset) if curve else None,
+        **kwargs,
+    )
+
+
 def save_shell(name, s, cache):
     p, f, u, m = s
     # Successive plane cuts can leave nearly coincident points on an internal

@@ -63,8 +63,12 @@ class Camera:
         self.shocks.extend(
             [
                 (seq.at("Hit Reaction").first + 5, 1.4),
-                (seq.at("Recoil").first + 10, 0.52),
-                (seq.at("Recoil").first + 27, 0.48),
+                *(
+                    (seq.at("Recoil").first + frame, strength)
+                    for frame, _, _, strength in getattr(
+                        seq, "recoil_cues", [(10, 0, 0, 0.52), (27, 0, 0, 0.48)]
+                    )
+                ),
             ]
         )
 

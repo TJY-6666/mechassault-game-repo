@@ -20,7 +20,7 @@ from gait import (
     solve_leg,
     world,
 )
-from profile_owens import FPS, OUT
+from profile_owens import FPS, GAUSS_FRAME, MODEL, OUT
 
 LIB = json.loads((OUT / "motion.json").read_text())
 PIVOT = world("Pelvis")
@@ -297,6 +297,25 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
+    elif name == "Recoil" and MODEL == "Hackman":
+        # The guide confirms one Gauss Rifle, but not its muzzle. React through
+        # the turntable and both suspension chains without inventing a side.
+        brace = glide(t, 0, 0.34) * (1 - glide(t, 1.05, 1.76))
+        d = t - GAUSS_FRAME / FPS
+        kick = curve(d, (0, 0), (0.067, 1), (0.19, 0.48), (0.38, 0.11), (0.54, 0))
+        settle = curve(d, (0, 0), (0.135, 1), (0.38, -0.25), (0.61, 0.095), (0.9, 0))
+        p.shift = vec(
+            0, -0.009 * brace - 0.006 * settle, 0.004 * brace - 0.018 * settle
+        )
+        p.chest = angles(0, 0, 1.4 * brace - 3.6 * settle)
+        p.pelvis = angles(0, 0, -1.32 * settle)
+        for side in SIDES:
+            p.arm(
+                side,
+                -5 - 7 * brace - 5.4 * kick,
+                4 - 2 * brace + 2.8 * kick,
+                0.006 - 0.004 * kick,
+            )
     elif name == "Recoil":
         load = glide(u, 0, 0.145) * (1 - glide(u, 0.75, 1))
         shock = 0

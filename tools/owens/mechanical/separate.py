@@ -8,7 +8,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from hi3d.shells import components, save_shell, split
+from hi3d.shells import components, cut, save_shell
 from hi3d.surface import surface
 from pod_uv import clean_pod
 
@@ -18,22 +18,6 @@ CACHE.mkdir(exist_ok=True, parents=True)
 RAW = BASE / "Hi3D/Owens-Hi3D.glb"
 HASH = "013e5a1f52d24892d0bdfaecd0616ccf3914d400e94acdd2401204a1a7d22c7a"
 pivots = {}
-
-
-def cut(s, axis, value, *, distance=None, curve=None, **kwargs):
-    # 选取最接近目标的位置，并避免在原有顶点上生成极短的边。
-    d = s[0][:, axis] - value if distance is None else distance(*s[0].T)
-    values = np.sort(np.r_[d[abs(d) < 0.095], -0.095, 0.095])
-    k = np.argmax(np.diff(values))
-    offset = float((values[k] + values[k + 1]) / 2)
-    return split(
-        s,
-        axis,
-        value + offset,
-        distance=lambda *args: d - offset,
-        curve=(lambda a, b: curve(a, b) + offset) if curve else None,
-        **kwargs,
-    )
 
 
 def save(key, s, parent, xyz):

@@ -6,18 +6,20 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from variant import MODEL, ROOT, SLUG
+
 sys.path.insert(1, str(ROOT / "tools/mech-motion"))
-MODEL = "Owens"
 ART = ROOT / "art" / MODEL
 GAME = ART / "GameReady"
 OUT = ART / "Motion"
-CACHE = ROOT / "tmp/owens-motion"
+CACHE = ROOT / f"tmp/{SLUG}-motion"
 CACHE.mkdir(exist_ok=True, parents=True)
 PARTS = json.loads((ART / "Mechanical/parts.json").read_text())
 SIDES = (".L", ".R")
-DIST = 0.365
+DIST = 0.356 if MODEL == "Hackman" else 0.365
 FPS = 30
+GAUSS_FRAME = 14
 
 
 def world(name):

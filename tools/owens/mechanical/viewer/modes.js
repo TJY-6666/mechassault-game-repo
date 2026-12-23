@@ -33,7 +33,7 @@ export function assembly(model) {
     if (['Chassis', 'Pelvis', 'Roof', 'Turntable'].includes(key)) get(key)
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== 40) throw Error('Owens 拆件数量错误')
+  if (parts.size !== 40) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {

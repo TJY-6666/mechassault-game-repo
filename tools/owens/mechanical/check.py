@@ -1,14 +1,17 @@
 """在 Blender 里比较拆件母版与导回的 GLB，验证几何、层级、轴心与表面贴图。"""
 
 import json
+import sys
 from hashlib import sha256
 from pathlib import Path
 
 import bpy
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[3]
-BASE = ROOT / "art/Owens"
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from variant import ART, MODEL
+
+BASE = ART
 OUT = BASE / "Mechanical"
 
 
@@ -72,12 +75,14 @@ def inspect():
 
 if __name__ == "__main__":
     bpy.ops.wm.open_mainfile(
-        filepath=str(OUT / "Owens-Mechanical.blend"), load_ui=False, use_scripts=False
+        filepath=str(OUT / f"{MODEL}-Mechanical.blend"),
+        load_ui=False,
+        use_scripts=False,
     )
     orig = inspect()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(
-        filepath=str(OUT / "Owens-Mechanical.glb"), merge_vertices=False
+        filepath=str(OUT / f"{MODEL}-Mechanical.glb"), merge_vertices=False
     )
     new = inspect()
     assert orig.keys() == new.keys()

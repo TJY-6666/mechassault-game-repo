@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; font-src data:; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' blob:">
-<title>Owens · 动作库</title>
+<title>__NAME__ · 动作库</title>
 <style>
 __STYLE__
 #workbench{display:flex;position:relative;min-height:0;flex:1}
@@ -72,7 +72,7 @@ footer{flex-wrap:nowrap}
 }
 </style>
 <header>
-  <div class="row"><b>OWENS</b><span id="title">机械动作预览</span></div>
+  <div class="row"><b>__TITLE__</b><span id="title">机械动作预览</span></div>
   <div class="row">
     <button id="film" hidden title="播放带音效的动作样片">
       <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 8.5 15 12l-5 3.5Z"/></svg>样片
@@ -105,9 +105,9 @@ footer{flex-wrap:nowrap}
       <span id="phase"><strong id="number">01</strong> / <span id="endFrame"></span> 帧</span>
     </div>
 <main id="stage">
-  <canvas id="view" aria-label="Owens 动作动画，拖动旋转，滚轮或双指缩放"></canvas>
+  <canvas id="view" aria-label="__NAME__ 动作动画，拖动旋转，滚轮或双指缩放"></canvas>
   <canvas id="overlay" aria-hidden="true" hidden></canvas>
-  <img id="poster" src="data:image/png;base64,__POSTER__" alt="Owens 游戏版静态渲染">
+  <img id="poster" src="data:image/png;base64,__POSTER__" alt="__NAME__ 游戏版静态渲染">
   <nav aria-label="观察角度">
     <button disabled data-view="home" aria-pressed="true">全身</button>
     <button disabled data-view="side">侧面</button>
@@ -138,10 +138,10 @@ footer{flex-wrap:nowrap}
 </footer>
   </div>
 </section>
-<dialog id="screen" aria-label="Owens 动作样片">
-  <div class="row"><span>Owens · 动作样片</span><button id="closeFilm">返回 3D</button></div>
+<dialog id="screen" aria-label="__NAME__ 动作样片">
+  <div class="row"><span>__NAME__ · 动作样片</span><button id="closeFilm">返回 3D</button></div>
   <div id="buffer"><output id="loadingFilm">准备样片…</output><button id="retryFilm" hidden>重试</button></div>
-  <video id="movie" controls playsinline hidden aria-label="Owens 动作，含音效"></video>
+  <video id="movie" controls playsinline hidden aria-label="__NAME__ 动作，含音效"></video>
 </dialog>
 <script type="application/octet-stream" id="inline">__DATA__</script>
 <script>__SCRIPT__</script>

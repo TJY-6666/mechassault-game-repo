@@ -1,4 +1,4 @@
-"""Owens reverse-knee armature. glTF +Y up, +Z forward, +X pilot left."""
+"""Shared reverse-knee armature. glTF +Y up, +Z forward, +X pilot left."""
 
 from math import pi
 
@@ -26,8 +26,8 @@ def pole(h, k, a):
 
 
 def skeleton(sc):
-    arm = bpy.data.armatures.new("Owens")
-    rig = bpy.data.objects.new("Owens", arm)
+    arm = bpy.data.armatures.new(cfg.MODEL)
+    rig = bpy.data.objects.new(cfg.MODEL, arm)
     sc.collection.objects.link(rig)
     bpy.context.view_layer.objects.active = rig
     rig.select_set(True)

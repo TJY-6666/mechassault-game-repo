@@ -2,26 +2,30 @@
 
 import json
 import math
+import sys
 from pathlib import Path
 
 import bpy
 import numpy as np
 from mathutils import Vector
 
-root = Path(__file__).resolve().parents[3] / "art/Owens"
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from variant import ART, HACKMAN, MODEL, SLUG
+
+root = ART
 out = root / "Mechanical"
-cache = root.parents[1] / "tmp/owens-mechanical"
+cache = root.parents[1] / f"tmp/{SLUG}-mechanical"
 out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.open_mainfile(
-    filepath=str(root / "Hi3D/Owens-Hi3D.blend"), load_ui=False, use_scripts=False
+    filepath=str(root / f"Hi3D/{MODEL}-Hi3D.blend"), load_ui=False, use_scripts=False
 )
 sc = bpy.context.scene
-sc.name = "Owens | Mechanical"
+sc.name = f"{MODEL} | Mechanical"
 bpy.context.preferences.filepaths.save_version = 0
 (src,) = [o for o in sc.objects if o.type == "MESH"]
 old = src.data
 original = old.materials[0]
-original.name = "Owens | Hi3D PBR"
+original.name = f"{MODEL} | Hi3D PBR"
 bpy.data.objects.remove(src, do_unlink=True)
 bpy.data.meshes.remove(old)
 
@@ -54,7 +58,9 @@ def metal(name, rgb, metallic, rough):
 mats = [
     original,
     metal("Recess", "292622", 0.63, 0.6),
-    metal("Orange enamel", "cb7128", 0.48, 0.45),
+    metal("Violet enamel", "564381", 0.48, 0.45)
+    if HACKMAN
+    else metal("Orange enamel", "cb7128", 0.48, 0.45),
     metal("Shaft", "8a8075", 0.78, 0.42),
     metal("Rim", "aca296", 0.75, 0.36),
     metal("Gunmetal", "494749", 0.77, 0.48),
@@ -235,7 +241,11 @@ for s, sign in [(".L", 1), (".R", -1)]:
         ("AnkleAxle", "Foot", 20.1, 26.6),
     ]:
         bearing(name + s, child + s, radius, half)
-    ram(s, (sign * 210, 136.2, -31.2), (sign * 210, 64.3, -171.35), 14.32)
+    if HACKMAN:
+        pin = json.loads((cache / "pins.json").read_text())[s]
+        ram(s, pin["upper"], pin["lower"], pin["radius"])
+    else:
+        ram(s, (sign * 210, 136.2, -31.2), (sign * 210, 64.3, -171.35), 14.32)
 
 bpy.context.view_layer.update()
 for key, o in parts.items():
@@ -254,7 +264,7 @@ for scr in bpy.data.screens:
             v.region_3d.view_distance = 1.75
 sc.camera.location = (-1.6, -2.65, 0.65)
 sc.camera.rotation_euler = (-sc.camera.location).to_track_quat("-Z", "Y").to_euler()
-sc.render.filepath = "//renders/Owens.png"
+sc.render.filepath = f"//renders/{MODEL}.png"
 print(
     "Objects",
     len(parts),
@@ -262,11 +272,13 @@ print(
     sum(len(o.data.polygons) for o in parts.values()),
     flush=True,
 )
-bpy.ops.wm.save_as_mainfile(filepath=str(out / "Owens-Mechanical.blend"), compress=True)
+bpy.ops.wm.save_as_mainfile(
+    filepath=str(out / f"{MODEL}-Mechanical.blend"), compress=True
+)
 for o in parts.values():
     o.select_set(True)
 bpy.ops.export_scene.gltf(
-    filepath=str(out / "Owens-Mechanical.glb"),
+    filepath=str(out / f"{MODEL}-Mechanical.glb"),
     use_selection=True,
     export_format="GLB",
     export_animations=False,

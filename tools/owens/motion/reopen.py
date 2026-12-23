@@ -11,11 +11,13 @@ from sequence import LIB
 
 def main():
     bpy.ops.wm.open_mainfile(
-        filepath=str(cfg.OUT / "Owens-Motion.blend"), load_ui=False, use_scripts=False
+        filepath=str(cfg.OUT / f"{cfg.MODEL}-Motion.blend"),
+        load_ui=False,
+        use_scripts=False,
     )
     sc = bpy.context.scene
     (rig,) = [o for o in sc.objects if o.type == "ARMATURE"]
-    assert rig.animation_data.action.name == "Owens Motion Review"
+    assert rig.animation_data.action.name == f"{cfg.MODEL} Motion Review"
     assert len([i for i in bpy.data.images if i.packed_file]) == 12
     assert sum(o.type == "MESH" for o in sc.objects) == 4
     assert (sc.frame_start, sc.frame_end, sc.render.fps) == (1, 1074, 30)
