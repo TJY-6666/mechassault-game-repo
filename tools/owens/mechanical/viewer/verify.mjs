@@ -1,0 +1,68 @@
+// 对导出 GLB 的真实关节层级执行与浏览器相同的姿态函数，无需打开 WebGL 窗口。
+import assert from 'node:assert/strict'
+import * as T from 'three'
+import { assembly } from './modes.js'
+
+export function verify(bytes) {
+  assert.equal(bytes.toString('ascii',0,4), 'glTF')
+  assert.equal(bytes.readUInt32LE(4), 2)
+  assert.equal(bytes.readUInt32LE(8), bytes.length)
+  const doc = JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
+  assert(![...doc.buffers, ...doc.images].some(i=>i.uri))
+  const model = new T.Group(), byName = new Map(), boxes = new Map()
+  function attach(index, parent) {
+    const source = doc.nodes[index], node = new T.Object3D()
+    const name = source.name
+    node.userData.name = name
+    parent.add(node)
+    if (source.translation) node.position.fromArray(source.translation)
+    if (source.rotation) node.quaternion.fromArray(source.rotation)
+    if (source.scale) node.scale.fromArray(source.scale)
+    if (source.matrix) new T.Matrix4().fromArray(source.matrix).decompose(node.position,node.quaternion,node.scale)
+    assert.equal(node.scale.distanceTo(new T.Vector3(1,1,1)),0)
+    const box = new T.Box3()
+    for (const part of doc.meshes[source.mesh].primitives) {
+      const a = doc.accessors[part.attributes.POSITION]
+      box.expandByPoint(new T.Vector3(...a.min))
+      box.expandByPoint(new T.Vector3(...a.max))
+    }
+    boxes.set(name,box)
+    byName.set(name,node)
+    for (const child of source.children ?? []) attach(child,node)
+  }
+  for (const index of doc.scenes[doc.scene??0].nodes) attach(index,model)
+  assert.equal(byName.size,40)
+  const set = assembly(model)
+  set(0)
+  const original = new Map([...byName].map(([k,v])=>[k,v.matrixWorld.clone()]))
+  const pos = name => byName.get(name).getWorldPosition(new T.Vector3())
+  const rest = name => new T.Vector3().setFromMatrixPosition(original.get(name))
+  set(1)
+  const expanded = []
+  for (const [key,box] of boxes) {
+    const moved = box.clone().applyMatrix4(byName.get(key).matrixWorld)
+    for (const [other,b] of expanded) assert(!moved.intersectsBox(b),key+' 展开时碰到 '+other)
+    expanded.push([key,moved])
+  }
+  set(2)
+  const degrees = T.MathUtils.radToDeg
+  assert(Math.abs(degrees(byName.get('Chassis').rotation.y)+10)<1e-6)
+  for (const s of ['.L','.R']) {
+    const expected = s==='.L' ? [-12,-10,12,-2] : [8,9,-7,-2]
+    for (const [i,key] of ['Shoulder','Thigh','Shin','Foot'].entries())
+      assert(Math.abs(degrees(byName.get(key+s).rotation.x)-expected[i])<1e-6)
+    for (const [body,start,end] of [['Cylinder','UpperPin','LowerPin'], ['Piston','LowerPin','UpperPin']]) {
+      const axis = rest(end+s).sub(rest(start+s)).normalize()
+      const transform = byName.get(body+s).matrixWorld.clone().multiply(original.get(body+s).clone().invert())
+      axis.transformDirection(transform)
+      assert(pos(body+s).distanceTo(pos(start+s))<1e-6,body+s+' 脱销')
+      assert(axis.distanceTo(pos(end+s).sub(pos(start+s)).normalize())<1e-6,body+s+' 未对准')
+    }
+    const current = pos('UpperPin'+s).distanceTo(pos('LowerPin'+s))
+    const initial = rest('UpperPin'+s).distanceTo(rest('LowerPin'+s))
+    assert(current > .655*initial && current < 1.215*initial, s+' 活塞超出行程')
+  }
+  set(0)
+  for (const [key,m] of original) assert(byName.get(key).matrixWorld.equals(m),key+' 复位漂移')
+  console.log('40 件展开包围盒互不相交，试姿角度、销轴、缸杆轴线和行程、复位全部通过。')
+}

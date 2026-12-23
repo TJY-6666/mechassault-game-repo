@@ -1,0 +1,31 @@
+"""复开拆件工程，检查肩舱上盖、关节与整机。"""
+
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+root = Path(__file__).resolve().parents[3] / "art/Owens/Mechanical"
+(root / "renders").mkdir(exist_ok=True)
+bpy.ops.wm.open_mainfile(
+    filepath=str(root / "Owens-Mechanical.blend"), use_scripts=False, load_ui=False
+)
+scene = bpy.context.scene
+camera = scene.camera
+camera.data.type = "ORTHO"
+scene.render.resolution_x = scene.render.resolution_y = 900
+scene.render.resolution_percentage = 100
+scene.cycles.samples = 6
+scene.render.threads_mode = "FIXED"
+scene.render.threads = 3
+for key, direction, target, span in [
+    ("Owens", (-1.75, -2.9, 0.69), (0, 0, 0), 1.22),
+    ("panel", (0.6, -0.9, 2.8), (0.372, 0.038, 0.36), 0.38),
+    ("hydraulic", (2, -1, 0.46), (0.21, 0.10, -0.11), 0.39),
+]:
+    d = Vector(direction)
+    camera.location = Vector(target) + d
+    camera.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    camera.data.ortho_scale = span
+    scene.render.filepath = str(root / "renders" / (key + ".png"))
+    bpy.ops.render.render(write_still=True)
