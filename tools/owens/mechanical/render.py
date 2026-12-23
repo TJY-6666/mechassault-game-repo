@@ -23,7 +23,7 @@ scene.cycles.samples = 6
 scene.render.threads_mode = "FIXED"
 scene.render.threads = 3
 for key, direction, target, span in [
-    (f"{MODEL}", (-1.75, -2.9, 0.69), (0, 0, 0), 1.22),
+    (MODEL, (-1.75, -2.9, 0.69), (0, 0, 0), 1.22),
     ("panel", (0.6, -0.9, 2.8), (0.372, 0.038, 0.36), 0.38),
     ("hydraulic", (2, -1, 0.46), (0.21, 0.10, -0.11), 0.39),
 ]:

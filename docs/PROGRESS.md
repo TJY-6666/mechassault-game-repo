@@ -20,7 +20,8 @@
 
 - [x] 提交 `c157a31` 对照[攻略图卡与配装](../art/Hackman/Research/README.md)，完成[前斜图](../art/Hackman/concepts/README.md)与[四张独立视图](../art/Hackman/Hi3D/README.md)。在线及离线审阅、下载与四图表单已复检。
 - [x] 已按同价预算提交一次私密 PBR 任务，生成成功，实扣 45，余额 675。见[任务记录](../art/Hackman/Hi3D/README.md#hi3d-重建与积分)，重连时仅查询原任务。
-- [x] 同一任务的两份 GLB 和[原始母版](../art/Hackman/Hi3D/README.md#原始模型)已归档。复开工程，验证四向投影、两张 8K 贴图、在线和离线 360°。仅压缩版本有 12 个零面积面。
+- [x] 提交 `4f6bdc1` 将同一任务的两份 GLB 和[原始母版](../art/Hackman/Hi3D/README.md#原始模型)归档。复开工程，验证四向投影、两张 8K 贴图、在线和离线 360°。仅压缩版本有 12 个零面积面。
+- [x] 在未压缩母版的副本上修复顶盖投影、重做液压机构并分离 [40 个封闭件](../art/Hackman/Mechanical/README.md)。核对顶盖与六个前端黄环，复开工程和 GLB，复测网页与离线版。
 
 ## Uller · 既有基准
 
