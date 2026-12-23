@@ -2,6 +2,8 @@
 
 ## 从这里继续
 
+用户希望自己设定 Goal。[18 台机甲目标](docs/MECH_GOAL.md)提供可粘贴的文本、批次和验收清单。仅在用户启动该目标后，优先按目标表从 Owens 推进，恢复时从首个未完成阶段继续。计划本身不授权生成或消费。
+
 用户要求自行规划并连续推进，把结果按批次交付。先看[制作计划](docs/PRODUCTION_PLAN.md)。同一机体的技术工序、修正与复检自动衔接。保留用户指定的概念图、四视图、付费和重建外形确认。未经用户明确确认，不把完成交付记为已通过。
 
 当前交付是 [Uller 机械动作库](art/Uller/Motion/README.md)。四级 GLB 含 18 个独立动作，Blender 默认播放连续 1,185 帧。运行 `npm run motion` 后仅通过 HTTP 提供 `tmp/uller-motion`。下一批先查 [Uller 武器出口、设备与损毁](docs/ULLER_EVIDENCE.md)，未能确认的挂位保持空缺，再推进 Laser 与 Crossbow SRM。下一台按攻略顺序选 [Owens](art/Owens/Research/README.md)，目前只做了资料卡。

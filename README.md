@@ -1,6 +1,6 @@
 # MechAssault · Xbox 初代机甲与武器
 
-[资产制作计划](docs/PRODUCTION_PLAN.md) · [进度](docs/PROGRESS.md) · [Uller 配装与损毁资料](docs/ULLER_EVIDENCE.md) · [Owens 资料卡](art/Owens/Research/README.md)
+[18 台机甲 Goal 草案](docs/MECH_GOAL.md) · [资产制作计划](docs/PRODUCTION_PLAN.md) · [进度](docs/PROGRESS.md) · [Uller 配装与损毁资料](docs/ULLER_EVIDENCE.md) · [Owens 资料卡](art/Owens/Research/README.md)
 
 **Uller 机械动作库**　[39.5 秒有声样片](art/Uller/Motion/Uller-Motion.mp4) · [动作列表与操作](art/Uller/Motion/README.md) · [Blender](art/Uller/Motion/Uller-Motion.blend) · [动画 GLB](art/Uller/Motion/Uller-Motion-LOD0.glb) · [空中收腿](art/Uller/Motion/Airborne.png)
 
