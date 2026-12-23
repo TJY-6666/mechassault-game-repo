@@ -2,18 +2,23 @@
 
 ## 第一批轻型机甲 · Owens
 
-新目标已启动。共 18 台，已交付 0 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
+新目标已启动。共 18 台，已交付 1 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
 
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
 - [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。前斜图保留原件。
 - [x] 复核第二关基地和第三关西桥的 [9 张实机原帧](../art/Owens/concepts/Review.html#footage)。新增横移、瞄准和顶部闪光的时间码。机枪与导弹的具体出口仍待核。审阅图未修改。
 - [x] 用户已确认前斜图。提交 `1d79f41` 保留正、背、左、右四张独立 PNG、[审阅页](../art/Owens/Hi3D/Review.html)和[复检结果](../art/Owens/Hi3D/README.md)。在线版、离线版与四图压缩包均已复检。
-- [x] 提交 `c0bc729` 完成[关节与运动拟合](../art/Owens/Fit/README.md)，25 骨，四个动作，复开工程验证 940 个采样时刻。仍需实模复测。
+- [x] 提交 `c0bc729` 完成[关节与运动拟合](../art/Owens/Fit/README.md)，25 骨，四个动作，复开工程验证 940 个采样时刻。实模测试见下方交付记录。
 - [x] 用户确认本机和后续同价任务共 765 积分上限。四图 v3.0 Quality，私密、贴图、PBR、GLB。[Owens 单次任务](../art/Owens/Hi3D/README.md#hi3d-重建与积分)实扣 45，余额 720。未另购拆件及贴图。
 - [x] 提交 `94b0559` 取回原始 GLB、归档母版、两张 8K 贴图和 360° 对照。四方向与原图的轮廓交并比均超过 91%。
 - [x] 提交 `b4888ae` 清理肩舱重复投影、分离 40 件并复查[装配、展开与试姿](../art/Owens/Mechanical/README.md)。
 - [x] 完成[四级减面、PBR 与 27 个独立凸包](../art/Owens/GameReady/README.md)，复开 Blender 工程，检验导出文件和浏览器分屏。
-- [ ] 按拆件实测轴心绑定、验证接地和液压行程，制作适用动作及有声样片。
+- [x] 提交 `204251d` 按动作复测修正四级脚掌接地和胫甲间隙。四级各 1,045 个采样点，323 对非承接部件未检出三角形相交，连播均识别到 19 次落脚。
+- [x] 提交 `235f33a` 完成[正式绑定与 16 段动作](../art/Owens/Motion/README.md)，逐段对比复开的 Blender 工程和导出 GLB，检查交互预览、离线包和 35.8 秒立体声样片。[单机交付记录](../art/Owens/README.md)保留待核射口。
+
+## 第一批轻型机甲 · Hackman
+
+- [ ] 核对攻略第 16 页中栏、说明书机体表与同底盘差异。另建前斜图和四张独立视图。
 
 ## Uller · 既有基准
 

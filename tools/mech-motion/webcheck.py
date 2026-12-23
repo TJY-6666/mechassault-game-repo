@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 name, url = sys.argv[1:3]
 art = Path(__file__).resolve().parents[2] / "art" / name / "Motion"
@@ -68,9 +68,9 @@ def run(browser, offline):
         "el=>{el.value='19'; el.dispatchEvent(new Event('input'))}"
     )
     page.click("#next")
-    page.wait_for_function('document.querySelector("#timeline").value==="20"')
+    expect(page.locator("#timeline")).to_have_value("20")
     page.click("#prev")
-    page.wait_for_function('document.querySelector("#timeline").value==="19"')
+    expect(page.locator("#timeline")).to_have_value("19")
     page.click('[data-view="leg"]')
     assert page.is_visible("#stroke")
     shot("piston")
@@ -92,8 +92,21 @@ def run(browser, offline):
         assert not page.is_visible("#film")
     else:
         page.click("#film")
-        page.wait_for_function('document.querySelector("#movie").readyState>=2')
-        duration = page.locator("#movie").evaluate("m=>m.duration")
+        movie = page.locator("#movie")
+        movie.wait_for(state="visible")
+        duration = movie.evaluate("""m=>new Promise((resolve,reject)=>{
+          const timeout=setTimeout(()=>reject(Error('Movie playback timeout')),20000)
+          function read(){
+            if(m.error)reject(Error(m.error.message))
+            if(m.readyState>=2 && m.currentTime>.1){
+              clearTimeout(timeout)
+              resolve(m.duration)
+            }
+          }
+          m.addEventListener('error',read)
+          m.addEventListener('timeupdate',read)
+          read()
+        })""")
         assert (
             abs(
                 duration
@@ -107,7 +120,6 @@ def run(browser, offline):
             )
             < 0.06
         )
-        page.wait_for_function('document.querySelector("#movie").currentTime>.1')
         page.click("#closeFilm")
     page.set_viewport_size({"width": 390, "height": 844})
     page.click("#show")

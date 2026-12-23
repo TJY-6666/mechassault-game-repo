@@ -9,7 +9,7 @@ python tools/mech-plan/check.py
 
 第二条命令是浏览器复检，需要 Python 的 Playwright 和 Chromium。默认使用 `/usr/bin/chromium`，可用环境变量 `CHROMIUM` 指定浏览器路径。测试无需启动服务器。
 
-- `tmp/mech-plan/index.html` 可放在预览站点的 `/progress.html`。Uller 动作预览使用 `/`。新机体的交付记录指向仓库内的 HTML 时，站点需另行提供对应路径，例如 Owens 的 `/owens/`，Mad Dog 的 `/mad-dog/`。当记录指向 `Hi3D/Review.html` 时，使用对应机体的 `views/` 子目录，例如 [Owens 四视图](../../art/Owens/Hi3D/README.md)使用 `/owens/views/`。交付记录按制作顺序列出，最后出现的预览入口优先。Fit/README.md 指向机体的 fit/，Hi3D 下的原始 GLB 指向 360/。
+- `tmp/mech-plan/index.html` 可放在预览站点的 `/progress.html`。Uller 动作预览使用 `/`。新机体的交付记录指向仓库内的 HTML 时，站点需另行提供对应路径，例如 Owens 的 `/owens/`，Mad Dog 的 `/mad-dog/`。当记录指向 `Hi3D/Review.html` 时，使用对应机体的 `views/` 子目录，例如 [Owens 四视图](../../art/Owens/Hi3D/README.md)使用 `/owens/views/`。交付记录按制作顺序列出，最后出现的预览入口优先。Fit/README.md 指向机体的 fit/，Hi3D 下的原始 GLB 指向 360/。Mechanical、GameReady、Motion 下的 README.md 分别指向 mechanical/、lod/、motion/。
 - `tmp/mech-plan/MechAssault-Progress.html` 可单独保存，双击即可查看全部攻略图卡和进度。离线版省略需要服务器的预览链接。
 
 ## 更新与核对
