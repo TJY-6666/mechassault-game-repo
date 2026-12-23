@@ -66,7 +66,20 @@ def load_data():
                 if link.startswith("../art/"):
                     if not (DOCS / link.split("#")[0]).is_file():
                         raise ValueError(f"Missing record for {name}: {link}")
-                    if "/Hi3D/" in link and link.endswith("-Hi3D.glb"):
+                    if link.endswith(
+                        (
+                            "/Mechanical/README.md",
+                            "/GameReady/README.md",
+                            "/Motion/README.md",
+                        )
+                    ):
+                        stage = {
+                            "Mechanical": "mechanical",
+                            "GameReady": "lod",
+                            "Motion": "motion",
+                        }[link.split("/")[-2]]
+                        url = "/" + name.lower().replace(" ", "-") + "/" + stage + "/"
+                    elif "/Hi3D/" in link and link.endswith("-Hi3D.glb"):
                         url = "/" + name.lower().replace(" ", "-") + "/360/"
                     elif link.endswith("/Fit/README.md"):
                         url = "/" + name.lower().replace(" ", "-") + "/fit/"

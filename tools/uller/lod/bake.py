@@ -112,5 +112,6 @@ def bake(level):
     print("baked", level, round(time.time() - start, 1), flush=True)
 
 
-for level in map(int, sys.argv[1:]):
-    bake(level)
+if __name__ == "__main__":
+    for level in map(int, sys.argv[1:]):
+        bake(level)

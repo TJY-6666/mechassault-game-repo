@@ -66,13 +66,13 @@ def quality(p, f):
     )
 
 
-def simplify(name):
+def simplify(name, allocation=budget):
     p, f = welded(name)
     ms = ml.MeshSet()
     ms.add_mesh(ml.Mesh(p * 1000.0, f))
     counts = []
     for i in range(4):
-        target = budget(name, i)
+        target = allocation(name, i)
         if target == 0:
             continue
         if len(f) > target:

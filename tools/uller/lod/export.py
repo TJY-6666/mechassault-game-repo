@@ -1,4 +1,4 @@
-"""Build compact stand-alone glTF 2.0 binaries; keep the 49 local node transforms."""
+"""Build compact stand-alone glTF 2.0 binaries; preserve local node transforms."""
 
 import itertools
 import json
@@ -92,14 +92,14 @@ def assemble(key, parts, level):
     return vertices[ids[order]], np.argsort(order)[rev].reshape(-1, 3)
 
 
-def build(level):
+def build(level, model="Uller", batches=None):
     collision = level < 0
     label = "Collision" if collision else "LOD" + str(level)
     folder = OUT / label
     folder.mkdir(parents=True, exist_ok=True)
-    filename = folder / ("Uller-" + label + ".glb")
+    filename = folder / (model + "-" + label + ".glb")
     dst = {
-        "asset": {"version": "2.0", "generator": "Uller rigid LOD pipeline"},
+        "asset": {"version": "2.0", "generator": model + " rigid LOD pipeline"},
         "scene": 0,
         "scenes": deepcopy(doc["scenes"]),
         "nodes": deepcopy(doc["nodes"]),
@@ -107,7 +107,7 @@ def build(level):
         "accessors": [],
         "bufferViews": [],
     }
-    dst["scenes"][0]["name"] = "Uller " + label
+    dst["scenes"][0]["name"] = model + " " + label
     bin = bytearray()
 
     def view(raw, target=None):
@@ -150,7 +150,7 @@ def build(level):
             dst["textures"].append({"source": i})
         dst["materials"] = [
             {
-                "name": "Uller " + label,
+                "name": model + " " + label,
                 "pbrMetallicRoughness": {
                     "baseColorTexture": {"index": 0},
                     "metallicRoughnessTexture": {"index": 1},
@@ -159,7 +159,8 @@ def build(level):
                 "normalTexture": {"index": 2},
             }
         ]
-    batches = groups(collision)
+    if batches is None:
+        batches = groups(collision)
     verts = tris = 0
     for node in dst["nodes"]:
         key = node["name"]

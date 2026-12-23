@@ -41,11 +41,11 @@ def masks(p, f):
     return out
 
 
-def inspect(path):
+def inspect(path, mesh_count=25, hull_count=23):
     data, buf, read = open_glb(path)
     master = path == MASTER
     collision = path.parent.name == "Collision"
-    assert len(data["nodes"]) == 49
+    assert len(data["nodes"]) == len(doc["nodes"])
     points = []
     faces = []
     count = 0
@@ -94,9 +94,9 @@ def inspect(path):
             sizes == [RES[int(path.parent.name[-1])]] * 3
             and len(data["materials"]) == 1
         )
-        assert len(faces) == 25
+        assert len(faces) == mesh_count
     if collision:
-        assert len(faces) == 23
+        assert len(faces) == hull_count
     v = np.ascontiguousarray(np.vstack(points), "f")
     f = np.ascontiguousarray(np.vstack(faces), "i")
     info = {
@@ -111,11 +111,11 @@ def inspect(path):
     return info, None if collision else masks(v, f)
 
 
-if __name__ == "__main__":
+def audit(model="Uller", mesh_count=25, hull_count=23):
     stats = {}
     stats["Master"], ref = inspect(MASTER)
     for name in ["LOD0", "LOD1", "LOD2", "LOD3", "Collision"]:
-        info, mask = inspect(OUT / name / f"Uller-{name}.glb")
+        info, mask = inspect(OUT / name / f"{model}-{name}.glb", mesh_count, hull_count)
         if mask is not None:
             iou = (mask & ref).sum((1, 2)) / (mask | ref).sum((1, 2))
             info.update(
@@ -125,3 +125,7 @@ if __name__ == "__main__":
         print(name, info, flush=True)
         stats[name] = info
     (OUT / "stats.json").write_text(json.dumps(stats, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    audit()

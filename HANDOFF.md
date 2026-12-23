@@ -2,9 +2,9 @@
 
 ## 从这里继续
 
-当前执行[初代 18 台机甲目标](docs/MECH_GOAL.md)，交付 0 台。Owens 的[前斜图](art/Owens/concepts/README.md)已通过，[四图和生成记录](art/Owens/Hi3D/README.md)已归档。[标定工程](art/Owens/Fit/README.md)完成四段动作测试。已提交一次 Hi3D 任务，按任务号取回模型，勿重复生成。
+当前执行[初代 18 台机甲目标](docs/MECH_GOAL.md)，交付 0 台。Owens 的[前斜图](art/Owens/concepts/README.md)已通过，[四图和生成记录](art/Owens/Hi3D/README.md)已归档。[标定工程](art/Owens/Fit/README.md)完成四段动作测试。已取回原件并完成[拆件试姿](art/Owens/Mechanical/README.md)、[四级模型与碰撞体](art/Owens/GameReady/README.md)。下步用实模轴心做刚性绑定和动作。勿重复生成。
 
-站点首页保留 Uller 动作库。Owens 原始资料、四图与关节标定分别运行 art/Owens/concepts/preview.py、art/Owens/Hi3D/preview.py 和 tools/owens/fit/preview.py，部署到 /owens/、/owens/views/ 和 /owens/fit/。交付索引使用[构建与复测说明](tools/mech-plan/README.md)。发布目录只放预览产物。
+站点首页保留 Uller 动作库。Owens 原始资料、四图与关节标定分别运行 art/Owens/concepts/preview.py、art/Owens/Hi3D/preview.py 和 tools/owens/fit/preview.py，部署到 /owens/、/owens/views/ 和 /owens/fit/。静态原件、拆件、高低模对照分别部署到 /owens/360/、/owens/mechanical/ 与 /owens/lod/。交付索引使用[构建与复测说明](tools/mech-plan/README.md)。发布目录只放预览产物。
 
 按[制作计划](docs/PRODUCTION_PLAN.md)自动复检前斜图、四视图与三维外形，逐台推进。用户已确认 Owens 45 积分及后续同价四图任务，合计上限 765，每台只提交一次，不重试、不充值。首次实扣 45 后可用预算 720。缺证据的射口继续标待核。独立武器库、完整损毁、DLC 和引擎接入另排。
 

@@ -143,7 +143,7 @@ function inspect(m, move) {
   link.hidden = !m.url || !/^https?:$/.test(location.protocol)
   if (!link.hidden) {
     link.href = m.url
-    link.textContent = '查看 ' + m.name + (m.name === 'Uller' ? ' 动作库' : m.url.endsWith('/fit/') ? ' 关节与步态' : m.url.endsWith('/360/') ? ' 360° 模型' : ' 预览') + ' ↗'
+    link.textContent = '查看 ' + m.name + (m.name === 'Uller' ? ' 动作库' : m.url.endsWith('/motion/') ? ' 动作库' : m.url.endsWith('/lod/') ? ' 四级 LOD' : m.url.endsWith('/mechanical/') ? ' 机械拆件' : m.url.endsWith('/fit/') ? ' 关节与步态' : m.url.endsWith('/360/') ? ' 360° 模型' : ' 预览') + ' ↗'
     link.target = '_blank'
     link.rel = 'noopener'
   } else {
