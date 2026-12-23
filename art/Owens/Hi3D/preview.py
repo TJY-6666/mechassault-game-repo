@@ -35,6 +35,7 @@ def build():
             archive.write(path, path.name)
     site = site.replace(
         "<!-- 在线下载四张原图 -->",
+        '<a id="fit" href="../fit/">检查关节、液压与四段动作 →</a>'
         f'<a id="bundle" href="{BUNDLE.name}" download>打包下载正、背、左、右四张原图 ↓</a>',
     )
     (OUT / "index.html").write_text(site, encoding="utf-8")
