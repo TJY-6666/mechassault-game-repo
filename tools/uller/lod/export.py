@@ -92,7 +92,7 @@ def assemble(key, parts, level):
     return vertices[ids[order]], np.argsort(order)[rev].reshape(-1, 3)
 
 
-def build(level, model="Uller", batches=None):
+def build(level, model="Uller", batches=None, adjust=None):
     collision = level < 0
     label = "Collision" if collision else "LOD" + str(level)
     folder = OUT / label
@@ -168,6 +168,8 @@ def build(level, model="Uller", batches=None):
         if key not in batches:
             continue
         v, f = assemble(key, batches[key], level)
+        if adjust is not None:
+            adjust(key, level, v)
         assert len(v) < 65536 and np.isfinite(v).all()
         attrs = {"POSITION": acc(v[:, :3], "POSITION")}
         prim = {"attributes": attrs, "indices": acc(f.ravel(), "INDEX")}
