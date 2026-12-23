@@ -2,11 +2,11 @@
 
 ## 从这里继续
 
-用户已启动[初代 18 台机甲目标](docs/MECH_GOAL.md)。当前 01 / 18 为 Owens，已交付 0 台。单张[前斜图](art/Owens/concepts/README.md)等待用户确认，未生成四视图，未提交 Hi3D，本目标实扣 0 积分。先检查用户是否已批准这张图，再继续相应步骤。批准外形不代表批准挂位推断或付费。
+当前执行[初代 18 台机甲目标](docs/MECH_GOAL.md)，交付 0 台。Owens 的[前斜图](art/Owens/concepts/README.md)已通过，[四图和生成记录](art/Owens/Hi3D/README.md)已归档。[标定工程](art/Owens/Fit/README.md)完成四段动作测试。已提交一次 Hi3D 任务，按任务号取回模型，勿重复生成。
 
-运行 `python art/Owens/concepts/preview.py` 生成 Owens 对照页，将 tmp/owens-review 放在预览站点的 /owens/。交付索引使用[构建与复测说明](tools/mech-plan/README.md)。Uller 动作库保留在站点首页。发布目录只放预览产物。
+站点首页保留 Uller 动作库。Owens 原始资料、四图与关节标定分别运行 art/Owens/concepts/preview.py、art/Owens/Hi3D/preview.py 和 tools/owens/fit/preview.py，部署到 /owens/、/owens/views/ 和 /owens/fit/。交付索引使用[构建与复测说明](tools/mech-plan/README.md)。发布目录只放预览产物。
 
-按[制作计划](docs/PRODUCTION_PLAN.md)自动衔接技术工序，不逐项询问。前斜图、四视图、每次付费和重建外形分别确认。缺证据的射口继续标待核。独立武器库、完整损毁、DLC 和引擎接入另排。
+按[制作计划](docs/PRODUCTION_PLAN.md)自动复检前斜图、四视图与三维外形，逐台推进。用户已确认 Owens 45 积分及后续同价四图任务，合计上限 765，每台只提交一次，不重试、不充值。首次实扣 45 后可用预算 720。缺证据的射口继续标待核。独立武器库、完整损毁、DLC 和引擎接入另排。
 
 ## Uller · 保留的质量基准
 
@@ -63,5 +63,5 @@
 Kit Fox 已完成，请勿重做。Uller 骨骼绑定已通过，已交付 18 个动作。先读 docs/MECH_GOAL.md、docs/PROGRESS.md 和当前机体记录，按计划成批推进，不要逐工序询问或重复提交 Hi3D。
 攻略原图与已确认的前斜图在 art/Uller/concepts/。四张独立图与检查记录在 art/Uller/Hi3D/。
 记录来源、版本、页码或时间码。数量与位置分开。排除二代与改版，另列 DLC。
-不要自拟名称或设计。不恢复废弃原型，不修改已有母版。未经用户单独授权不得扣费。
+不要自拟名称或设计。不恢复废弃原型，不修改已有母版。执行当前任务的[积分约定](docs/MECH_GOAL.md#续接与预算)。
 ```

@@ -5,10 +5,12 @@
 新目标已启动。共 18 台，已交付 0 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
 
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
-- [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。本机尚未提交 Hi3D，实扣 0 积分。
+- [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。前斜图保留原件。
 - [x] 复核第二关基地和第三关西桥的 [9 张实机原帧](../art/Owens/concepts/Review.html#footage)。新增横移、瞄准和顶部闪光的时间码。机枪与导弹的具体出口仍待核。审阅图未修改。
 - [x] 用户已确认前斜图。提交 `1d79f41` 保留正、背、左、右四张独立 PNG、[审阅页](../art/Owens/Hi3D/Review.html)和[复检结果](../art/Owens/Hi3D/README.md)。在线版、离线版与四图压缩包均已复检。
-- [ ] 等待用户确认这四张图，随后列出 Hi3D 参数、预期质量与实时报价。当次付费和重建外形分别确认。
+- [x] 提交 `c0bc729` 完成[关节与运动拟合](../art/Owens/Fit/README.md)，25 骨，四个动作，复开工程验证 940 个采样时刻。仍需实模复测。
+- [x] 用户确认本机和后续同价任务共 765 积分上限。四图 v3.0 Quality，私密、贴图、PBR、GLB。[Owens 单次任务](../art/Owens/Hi3D/README.md#hi3d-重建与积分)实扣 45，余额 720。未另购拆件及贴图。
+- [ ] 获取原任务 GLB，复查几何、贴图、实际关节间隙并制作 360° 对照。
 
 ## Uller · 既有基准
 

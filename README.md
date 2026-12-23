@@ -2,9 +2,9 @@
 
 [18 台机甲制作队列](docs/MECH_GOAL.md) · [资产制作计划](docs/PRODUCTION_PLAN.md) · [进度](docs/PROGRESS.md) · [Uller 配装与损毁资料](docs/ULLER_EVIDENCE.md) · [Owens 资料卡](art/Owens/Research/README.md)
 
-**01 / 18 · Owens**　[独立四视图](art/Owens/Hi3D/Review.html) · [核对记录](art/Owens/Hi3D/README.md) · [前斜图与两本书对照](art/Owens/concepts/Review.html) · [交付索引](tools/mech-plan/README.md)
+**01 / 18 · Owens**　[四视图与生成记录](art/Owens/Hi3D/README.md) · [关节和步态标定](art/Owens/Fit/README.md) · [前斜图与两本书对照](art/Owens/concepts/Review.html) · [交付索引](tools/mech-plan/README.md)
 
-前斜图已通过，正、背、左、右四张独立视图待确认。未提交 Hi3D。保留已完成的 Kit Fox 与 Uller 作为基准。
+前斜图已通过，四图复检完毕，Hi3D 正在重建。实扣 45 积分，目标上限 765 积分。保留已完成的 Kit Fox 与 Uller 作为基准。
 
 **Uller 机械动作库**　[39.5 秒有声样片](art/Uller/Motion/Uller-Motion.mp4) · [动作列表与操作](art/Uller/Motion/README.md) · [Blender](art/Uller/Motion/Uller-Motion.blend) · [动画 GLB](art/Uller/Motion/Uller-Motion-LOD0.glb) · [空中收腿](art/Uller/Motion/Airborne.png)
 

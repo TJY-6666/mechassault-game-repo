@@ -1,0 +1,15 @@
+{
+  "limit": 765,
+  "pointsPerModel": 45,
+  "attemptsPerModel": 1,
+  "autoRetry": false,
+  "autoTopUp": false,
+  "generation": {
+    "version": "v3.0",
+    "model_type": "quality",
+    "generation_type": "both",
+    "license": "private",
+    "pbr": true,
+    "output_format": "GLB"
+  }
+}

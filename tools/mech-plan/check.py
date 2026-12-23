@@ -3,7 +3,7 @@
 import os
 from pathlib import Path
 
-from build import DEST, load_data
+from build import BUDGET, DEST, load_data
 from playwright.sync_api import sync_playwright
 
 
@@ -25,6 +25,10 @@ def check(page, filename, items):
     if current:
         assert page.inner_text("#title") == current["name"]
     assert page.locator(".card").count() == 18
+    spent = sum(item["spent"] for item in items)
+    assert f'实扣 {spent} / {BUDGET["limit"]} 积分' in page.inner_text("#spend")
+    assert f'剩余预算 {BUDGET["limit"] - spent} 积分' in page.inner_text("#spend")
+    assert "不自动重试或充值" in page.inner_text("#estimate")
     groups = page.locator("#batches button")
     assert groups.count() == 4
     seen = set()

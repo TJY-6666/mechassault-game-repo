@@ -9,12 +9,12 @@ python tools/mech-plan/check.py
 
 第二条命令是浏览器复检，需要 Python 的 Playwright 和 Chromium。默认使用 `/usr/bin/chromium`，可用环境变量 `CHROMIUM` 指定浏览器路径。测试无需启动服务器。
 
-- `tmp/mech-plan/index.html` 可放在预览站点的 `/progress.html`。Uller 动作预览使用 `/`。新机体的交付记录指向仓库内的 HTML 时，站点需另行提供对应路径，例如 Owens 的 `/owens/`，Mad Dog 的 `/mad-dog/`。当记录指向 `Hi3D/Review.html` 时，使用对应机体的 `views/` 子目录，例如 [Owens 四视图](../../art/Owens/Hi3D/README.md)使用 `/owens/views/`。
+- `tmp/mech-plan/index.html` 可放在预览站点的 `/progress.html`。Uller 动作预览使用 `/`。新机体的交付记录指向仓库内的 HTML 时，站点需另行提供对应路径，例如 Owens 的 `/owens/`，Mad Dog 的 `/mad-dog/`。当记录指向 `Hi3D/Review.html` 时，使用对应机体的 `views/` 子目录，例如 [Owens 四视图](../../art/Owens/Hi3D/README.md)使用 `/owens/views/`。交付记录按制作顺序列出，最后出现的预览入口优先。Fit/README.md 指向机体的 fit/，Hi3D 下的原始 GLB 指向 360/。
 - `tmp/mech-plan/MechAssault-Progress.html` 可单独保存，双击即可查看全部攻略图卡和进度。离线版省略需要服务器的预览链接。
 
 ## 更新与核对
 
 1. 修改 [生产队列](../../docs/MECH_GOAL.md)，保留表头和两位序号。首页聚焦第一台尚未交付的机体。仅在复检通过并补上交付链接后，将当前阶段写作“已交付”。
 2. [攻略索引](../../docs/PRIMA_INDEX.md) 提供分类、吨位和配装。[图卡清单](../../docs/review/roster/mapping.json) 保存用户上传的 Prima 攻略中原始 JPEG 的页码、栏位、PDF 对象号和 SHA-256。Owens 和 Uller 引用原有图卡。构建时核对名称、顺序、分类、页码和图片摘要。
-3. 每次获准生成且确认实际扣费后，先在对应机体的记录中登记任务编号和实扣，再将 [credits.json](credits.json) 中该机体的累计实扣更新为非负整数。键与生产队列的英文机名一致，缺项计零。排除已有的 Kit Fox 和 Uller。报价和未扣费的授权不计入。
+3. [预算](budget.json)记录同价任务的已确认上限及参数。每台一次，累计不得超出 765 积分。每次核对任务与实际扣费后，先在对应机体的记录中登记任务编号和实扣，再将 [credits.json](credits.json) 中该机体的累计实扣更新为非负整数。键与生产队列的英文机名一致，缺项计零。排除已有的 Kit Fox 和 Uller。报价和未扣费的授权不计入。
 4. 重新执行上述命令。生成文件是静态快照，发布后另行打开真实预览链接，核验所指文件。

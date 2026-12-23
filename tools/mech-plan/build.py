@@ -14,6 +14,9 @@ REFS = DOCS / "review/roster"
 DEST = ROOT / "tmp/mech-plan"
 
 
+BUDGET = json.loads((HERE / "budget.json").read_text(encoding="utf-8"))
+
+
 def rows(filename):
     for line in (DOCS / filename).read_text(encoding="utf-8").splitlines():
         if line.startswith("|") and not line.startswith("| ---"):
@@ -33,6 +36,11 @@ def load_data():
         type(value) is not int or value < 0 for value in credits.values()
     ):
         raise ValueError("Invalid name or charge in credits.json")
+
+    if sum(credits.values()) > BUDGET["limit"] or any(
+        amount not in (0, BUDGET["pointsPerModel"]) for amount in credits.values()
+    ):
+        raise ValueError("Review recorded charges against the approved budget")
 
     items = []
     for name, weight, page, _, arms, equip, role in rows("PRIMA_INDEX.md"):
@@ -58,7 +66,11 @@ def load_data():
                 if link.startswith("../art/"):
                     if not (DOCS / link.split("#")[0]).is_file():
                         raise ValueError(f"Missing record for {name}: {link}")
-                    if link.endswith(".html"):
+                    if "/Hi3D/" in link and link.endswith("-Hi3D.glb"):
+                        url = "/" + name.lower().replace(" ", "-") + "/360/"
+                    elif link.endswith("/Fit/README.md"):
+                        url = "/" + name.lower().replace(" ", "-") + "/fit/"
+                    elif link.endswith(".html"):
                         url = "/" + name.lower().replace(" ", "-") + "/"
                         if link.endswith("/Hi3D/Review.html"):
                             url += "views/"
@@ -114,6 +126,7 @@ def main():
                 item["url"] = None
         payload = json.dumps(items, ensure_ascii=False).replace("<", r"\u003c")
         output = template.replace("%%STAGES%%", checklist).replace("%%ITEMS%%", payload)
+        output = output.replace("%%BUDGET%%", json.dumps(BUDGET))
         path = DEST / filename
         path.write_text(output, encoding="utf-8")
         print(path)

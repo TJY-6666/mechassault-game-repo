@@ -2,7 +2,7 @@
 
 ![Prima 第 16 页左栏的 Owens 原图](Prima-p16.jpg)
 
-这张 202 × 152 的 JPEG 直接取自用户提供的 Prima 攻略 PDF 第 16 页左栏，原图对象编号 270。保留原方向、颜色和压缩数据。[单张前斜图](../concepts/README.md)已通过，当前等待[四视图](../Hi3D/Review.html)确认。尚未提交三维生成。
+这张 202 × 152 的 JPEG 直接取自用户提供的 Prima 攻略 PDF 第 16 页左栏，原图对象编号 270。保留原方向、颜色和压缩数据。[单张前斜图](../concepts/README.md)已通过，[四张独立视图](../Hi3D/Review.html)已复检并用于[三维重建](../Hi3D/README.md)。
 
 ## 参数与冲突
 
