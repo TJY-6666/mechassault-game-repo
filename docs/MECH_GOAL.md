@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**已交付 1 / 18 台。** [Owens 交付记录](../art/Owens/README.md)包含四级动画、工程、交互预览和有声样片。下一台为 Hackman。累计实扣 45 积分，剩余预算 720。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 1 / 18 台。** [Owens 交付记录](../art/Owens/README.md)包含四级动画、工程、交互预览和有声样片。Hackman 正在拆件。累计实扣 90 积分，剩余预算 675。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -29,7 +29,7 @@
 | 序号 | 批次 | 机体 | PDF 页 | 当前阶段 | 本机复核重点 | 交付记录 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | 轻型 | Owens | 16 | 已交付 | 核对右侧橙色条纹、双舱背板和后折腿。背面有补绘，具体射口待核。 | [四视图](../art/Owens/Hi3D/Review.html) · [运动标定](../art/Owens/Fit/README.md) · [记录](../art/Owens/Hi3D/README.md) · [原模](../art/Owens/Hi3D/Owens-Hi3D.glb) · [拆件](../art/Owens/Mechanical/README.md) · [LOD](../art/Owens/GameReady/README.md) · [交付](../art/Owens/README.md) · [动作](../art/Owens/Motion/README.md) |
-| 02 | 轻型 | Hackman | 16 | 三维生成中 | 与 Owens 共用底盘。保留紫色边甲、黄环与 Null Signature。高斯炮和导弹射口待核。 | [资料](../art/Hackman/Research/README.md) · [四视图](../art/Hackman/Hi3D/Review.html) · [记录](../art/Hackman/Hi3D/README.md) |
+| 02 | 轻型 | Hackman | 16 | 机械拆件中 | 与 Owens 共用底盘。保留紫色边甲、黄环与 Null Signature。高斯炮和导弹射口待核。 | [资料](../art/Hackman/Research/README.md) · [四视图](../art/Hackman/Hi3D/Review.html) · [记录](../art/Hackman/Hi3D/README.md) · [原模](../art/Hackman/Hi3D/Hackman-Hi3D.glb) |
 | 03 | 轻型 | Cougar | 16 | 待制作 | 核对低矮轮廓、三类武器外形与起跳收腿空间。 | — |
 | 04 | 轻型 | Puma | 17 | 待制作 | 复核 PPC 与双机枪配置、腿部行程和跳跃姿态。 | — |
 | 05 | 中型 | Uziel | 17 | 待制作 | 双 PPC 的转腰净空，核对说明书和攻略的设备差异。 | — |

@@ -23,3 +23,7 @@ python tools/hi3d/test_shells.py
 ## 制作图和母版投影的外轮廓
 
 `python tools/hi3d/compare_views.py art/Hackman/Hi3D` 对比浅色背景的四视图和 renders 里有透明通道的四张正交渲染。按暗部估算脚底与机体范围，按背景亮度分离参考图前景。两套二值区域均填充内部封闭间隙，按高度等比归一化、左右居中，计算轮廓交并比和相对参考面积的缺失与多出比例。明亮边缘、接地阴影会影响估算。该检查只衡量外轮廓，射口、活塞、材质和关节仍需另检。
+
+## 服务端压缩副本
+
+`node tools/hi3d/unpack_meshopt.mjs art/Hackman/Hi3D/Hackman-Meshopt.glb tmp/hackman-expanded.glb` 只用于对照服务端的量化副本。输出文件须为新路径。使用 Three.js 附带的 MeshoptDecoder 解码单网格、单套 UV、无骨架的 Hi3D 副本，并将节点缩放和平移还原到浮点位置。原始 JPEG 字节不变。解码无法恢复量化前的精度。用 inspect_glb.py 核对解码文件，生产母版优先取同一任务的未压缩 GLB。
