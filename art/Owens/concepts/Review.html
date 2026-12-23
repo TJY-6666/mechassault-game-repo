@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owens · 前斜视图对照</title>
+<style>
+:root{color-scheme:dark;--fg:#f7f3ee;--faint:#bcc0c0;--rule:#3e4545;--accent:#ffab62}
+*{box-sizing:border-box}
+body{margin:0;background:#14191a;color:var(--fg);font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1220px;margin:auto;padding:24px clamp(14px,3vw,34px)}
+header,nav,.bar,footer,figcaption,.choose{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+small,.index{font:bold 12px/1.6 monospace;letter-spacing:.075em;color:var(--accent)}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.15;margin:3px 0 0;letter-spacing:-.03em}
+h1 span{font-size:16px;letter-spacing:0;font-weight:500;color:var(--faint);margin-left:.7em}
+p,figure{margin:0}
+nav{padding:15px 0;gap:6px}
+button{background:transparent;color:var(--fg);font:inherit;font-size:14px;padding:7px 14px;cursor:pointer;border:1px solid #556160;border-radius:5px}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:#231908;background:var(--accent);border-color:var(--accent);font-weight:650}
+#hint{font-size:13px;color:var(--faint);margin-left:auto}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{overflow:hidden;border:1px solid var(--rule);border-radius:7px;background:#202726}
+figcaption{padding:8px 14px;min-height:54px}
+figcaption a{margin-left:auto;font-size:13px;text-decoration:none;color:var(--faint)}
+figcaption a:hover{color:var(--accent);text-decoration:underline}
+.choose{gap:4px}.choose button{font-size:13px;padding:4px 9px}
+.frame{aspect-ratio:1;position:relative;background:black;overflow:hidden}
+.frame img{position:absolute;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+#draft{background:#af998c}
+.bar{padding:16px 0;align-items:flex-start;flex-wrap:nowrap}
+.bar .index{white-space:nowrap;padding-top:4px}
+footer{color:var(--faint);border-top:1px solid var(--rule);padding-top:14px;font-size:13px;justify-content:space-between}
+footer a{color:var(--accent)}
+@media(max-width:810px){#hint{display:none}.choose button{font-size:12px}.index{font-size:11px}}
+@media(max-width:690px){
+ main{padding:14px 12px}header{gap:8px;font-size:13px;padding-bottom:9px}
+ nav{padding:10px 0;gap:5px}button{font-size:13px;padding:6px 9px}
+ section{grid-template-columns:1fr;gap:10px}
+ #reference .frame{aspect-ratio:1.55;display:flex;justify-content:center}
+ #reference .square{height:100%;aspect-ratio:1;position:relative}
+ figcaption{gap:6px;padding:6px 9px;font-size:13px;min-height:39px}
+ figcaption a{font-size:12px}.bar{font-size:14px;padding:12px 0}
+}
+@media(min-width:691px){.square{position:absolute;inset:0}}
+@media(max-width:369px){#reference .index{display:none}.choose button{padding:3px 5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><small>MECHASSAULT　/　XBOX 2002　·　01 / 18</small><h1>Owens<span>前斜视图对照</span></h1></div>
+<p>35 吨　·　Machine Gun ×2　·　Crossbow SRM ×2</p>
+</header>
+<nav aria-label="查看部位"><span id="hint">数字键 1–5 切换部位，Esc 返回全身</span></nav>
+<section>
+<figure id="reference">
+<figcaption><span class="index">01</span><div class="choose" aria-label="切换参考资料">
+<button aria-pressed="true">攻略 P16</button><button aria-pressed="false">说明书 P5</button></div>
+<a id="refLink" href="../Research/Prima-p16.jpg" download="Prima-p16.jpg">下载原图</a></figcaption>
+<div class="frame"><div class="square"><img id="source" src="../Research/Prima-p16.jpg" alt="攻略第 16 页左栏 Owens 机型卡"></div></div>
+</figure>
+<figure>
+<figcaption><span class="index">02</span>前斜视图<a href="Owens.png" download="Owens.png">下载 PNG</a></figcaption>
+<div class="frame"><img id="draft" src="Owens.png" alt="Owens 全身前斜视图"></div>
+</figure>
+</section>
+<div class="bar"><span class="index">核对</span><p id="note" aria-live="polite"></p></div>
+<footer>
+<p>攻略列 Target Jamming，说明书列 Null Signature。设备差异和武器出口均待核实。</p>
+<p><a href="https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=16">攻略第 16 页</a>　/　<a href="https://archive.org/download/xboxmanual_MechAssault/MechAssault.pdf#page=5">说明书第 5 页</a></p>
+</footer>
+</main>
+<script>
+const views = [
+ ['全身',1,[.5,.5],[.5,.5],[.5,.5],'对照高位双舱、中央楔形舱体、外露折腿和分趾足。前斜图采用双脚落地的姿势。'],
+ ['中央舱',2.1,[.49,.28],[.50,.36],[.51,.255],'橙色横向肩轴、暗色前甲和顶部凸起以两本书的轮廓为依据。观察窗和舱盖接缝属于补绘。'],
+ ['机体右舱',2.65,[.16,.24],[.24,.33],[.17,.224],'画面左侧为机体右舱。三处黄色圆形细节呈三角排列，外缘有上下两处短开口。'],
+ ['机体左舱',2.65,[.84,.28],[.78,.31],[.835,.24],'画面右侧为机体左舱。可核对竖向方舱和肩轴的相对高度，开口数量不能确定武器挂载位置。'],
+ ['腿与足部',1.55,[.56,.705],[.565,.675],[.515,.679],'说明书插图能看清后折关节与向前下方延伸的小腿。近侧胫甲、液压和足趾内部细节为补绘。']
+]
+const byId = id => document.getElementById(id)
+const ref = byId('source')
+const sources = [[ref.getAttribute('src'),ref.alt],['../Research/Manual-p5.png','随盒说明书第 5 页右上 Owens 插图']]
+const tabs = [...document.querySelectorAll('.choose button')]
+let part = 0
+let book = 0
+const buttons = views.map(([label],i)=>{
+ const button = document.createElement('button')
+ button.textContent = label
+ button.onclick = ()=>select(i)
+ byId('hint').before(button)
+ return button
+})
+function select(i){
+ part=i
+ const [,scale,guide,manual,draft,note]=views[i]
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+ function focus(img,center){
+   if(!img.naturalWidth)return
+   const ratio=img.naturalWidth/img.naturalHeight
+   const x=.5+(center[0]-.5)*Math.min(1,ratio)
+   const y=.5+(center[1]-.5)*Math.min(1,1/ratio)
+   img.style.width=img.style.height=scale*100+'%'
+   img.style.left=50-100*scale*x+'%'
+   img.style.top=50-100*scale*y+'%'
+ }
+ focus(ref,book?manual:guide)
+ focus(byId('draft'),draft)
+ byId('note').textContent=note
+}
+tabs.forEach((b,i)=>b.onclick=()=>{
+ book=i
+ tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===i))
+ ref.src=sources[i][0]
+ ref.alt=sources[i][1]
+ byId('refLink').href=sources[i][0]
+ byId('refLink').download=i?'Manual-p5.png':'Prima-p16.jpg'
+})
+for(const img of [ref,byId('draft')])img.onload=()=>select(part)
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(/^[1-5]$/.test(e.key))select(Number(e.key)-1)
+ if(e.key==='Escape')select(0)
+})
+select(0)
+</script>
+</body>
+</html>

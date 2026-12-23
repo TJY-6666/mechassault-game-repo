@@ -12,7 +12,7 @@
 
 [制作计划与全机型顺序](PRODUCTION_PLAN.md) · [Uller 动作库](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-Kit Fox 由用户确认完成。Uller 已制作 18 个动作，出口和损毁另列[待核项](ULLER_EVIDENCE.md)。Owens 当前为资料阶段。Prima 第 16 页列 Target Jamming，随盒说明书第 5 页列 Null Signature。下表设备栏继续保留社区来源原值。
+Kit Fox 由用户确认完成。Uller 已制作 18 个动作，出口和损毁另列[待核项](ULLER_EVIDENCE.md)。Owens [前斜图](../art/Owens/concepts/Review.html)待确认。Prima 第 16 页列 Target Jamming，随盒说明书第 5 页列 Null Signature。下表设备栏继续保留社区来源原值。
 
 ## 2002 年本体候选
 

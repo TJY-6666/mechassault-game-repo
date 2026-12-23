@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Uller",
+    "filename": "../../../art/Uller/concepts/Prima-p15.jpg",
+    "pdf_page": 15,
+    "printed_page": 12,
+    "position": "中栏",
+    "xref": 276,
+    "sha256": "172c18419a9578a68b065d56bb8147c69c70dd6a4a420a717cf40505b38b9562"
+  },
+  {
+    "name": "Kit Fox",
+    "filename": "KitFox.jpg",
+    "pdf_page": 15,
+    "printed_page": 12,
+    "position": "右栏",
+    "xref": 275,
+    "sha256": "f99c31b0765c9a3b3a364412db24aa6d0c03d467e85690b81b0c74fecca58260"
+  },
+  {
+    "name": "Owens",
+    "filename": "../../../art/Owens/Research/Prima-p16.jpg",
+    "pdf_page": 16,
+    "printed_page": 13,
+    "position": "左栏",
+    "xref": 270,
+    "sha256": "b8339518d9e686f4890473ab4e2599ebd6bf8537abaf8b25c1f44127aea289f4"
+  },
+  {
+    "name": "Hackman",
+    "filename": "Hackman.jpg",
+    "pdf_page": 16,
+    "printed_page": 13,
+    "position": "中栏",
+    "xref": 269,
+    "sha256": "045fdb5c81ad8deb39cfb4d8cc7ef7c6c386c18c5668759fe7dc6c6c81d84ca5"
+  },
+  {
+    "name": "Cougar",
+    "filename": "Cougar.jpg",
+    "pdf_page": 16,
+    "printed_page": 13,
+    "position": "右栏",
+    "xref": 268,
+    "sha256": "4d9dd09f8cc918c12ec9e68d43e1cf3a490b5add61c9a7185e9a0d3f0cea1bc5"
+  },
+  {
+    "name": "Puma",
+    "filename": "Puma.jpg",
+    "pdf_page": 17,
+    "printed_page": 14,
+    "position": "左栏",
+    "xref": 1828,
+    "sha256": "805d9030c5375b2d83651f38ea85b2b684956f9945878174521be6acf632a976"
+  },
+  {
+    "name": "Uziel",
+    "filename": "Uziel.jpg",
+    "pdf_page": 17,
+    "printed_page": 14,
+    "position": "中栏",
+    "xref": 1830,
+    "sha256": "5de5029d926f87b0f7d972431d64c42940930383e3c09cec32b342b01bab208c"
+  },
+  {
+    "name": "Belial",
+    "filename": "Belial.jpg",
+    "pdf_page": 17,
+    "printed_page": 14,
+    "position": "右栏",
+    "xref": 1829,
+    "sha256": "ac0e950bceed873540e9e5f4b0ebb47c09d4bac8f156d7fd7f6fc3c5fc045c36"
+  },
+  {
+    "name": "Vulture",
+    "filename": "Vulture.jpg",
+    "pdf_page": 18,
+    "printed_page": 15,
+    "position": "中栏",
+    "xref": 257,
+    "sha256": "9cef297be0b49ed6620d99519692b5593a88236043ae01dd4a19ff863271da4d"
+  },
+  {
+    "name": "Mad Dog",
+    "filename": "MadDog.jpg",
+    "pdf_page": 18,
+    "printed_page": 15,
+    "position": "右栏",
+    "xref": 256,
+    "sha256": "e9a02686a26b62184a16a615f6575507a6b6629f26746c02ae4d085eb62fe2a6"
+  },
+  {
+    "name": "Catapult",
+    "filename": "Catapult.jpg",
+    "pdf_page": 19,
+    "printed_page": 16,
+    "position": "左栏",
+    "xref": 249,
+    "sha256": "f395ab09e1ffdb848440f257e9942c2188a4ba615243db96d1787c6ae95611b5"
+  },
+  {
+    "name": "Bowman",
+    "filename": "Bowman.jpg",
+    "pdf_page": 19,
+    "printed_page": 16,
+    "position": "右栏",
+    "xref": 251,
+    "sha256": "260fa1a175d682261e6579f18ea40e9d2a06cbcc4ac04139310c1723d11b124a"
+  },
+  {
+    "name": "Thor",
+    "filename": "Thor.jpg",
+    "pdf_page": 20,
+    "printed_page": 17,
+    "position": "左栏",
+    "xref": 245,
+    "sha256": "7272b752a88d9ace7cc1d884708b037c8b0a7ec108a5eac4a3102eeca46a6fbc"
+  },
+  {
+    "name": "Summoner",
+    "filename": "Summoner.jpg",
+    "pdf_page": 20,
+    "printed_page": 17,
+    "position": "中栏",
+    "xref": 244,
+    "sha256": "94db34bc9c2c0fb233589c6ae2770dc3f915d9cb2835ca21b7d7a73994d19db5"
+  },
+  {
+    "name": "Mad Cat",
+    "filename": "MadCat.jpg",
+    "pdf_page": 20,
+    "printed_page": 17,
+    "position": "右栏",
+    "xref": 243,
+    "sha256": "0b52278050369403f9bc63ad0ba547c77f4b85c3f087a3aed770af92cbc32c7b"
+  },
+  {
+    "name": "Timber Wolf",
+    "filename": "TimberWolf.jpg",
+    "pdf_page": 21,
+    "printed_page": 18,
+    "position": "中栏上方",
+    "xref": 232,
+    "sha256": "91831f5cdbd0feb4818a80fb5e343673f4cca42afd89449db03b6e7316c07cc8"
+  },
+  {
+    "name": "Atlas",
+    "filename": "Atlas.jpg",
+    "pdf_page": 21,
+    "printed_page": 18,
+    "position": "中栏下方",
+    "xref": 234,
+    "sha256": "0a39d26c1e3a9d7aa1ececaae9fb56fb78522bacabed046c627c1c350041e13d"
+  },
+  {
+    "name": "Prometheus",
+    "filename": "Prometheus.jpg",
+    "pdf_page": 22,
+    "printed_page": 19,
+    "position": "中栏",
+    "xref": 197,
+    "sha256": "a997a35d9584b544002c104cddb0cd7e1e7dc7a6b855f4304c76f62420f1dcef"
+  },
+  {
+    "name": "Ragnarok",
+    "filename": "Ragnarok.jpg",
+    "pdf_page": 97,
+    "printed_page": 94,
+    "position": "右下方",
+    "xref": 1198,
+    "sha256": "57a324d1ca61880b646b9e8064566403718c9b7968d0993eeece10d5324ec968"
+  },
+  {
+    "name": "Ymir",
+    "filename": "Ymir.jpg",
+    "pdf_page": 104,
+    "printed_page": 101,
+    "position": "右栏",
+    "xref": 1710,
+    "sha256": "f3797c66bec750ebb570aa97521af730fe25558949d25417c45071ae5893cf76"
+  }
+]

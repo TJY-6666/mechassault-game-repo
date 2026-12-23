@@ -1,15 +1,18 @@
-# Uller、Kit Fox 与 Pulse Laser 项目交接
+# 初代机甲与武器项目交接
 
 ## 从这里继续
 
-用户希望自己设定 Goal。[18 台机甲目标](docs/MECH_GOAL.md)提供可粘贴的文本、批次和验收清单。仅在用户启动该目标后，优先按目标表从 Owens 推进，恢复时从首个未完成阶段继续。计划本身不授权生成或消费。
+用户已启动[初代 18 台机甲目标](docs/MECH_GOAL.md)。当前 01 / 18 为 Owens，已交付 0 台。单张[前斜图](art/Owens/concepts/README.md)等待用户确认，未生成四视图，未提交 Hi3D，本目标实扣 0 积分。先检查用户是否已批准这张图，再继续相应步骤。批准外形不代表批准挂位推断或付费。
 
-用户要求自行规划并连续推进，把结果按批次交付。先看[制作计划](docs/PRODUCTION_PLAN.md)。同一机体的技术工序、修正与复检自动衔接。保留用户指定的概念图、四视图、付费和重建外形确认。未经用户明确确认，不把完成交付记为已通过。
+运行 `python art/Owens/concepts/preview.py` 生成 Owens 对照页，将 tmp/owens-review 放在预览站点的 /owens/。交付索引使用[构建与复测说明](tools/mech-plan/README.md)。Uller 动作库保留在站点首页。发布目录只放预览产物。
 
-当前交付是 [Uller 机械动作库](art/Uller/Motion/README.md)。四级 GLB 含 18 个独立动作，Blender 默认播放连续 1,185 帧。运行 `npm run motion` 后仅通过 HTTP 提供 `tmp/uller-motion`。下一批先查 [Uller 武器出口、设备与损毁](docs/ULLER_EVIDENCE.md)，未能确认的挂位保持空缺，再推进 Laser 与 Crossbow SRM。下一台按攻略顺序选 [Owens](art/Owens/Research/README.md)，目前只做了资料卡。
+按[制作计划](docs/PRODUCTION_PLAN.md)自动衔接技术工序，不逐项询问。前斜图、四视图、每次付费和重建外形分别确认。缺证据的射口继续标待核。独立武器库、完整损毁、DLC 和引擎接入另排。
 
+## Uller · 保留的质量基准
 
-用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。当前制作 **Uller**，依据用户上传的 Prima 攻略 PDF 第 15 页中栏。[前斜图](art/Uller/concepts/README.md)和[四视图](art/Uller/Hi3D/README.md)均已通过。武器挂位待核。用户授权的单次 45 积分任务已完成，禁止重复提交。
+[Uller 机械动作库](art/Uller/Motion/README.md)有四级 GLB、18 个独立动作和默认播放 1,185 帧的 Blender 工程。运行 `npm run motion` 生成 tmp/uller-motion。[武器出口、设备与损毁](docs/ULLER_EVIDENCE.md)待查。
+
+用户确认 Kit Fox 已完成，保留原有工程和独立的 Pulse Laser。已有 **Uller** 依据用户上传的 Prima 攻略 PDF 第 15 页中栏。[前斜图](art/Uller/concepts/README.md)和[四视图](art/Uller/Hi3D/README.md)均已通过。武器挂位待核。用户授权的单次 45 积分任务已完成，禁止重复提交。
 
 用户已确认 Uller 整体外形，要求先修左臂和肩塔、再拆件。在副本修好两处，清除碎片，完成[高模拆件](art/Uller/Mechanical/README.md)与试姿。保留原始母版。运行 `node art/Uller/Mechanical/viewer.mjs` 后在同目录打开 Inspect.html。A 组装、E 拆件、P 试姿、R 对照。预览服务休眠后若未启动，按动作库文档重新提供 3000 端口服务。只提供生成的预览目录。
 
@@ -57,7 +60,7 @@
 ```text
 请用中文继续工作，先说明使用的技能、MCP 和工具，核对 git status 与用户改动。
 阅读 README.md、HANDOFF.md、docs/PROGRESS.md 和 art/KitFox/Walk/使用说明.txt。
-Kit Fox 已完成，请勿重做。Uller 骨骼绑定已通过，已交付 18 个动作。先读 docs/PRODUCTION_PLAN.md 与 art/Uller/Motion/README.md，按计划成批推进，不要逐工序询问或重复提交 Hi3D。
+Kit Fox 已完成，请勿重做。Uller 骨骼绑定已通过，已交付 18 个动作。先读 docs/MECH_GOAL.md、docs/PROGRESS.md 和当前机体记录，按计划成批推进，不要逐工序询问或重复提交 Hi3D。
 攻略原图与已确认的前斜图在 art/Uller/concepts/。四张独立图与检查记录在 art/Uller/Hi3D/。
 记录来源、版本、页码或时间码。数量与位置分开。排除二代与改版，另列 DLC。
 不要自拟名称或设计。不恢复废弃原型，不修改已有母版。未经用户单独授权不得扣费。

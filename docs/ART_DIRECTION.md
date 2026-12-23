@@ -1,6 +1,8 @@
 # 仓库已有资产与原版资料的区别
 
-当前制作的 [Uller](../art/Uller/concepts/README.md) 以用户上传的 Prima 蓝色机型卡为准。核对外形时保留双格栅、横向和竖向臂舱以及三趾足。未经资料确认，不以开口数量推算武器数量或种类。
+当前制作 [Owens](../art/Owens/concepts/README.md)。以攻略第 16 页左栏橙色机体的高位双舱、楔形中央舱和分趾足为准，说明书第 5 页用于核对折腿方向。右舱与左舱分别按驾驶员视角登记。
+
+已有 [Uller](../art/Uller/concepts/README.md) 以用户上传的 Prima 蓝色机型卡为准。核对外形时保留双格栅、横向和竖向臂舱以及三趾足。未经资料确认，不以开口数量推算武器数量或种类。
 
 以下只描述项目现有的[废土概念图](../art/KitFox/concepts/KitFox-Wasteland-01.png)、[四张重建输入](../art/KitFox/Hi3D/)与[动画工程](../art/KitFox/Walk/KitFox-Walk.blend)。这些图像没有记录 2002 年原版武器的发射位置。独立的 [Pulse Laser](../art/PulseLaser/PulseLaser.blend) 也没有与该机绑定。
 

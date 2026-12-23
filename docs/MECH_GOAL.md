@@ -2,9 +2,9 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-以下是供用户自行设定的计划。仅在用户启动该目标后，下面的机甲队列才优先于原有武器任务。
+**目标已启动，已交付 0 / 18 台。** 当前为 Owens [前斜图审阅](../art/Owens/concepts/Review.html)，等待用户确认。新目标实扣 0 积分。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
-## 可直接粘贴到 Goal
+## 目标原文
 
 ```text
 按 docs/MECH_GOAL.md 从 Owens 开始，依次完成初代 Xbox 本体剩余 18 台机甲，分轻型 4 台、中型 6 台、重型 4 台、突击型 4 台。以我上传的 Prima 攻略和说明书为依据，沿用原名和外形，以 Uller 为质量标准。保留 Kit Fox、Uller 和已有母版。优先完成机甲，独立武器、DLC、Elemental 和引擎开发另排。
@@ -14,7 +14,7 @@
 
 ## 范围与优先级
 
-依据用户提供的攻略 PDF 第 13 页总表，初代本体共 20 款 BattleMech。Kit Fox 由用户确认完成，Uller 已有模型和动作库。两台保留为基准，不重新生成，也不抵扣下面 18 个名额。启动后先推进其他机体，Uller 的口位与损毁研究、独立武器库留在[总计划](PRODUCTION_PLAN.md)。Elemental 是动力装甲，另列。Raven、Corvus、Hellbringer、Loki 属于后续追加内容，缺少两本书中的具名图卡，另设资料与制作任务。
+依据用户提供的攻略 PDF 第 13 页总表，初代本体共 20 款 BattleMech。Kit Fox 由用户确认完成，Uller 已有模型和动作库。两台保留为基准，不重新生成，也不抵扣下面 18 个名额。优先推进其他机体，Uller 的口位与损毁研究、独立武器库留在[总计划](PRODUCTION_PLAN.md)。Elemental 是动力装甲，另列。Raven、Corvus、Hellbringer、Loki 属于后续追加内容，缺少两本书中的具名图卡，另设资料与制作任务。
 
 ## 生产队列
 
@@ -22,7 +22,7 @@
 
 | 序号 | 批次 | 机体 | PDF 页 | 当前阶段 | 本机复核重点 | 交付记录 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 轻型 | Owens | 16 | 资料已核 | 双侧高位舱、细长折腿与分趾足。攻略与说明书的干扰设备记载不同。 | [资料](../art/Owens/Research/README.md) |
+| 01 | 轻型 | Owens | 16 | 前斜图待确认 | 双侧高位舱、细长折腿与分趾足。攻略与说明书的干扰设备记载不同。 | [审阅](../art/Owens/concepts/Review.html) |
 | 02 | 轻型 | Hackman | 16 | 待制作 | 与 Owens 并排检查臂舱差异、高斯武器空间和隐匿设备。 | — |
 | 03 | 轻型 | Cougar | 16 | 待制作 | 核对低矮轮廓、三类武器外形与起跳收腿空间。 | — |
 | 04 | 轻型 | Puma | 17 | 待制作 | 复核 PPC 与双机枪配置、腿部行程和跳跃姿态。 | — |

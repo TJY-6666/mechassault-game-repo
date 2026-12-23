@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MechAssault · 机甲制作进度</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f0;color:#202523;font:15px/1.6 Arial,"Microsoft YaHei",sans-serif}
+main,header>div{max-width:1250px;padding:0 4%;margin:auto}
+header{background:#161c1c;color:#f9f9f6}header>div,.row,.tabs,.actions{display:flex;align-items:center;gap:12px}
+header>div{height:61px}header strong{font:900 21px/1 Arial;letter-spacing:-.7px}
+header span{font:12px monospace;color:#bdc7c2;letter-spacing:1px}
+.tag{margin-left:auto;border:1px solid #505a56;color:#e6e8df;font-size:12px;padding:3px 10px;border-radius:3px}
+.mark{background:repeating-linear-gradient(90deg,#ff8541 0 7px,transparent 7px 10px);transform:skewX(-23deg);width:27px;height:21px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.1vw,38px);letter-spacing:-1.4px;line-height:1.3}
+.intro{padding:29px 0 22px;justify-content:space-between;flex-wrap:wrap}.intro p{margin-top:7px;color:#58615c}
+button{font:inherit}button{color:inherit;border:0;background:none;cursor:pointer;font-weight:600;border-radius:6px}
+button:focus-visible{outline:3px solid #178580;outline-offset:3px}.actions button{border:1px solid #b9c1bb;padding:10px 18px;font-size:14px}
+.actions .primary{background:#fa752e;color:#221c14;border-color:#ef6e29;font-weight:700}
+.actions button:hover{filter:brightness(.94)}.actions .primary:hover{background:#ff8a43}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:25px}
+.track button{background:#fff;border:1px solid #d8ddd7;padding:14px 18px 13px;text-align:left;position:relative;overflow:hidden}
+.track button:hover{border-color:#86928b}.track button[aria-pressed=true]{border-color:#252d2b;box-shadow:inset 0 3px #fb762b}
+.track small{font:11px monospace;color:#636d67}.track b{display:block;font-size:19px;margin:3px 0}
+.track span{font-size:13px;color:#68736c;font-weight:400}
+.track i{font:700 25px/1 monospace;position:absolute;right:17px;top:19px;color:#b8c1bc}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:22px;align-items:start}
+.tabs{margin-bottom:15px;gap:7px;flex-wrap:wrap}.tabs button{color:#626c65;padding:5px 10px;font-size:14px}
+.tabs button[aria-pressed=true]{background:#dde3dc;color:#242a26}
+.tabs span{margin-left:auto;color:#5b6861;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.card{text-align:left;border:1px solid #d7ded6;background:white;overflow:hidden;padding:0}
+.card[aria-pressed=true]{outline:2px solid #fa752e;outline-offset:1px}.card:hover .photo img{transform:scale(1.06)}
+.photo{position:relative;display:grid;place-items:center;background:#000;aspect-ratio:1.44}
+.photo img{width:88%;height:87%;object-fit:contain;position:absolute;transition:transform .16s}
+.photo span{position:absolute;top:5px;left:6px;color:#c5c7c3;font:11px monospace;background:#121513d9;padding:1px 4px;border-radius:3px}
+.card b,.card small{display:block;margin:8px 10px 0}.card b{font-size:16px;line-height:1.2}.card small{font:12px/1.3 Arial,sans-serif;font-weight:400;color:#606c65;margin:5px 10px 10px}
+aside{position:sticky;top:16px;background:white;border:1px solid #cdd6ce;border-radius:8px;overflow:hidden}
+#fig{display:grid;place-items:center;background:#000;padding:18px 0 15px}
+#fig img{height:160px;width:88%;object-fit:contain}
+.detail{padding:18px}.detail h2{font-size:25px;letter-spacing:-.7px}.detail .row{justify-content:space-between}
+#stage{font-size:12px;background:#f4f2e9;color:#675c40;padding:3px 7px;border-radius:3px}
+#page{color:#606d65;font:13px/1.6 system-ui}
+dl{display:grid;grid-template-columns:56px 1fr;gap:6px;padding:13px 0;border-block:1px solid #e5e8e2;font-size:14px;margin:14px 0}
+dt{color:#6a736d}dd{margin:0}.detail p{font-size:14px;margin-top:4px}
+.explain{margin:21px 0 34px;padding:20px 0;border-top:1px solid #cbd3cc;display:grid;grid-template-columns:1fr 1fr;gap:23px;color:#4c5651;font-size:14px}
+.explain b{color:#232a26}.explain p{margin-top:4px}
+dialog{padding:24px;max-width:min(94vw,660px);max-height:88dvh;border:0;border-radius:12px;color:#212923}
+dialog::backdrop{background:#10201bd4}dialog .row{justify-content:space-between;margin-bottom:12px}
+dialog h2{font-size:20px}
+dialog p{font-size:14px;color:#455248;margin:8px 0 14px}dialog li{padding:9px 0;border-bottom:1px solid #d8dfd8}li small{color:#236357}
+dialog li p{margin:4px 0}ol{padding-left:22px}#close{font-size:22px}
+
+#preview{display:block;background:#fa752e;color:#221c14;border-radius:5px;margin-top:14px;padding:8px;text-align:center;text-decoration:none;font-weight:700}
+#preview:hover{background:#ff8a43}
+#preview[hidden]{display:none}
+.card .badge{display:block;color:#64706d;margin:0 10px 9px;font-size:12px}
+.card .badge.live{color:#a34009}
+#spend{color:#58615c;font-size:14px;line-height:1.5;margin-top:5px}
+.track i{font-style:normal}
+.track progress{display:block;width:100%;height:4px;border:0;background:#e2e6e2;margin-top:9px}
+progress::-webkit-progress-bar{background:#e2e6e2}
+progress::-webkit-progress-value{background:#478472}
+progress::-moz-progress-bar{background:#478472}
+#stage{flex-shrink:0}
+.detail .row{flex-wrap:wrap;gap:0 5px}
+
+@media(max-width:1090px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}.layout{grid-template-columns:minmax(0,1fr) 306px}}
+@media(max-width:820px){.track{gap:7px}.track button{padding:11px}.track i{display:none}.layout{gap:14px;grid-template-columns:minmax(0,1fr) 286px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs span{width:100%;margin-left:0}}
+@media(max-width:680px){header>div{height:52px;gap:8px}header span:first-of-type{display:none}.intro{padding:20px 0 15px}.intro p{font-size:14px}.actions{gap:8px}.track{grid-template-columns:repeat(2,1fr);margin-bottom:14px}.track button{padding:10px 12px}.track b{font-size:16px;margin:0}.track i{display:block;font-size:17px;top:14px;right:11px}.track span{font-size:12px}.layout{display:flex;flex-direction:column}.layout>section,aside{width:100%}aside{position:static;order:-1;display:grid;grid-template-columns:31% 1fr}#fig img{height:auto;width:96%}#preview{margin-top:9px;font-size:13px}.detail{padding:9px 11px}.detail h2{font-size:19px}.detail p,dl,#page{font-size:12px}.detail strong{font-size:13px}dl{grid-template-columns:38px 1fr;gap:4px;padding:6px 0;margin:6px 0}.tabs{margin-bottom:10px}.tabs span{width:auto}.tabs button{padding:4px 6px;font-size:12px}.explain{grid-template-columns:1fr}.card small{font-size:12px}}
+</style></head>
+<body>
+<header><div><div class="mark"></div><strong>MechAssault</strong><span>XBOX / 2002</span><span class="tag">制作进度</span></div></header>
+<main>
+<section class="intro row">
+  <div>
+    <h1>初代机甲交付索引</h1>
+    <p id="summary"></p>
+    <p id="spend"></p>
+  </div>
+  <div class="actions">
+    <button id="steps">单机验收</button>
+    <button id="active" class="primary">查看当前机体</button>
+  </div>
+</section>
+<div class="track" id="batches"></div>
+<div class="layout">
+  <section><div class="tabs">
+    <button id="all">新增 18 台</button><button id="base">已有 2 台</button><span id="hint"></span>
+  </div><div id="grid"></div></section>
+  <aside id="inspector" aria-live="polite">
+    <div id="fig"><img id="art" alt=""></div>
+    <div class="detail">
+      <div class="row"><h2 id="title"></h2><span id="stage"></span></div><div id="page"></div>
+      <a id="preview" hidden></a>
+      <dl>
+        <dt>机型</dt><dd id="type"></dd>
+        <dt>武器</dt><dd id="arms"></dd>
+        <dt>设备</dt><dd id="equip"></dd>
+        <dt>战法</dt><dd id="role"></dd>
+        <dt>实扣</dt><dd id="paid"></dd>
+      </dl>
+      <strong id="notetitle">复核重点</strong><p id="note"></p>
+    </div>
+  </aside>
+</div>
+<div class="explain">
+  <div><b>按次授权</b><p>按 Uller 单次 45 积分估算，18 台各生成一次约需 810 积分。实际费用以当时报价和已登记扣费为准。每次生成前须单独确认，索引不会发起付费。</p></div>
+  <div><b>范围与图源</b><p>此页展示构建时的进度，以仓库清单为准。图卡来自用户提供的 Prima 攻略。武器数量不代表射口位置。Elemental 动力装甲与 4 台 DLC 机甲另列。</p></div>
+</div>
+</main>
+<dialog id="popup" aria-labelledby="heading">
+  <div class="row"><h2 id="heading">每台机甲的交付与检查</h2><button id="close" aria-label="关闭">×</button></div>
+  <ol id="check">%%STAGES%%</ol>
+</dialog>
+<script>
+const list = %%ITEMS%%
+const el = id => document.getElementById(id)
+const groups = ['轻型','中型','重型','突击型']
+const queue = list.filter(m => m.order !== '—')
+const done = m => m.status === '已交付'
+const current = queue.find(m => !done(m))
+const spent = rows => rows.reduce((total,m) => total + m.spent, 0)
+const tally = rows => '已交付 ' + rows.filter(done).length + ' / ' + rows.length
+
+el('summary').textContent = tally(queue) + (current ? '　·　当前 ' + current.name + '　' + current.status : '　·　全部交付')
+el('spend').textContent = '新增机体已扣 ' + spent(queue) + ' 积分，已有模型费用另计。'
+el('active').hidden = !current
+
+function inspect(m, move) {
+  el('art').src = m.img
+  el('art').alt = m.name + ' 攻略原图'
+  el('title').textContent = m.name
+  el('page').textContent = 'Prima · PDF 第 ' + m.page + ' 页' + m.pos
+  el('stage').textContent = m.status
+  el('type').textContent = m.group + ' · ' + m.tons + ' 吨'
+  el('paid').textContent = m.order === '—' ? '已有资产，不计入本次' : m.spent + ' 积分'
+  const link = el('preview')
+  link.hidden = !m.url || !/^https?:$/.test(location.protocol)
+  if (!link.hidden) {
+    link.href = m.url
+    link.textContent = '查看 ' + m.name + (m.name === 'Uller' ? ' 动作库' : ' 预览') + ' ↗'
+    link.target = '_blank'
+    link.rel = 'noopener'
+  } else {
+    link.removeAttribute('href')
+  }
+  for (const key of ['arms','equip','role','note']) el(key).textContent = m[key]
+  el('notetitle').textContent = m.order === '—' ? '保留范围' : '复核重点'
+  for (const b of document.querySelectorAll('.card')) b.setAttribute('aria-pressed', b.dataset.name === m.name)
+  if (move && matchMedia('(max-width:680px)').matches) el('inspector').scrollIntoView({block:'nearest'})
+}
+
+const batches = groups.map((group,i) => {
+  const b = document.createElement('button')
+  const members = queue.filter(m => m.group === group)
+  const count = members.filter(done).length
+  b.innerHTML = '<small>批次 '+ String(i+1).padStart(2,'0') +'</small><b>'+group+' · '+members.length+' 台</b>' +
+    '<span>实扣 '+spent(members)+' 积分</span><i>'+count+'/'+members.length+'</i>' +
+    '<progress value="'+count+'" max="'+members.length+'" aria-label="'+group+'已交付"></progress>'
+  b.onclick = () => render(i)
+  el('batches').append(b)
+  return b
+})
+
+function render(index) {
+  const rows = index === -2 ? list.filter(m => m.order === '—') :
+    queue.filter(m => index === -1 || m.group === groups[index])
+  batches.forEach((b,i) => b.setAttribute('aria-pressed', index === i))
+  el('all').setAttribute('aria-pressed', index === -1)
+  el('base').setAttribute('aria-pressed', index === -2)
+  el('hint').textContent = index === -2 ? '保留两台母版' : tally(rows)
+  el('grid').replaceChildren()
+  for (const m of rows) {
+    const b = document.createElement('button')
+    b.className = 'card'
+    b.dataset.name = m.name
+    b.innerHTML = '<div class="photo"><img alt=""><span></span></div><b></b><small></small><span class="badge"></span>'
+    b.querySelector('img').src = m.img
+    b.querySelector('.photo span').textContent = m.order
+    b.querySelector('b').textContent = m.name
+    b.querySelector('small').textContent = m.group+' · '+m.tons+' 吨 · P'+m.page
+    const badge = b.querySelector('.badge')
+    badge.textContent = (m === current ? '当前 · ' : '') + m.status
+    badge.classList.toggle('live', m === current)
+    b.onclick = () => inspect(m,true)
+    el('grid').append(b)
+  }
+  inspect(rows.find(m => m === current) || rows[0], false)
+}
+el('base').onclick = () => render(-2)
+el('all').onclick = () => render(-1)
+el('active').onclick = () => {
+  render(-1)
+  el('inspector').scrollIntoView({block:'nearest'})
+}
+el('steps').onclick = () => {
+  el('popup').showModal()
+  el('popup').scrollTop = 0
+}
+el('close').onclick = () => el('popup').close()
+render(-1)
+</script></body></html>

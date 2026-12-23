@@ -1,6 +1,14 @@
-# 资产进度 · Uller
+# 资产进度 · 初代机甲
 
-**Kit Fox 已完成。当前按用户指定制作 Uller。**
+## 第一批轻型机甲 · Owens
+
+新目标已启动。共 18 台，已交付 0 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
+
+- [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
+- [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。本机尚未提交 Hi3D，实扣 0 积分。
+- [ ] 用户确认前斜图后才可制作四张独立视图。四视图、当次付费和重建外形分别确认。
+
+## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
 - [x] 按攻略第 15 页中栏制作 [Uller 前斜视图](../art/Uller/concepts/Uller.png)与[原图对照页](../art/Uller/concepts/Review.html)。
@@ -18,7 +26,7 @@
 - [x] 按用户要求建立[后续制作计划](PRODUCTION_PLAN.md)。将技术步骤合并，保留图像、付费和外形确认。
 - [x] 交付 [Uller 18 段机械动作及 39.5 秒样片](../art/Uller/Motion/README.md)。修正起步、侧移和腾空的外壳干涉。四级 GLB 复核 1,098 个姿态，Blender 连播 1,185 帧，回归检查原有行走输出。
 - [x] 对照上传的两本书，记录 [Uller 武器、设备与损毁](ULLER_EVIDENCE.md)和 [Owens 资料卡](../art/Owens/Research/README.md)。
-- [ ] 查证 Uller 发射口、跳喷和 AMS。摧毁与关机分开制作。下一批资产按制作计划推进。引擎接入后实测地形适配、碰撞、切换距离及性能。
+- [ ] 查证 Uller 发射口、跳喷和 AMS。摧毁与关机分开制作。上述事项在 18 台机甲目标之后另排。引擎接入后实测地形适配、碰撞、切换距离及性能。
 
 ## 既有工程
 
