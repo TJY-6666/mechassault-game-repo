@@ -33,6 +33,22 @@ figcaption a:hover{color:var(--accent);text-decoration:underline}
 .bar .index{white-space:nowrap;padding-top:4px}
 footer{color:var(--faint);border-top:1px solid var(--rule);padding-top:14px;font-size:13px;justify-content:space-between}
 footer a{color:var(--accent)}
+details{margin:0 0 16px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+summary{color:var(--accent);cursor:pointer;padding:13px 0;font-weight:600}
+.evidence{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:18px;align-items:start}
+.still{aspect-ratio:686/480;overflow:hidden;position:relative;background:#101212}
+.still img{display:block;width:100%;height:100%;position:absolute}
+.still.close img{width:300%;height:300%;left:-54%;top:-72%}
+.still.close.base img{left:-105%;top:-52%}
+.times{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 15px}
+.times button{font:14px monospace;padding:7px 9px}
+.evidence h2{margin:0;font-size:15px}
+.evidence aside>p{font-size:14px;color:var(--faint);margin-top:12px}
+.evidence #observation{font-size:15px;color:var(--fg);min-height:3.2em}
+.evidence aside a{color:var(--accent)}
+#toggleZoom{font-size:13px;padding:4px 8px}
+#clock{font:14px monospace;color:var(--accent)}
+@media(max-width:810px){.evidence{grid-template-columns:minmax(0,1fr);gap:12px}}
 @media(max-width:810px){#hint{display:none}.choose button{font-size:12px}.index{font-size:11px}}
 @media(max-width:690px){
  main{padding:14px 12px}header{gap:8px;font-size:13px;padding-bottom:9px}
@@ -67,6 +83,38 @@ footer a{color:var(--accent)}
 </figure>
 </section>
 <div class="bar"><span class="index">核对</span><p id="note" aria-live="polite"></p></div>
+<details id="footage">
+<summary>实机对照 · 两次遭遇的 9 张关键帧</summary>
+<div class="evidence">
+<figure>
+<figcaption><span id="clock"></span><button id="toggleZoom" aria-pressed="true">查看全帧</button>
+<a id="stillDownload" download>下载原帧</a></figcaption>
+<div class="still close"><img id="stillImage" alt=""></div>
+</figure>
+<aside>
+<h2>第二关　基地围墙旁　·　攻略 P44</h2>
+<div class="times" data-place="base">
+<button data-frame="../Research/IA-59584.png" data-note="红色瞄准圈内的敌机正横跨道路，双舱分列中央舱两侧。">16:33.067</button>
+<button data-frame="../Research/IA-59592.png" data-note="中央顶部的凸起仍可见。前景是玩家机体，右下角的武器栏属于玩家。">16:33.200</button>
+<button data-frame="../Research/IA-59594.png" data-note="敌机中央顶部附近出现一个黄白亮点。两道细线位于两机之间。">16:33.233</button>
+<button data-frame="../Research/IA-59598.png" data-note="亮光扩大并遮住顶部轮廓。前景玩家机体也有火光，无法从这一帧分清全部弹道。">16:33.300</button>
+</div>
+<h2>第三关　西桥桥头　·　攻略 P47</h2>
+<div class="times" data-place="bridge">
+<button data-frame="../Research/IA-89590.png" data-note="敌机移到桥头草坡，双腿大幅分开，双舱仍朝向玩家。可用于核对转腰和横移姿势。">24:53.167</button>
+<button data-frame="../Research/IA-89598.png" data-note="敌机双腿在画面中靠拢，顶部轮廓清晰。桥面远处还有另一处亮光。">24:53.300</button>
+<button data-frame="../Research/IA-89600.png" data-note="中央顶部附近首次出现这轮黄白亮点，两侧方舱仍可区分。">24:53.333</button>
+<button data-frame="../Research/IA-89606.png" data-note="亮光在中央舱上方展开，遮住部分顶部。双腿再次拉开。">24:53.433</button>
+<button data-frame="../Research/IA-89616.png" data-note="亮光移到画面右侧方舱的上方。切回全帧能看到下方另有两个亮点，不能把它们计作敌机的发射口。">24:53.600</button>
+</div>
+<p id="observation" aria-live="polite"></p>
+<p>攻略在这两处写明遇到 Owens。录像没有显示敌机名称。两段都能看到中央顶部附近闪光，机枪和导弹的具体出口仍待核。</p>
+<p>EightBitHD 录像 · 选帧间隔不等。可回看
+<a href="https://archive.org/details/xbox-mechassault-w/xbox+Mechassault+w.mp4?start=991">第二关</a> 或
+<a href="https://archive.org/details/xbox-mechassault-w/xbox+Mechassault+w.mp4?start=1491">第三关</a>。</p>
+</aside>
+</div>
+</details>
 <footer>
 <p>攻略列 Target Jamming，说明书列 Null Signature。设备差异和武器出口均待核实。</p>
 <p><a href="https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=16">攻略第 16 页</a>　/　<a href="https://archive.org/download/xboxmanual_MechAssault/MechAssault.pdf#page=5">说明书第 5 页</a></p>
@@ -125,6 +173,36 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape')select(0)
 })
 select(0)
+const footage=byId('footage')
+const still=byId('stillImage')
+const frameButtons=[...footage.querySelectorAll('[data-frame]')]
+function showFrame(button){
+ const base=button.parentNode.dataset.place==='base'
+ frameButtons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ still.parentNode.classList.toggle('base',base)
+ still.alt=(base?'第二关基地旁':'第三关桥头')+' '+button.textContent
+ byId('clock').textContent=button.textContent
+ byId('observation').textContent=button.dataset.note
+ byId('stillDownload').download=button.dataset.filename||button.dataset.frame.split('/').pop()
+ byId('stillDownload').href=still.src=button.dataset.frame
+}
+frameButtons.forEach(b=>b.onclick=()=>showFrame(b))
+byId('toggleZoom').onclick=e=>{
+ const zoom=still.parentNode.classList.toggle('close')
+ e.target.setAttribute('aria-pressed',zoom)
+ e.target.textContent=zoom?'查看全帧':'放大敌机'
+}
+footage.ontoggle=()=>{
+ if(footage.open&&!still.hasAttribute('src'))showFrame(frameButtons[4])
+}
+function openFootage(){
+ if(location.hash==='#footage'){
+   footage.open=true
+   footage.scrollIntoView()
+ }
+}
+addEventListener('hashchange',openFootage)
+openFootage()
 </script>
 </body>
 </html>

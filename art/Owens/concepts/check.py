@@ -43,6 +43,28 @@ def check(page, offline, url):
         page.keyboard.press("Escape")
         assert page.locator("nav button").first.get_attribute("aria-pressed") == "true"
     verify_download('a[download="Owens.png"]', "Owens.png")
+    assert not page.locator("#stillImage").get_attribute("src")
+    page.locator("#footage summary").click()
+    page.wait_for_function("document.querySelector('#clock').textContent==='24:53.167'")
+    times = page.locator("[data-frame]")
+    assert times.count() == 9
+    for button in times.all():
+        button.click()
+        stamp = button.text_content()
+        minutes, seconds = stamp.split(":")
+        frame = round((int(minutes) * 60 + float(seconds)) * 60)
+        assert button.get_attribute("aria-pressed") == "true"
+        assert page.locator("#clock").text_content() == stamp
+        assert page.locator("#observation").text_content() == button.get_attribute("data-note")
+        assert page.locator("#stillImage").evaluate(
+            "async img=>{await img.decode();return img.naturalWidth===686 && img.naturalHeight===480}"
+        )
+        verify_download("#stillDownload", f"IA-{frame}.png")
+    for scale in [1, 3]:
+        page.locator("#toggleZoom").click()
+        assert page.locator("#stillImage").evaluate(
+            "img=>Math.round(img.clientWidth/img.parentElement.clientWidth)"
+        ) == scale
     for width in [1140, 768, 390, 320]:
         page.set_viewport_size({"width": width, "height": 806})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -52,7 +74,7 @@ def check(page, offline, url):
     print(
         "Owens PASS",
         "offline" if offline else "web",
-        "2 sources, 5 views, 3 downloads, 4 widths",
+        "2 books, 5 views, 9 gameplay frames, 12 downloads, 4 widths",
     )
 
 
