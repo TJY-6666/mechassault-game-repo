@@ -1,0 +1,46 @@
+# 机甲与武器制作计划
+
+接下来的制作顺序是 **Uller 配装与损毁核查 → Laser 和 Crossbow SRM → Owens → 其余初代机体**。先做资产库，完成优先资产和绑定后再评估引擎。新机、武器沿用用户提供的初代资料和已确认的外形。Kit Fox 与已有的独立 Pulse Laser 保留。
+
+## 这批交付与下一批工作
+
+| 顺序 | 交付 | 完成条件与当前状态 |
+| --- | --- | --- |
+| 1 | [Uller 机械动作库](../art/Uller/Motion/README.md) | 已制作 18 段动作、四级 GLB 和 Blender 连播工程。单段可检查关节，整套可比较平稳收步与急停。保留[行走专页](../art/Uller/Walk/README.md)。 |
+| 2 | [Uller 配装与损毁核查](ULLER_EVIDENCE.md) | 已复核用户提供的两本书。下一项是对照能辨认机型和武器选择的初代画面，保留发射前、首帧、出膛后及时间码。以驾驶员视角登记。没有证据的口位保持空缺。 |
+| 3 | Uller 重损与摧毁 | 将躯干漏光、反应堆爆炸与现有受击、正常关机分开处理。查证时序，在副本检查遮挡、残骸和原有绑定。暂不实现范围伤害或连锁战斗逻辑。 |
+| 4 | Laser、Crossbow SRM | 每次推进一个资产。先分清普通 Laser 与 Pulse Laser，核对发射方式、升级差异、可见结构和挂载空间。依次交付有来源的外形对照、机械动作、声画测试和导出文件。缺少出射证据时可继续做独立资产的资料整理与核对。 |
+| 5 | [Owens](../art/Owens/Research/README.md) | 已核对 Prima PDF 第 16 页左栏与说明书第 5 页，发现干扰设备记载冲突。下一步按具名图核查外形，进入单张前斜图审阅。Crossbow 的研究可复用，机体挂位重新核实。 |
+
+### 制作节奏
+
+- 自行推进资料核对、拆件、减面、绑定、动作、回归测试与交付。发现穿插或滑步先修复再复测。每批集中提供可直接打开的预览、工程、检查结果和仍待确认的资料。
+- 保留用户指定的审阅点。新资产先看前斜图，通过后看四张独立视图。付费生成前单列设置、质量预期和报价，获明确授权后只提交获准的次数。生成后检查实际模型并展示 360° 预览，外形确认后在副本继续。Uller 上次的 45 积分授权已用完。
+- 用户没有叫停时，技术工序之间无需逐项询问。遇到缺少的资料，记录版本、页码、已排除项和欠缺的证据，先做不依赖该结论的任务。未经确认不覆盖母版，不把交付自动记为用户通过。
+
+## 机体队列
+
+按[攻略图卡](PRIMA_INDEX.md)安排，优先复用刚验证的制作流程。每行从左到右。已制作的资产单列，后续顺序可随新资料调整。
+
+| 批次 | 机体 | PDF 页 | 制作重点 |
+| --- | --- | --- | --- |
+| 已有 | Kit Fox、Uller | 15 | Kit Fox 用户确认完成。Uller 已完成绑定和第一批动作，尚有挂位核查与损毁表现。 |
+| 轻型 | Owens、Hackman、Cougar、Puma | 16–17 | 按机型重新核对腿型、臂舱和瞄准范围。区分高速机动、隐匿、干扰、跳跃能力。 |
+| 中型 | Uziel、Belial、Vulture、Mad Dog、Catapult、Bowman | 17–19 | 比较 PPC、双高斯与导弹配置下的轮廓、转腰净空、承重和重刹。 |
+| 重型 | Thor、Summoner、Mad Cat、Timber Wolf | 20–21 | 逐机核对肩部、侧背轮廓、前后重心与多武器开启空间。 |
+| 突击型 | Atlas、Prometheus、Ragnarok、Ymir | 21、22、97、104 | 重装关节负载、碰撞包络、慢速换脚与护盾资料。 |
+| 动力装甲 | Elemental | 15 | 单独核对尺寸、跳跃描述冲突与动作，独立于 20 款机甲计数。 |
+| 追加内容 | Raven、Corvus、Hellbringer、Loki | 两本书均缺具名图卡 | 独立资料队列。补齐可识别的图源和版本后再制作。 |
+
+## 武器和设备队列
+
+| 批次 | 资产 | 关联任务 |
+| --- | --- | --- |
+| 已有 | Pulse Laser | 保留[独立工程](../art/PulseLaser/PulseLaser.blend)，不代替普通 Laser。 |
+| Uller 优先 | Laser、Crossbow SRM | 先查 Uller。数量、齐射数、射口和挂载侧分开维护。 |
+| 轻型配套 | Machine Gun、Gauss Rifle、Autocannon、Javelin LRM、PPC | 分别随 Owens、Hackman、Cougar、Puma 核对，逐件检查机构、射线或弹体、热量、特效和音效。 |
+| 其余本体 | Hammer Missile、Lava Gun | Hammer 与社区 Warhammer 的名称及[挂位证据](KIT_FOX_WARHAMMER.md)单列。Lava Gun 随 Ragnarok 核查。 |
+| 设备 | Jump Jets、AMS、Null Signature、Target Jamming、Shields | 分离设备能力与实体出口，先核 Uller 的 Jump Jets 和 AMS。 |
+| 追加内容 | Flamer | 与 Hellbringer 一起核查。 |
+
+每项以[机甲表](MECH_INVENTORY.md)、[武器表](WEAPON_INVENTORY.md)、[资料记录](ASSET_PRODUCTION.md)和[进度表](PROGRESS.md)交叉复核。后续引擎评估使用同一套已验证资产比较导入、机械 IK、碰撞、LOD、运行开销与维护成本，再提出选型建议。帧率目标须用目标硬件实测。

@@ -10,7 +10,7 @@
 
 ## Uller 的武器记录
 
-用户指定的 [Prima 机型卡](PRIMA_INDEX.md)列 Laser ×2 和 Crossbow SRM ×1。随盒说明书另写 Pulse Laser 与 Crossbow Missiles。暂按机型卡保留可见臂舱的形状，未分配开火节点。既有 Pulse Laser 模型独立保存。
+用户指定的 [Prima 机型卡](PRIMA_INDEX.md)列 Laser ×2 和 Crossbow SRM ×1。随盒说明书另写 Pulse Laser 与 Crossbow Missiles。暂按机型卡保留可见臂舱的形状，未分配开火节点。既有 Pulse Laser 模型独立保存。详见[初代攻略、说明书与社区数值对照](ULLER_EVIDENCE.md)。[动作库](../art/Uller/Motion/README.md)的四个后坐通道只代表机械行程。独立武器依[制作计划](PRODUCTION_PLAN.md)推进。
 
 ## 本体候选
 

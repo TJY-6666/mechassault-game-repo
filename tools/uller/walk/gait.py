@@ -142,16 +142,20 @@ def foot(t, s):
 
 
 def leg(t, s):
+    return solve_leg(s, *body(t), *foot(t, s))
+
+
+def solve_leg(s, offset, body_rot, a, shoe, lift, heading=0):
+    """Solve one 2-link leg, including hip roll and the planted foot's heading."""
     H, K, A = [world(k + s) for k in ["Thigh", "Shin", "Ankle"]]
     H[0] = K[0]
     root = world("Pelvis")
-    offset, body_rot = body(t)
     h = root + offset + body_rot @ (H - root)
-    a, shoe, lift = foot(t, s)
     # Align the rigid knee plane with both end points before solving sagittal angles.
     d = a - h
-    tilt = atan2(d[0], -d[1])
-    plane = rz(tilt)
+    local = ry(-heading) @ d
+    tilt = atan2(local[0], -local[1])
+    plane = ry(heading) @ rz(tilt)
     _, y, z = plane.T @ d
     r = sqrt(y * y + z * z)
     thigh_len = np.linalg.norm(K - H)
@@ -171,7 +175,7 @@ def leg(t, s):
     v = direction(plane.T @ (a - k)) - direction(A - K)
     shin = plane @ rx(v)
     assert np.linalg.norm(k + shin @ (A - K) - a) < 1.0e-8
-    angle = atan2(shoe[2, 1], shoe[1, 1])
+    angle = atan2(-shoe[1, 2], shoe[1, 1])
     return h, thigh, k, shin, a, shoe, lift, np.degrees([u, v - u, angle - v, tilt])
 
 

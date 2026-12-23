@@ -8,6 +8,12 @@
 
 [Prima 攻略第 15 页](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=15)在 Kit Fox 名下列出 Jump Jets 和 Null Signature。下面的设备栏沿用社区原表，仅列出有数量记录的项目。导弹在攻略中称为 Hammer Missile。
 
+## 制作状态
+
+[制作计划与全机型顺序](PRODUCTION_PLAN.md) · [Uller 动作库](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
+
+Kit Fox 由用户确认完成。Uller 已制作 18 个动作，出口和损毁另列[待核项](ULLER_EVIDENCE.md)。Owens 当前为资料阶段。Prima 第 16 页列 Target Jamming，随盒说明书第 5 页列 Null Signature。下表设备栏继续保留社区来源原值。
+
 ## 2002 年本体候选
 
 | 机型 | 级别 | 质量 | 速度 | 热容 | 冷却率 | HP 躯/臂/腿 | 武器 | 设备 | 物理位置 |

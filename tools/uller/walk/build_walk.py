@@ -14,7 +14,7 @@ from gait import CACHE, DIST, FPS, FRAMES, OUT, RIG, SIDES, body, chest, leg, up
 C = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], float)
 
 
-def animate(sc, rig, travel):
+def prepare(rig):
     p = rig.pose.bones
     rig.animation_data.action = None
     for b in p:
@@ -30,6 +30,11 @@ def animate(sc, rig, travel):
         b.lock_rotation = (False, False, False)
         b.rotation_mode = "QUATERNION"
     p["Pelvis"].lock_location = (False, False, False)
+    return p
+
+
+def animate(sc, rig, travel):
+    p = prepare(rig)
     rest = {
         b.name: C[:3, :3] @ np.array(b.matrix_local)[:3, :3] for b in rig.data.bones
     }

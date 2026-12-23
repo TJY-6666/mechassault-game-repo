@@ -1,5 +1,11 @@
 # MechAssault · Xbox 初代机甲与武器
 
+[资产制作计划](docs/PRODUCTION_PLAN.md) · [进度](docs/PROGRESS.md) · [Uller 配装与损毁资料](docs/ULLER_EVIDENCE.md) · [Owens 资料卡](art/Owens/Research/README.md)
+
+**Uller 机械动作库**　[39.5 秒有声样片](art/Uller/Motion/Uller-Motion.mp4) · [动作列表与操作](art/Uller/Motion/README.md) · [Blender](art/Uller/Motion/Uller-Motion.blend) · [动画 GLB](art/Uller/Motion/Uller-Motion-LOD0.glb) · [空中收腿](art/Uller/Motion/Airborne.png)
+
+18 个动作，包含启停、转向、侧移、急停、瞄准、后坐、跳跃、落地和受击。运行 `npm run motion` 后通过 HTTP 提供 `tmp/uller-motion`。默认整套连播，点动作名称可单独循环。
+
 **Uller 行走**　[12 秒有声样片](art/Uller/Walk/Uller-Walk.mp4) · [步态与预览操作](art/Uller/Walk/README.md) · [Blender](art/Uller/Walk/Uller-Walk.blend) · [动画 GLB](art/Uller/Walk/Uller-Walk-LOD0.glb) · [脚掌和液压杆](art/Uller/Walk/Suspension.png)
 
 每两秒走两步。四级模型均含前进和原地两个动作。运行 `npm run walk` 后通过 HTTP 提供 `tmp/uller-walk`，可切换跟随视角、慢放和逐帧检查脚掌接地及臂腿液压。
@@ -76,4 +82,4 @@ Open the generated HTML files locally in a WebGL 2 browser. Each viewer embeds i
 | Earlier Kit Fox study | `art/KitFox/Inspect.html` |
 | Pulse Laser | `art/PulseLaser/Inspect.html` |
 
-`npm run build` builds the six offline viewers and three HTTP previews for [Uller LODs](art/Uller/GameReady/README.md), [rigging](art/Uller/Rig/README.md) and [walking](art/Uller/Walk/README.md). The Node tests validate the two static studies, Uller assembly, LODs, collision file, skeletal weights, joint animation, foot contact and walk cycles. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.
+`npm run build` builds the six offline viewers and four HTTP previews for [Uller LODs](art/Uller/GameReady/README.md), [rigging](art/Uller/Rig/README.md), [walking](art/Uller/Walk/README.md) and the [action library](art/Uller/Motion/README.md). The Node tests validate the two static studies, Uller assembly, LODs, collision file, skeletal weights, joint animation, foot contact, walk cycles and transitions between actions. The [walk workshop](tools/kf-walk/README.md) covers joint alignment, foot contact, loop closure and Blender playback. Generated viewers and ZIPs are excluded from Git.
