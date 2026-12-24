@@ -1,4 +1,4 @@
-"""建立 Hi3D 静态母版，保留原始顶点、三角面、逐角 UV 和内嵌 PBR 图片。
+"""建立 Hi3D 静态母版，保留原始顶点、非重复三角面、逐角 UV 和内嵌 PBR 图片。
 
 /workspace/.kf-blender/bin/python -B tools/owens/master/build.py
 /workspace/.kf-blender/bin/python -B tools/owens/master/build.py --check
@@ -198,6 +198,22 @@ def verify(path, source_hash, vertices, ids, corners, images):
     bpy.ops.wm.open_mainfile(filepath=str(path), use_scripts=False)
     scene, me = bpy.context.scene, model().data
     require(scene["source_sha256"] == source_hash, "母版与源 GLB 不匹配")
+    dropped = {}
+    if len(me.loops) == len(ids) - 3:
+        # Blender glTF 读取器会舍弃共用相同顶点的反向重面。只允许明确
+        # 验证过的独立双面三角碎片，其余面、顶点顺序和 UV 仍须逐一相等。
+        faces = ids.reshape(-1, 3)
+        repeated = np.flatnonzero((faces[1:] == faces[:-1, [0, 2, 1]]).all(1)) + 1
+        require(len(repeated) == 1, "无法唯一确定反向重面")
+        face = int(repeated[0])
+        require(
+            (np.bincount(ids)[faces[face]] == 2).all(),
+            "重面与其他几何体共用顶点",
+        )
+        dropped = {"source_triangles": len(faces), "omitted_reverse_face_index": face}
+        skip = slice(3 * face, 3 * face + 3)
+        ids = np.delete(ids, skip)
+        corners = np.delete(corners, skip, axis=0)
     require(
         len(me.polygons) * 3 == len(me.loops) == len(ids) and len(me.uv_layers) == 1,
         "面数或 UV 层数变化",
@@ -252,6 +268,7 @@ def verify(path, source_hash, vertices, ids, corners, images):
         "相机裁切了网格",
     )
     return {
+        **dropped,
         "blender": bpy.app.version_string,
         "glb_sha256": source_hash,
         "blend_sha256": sha(path.read_bytes()),

@@ -2,7 +2,7 @@
 
 ## 第一批轻型机甲 · Owens
 
-共 18 台，已交付 2 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
+共 18 台，已交付 3 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
 
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
 - [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。前斜图保留原件。
@@ -41,6 +41,7 @@
 - [x] 核对[攻略第 17 页图卡与配装](../art/Puma/Research/README.md)。同页标明与 Cougar 共用底盘。保留 Jump Jets 与 Null Signature。
 - [x] [第二关 13 帧实机对照](../art/Puma/Research/README.md#第二关实机核对)复查机背、肩部出烟和两次右臂放电。未辨出具体筒口。
 - [x] 提交 `3de5064` 完成[前斜图](../art/Puma/concepts/README.md)、[四视图](../art/Puma/Hi3D/Review.html)和下载复检。核查报价、余额与上台任务，按同价授权提交[单次私密建模](../art/Puma/Hi3D/README.md#hi3d-重建与积分)。提交 `c49e7f7` 已记录唯一任务。生成成功，实扣 45，余额 585。
+- [x] 提交 `465f053` 归档原始 GLB 和账本。[静态工程复检](../art/Puma/Hi3D/README.md#母版验收)核对两张 8K 图、全部顶点、逐角 UV、孤立的反向重面与四向渲染。
 
 ## Uller · 既有基准
 

@@ -1,0 +1,36 @@
+{
+  "source_triangles": 1977156,
+  "omitted_reverse_face_index": 1976431,
+  "blender": "4.5.3 LTS",
+  "glb_sha256": "cf296e97008e6e9fb6d7208c3199af7298bfbd399980386d37c15114ab5dccd8",
+  "blend_sha256": "21e201f6ae8890339165ce7827184c45d2fd3228e7a9033fe5088bd14204a400",
+  "vertices": 1011038,
+  "triangles": 1977155,
+  "uv_corners": 5931465,
+  "dimensions_xyz": [
+    0.9552533030509949,
+    0.67616868019104,
+    0.9989521503448486
+  ],
+  "camera_fill": 0.8799999125589071,
+  "images": {
+    "BaseColor": {
+      "file": "textures/BaseColor.jpg",
+      "size": [
+        8192,
+        8192
+      ],
+      "space": "sRGB",
+      "sha256": "eccfd5722a7fda25ac233606feae7a35b6657546077c782267da1972552d4799"
+    },
+    "MetallicRoughness": {
+      "file": "textures/MetallicRoughness.jpg",
+      "size": [
+        8192,
+        8192
+      ],
+      "space": "Non-Color",
+      "sha256": "499db4ab34082da88cc9f1bd6b354cd9caae61e1567b720f0d7bed8909caea20"
+    }
+  }
+}
