@@ -26,6 +26,8 @@ def main():
         soles={"footX": x, "footZ": z.tolist()},
     )
     if cfg.JUMP:
+        if "sideVent" in cfg.PROFILE:
+            data["sideVent"] = cfg.PROFILE["sideVent"]
         template = json.loads((cfg.ROOT / "art/Uller/Motion/motion.json").read_text())
         jumps = [c for c in template["clips"] if c["group"] == "跳跃"]
         assert [c["name"] for c in jumps] == [

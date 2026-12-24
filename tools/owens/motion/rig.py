@@ -68,7 +68,10 @@ def skeleton(sc):
         }.get(key)
         end = world(dest + suffix) if dest else None
         if key in ("Cylinder", "Piston"):
-            end = pos + (0.655 if key == "Cylinder" else 0.56) * (end - pos)
+            # A nearly reversed Blender rest bone is sensitive to float rounding.
+            # Move only its display tip, never the pivot, target or mesh.
+            tip = (cfg.PROFILE or {}).get("pistonBoneFraction", 0.56)
+            end = pos + (0.655 if key == "Cylinder" else tip) * (end - pos)
         b = add(name, pos, record["parent"] or "Root", end, group)
         if key in ("Shin", "Foot"):
             b.use_connect = True

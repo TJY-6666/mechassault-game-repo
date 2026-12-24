@@ -51,14 +51,14 @@ def run(browser, offline):
     page.click("#play")
     shot("main")
     assert page.locator("[data-clip]").count() == len(lib["clips"])
-    assert (
-        float(page.inner_text("#duration"))
-        == sum(
-            next(c["frames"] for c in lib["clips"] if c["name"] == n)
-            for n in lib["playlist"]
-        )
-        / 30
-    )
+    lengths = {c["name"]: c["frames"] for c in lib["clips"]}
+    frames = sum(lengths[name] for name in lib["playlist"])
+    seconds = frames / lib["fps"]
+    # The player formats its clock in hundredths. Check unrounded duration
+    # independently on the timeline, including non-integral hundredths at 30 fps.
+    assert int(page.get_attribute("#timeline", "max")) == frames - 1
+    assert page.inner_text("#duration") == f"{seconds:.2f}"
+    assert page.inner_text("#total") == f"{seconds:.1f} 秒"
     for spec in lib["clips"]:
         page.click('[data-clip="' + spec["name"] + '"]')
         assert int(page.get_attribute("#timeline", "max")) == spec["frames"] - 1
@@ -118,19 +118,7 @@ def run(browser, offline):
           m.addEventListener('timeupdate',read)
           read()
         })""")
-        assert (
-            abs(
-                duration
-                - float(
-                    sum(
-                        next(c["frames"] for c in lib["clips"] if c["name"] == n)
-                        for n in lib["playlist"]
-                    )
-                    / 30
-                )
-            )
-            < 0.06
-        )
+        assert abs(duration - seconds) < 0.06
         page.click("#closeFilm")
     page.set_viewport_size({"width": 390, "height": 844})
     page.click("#show")

@@ -31,9 +31,10 @@ class Exhaust:
             return
         mat = self.seq.skin[frame, self.mount]
         # Lateral nozzle centres are measured on the back of the reconstructed jet.
+        x, y, z = self.seq.manifest.get("sideVent", [0.097, 0.254, -0.315])
         centers = [
             self.seq.pose[frame, self.nozzle, :3, 3],
-            *(mat[:3] @ [s * 0.097, 0.254, -0.315, 1] for s in (-1, 1)),
+            *(mat[:3] @ [s * x, y, z, 1] for s in (-1, 1)),
         ]
         directions = [
             mat[:3, :3] @ d

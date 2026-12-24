@@ -46,9 +46,10 @@ def inspect(browser, page_url):
         expect(page.locator("#timeline")).to_have_value(frame)
         png = page.locator("#view").screenshot()
         if os.environ.get("CAPTURE"):
-            (Path(os.environ["CAPTURE"]) / f"cloak-{key}.png").write_bytes(png)
+            (Path(os.environ["CAPTURE"]) / f"cloak-{sample}{key}.png").write_bytes(png)
         return np.array(Image.open(io.BytesIO(png)).convert("RGB"), float)
 
+    sample = ""
     ref = state("off")
     low, high, restored = [state(k) for k in ("cool", "hot", "off")]
 
@@ -61,6 +62,21 @@ def inspect(browser, page_url):
         flush=True,
     )
     assert delta(low) > delta(high) > 1 and delta(restored) < 0.2
+    # Compare against the opaque material on the *same* pose at each sample.
+    # Visibility should peak on release and return to the low-heat state.
+    page.click('[data-clip="Recoil"]')
+    page.click("#play")
+    differences = []
+    for frame in ("0", "20", "53"):
+        page.locator("#timeline").evaluate(
+            "(el,t)=>{el.value=t; el.dispatchEvent(new Event('input'))}", frame
+        )
+        sample = f"recoil-{frame}-"
+        ref = state("off")
+        differences.append(delta(state("cool")))
+    before, release, after = differences
+    print("PPC low heat RGB change", *[round(v, 4) for v in differences], flush=True)
+    assert 0 < release < 0.25 * min(before, after)
     page.set_viewport_size({"width": 390, "height": 844})
     page.click("#show")
     page.click('[data-heat="cool"]')

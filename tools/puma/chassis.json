@@ -27,6 +27,8 @@
     "AnkleAxle": ["Foot", 19, 24, 124]
   },
   "accent": "293040",
+  "pistonBoneFraction": 0.5599,
+  "sideVent": [0.116, 0.226, -0.316],
   "stride": 0.324,
   "jump": {
     "frames": {"Jump Takeoff": 30, "Airborne": 70, "Heavy Landing": 45},

@@ -4,7 +4,7 @@ import { libraryPlayer } from '../../shared/motion.js'
 import motion from './motion.json'
 
 function effect(stage) {
-  const jets = jumpJets([.097,.254,-.315])(stage)
+  const jets = jumpJets(motion.sideVent)(stage)
   const cloak = signature(stage)
   return (action, frame)=>{
     jets(action,frame)

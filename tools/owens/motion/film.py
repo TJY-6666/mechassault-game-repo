@@ -71,8 +71,8 @@ def main():
             (114, 23, 4.6, 2.55, 12.2),
         )
     if cfg.MODEL == "Puma":
-        camera.MOVES[8] = ("Aim", (15, 14, 4.3, 5.1, 7.8), (35, 16, 5.4, 5.6, 7.95))
-        camera.MOVES[9] = ("Recoil", (48, 12, 4.6, 5.1, 7.92), (65, 15, 4.4, 5.1, 7.8))
+        camera.MOVES[8] = ("Aim", (-15, 14, 4.3, 5.1, 7.8), (-35, 16, 5.4, 5.6, 7.95))
+        camera.MOVES[9] = ("Recoil", (-48, 12, 4.6, 5.1, 7.92), (-65, 15, 4.4, 5.1, 7.8))
     cam = camera.Camera(seq)
     scratch = cfg.CACHE / "film"
     scratch.mkdir(exist_ok=True)
