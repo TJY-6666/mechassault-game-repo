@@ -38,7 +38,8 @@
 
 ## 第一批轻型机甲 · Puma
 
-- [x] 核对[攻略第 17 页图卡与配装](../art/Puma/Research/README.md)。同页标明与 Cougar 共用底盘。保留 Jump Jets 与 Null Signature。武器出口待核。
+- [x] 核对[攻略第 17 页图卡与配装](../art/Puma/Research/README.md)。同页标明与 Cougar 共用底盘。保留 Jump Jets 与 Null Signature。
+- [x] [第二关 13 帧实机对照](../art/Puma/Research/README.md#第二关实机核对)复查机背、肩部出烟和两次右臂放电。未辨出具体筒口。
 - [x] 提交 `3de5064` 完成[前斜图](../art/Puma/concepts/README.md)、[四视图](../art/Puma/Hi3D/Review.html)和下载复检。核查报价、余额与上台任务，按同价授权提交[单次私密建模](../art/Puma/Hi3D/README.md#hi3d-重建与积分)。待核实扣费。
 
 ## Uller · 既有基准

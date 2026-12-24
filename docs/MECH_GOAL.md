@@ -31,7 +31,7 @@
 | 01 | 轻型 | Owens | 16 | 已交付 | 核对右侧橙色条纹、双舱背板和后折腿。背面有补绘，具体射口待核。 | [四视图](../art/Owens/Hi3D/Review.html) · [运动标定](../art/Owens/Fit/README.md) · [记录](../art/Owens/Hi3D/README.md) · [原模](../art/Owens/Hi3D/Owens-Hi3D.glb) · [拆件](../art/Owens/Mechanical/README.md) · [LOD](../art/Owens/GameReady/README.md) · [交付](../art/Owens/README.md) · [动作](../art/Owens/Motion/README.md) |
 | 02 | 轻型 | Hackman | 16 | 已交付 | 与 Owens 共用底盘。保留紫色边甲、黄环与 Null Signature。高斯炮和导弹射口待核。 | [资料](../art/Hackman/Research/README.md) · [四视图](../art/Hackman/Hi3D/Review.html) · [记录](../art/Hackman/Hi3D/README.md) · [原模](../art/Hackman/Hi3D/Hackman-Hi3D.glb) · [拆件](../art/Hackman/Mechanical/README.md) · [LOD](../art/Hackman/GameReady/README.md) · [交付](../art/Hackman/README.md) · [动作](../art/Hackman/Motion/README.md) |
 | 03 | 轻型 | Cougar | 16 | 已交付 | 保留低矮机体、后折腿和背部中央喷射机构。武器出口待核。 | [资料](../art/Cougar/Research/README.md) · [四视图](../art/Cougar/Hi3D/Review.html) · [记录](../art/Cougar/Hi3D/README.md) · [原模](../art/Cougar/Hi3D/Cougar-Hi3D.glb) · [拆件](../art/Cougar/Mechanical/README.md) · [LOD](../art/Cougar/GameReady/README.md) · [交付](../art/Cougar/README.md) · [动作](../art/Cougar/Motion/README.md) |
-| 04 | 轻型 | Puma | 17 | Hi3D 生成中 | 复核 PPC 与双机枪配置、腿部行程和跳跃姿态。 | [资料](../art/Puma/Research/README.md) · [四视图](../art/Puma/Hi3D/Review.html) · [记录](../art/Puma/Hi3D/README.md) |
+| 04 | 轻型 | Puma | 17 | Hi3D 生成中 | 第二关放电帧指向右臂，PPC 上下管口待核。复测跳喷及隐匿。 | [资料](../art/Puma/Research/README.md) · [四视图](../art/Puma/Hi3D/Review.html) · [记录](../art/Puma/Hi3D/README.md) |
 | 05 | 中型 | Uziel | 17 | 待制作 | 双 PPC 的转腰净空，核对说明书和攻略的设备差异。 | — |
 | 06 | 中型 | Belial | 17 | 待制作 | 检查双高斯瞄准包络与落地缓冲。 | — |
 | 07 | 中型 | Vulture | 18 | 待制作 | 高肩、前伸头部、鸟形腿和大型导弹架。 | — |

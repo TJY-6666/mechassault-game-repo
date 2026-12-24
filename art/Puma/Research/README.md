@@ -22,3 +22,20 @@
 [sum]: https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=13
 [legend]: https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=14
 [manual]: https://archive.org/download/xboxmanual_MechAssault/MechAssault.pdf#page=5
+
+## 第二关实机核对
+
+[逐帧对照](index.html) · [第二关简报](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=42) · [录像](https://archive.org/details/xbox-mechassault-w/xbox+Mechassault+w.mp4?start=730)
+
+制作四视图后，复查了工作区已有录像中 Suffer the Silence 一关。攻略 PDF 第 42 页说明该关可选 Cougar 或 Puma。玩家机体右下 HUD 显示机枪、短程导弹和可蓄力的能量武器，且能量武器出现蓝白电光。综合这三种武器组合判断为 Puma。录像画面未单独显示名称，硬件和修订号未知。
+
+| 录像时刻 | 观测和用途 |
+| --- | --- |
+| [11:05.567](IA-39934.png) · [11:10.000](IA-40200.png) | 两肩前上方同时闪黄光。机背有两点红灯、暗蓝色下缘和中央机构。没有足够的角度把机枪分配到具体孔位 |
+| [11:50.200](IA-42612.png) · [11:50.333](IA-42620.png) · [11:50.400](IA-42624.png) · [11:50.500](IA-42630.png) | 导弹计数从 94 降到 92，左右两肩出现烟团及向前延伸的弹迹。肩部是可见出烟范围。两排孔中哪一个是具体发射口待核 |
+| [12:11.167](IA-43870.png) · [12:11.233](IA-43874.png) · [12:11.267](IA-43876.png) | 背后视角，PPC 蓄力集中在驾驶员右臂末端，强光开始向外扩展 |
+| [12:11.400](IA-43884.png) · [12:11.500](IA-43890.png) · [12:11.600](IA-43896.png) · [12:14.450](IA-44067.png) | 亮点离臂朝准星前进，另一次放电仍在同侧。机构响应以右臂为主。此角度无法区分上管或下管 |
+
+13 张 686 × 480 PNG 来自 Internet Archive 的 xbox Mechassault w.mp4 衍生文件，画面带 EightBitHD 水印。帧号从 0 起，帧率 60。每帧分别从时间整秒前 1 秒和前 3 秒解码，核对输出一致。全部保留原始完整画面。四视图仍保留生成时的参考与补绘说明。
+
+[攻略 PDF 第 12 页](https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=12)说明 Null Signature 可以从雷达上隐藏机体，视觉上部分隐形，开火或发热时更容易被看见。图卡没有给出可见度曲线。

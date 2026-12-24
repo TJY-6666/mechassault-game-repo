@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Puma · 第二关武器与机背核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121619;color:#f4f1ea;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(94%,1150px);margin:3vh auto}header,nav,footer,.strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(28px,5vw,44px);line-height:1.4}h1 span{font-size:18px;color:#bcc2c6;font-weight:400}
+small,time{color:#f2c273;font:600 14px/1.5 ui-monospace,monospace;letter-spacing:.05em}
+a{color:#efd2a0;text-decoration:none}a:hover{text-decoration:underline}
+article{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:26px;align-items:center;margin:20px 0}
+img{display:block;width:100%;aspect-ratio:686/480;object-fit:contain}aside p,footer{color:#c1cbd1}aside p{min-height:6.7em;margin:10px 0}h2{font-size:26px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+button{background:#20282e;color:inherit;font:inherit;cursor:pointer;border:1px solid #40484d;border-radius:4px;padding:6px 14px}
+button:hover{border-color:#f2c273}button[aria-pressed=true]{color:#231515;background:#f2c273}
+.strip button{padding:3px 3px 6px;font-size:14px}.strip img{margin-bottom:4px}
+footer{font-size:14px;border-top:1px solid #394148;padding:14px 0;margin-top:20px}
+@media(max-width:750px){article{grid-template-columns:auto;gap:12px;margin:12px 0}aside p{min-height:0;margin:6px 0}.strip{grid-template-columns:repeat(4,1fr);gap:4px}main{margin:10px auto}h2{font-size:21px}header{gap:6px}}
+</style>
+<main>
+<header><div><small>MECHASSAULT　/　MISSION 02</small><h1>Puma <span>开火位置与背甲</span></h1></div>
+<nav><a href="Prima-p17.jpg">攻略原图</a><a href="../views/">四视图 →</a></nav></header>
+<article>
+<figure><a id="full" target="_blank" rel="noopener"><img id="shot" alt="第二关实机帧"></a></figure>
+<aside aria-live="polite"><time></time><h2></h2><p></p><nav><button id="prev">← 上一张</button><button id="next">下一张 →</button></nav></aside>
+</article>
+<section class="strip" aria-label="选择实机帧"></section>
+<footer><div>Suffer the Silence　·　EightBitHD　·　686 × 480　·　60 fps<br>攻略 PDF 第 42 页列出本关可选 Cougar 或 Puma，按武器栏和蓝白蓄力辨认。点击大图查看原始帧，方向键切换。</div>
+<a href="https://archive.org/details/xbox-mechassault-w/xbox+Mechassault+w.mp4?start=730" target="_blank" rel="noopener">录像来源 ↗</a></footer>
+</main>
+<script>
+const frames=[[39934, "双侧闪光", "机枪图标旁显示无限弹药。两肩前上方同时出现黄光，机身遮住了前端，无法指认具体孔位。"], [40200, "背部细节", "可见机顶圆盖、两盏小红灯、深色下缘和机身中央后部机构。画面较暗，背甲涂色仍有不确定性。"], [42612, "导弹余量 94", "右下为双枚导弹图标。观察下一帧组里余量的变化。"], [42620, "导弹余量 92", "机体两肩上方各有白色烟团。两枚的余量差与图卡的两组 Crossbow SRM 相符。"], [42624, "双肩出烟", "左右烟团上方各有一道亮点，正中的弹迹更远。此角度只能约束出烟区域。"], [42630, "弹迹前移", "两侧亮点已明显离开肩部。不能根据弹迹反推每一个筒口。"], [43870, "右臂蓄力", "背后视角中，画面右侧是驾驶员右臂。蓝白电弧集中在右臂末端，准星外圈亮起。"], [43874, "蓄力增强", "闪光扩大，左臂没有相同的光团。"], [43876, "强光展开", "右臂前方出现大片白光，无法从该帧分辨上管与下管。"], [43884, "离臂", "亮点向画面上方和左方前进，沿途仍有弧光。"], [43890, "PPC 放电", "蓝白弧线从驾驶员右臂延伸向目标，左臂轮廓仍清晰。"], [43896, "弹体前进", "弹体已接近准星，右臂边的亮光消退。"], [44067, "第二次放电", "同一武器图标下，蓝白电弧再次出现在右臂。这支持右臂定位，未能区分上下两根管口。"]]
+const el=s=>document.querySelector(s)
+const src=i=>'IA-'+frames[i][0]+'.png'
+let active=0
+const buttons=frames.map(([id,title],i)=>{
+ const b=document.createElement('button'),im=new Image()
+ im.src=src(i);im.alt='';b.append(im,title);b.onclick=()=>show(i)
+ el('.strip').append(b);return b
+})
+function show(i) {
+ active=(i+frames.length)%frames.length
+ const [f,t,d]=frames[active],s=f/60
+ el('#full').href=el('#shot').src=src(active);el('#shot').alt=t
+ el('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(3).padStart(6,'0')+'   /   '+f
+ el('h2').textContent=t;el('aside p').textContent=d
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(active===k)))
+ history.replaceState(null,'','#'+f)
+}
+el('#prev').onclick=()=>show(active-1);el('#next').onclick=()=>show(active+1)
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')show(active-1)
+ if(e.key==='ArrowRight')show(active+1)
+})
+const start=frames.findIndex(f=>f[0]===Number(location.hash.slice(1)))
+show(start>=0?start:10)
+</script>
+</html>
