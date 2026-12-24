@@ -8,7 +8,7 @@ import { verify } from './verify.mjs'
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url))
 const name = process.env.MECH_ASSET ?? process.env.OWENS_VARIANT ?? 'Owens'
-const count = new Map([['Owens',40], ['Hackman',40], ['Cougar',41]]).get(name)
+const count = new Map([['Owens',40], ['Hackman',40], ['Cougar',41], ['Puma',41]]).get(name)
 if (!count) throw Error('不支持的底盘型号')
 const file = name + '-Mechanical.glb'
 const model = resolve(root, 'art', name, 'Mechanical', file)
@@ -22,7 +22,7 @@ const work = mkdtempSync(resolve(root, 'tmp/owens-assembly-build-'))
 const stage = resolve(work, 'Mechanical'), hosted = resolve(work, 'hosted')
 const styles = `
 #reference{transform:none!important;width:min(100cqh,100cqw)}
-:root{--accent:${name === 'Cougar' ? '#ff9b86' : name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
+:root{--accent:${name === 'Puma' ? '#f2c273' : name === 'Cougar' ? '#ff9b86' : name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
 nav button[aria-pressed=true]:hover{background:#ffc385}
 #modes button[aria-pressed=true]:hover{color:#091726;background:#ffc385}
 @media(max-width:650px){nav button{padding:0 1px}}

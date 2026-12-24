@@ -1,0 +1,37 @@
+{
+  "bodies": {
+    "Pelvis": [null, 5500],
+    "Chassis": ["Pelvis", 26100],
+    "Roof": ["Chassis", 1300],
+    "Jet": ["Chassis", 4750]
+  },
+  "limbs": {
+    "Shoulder": ["Chassis", 2250],
+    "Pod": ["Shoulder", 1600],
+    "Cradle": ["Pod", 2750],
+    "MuzzleHigh": ["Cradle", 790],
+    "MuzzleLow": ["Cradle", 870],
+    "Thigh": ["Pelvis", 6370],
+    "Shin": ["Thigh", 6470],
+    "Foot": ["Shin", 7280],
+    "Cylinder": ["Thigh", 420],
+    "Piston": ["Shin", 306]
+  },
+  "bearings": {
+    "Turntable": ["Chassis", 84, 14, 160],
+    "ShoulderAxle": ["Shoulder", 31, 23, 130],
+    "ElbowAxle": ["Pod", 23, 18, 112],
+    "WristAxle": ["Cradle", 15, 17, 100],
+    "HipAxle": ["Thigh", 43, 30, 150],
+    "KneeAxle": ["Shin", 29, 22, 150],
+    "AnkleAxle": ["Foot", 19, 24, 124]
+  },
+  "accent": "293040",
+  "stride": 0.324,
+  "jump": {
+    "frames": {"Jump Takeoff": 30, "Airborne": 70, "Heavy Landing": 45},
+    "height": 0.331,
+    "compression": 0.045,
+    "tuck": 0.031
+  }
+}

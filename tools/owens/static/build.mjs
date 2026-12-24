@@ -36,7 +36,7 @@ const inputs = resolve(work, 'assets'), hosted = resolve(work, 'hosted')
 const extra = `
 /* 侧图居中，取消旧机型视图偏移。 */
 #reference{transform:none!important;width:min(100cqh,100cqw)}
-:root{--accent:${name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
+:root{--accent:${name === 'Puma' ? '#f2c273' : name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
 nav button[aria-pressed=true]:hover{background:#ffc385}
 @media(max-width:940px){.title small{display:none}}
 @media(min-width:651px) and (max-width:940px){.hint.desktop,.hint.touch{display:none}}

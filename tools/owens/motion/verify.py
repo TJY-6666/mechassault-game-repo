@@ -57,6 +57,7 @@ def check(level):
     states = {}
     allposes = []
     index = m.names.index
+    response = {}
     for c in LIB["clips"]:
         name = c["name"]
         clip = motions[name]
@@ -78,6 +79,15 @@ def check(level):
             allposes.append(pose)
         skin = pose @ m.bind
         assert np.max(abs(np.linalg.det(skin[:, :, :3, :3]) - 1)) < 2e-5
+        if cfg.MODEL == "Puma" and name == "Recoil":
+            # Measure actual wrist elevation in chest space on the serialized skin.
+            # With the torso transform removed, a turn cannot fake a right-arm lead.
+            relative = np.linalg.inv(skin[:, index("Chassis")])
+            for side in cfg.SIDES:
+                wrist = relative @ skin[:, index("Cradle" + side)]
+                angle = np.arctan2(-wrist[:, 1, 2], wrist[:, 2, 2])
+                response[side] = float(np.rad2deg(np.max(abs(angle - angle[0]))))
+            assert response[".R"] > 2 * response[".L"] > 0
         expected = [evaluate(c, k) for k in range(n + 1)]
         for s in cfg.SIDES:
 
@@ -150,6 +160,9 @@ def check(level):
             names=m.names,
             transforms=np.concatenate(allposes) @ m.bind,
         )
+    if cfg.MODEL == "Puma":
+        assert len(response) == 2
+        result["cradleDegrees"] = response
     assert seam < 2e-5 and alignment < 1e-5 and error < 4e-6
     assert slip < 3e-6 and contact < [5e-6, 0.0008, 0.0013, 0.0025][level]
     assert low > 0.84 and high < 1.17

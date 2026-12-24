@@ -301,6 +301,25 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
+    elif name == "Recoil" and MODEL == "Puma":
+        # Mission two, 12:11.167 to 12:11.600. Charge on pilot right,
+        # react with both hips. Never choose between the two obscured bores.
+        charge = glide(t, 0, 0.59) * (1 - glide(t, 0.75, 1.55))
+        d = t - 20 / FPS
+        release = curve(d, (0, 0), (0.065, 1), (0.17, 0.37), (0.37, 0))
+        rock = curve(d, (0, 0), (0.12, 1), (0.31, -0.19), (0.62, 0.055), (0.82, 0))
+        p.shift = vec(0.006 * charge, -0.007 * charge - 0.005 * rock, -0.010 * rock)
+        p.pelvis = angles(-0.85 * rock, 0.58 * charge, -0.9 * rock)
+        p.chest = angles(
+            -2.8 * charge - 1.6 * rock, 0.96 * charge, -0.41 * charge - 2.15 * rock
+        )
+        p.arm(
+            ".R",
+            -5 - 9 * charge - 4.2 * release,
+            4 - 2.0 * charge + 1.95 * release,
+            0.006 - 0.0032 * release,
+        )
+        p.arm(".L", -5 - 2.5 * charge + 1.4 * rock, 4 + 0.65 * charge, 0.006)
     elif name == "Recoil" and MODEL == "Hackman":
         # The guide confirms one Gauss Rifle, but not its muzzle. React through
         # the turntable and both suspension chains without inventing a side.

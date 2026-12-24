@@ -416,7 +416,7 @@ async function start({fps,init,change,tick,effect,jumpClearance,ground=-.501,foo
   const root = bones.get('Root')
   if (!skin || !root || !left || !right) throw Error('Incomplete mechanical skeleton')
   const sequence = makeSequence(model,root,animations,fps)
-  const updateEffect = effect?.({scene,bones,skin})
+  const updateEffect = effect?.({scene,model,bones,skin,refresh})
   // Initialize the pin references once. Switching clips must not redefine them.
   sequence.select([animations[0].name])
   sequence.pose(0)

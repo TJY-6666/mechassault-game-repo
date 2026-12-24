@@ -56,14 +56,16 @@ def scan(path, sockets):
 
 
 def main():
-    assert MODEL == "Cougar"
+    assert MODEL in {"Cougar", "Puma"}
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}
     for i in range(4):
         results[f"LOD{i}"] = scan(OUT / f"LOD{i}" / f"{MODEL}-LOD{i}.glb", sockets)
     for label in results["Master"]:
         print(label, *[entry[label] for entry in results.values()])
-    assert all(len(entry) == 12 for entry in results.values())
+    assert all(
+        len(entry) == (16 if MODEL == "Puma" else 12) for entry in results.values()
+    )
     assert min(v for entry in results.values() for v in entry.values()) > 0.006
     (OUT / "apertures.json").write_text(json.dumps(results, indent=2) + "\n")
 
