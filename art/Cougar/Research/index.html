@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cougar · 第一关喷跳与落地</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121619;color:#f4f1ea;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(94%,1150px);margin:3vh auto}header,nav,footer,.strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(28px,5vw,44px);line-height:1.4}h1 span{font-size:18px;color:#bcc2c6;font-weight:400}
+small,time{color:#ffad92;font:600 14px/1.5 ui-monospace,monospace;letter-spacing:.05em}
+a{color:#ffbaa5;text-decoration:none}a:hover{text-decoration:underline}
+article{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:26px;align-items:center;margin:20px 0}
+img{display:block;width:100%;aspect-ratio:686/480;object-fit:contain}aside p,footer{color:#c1cbd1}aside p{min-height:6.7em;margin:10px 0}h2{font-size:26px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+button{background:#20282e;color:inherit;font:inherit;cursor:pointer;border:1px solid #40484d;border-radius:4px;padding:6px 14px}
+button:hover{border-color:#ffad92}button[aria-pressed=true]{color:#231515;background:#ffad92}
+.strip button{padding:3px 3px 6px;font-size:14px}.strip img{margin-bottom:4px}
+footer{font-size:14px;border-top:1px solid #394148;padding:14px 0;margin-top:20px}
+@media(max-width:750px){article{grid-template-columns:auto;gap:12px;margin:12px 0}aside p{min-height:0;margin:6px 0}.strip{grid-template-columns:repeat(4,1fr);gap:4px}main{margin:10px auto}h2{font-size:21px}header{gap:6px}}
+</style>
+<main>
+<header><div><small>MECHASSAULT　/　MISSION 01</small><h1>Cougar <span>喷跳与落地</span></h1></div>
+<nav><a href="Prima-p16.jpg">攻略原图</a><a href="Manual-p5.png">说明书图卡</a><a href="../views/">四视图 →</a></nav></header>
+<article>
+<figure><a id="full" target="_blank" rel="noopener"><img id="shot" alt="第一关实机帧"></a></figure>
+<aside aria-live="polite"><time></time><h2></h2><p></p><nav><button id="prev">← 上一张</button><button id="next">下一张 →</button></nav></aside>
+</article>
+<section class="strip" aria-label="选择实机帧"></section>
+<footer><div>Going Down Hard　·　EightBitHD　·　686 × 480　·　60 fps<br>攻略 PDF 第 39 页说明本关只能驾驶 Cougar。点击大图查看原始帧，方向键切换。</div>
+<a href="https://archive.org/details/xbox-mechassault-w/xbox+Mechassault+w.mp4?start=500" target="_blank" rel="noopener">录像来源 ↗</a></footer>
+</main>
+<script>
+const frames=[
+[16860,'机背近景','铜色弧管横跨中央机构。两侧红灯下方是浅色横带，驾驶员右肩背面有一道斜纹。'],
+[30036,'靠近墙面','观察脚掌间距和机体高度，作为喷跳前的基准。'],
+[30060,'离地','中央向下的亮流最明显，两侧还有小股斜向亮流。仅凭这一帧无法确定喷嘴的孔径和数量。'],
+[30168,'越过屋顶','脚尖下垂，膝盖仍有弯曲。两臂垂在机身外侧。'],
+[30204,'收束喷流','双脚靠近屋面，烟尘遮住左侧小腿。机背中央的亮流已经消失。'],
+[30228,'承重缓冲','腿部压缩，机身向驾驶员左侧倾斜。观察肩线与脚掌之间的距离。'],
+[30288,'回正','腿部重新伸展，两肩回到接近水平的位置，脚掌继续贴住屋面。']
+]
+const el=s=>document.querySelector(s)
+const src=i=>'IA-'+frames[i][0]+'.png'
+let active=0
+const buttons=frames.map(([id,title],i)=>{
+ const b=document.createElement('button'),im=new Image()
+ im.src=src(i);im.alt='';b.append(im,title);b.onclick=()=>show(i)
+ el('.strip').append(b);return b
+})
+function show(i) {
+ active=(i+frames.length)%frames.length
+ const [f,t,d]=frames[active],s=f/60
+ el('#full').href=el('#shot').src=src(active);el('#shot').alt=t
+ el('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(3).padStart(6,'0')+'   /   '+f
+ el('h2').textContent=t;el('aside p').textContent=d
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(active===k)))
+ history.replaceState(null,'','#'+f)
+}
+el('#prev').onclick=()=>show(active-1);el('#next').onclick=()=>show(active+1)
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')show(active-1)
+ if(e.key==='ArrowRight')show(active+1)
+})
+const start=frames.findIndex(f=>f[0]===Number(location.hash.slice(1)))
+show(start>=0?start:2)
+</script>
+</html>

@@ -23,6 +23,9 @@ def build():
     dest = OFFLINE.parent / (name.lower().replace(" ", "-") + "-concept")
     dest.mkdir(parents=True, exist_ok=True)
     links = '<a href="../progress.html">全部进度</a><a class="primary" href="views/">四视图 →</a>'
+    evidence = ASSETS[-1].parents[1] / "Research" / "index.html"
+    if evidence.is_file():
+        links = '<a href="reference/">实机对照</a>' + links
     (dest / "index.html").write_text(
         template.substitute(values, links=links).replace(
             values["concept"], "views/" + name + ".png"
