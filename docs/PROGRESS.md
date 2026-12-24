@@ -2,7 +2,7 @@
 
 ## 第一批轻型机甲 · Owens
 
-共 18 台，已交付 4 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
+共 18 台，已交付 5 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
 
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
 - [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。前斜图保留原件。
@@ -56,8 +56,10 @@
 - [x] 制作[前斜图](../art/Uziel/concepts/README.md)和[四张独立视图](../art/Uziel/Hi3D/Review.html)。校正侧面横臂投影，保留宽站距和双段小腿。
 - [x] 提交 `35e360e` 存档四视图。已按 45 积分实时报价发起[唯一一次重建](../art/Uziel/Hi3D/README.md)。提交 `df381c6` 记录任务编号，下载成功后核实实扣 45 积分，余额 540。
 - [x] 存档[原模与贴图](../art/Uziel/Hi3D/README.md#原模复检)，验证两种 GLB、Blender 母版和 360° 对照页。两腿反向、脚掌重复和机背多余支架均在副本处理。
-- [x] [修模与拆件](../art/Uziel/Mechanical/README.md)完成，45 个封闭件，重新标定两膝与两踝的八个销轴。左右侧轮廓交并比从 33.17% 和 33.09% 提升至 76.44% 和 76.25%。
+- [x] 提交 `f4f75a1` [修模与拆件](../art/Uziel/Mechanical/README.md)完成，45 个封闭件，重新标定两膝与两踝的八个销轴。左右侧轮廓交并比从 33.17% 和 33.09% 提升至 76.44% 和 76.25%。
 - [x] [四级模型与 26 个碰撞凸包](../art/Uziel/GameReady/README.md)复开通过。提高远景圆筒的面数后，250 条开口射线全部通过。网页复测拆解、试姿、分屏与手机布局。
+- [x] [骨骼、液压和 19 段动作](../art/Uziel/Motion/README.md)完成。复开 1,216 帧连播，四级各测 1,190 个姿态和 296 组部件。膝、踝缸杆最小套接量分别为静止销距的 7.95% 与 5.89%。
+- [x] [整机交付](../art/Uziel/README.md)。已复测双臂同步蓄力、喷流、手机布局、逐帧、离线与网页下载和 40.53 秒有声样片，打包 Uziel-Motion.zip。
 
 ## Uller · 既有基准
 

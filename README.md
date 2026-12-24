@@ -12,6 +12,7 @@
 | 02 | [Hackman](art/Hackman/README.md) | [图卡与配装](art/Hackman/Research/README.md) · [肩舱修整](art/Hackman/Mechanical/README.md) | [四级游戏版](art/Hackman/GameReady/README.md) · [16 段动作与样片](art/Hackman/Motion/README.md) |
 | 03 | [Cougar](art/Cougar/README.md) | [第一关实机喷跳](art/Cougar/Research/README.md) · [多轴悬臂](art/Cougar/Mechanical/README.md) | [四级游戏版](art/Cougar/GameReady/README.md) · [19 段动作与样片](art/Cougar/Motion/README.md) |
 | 04 | [Puma](art/Puma/README.md) | [第二关 13 帧实机](art/Puma/Research/README.md) · [肩孔与双销液压](art/Puma/Mechanical/README.md) | [四级游戏版](art/Puma/GameReady/README.md) · [19 段动作、隐匿与样片](art/Puma/Motion/README.md) |
+| 05 | [Uziel](art/Uziel/README.md) | [第四关双臂蓄能](art/Uziel/Research/README.md) · [膝踝液压和拆件](art/Uziel/Mechanical/README.md) | [四级游戏版](art/Uziel/GameReady/README.md) · [19 段动作与样片](art/Uziel/Motion/README.md) |
 
 运行 `npm test` 核对已交付机体的四级静态模型、碰撞体、蒙皮和动作。用 `npm run lod` 和 `npm run motion` 生成相应预览。Kit Fox 与 Uller 作为原有基准保留。
 
