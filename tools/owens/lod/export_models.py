@@ -10,6 +10,7 @@ from source import MODEL, OUT, groups, world
 # isort: split
 import audit
 import export
+from variant import GROUP_COUNT
 
 
 def fit_motion(batches):
@@ -46,7 +47,7 @@ def fit_motion(batches):
 
 if __name__ == "__main__":
     batches = groups()
-    assert len(batches) == 27
+    assert len(batches) == GROUP_COUNT
     if "--check" not in sys.argv:
         OUT.mkdir(exist_ok=True, parents=True)
         adjust = fit_motion(batches)

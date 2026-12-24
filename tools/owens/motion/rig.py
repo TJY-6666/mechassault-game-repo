@@ -75,6 +75,17 @@ def skeleton(sc):
         if name in cfg.SOCKETS:
             v = cfg.SOCKETS[name]
             add("Socket." + name, v, name, v + [0, 0, 0.038], "Sockets")
+    for label, socket in cfg.EXTRA.items():
+        origin = np.array(socket["origin"])
+        axis = np.array(socket["axis"])
+        assert abs(np.linalg.norm(axis) - 1) < 1e-6
+        add(
+            "Socket." + label,
+            origin,
+            socket["parent"],
+            origin + axis * 0.038,
+            "Sockets",
+        )
     for s in SIDES:
         h, k, a = [world(n + s) for n in ("Thigh", "Shin", "Foot")]
         add("CTRL.Foot" + s, a, "Root", group="Drive")
@@ -128,6 +139,15 @@ def inputs(p):
         rest = pole(*[world(j + side) for j in ("Thigh", "Shin", "Foot")])
         q["CTRL.Knee" + side] = (pole(h, k, a) - rest, None)
         shoulder, cradle, shock = p.arms[side]
+        if "Cradle" + side in cfg.PARTS:
+            # Shoulder, intermediate link and wrist control elevation separately.
+            swing = 0.64 * shoulder
+            elbow = -0.46 * shoulder + 0.32 * cradle
+            pitch = shoulder + cradle + (0.006 - shock) * 2
+            q["Shoulder" + side] = (None, rx(swing))
+            q["Pod" + side] = (None, rx(elbow))
+            q["Cradle" + side] = (None, rx(pitch - swing - elbow))
+            continue
         q["Shoulder" + side] = (None, rx(0.72 * shoulder))
         q["Pod" + side] = (None, rx(0.72 * cradle + (0.006 - shock) * 1.5))
     return q

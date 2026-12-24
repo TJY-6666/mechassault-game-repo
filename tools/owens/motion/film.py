@@ -1,4 +1,4 @@
-"""同底盘 35.8 秒地面机动样片。镜头沿用同一测试场地，按双肩宽度调整特写。"""
+"""机械动作样片。镜头沿用同一测试场地，按双肩宽度调整特写。"""
 
 import argparse
 import json
@@ -19,10 +19,11 @@ def main():
     params = args.parse_args()
     path = cfg.OUT / f"{cfg.MODEL}-Motion-LOD0.glb"
     seq = Sequence(path, json.loads((cfg.OUT / "motion.json").read_text()))
-    assert len(seq.names) == 51 and len(seq.pose) == 1074
+    assert len(seq.names) == cfg.JOINT_COUNT
     seq.print_schedule()
     render.VERTEX = render.VERTEX.replace("bones[42]", f"bones[{len(seq.names)}]")
-    camera.MOVES[:] = [m for m in camera.MOVES if m[0] != "Jump Takeoff"]
+    if not cfg.JUMP:
+        camera.MOVES[:] = [m for m in camera.MOVES if m[0] != "Jump Takeoff"]
     camera.MOVES[0] = (
         "Startup",
         (-44, 19.5, 3.9, 3.85, 10.8),
@@ -53,22 +54,47 @@ def main():
             (37, 11, 4.5, 5.1, 7.7),
             (50, 13, 4.85, 5.18, 7.15),
         )
+    if cfg.JUMP:
+        camera.MOVES[0] = (
+            "Startup",
+            (-39, 20, 2.9, 3.9, 10.9),
+            (-18, 18, 4.1, 4.0, 10.5),
+        )
+        camera.MOVES[9] = (
+            "Recoil",
+            (-42, 14, 4.7, 5.08, 7.8),
+            (-66, 15, 4.9, 5.1, 7.6),
+        )
+        camera.MOVES[10] = (
+            "Jump Takeoff",
+            (149, 23, 4.25, 2.9, 12.9),
+            (114, 23, 4.6, 2.55, 12.2),
+        )
     cam = camera.Camera(seq)
     scratch = cfg.CACHE / "film"
     scratch.mkdir(exist_ok=True)
     wav = scratch / f"{cfg.MODEL}.wav"
     if not params.test:
-        render.soundtrack(seq, cam, wav)
+        if cfg.JUMP:
+            from retime import flight_audio
+
+            flight_audio(seq.manifest, wav)
+        else:
+            render.soundtrack(seq, cam, wav)
     studio = render.Studio(seq, cam, scratch, params.width)
     if params.test:
         for i in params.test:
             studio.still(studio.draw(i), scratch / f"shot{i:04}.png")
     else:
+        stills = {224: f"{cfg.MODEL}-Motion.png", 181: "Hydraulics.png"}
+        if cfg.JUMP:
+            air = seq.at("Airborne")
+            stills[air.first + (air.last - air.first) * 3 // 4] = "Airborne.png"
         render.encode(
             studio,
             wav,
             cfg.OUT / f"{cfg.MODEL}-Motion.mp4",
-            {224: f"{cfg.MODEL}-Motion.png", 181: "Hydraulics.png"},
+            stills,
         )
 
 

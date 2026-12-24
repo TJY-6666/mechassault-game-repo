@@ -7,8 +7,9 @@ import source
 
 # isort: split
 import bake
+from variant import GROUP_COUNT
 
 if __name__ == "__main__":
-    assert len(source.groups()) == 27
+    assert len(source.groups()) == GROUP_COUNT
     for n in list(map(int, sys.argv[1:])) or range(4):
         bake.bake(n)

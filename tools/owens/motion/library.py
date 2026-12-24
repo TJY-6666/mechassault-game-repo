@@ -1,4 +1,4 @@
-"""Prepare Hackman's display and ground data from its own final LOD0 soles."""
+"""Build a clip manifest and contact samples from this machine’s own LOD0 soles."""
 
 import json
 
@@ -7,9 +7,9 @@ import profile_owens as cfg
 
 
 def main():
-    if cfg.MODEL != "Hackman":
+    if cfg.MODEL != "Hackman" and not cfg.PROFILE:
         raise ValueError("Set OWENS_VARIANT=Hackman")
-    # The two variants share the same 35-ton chassis and no jump jets.
+    # Use the ground library as the base, then add this machine’s flight states.
     source = cfg.ROOT / "art/Owens/Motion/motion.json"
     data = json.loads(source.read_text())
     feet = [cfg.mesh["Foot" + s] for s in cfg.SIDES]
@@ -23,10 +23,23 @@ def main():
         mech=cfg.MODEL,
         ground=cfg.GROUND,
         stride=cfg.DIST,
-        soles={"footX": x, "footZ": z.tolist()}
+        soles={"footX": x, "footZ": z.tolist()},
     )
+    if cfg.JUMP:
+        template = json.loads((cfg.ROOT / "art/Uller/Motion/motion.json").read_text())
+        jumps = [c for c in template["clips"] if c["group"] == "跳跃"]
+        assert [c["name"] for c in jumps] == [
+            "Jump Takeoff",
+            "Airborne",
+            "Heavy Landing",
+        ]
+        for clip in jumps:
+            clip["frames"] = cfg.JUMP["frames"][clip["name"]]
+        data["playlist"] = template["playlist"]
+        at = next(i for i, c in enumerate(data["clips"]) if c["name"] == "Hit Reaction")
+        data["clips"][at:at] = jumps
     for clip in data["clips"]:
-        if clip["name"] == "Recoil":
+        if cfg.MODEL == "Hackman" and clip["name"] == "Recoil":
             clip["label"] = "单次后坐"
     cfg.OUT.mkdir(exist_ok=True)
     dest = cfg.OUT / "motion.json"

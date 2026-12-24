@@ -20,9 +20,11 @@ from gait import (
     solve_leg,
     world,
 )
-from profile_owens import FPS, GAUSS_FRAME, MODEL, OUT
+from profile_owens import FPS, GAUSS_FRAME, JUMP, MODEL, OUT
 
 LIB = json.loads((OUT / "motion.json").read_text())
+LENGTHS = {clip["name"]: clip["frames"] for clip in LIB["clips"]}
+FRAME_COUNT = sum(LENGTHS[k] for k in LIB["playlist"])
 PIVOT = world("Pelvis")
 STEP = DIST / 2
 # Foot placements of the exact seam of the previously released gait.
@@ -159,7 +161,9 @@ def forward(p, name, t):
     brake = name == "Heavy Stop"
     # The first foot is planted on the original stride. Only the catch step
     # changes length for a heavy stop, with a forward lurch on compression.
-    stop = FRONT if brake else FRONT + 0.143
+    # Keep the deceleration ramp inside the second half of this two-second clip.
+    # The older 0.143 follow step overran the last frame on short-stride legs.
+    stop = FRONT if brake else FRONT + min(0.143, 0.81 * STEP)
     if brake:
         # Match entry velocity and reach rest with zero velocity at the
         # exact end of the short braking window, with both soles planted.
@@ -348,6 +352,42 @@ def torso(p, name, t, u):
             )
 
 
+def jump(p, name, u):
+    """Jet assist, a short coast, then two-foot contact and a damped left roll."""
+    tuck, roll = 0.0, 0.0
+    if name == "Jump Takeoff":
+        # Fold before extension. At liftoff the ankle targets are still planted.
+        load = curve(u, (0, 0), (0.28, 0.15), (0.69, 0.72), (0.8, 0.68), (1, -0.12))
+        brace = glide(u, 0, 0.84)
+    elif name == "Airborne":
+        # Accelerate from rest, then transition to an unpowered falling arc.
+        # Relative heights at the endpoints are both zero, with nonzero impact speed.
+        p.delta[1] = JUMP["height"] * (256 / 27) * u**3 * (1 - u)
+        tuck = glide(u, 0, 0.36) * (1 - glide(u, 0.72, 1))
+        load = -0.12 + 0.15 * tuck
+        brace = 1 + 0.18 * tuck
+    else:
+        # Hit, settle deep to the left, and progressively remove residual bounce.
+        load = curve(
+            u, (0, -0.12), (0.19, 1), (0.29, 0.91), (0.56, -0.09), (0.76, 0.09), (1, 0)
+        )
+        roll = curve(u, (0, 0), (0.23, 1), (0.53, -0.24), (0.81, 0.055), (1, 0))
+        brace = 1 - glide(u, 0.22, 0.91)
+    compression = JUMP["compression"] * load
+    p.shift = vec(0.012 * roll, -compression, 0.009 * load)
+    p.pelvis = angles(0, -1.45 * roll, 0.85 * load)
+    p.chest = angles(-1.8 * roll, -4.8 * roll, 3.5 * load)
+    for s, k in zip(SIDES, (1, -1)):
+        p.arm(s, -5 - 7 * brace + 6 * load + 2.6 * k * tuck, 4 + 3 * brace - 5 * load)
+        p.feet[s] = target(
+            s,
+            x=k * 0.009 * tuck,
+            z=k * 0.015 * tuck,
+            lift=(JUMP["tuck"] + k * 0.002) * tuck,
+            pitch=3.1 * tuck,
+        )
+
+
 def evaluate(clip, i):
     name = clip["name"]
     t = i / FPS
@@ -363,6 +403,8 @@ def evaluate(clip, i):
         "Heavy Stop",
     ]:
         forward(p, name, t)
+    elif JUMP and name in JUMP["frames"]:
+        jump(p, name, u)
     elif name in ["Aim", "Recoil", "Hit Reaction"]:
         torso(p, name, t, u)
     elif name.startswith(("Turn ", "Strafe ", "Walk Back")):

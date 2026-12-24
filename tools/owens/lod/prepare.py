@@ -10,6 +10,7 @@ from source import CACHE, SHARED, nodes
 # isort: split
 import charts
 import reduce
+from variant import BUDGETS
 
 TARGETS = {
     "Chassis": 16500,
@@ -39,10 +40,10 @@ TARGETS = {
 
 def budget(name, level):
     kind = name.split(".")[0]
-    size = TARGETS[kind]
+    size = (BUDGETS or TARGETS)[kind]
     if size <= 160:
         return (size, 60, 36, 24)[level]
-    if kind.startswith(("Hex", "Ring")) or kind in {"Cylinder", "Piston"}:
+    if kind.startswith(("Hex", "Ring", "Muzzle")) or kind in {"Cylinder", "Piston"}:
         return int(size * (1, 0.56, 0.28, 0.14)[level]) // 2 * 2
     return int(size * (1, 0.5, 0.2, 0.084)[level]) // 2 * 2
 

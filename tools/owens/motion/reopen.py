@@ -6,7 +6,7 @@ import profile_owens as cfg
 
 # isort: split
 from editor import sample, skeleton
-from sequence import LIB
+from sequence import FRAME_COUNT, LIB
 
 
 def main():
@@ -20,13 +20,13 @@ def main():
     assert rig.animation_data.action.name == f"{cfg.MODEL} Motion Review"
     assert len([i for i in bpy.data.images if i.packed_file]) == 12
     assert sum(o.type == "MESH" for o in sc.objects) == 4
-    assert (sc.frame_start, sc.frame_end, sc.render.fps) == (1, 1074, 30)
+    assert (sc.frame_start, sc.frame_end, sc.render.fps) == (1, FRAME_COUNT, cfg.FPS)
     names, _parents, axes, bind = skeleton(rig)
-    assert len(rig.pose.bones) == 55 and len(names) == 51
+    assert len(rig.pose.bones) == cfg.JOINT_COUNT + 4 and len(names) == cfg.JOINT_COUNT
     for i in range(4):
         col = bpy.data.collections["LOD" + str(i)]
         (obj,) = col.objects
-        assert len(obj.vertex_groups) == 27
+        assert len(obj.vertex_groups) == cfg.GROUP_COUNT
         assert len(obj.modifiers) == 1 and obj.modifiers[0].object == rig
         assert all(
             len(v.groups) == 1 and v.groups[0].weight == 1 for v in obj.data.vertices

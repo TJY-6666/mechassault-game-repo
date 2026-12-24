@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import { assembly } from './modes.js'
 
-export function verify(bytes) {
+export function verify(bytes, count = 40) {
   assert.equal(bytes.toString('ascii',0,4), 'glTF')
   assert.equal(bytes.readUInt32LE(4), 2)
   assert.equal(bytes.readUInt32LE(8), bytes.length)
@@ -31,8 +31,9 @@ export function verify(bytes) {
     for (const child of source.children ?? []) attach(child,node)
   }
   for (const index of doc.scenes[doc.scene??0].nodes) attach(index,model)
-  assert.equal(byName.size,40)
+  assert.equal(byName.size,count)
   const set = assembly(model)
+  assert.equal(set.count,count)
   set(0)
   const original = new Map([...byName].map(([k,v])=>[k,v.matrixWorld.clone()]))
   const pos = name => byName.get(name).getWorldPosition(new T.Vector3())
@@ -64,5 +65,5 @@ export function verify(bytes) {
   }
   set(0)
   for (const [key,m] of original) assert(byName.get(key).matrixWorld.equals(m),key+' 复位漂移')
-  console.log('40 件展开包围盒互不相交，试姿角度、销轴、缸杆轴线和行程、复位全部通过。')
+  console.log(count, '件展开包围盒互不相交，试姿角度、销轴、缸杆轴线和行程、复位全部通过。')
 }

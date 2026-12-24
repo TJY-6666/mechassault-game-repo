@@ -10,7 +10,7 @@ import numpy as np
 from mathutils import Vector
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
-from variant import ART, HACKMAN, MODEL, SLUG
+from variant import ART, HACKMAN, MODEL, PARENTS, PROFILE, SLUG
 
 root = ART
 out = root / "Mechanical"
@@ -58,7 +58,9 @@ def metal(name, rgb, metallic, rough):
 mats = [
     original,
     metal("Recess", "292622", 0.63, 0.6),
-    metal("Violet enamel", "564381", 0.48, 0.45)
+    metal("Shell enamel", PROFILE["accent"], 0.48, 0.45)
+    if PROFILE
+    else metal("Violet enamel", "564381", 0.48, 0.45)
     if HACKMAN
     else metal("Orange enamel", "cb7128", 0.48, 0.45),
     metal("Shaft", "8a8075", 0.78, 0.42),
@@ -232,21 +234,36 @@ def ram(side, top, bottom, r):
     )
 
 
-bearing("Turntable", "Chassis", 91.6, 14.3, (0, 0, 1))
+if PROFILE:
+    for name, (child, radius, half, _) in PROFILE["bearings"].items():
+        if child in PROFILE["bodies"]:
+            bearing(name, child, radius, half, (0, 0, 1))
+        else:
+            for side in (".L", ".R"):
+                bearing(name + side, child + side, radius, half)
+else:
+    bearing("Turntable", "Chassis", 91.6, 14.3, (0, 0, 1))
 for s, sign in [(".L", 1), (".R", -1)]:
-    for name, child, radius, half in [
-        ("ShoulderAxle", "Shoulder", 35.3, 27.6),
-        ("HipAxle", "Thigh", 31.6, 35.5),
-        ("KneeAxle", "Shin", 29.3, 26.2),
-        ("AnkleAxle", "Foot", 20.1, 26.6),
-    ]:
+    for name, child, radius, half in (
+        []
+        if PROFILE
+        else [
+            ("ShoulderAxle", "Shoulder", 35.3, 27.6),
+            ("HipAxle", "Thigh", 31.6, 35.5),
+            ("KneeAxle", "Shin", 29.3, 26.2),
+            ("AnkleAxle", "Foot", 20.1, 26.6),
+        ]
+    ):
         bearing(name + s, child + s, radius, half)
-    if HACKMAN:
+    if HACKMAN or PROFILE:
         pin = json.loads((cache / "pins.json").read_text())[s]
         ram(s, pin["upper"], pin["lower"], pin["radius"])
     else:
         ram(s, (sign * 210, 136.2, -31.2), (sign * 210, 64.3, -171.35), 14.32)
 
+if PROFILE:
+    tree = {key: o.parent.name if o.parent else None for key, o in parts.items()}
+    assert tree == PARENTS, set(tree.items()) ^ set(PARENTS.items())
 bpy.context.view_layer.update()
 for key, o in parts.items():
     assert (o.matrix_world.translation - Vector(origins[key] / 1000)).length < 1e-6

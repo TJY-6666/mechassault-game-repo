@@ -1,7 +1,7 @@
 // glTF +Y 朝上，+Z 朝前，+X 指向机体左侧。以下为整机坐标系的位移，以母版单位的千分之一计。
 import * as T from 'three'
 
-const spread = {
+const original = {
   Pelvis: [0, 0, 0], Turntable: [0, 79, 0], Chassis: [0, 163, 0], Roof: [0, 305, 0],
   ShoulderAxle: [113, 163, 0], Shoulder: [222, 163, 0], Pod: [310, 163, 0],
   HexLow: [338, 593, 124], RingLow: [290, 596, 124], RingMiddle: [314, 631, 124],
@@ -11,11 +11,25 @@ const spread = {
   UpperPin: [-79, -135, 87], Cylinder: [-79, -215, 87],
   Piston: [-79, -320, 87], LowerPin: [-79, -397, 87],
 }
+// Whole-body offsets. Keep the two suspended barrel groups separate from the hip disks.
+const cougar = {
+  Pelvis: [0, 0, 0], Turntable: [0, 89, 0], Chassis: [0, 187, 0], Roof: [0, 383, 0],
+  Jet: [0, 232, -310], ShoulderAxle: [119, 187, 0], Shoulder: [242, 187, 0],
+  ElbowAxle: [330, 154, 0], Pod: [402, 93, 0], WristAxle: [405, -8, 0],
+  Cradle: [369, -154, 0], MuzzleHigh: [329, -75, 206], MuzzleLow: [329, -212, 206],
+  HipAxle: [32, -96, 0], Thigh: [198, -103, 0], KneeAxle: [198, -269, 0],
+  Shin: [198, -386, 0], AnkleAxle: [198, -523, 0], Foot: [198, -656, 0],
+  UpperPin: [-73, -168, 151], Cylinder: [-73, -252, 151],
+  Piston: [-73, -367, 151], LowerPin: [-73, -447, 151]
+}
 const pitch = {Shoulder: [-12, 8], Thigh: [-10, 9], Shin: [12, -7], Foot: [-2, -2]}
 const point = node => node.getWorldPosition(new T.Vector3())
 const rotation = node => node.getWorldQuaternion(new T.Quaternion())
 
 export function assembly(model) {
+  let isCougar = false
+  model.traverse(node => { if(node.userData.name === 'Cradle.L') isCougar = true })
+  const spread = isCougar ? cougar : original
   const parts = new Map()
   model.traverse(node => {
     const name = node.userData.name
@@ -30,10 +44,10 @@ export function assembly(model) {
     return parts.get(name).node
   }
   for (const key of Object.keys(spread)) {
-    if (['Chassis', 'Pelvis', 'Roof', 'Turntable'].includes(key)) get(key)
+    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Jet'].includes(key)) get(key)
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== 40) throw Error('机械拆件数量错误')
+  if (parts.size !== (isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {
@@ -45,7 +59,7 @@ export function assembly(model) {
       rods.push({node, start, end, axis})
     }
   }
-  return id => {
+  const pose = id => {
     const moves = new Map()
     for (const {node, key, right, position, quaternion} of parts.values()) {
       node.position.copy(position)
@@ -55,6 +69,8 @@ export function assembly(model) {
         moves.set(node, new T.Vector3(right ? -x : x, y, z).multiplyScalar(.001))
       } else if (id === 2) {
         if (key==='Chassis') node.rotateY(T.MathUtils.degToRad(-10))
+        if (isCougar && key==='Pod') node.rotateX(T.MathUtils.degToRad(right ? -7 : 9))
+        if (isCougar && key==='Cradle') node.rotateX(T.MathUtils.degToRad(right ? 4 : -5))
         if (pitch[key]) node.rotateX(T.MathUtils.degToRad(pitch[key][right ? 1 : 0]))
       }
     }
@@ -72,6 +88,8 @@ export function assembly(model) {
     }
     model.updateWorldMatrix(true, true)
   }
+  pose.count = parts.size
+  return pose
 }
 
 export function installModes(model, refresh) {
@@ -80,7 +98,7 @@ export function installModes(model, refresh) {
   function set(id) {
     pose(id)
     for (const button of buttons) button.setAttribute('aria-pressed', String(+button.dataset.mode === id))
-    document.querySelector('#modelTag').textContent = ['组装 · 40 件', '拆件 · 40 件', '试姿 · 液压联动'][id]
+    document.querySelector('#modelTag').textContent = [`组装 · ${pose.count} 件`, `拆件 · ${pose.count} 件`, '试姿 · 液压联动'][id]
     refresh(id)
   }
   for (const button of buttons) button.addEventListener('click', () => set(+button.dataset.mode))

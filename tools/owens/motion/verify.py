@@ -8,10 +8,10 @@ import profile_owens as cfg
 
 # isort: split
 from assets import parts
-from sequence import LIB, evaluate
+from sequence import FRAME_COUNT, LIB, evaluate
 
 sys.path.insert(1, str(cfg.ROOT / "tools/uller/motion/film"))
-from playback import Sequence
+from playback import SCALE, Sequence
 
 
 def check(level):
@@ -24,7 +24,7 @@ def check(level):
         and len(doc["images"]) == len(textures) == 3
     )
     assert all(m.buffer(i["bufferView"]) == v for i, v in zip(doc["images"], textures))
-    assert len(m.names) == len(set(m.names)) == 51
+    assert len(m.names) == len(set(m.names)) == cfg.JOINT_COUNT
     assert (
         len(doc["skins"])
         == len(doc["meshes"])
@@ -40,8 +40,15 @@ def check(level):
         )
         start += len(v)
     assert start == len(m.vertices)
-    assert len(m.strikes) == 19
-    assert len(m.pose) == 1074
+    assert len(m.strikes) == (21 if cfg.JUMP else 19)
+    if cfg.JUMP:
+        landing = m.at("Heavy Landing").first
+        assert {s.side for s in m.strikes if s.frame == landing} == {0, 1}
+        first = m.at("Airborne").first
+        air = (m.root[first:landing, 2] - m.root[first, 2]) / SCALE
+        assert abs(air.max() - cfg.JUMP["height"]) < 0.002
+        assert (air[1:] > 0).all()
+    assert len(m.pose) == FRAME_COUNT
     motions = {a["name"]: a for a in doc["animations"]}
     assert list(motions) == [c["name"] for c in LIB["clips"]]
     frames = 0
@@ -102,7 +109,7 @@ def check(level):
             v = m.vertices[m.vertices[:, -1] == index("Foot" + s), :3].astype(float)
             sole = v[v[:, 1] < v[:, 1].min() + 0.045]
             gap = foot[:, 1, :3] @ sole.T + foot[:, 1, 3, None] - cfg.GROUND
-            lift = np.array([p.feet[s][2] for p in expected])
+            lift = np.array([p.feet[s][2] + p.delta[1] for p in expected])
             contact = max(contact, float(abs(gap.min(1) - lift).max()))
             for k in np.where((lift[1:] + lift[:-1]) < 1e-8)[0]:
                 if name == "Walk In Place":

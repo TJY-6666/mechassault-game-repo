@@ -7,12 +7,13 @@ import { buildInspection } from '../../../inspection.mjs'
 import { verify } from './verify.mjs'
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url))
-const name = process.env.OWENS_VARIANT ?? 'Owens'
-if (!['Owens', 'Hackman'].includes(name)) throw Error('不支持的底盘型号')
+const name = process.env.MECH_ASSET ?? process.env.OWENS_VARIANT ?? 'Owens'
+const count = new Map([['Owens',40], ['Hackman',40], ['Cougar',41]]).get(name)
+if (!count) throw Error('不支持的底盘型号')
 const file = name + '-Mechanical.glb'
 const model = resolve(root, 'art', name, 'Mechanical', file)
 const glb = readFileSync(model)
-verify(glb)
+verify(glb,count)
 const prefix = 'assembly-' + createHash('sha256').update(glb).digest('hex').slice(0, 12) + '-'
 const output = resolve(root, 'tmp', name.toLowerCase() + '-assembly')
 const offline = resolve(root, 'tmp', name + '-Mechanical.html')
@@ -21,7 +22,7 @@ const work = mkdtempSync(resolve(root, 'tmp/owens-assembly-build-'))
 const stage = resolve(work, 'Mechanical'), hosted = resolve(work, 'hosted')
 const styles = `
 #reference{transform:none!important;width:min(100cqh,100cqw)}
-:root{--accent:${name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
+:root{--accent:${name === 'Cougar' ? '#ff9b86' : name === 'Hackman' ? '#f6ce59' : '#ffae67'}}
 nav button[aria-pressed=true]:hover{background:#ffc385}
 #modes button[aria-pressed=true]:hover{color:#091726;background:#ffc385}
 @media(max-width:650px){nav button{padding:0 1px}}
@@ -49,7 +50,7 @@ function customize(path, web) {
     .replaceAll(' 8K ', '')
     .replaceAll('已通过的参考图', '四视图参考')
     .replaceAll('并排对照已通过的四视图', '并排对照四视图')
-    .replace('>拆件模型<', '>组装 · 40 件<')
+    .replace('>拆件模型<', `>组装 · ${count} 件<`)
     .replace('</style>', styles + (web ? webStyles : '') + '</style>')
     .replace('</footer>', '</footer>' + (web ? links : ''))
 }
@@ -60,7 +61,7 @@ try {
   const modes = fileURLToPath(new URL('./modes.js', import.meta.url))
   writeFileSync(resolve(stage, 'modes.js'), 'import {installModes} from ' + JSON.stringify(modes))
   const url = pathToFileURL(resolve(stage, 'build.mjs'))
-  const options = {name, file, subtitle:'机械拆件 · 40 件', references:true, mechanical:true}
+  const options = {name, file, subtitle:`机械拆件 · ${count} 件`, references:true, mechanical:true}
   await buildInspection(url, {...options, hosted})
   await buildInspection(url, options)
   const html = customize(resolve(hosted,'index.html'), true)

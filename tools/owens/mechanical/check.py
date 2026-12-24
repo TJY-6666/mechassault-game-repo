@@ -9,7 +9,7 @@ import bpy
 import numpy as np
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
-from variant import ART, MODEL
+from variant import ART, MODEL, PARENTS, PART_COUNT
 
 BASE = ART
 OUT = BASE / "Mechanical"
@@ -70,6 +70,9 @@ def inspect():
             assert records[child + s]["parent"] == parent + (
                 "" if parent == "Pelvis" else s
             )
+    assert len(records) == PART_COUNT
+    if PARENTS:
+        assert {k: v["parent"] for k, v in records.items()} == PARENTS
     return records
 
 

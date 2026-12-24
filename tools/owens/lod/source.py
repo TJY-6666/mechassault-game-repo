@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
-from variant import MODEL, ROOT, SLUG
+from variant import MODEL, MOUNTED, PARENTS, ROOT, SLUG
 
 SHARED = ROOT / "tools/uller/lod"
 # Shared kernels import their model adapter as 'source'. Keep this directory first.
@@ -47,6 +47,11 @@ MOVING = {
 EXPECTED = {"Pelvis", "Chassis", "Roof", "Turntable"} | {
     k + side for side in (".L", ".R") for k in (FIXED | MOVING) - {"Turntable"}
 }
+
+
+if PARENTS:
+    FIXED = MOUNTED
+    EXPECTED = set(PARENTS)
 
 
 def open_glb(path):
@@ -92,6 +97,8 @@ def check_layout():
     assert set(nodes) - parent.keys() == {"Pelvis"}
     assert sum(len(n.get("children", [])) for n in nodes.values()) == len(nodes) - 1
     assert all("mesh" in n for n in nodes.values())
+    if PARENTS:
+        assert parent == {k: v for k, v in PARENTS.items() if v is not None}
     for side in (".L", ".R"):
         for child, owner in [
             ("Cylinder", "Thigh"),
@@ -103,7 +110,11 @@ def check_layout():
             ("LowerPin", "Shin"),
         ]:
             assert parent[child + side] == owner + side
-        for child in ("RingLow", "RingMiddle", "RingHigh", "HexLow", "HexHigh"):
+        for child in (
+            ()
+            if PARENTS
+            else ("RingLow", "RingMiddle", "RingHigh", "HexLow", "HexHigh")
+        ):
             assert parent[child + side] == "Pod" + side
         for part, pin in (("Cylinder", "UpperPin"), ("Piston", "LowerPin")):
             assert np.allclose(world(part + side), world(pin + side), atol=1e-7)

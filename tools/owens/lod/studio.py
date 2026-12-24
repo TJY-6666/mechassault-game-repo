@@ -9,7 +9,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
-from variant import ART, MODEL
+from variant import ART, GROUP_COUNT, MODEL, PART_COUNT
 
 root = ART
 out = root / "GameReady"
@@ -39,7 +39,7 @@ for key in ["LOD0", "LOD1", "LOD2", "LOD3", "Collision"]:
         import_shading="NORMALS",
     )
     objects = set(bpy.data.objects) - old
-    assert len(objects) == 40
+    assert len(objects) == PART_COUNT
     for o in objects:
         for c in list(o.users_collection):
             c.objects.unlink(o)
@@ -93,7 +93,7 @@ sets = {name: bpy.data.collections[name] for name in sets}
 stats = json.loads((out / "stats.json").read_text())
 for name, c in sets.items():
     actual = [ob for ob in c.objects if ob.type == "MESH"]
-    assert len(c.objects) == 40 and len(actual) == 27
+    assert len(c.objects) == PART_COUNT and len(actual) == GROUP_COUNT
     assert sum(len(ob.data.polygons) for ob in actual) == stats[name]["triangles"]
     assert c.hide_render == c.hide_viewport == (name != "LOD0")
 assert sum(bool(im.packed_file) for im in bpy.data.images) == 12

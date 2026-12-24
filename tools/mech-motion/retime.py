@@ -1,0 +1,65 @@
+"""Fit an existing workshop effects recording to a revised flight duration."""
+
+import json
+import subprocess
+import wave
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parents[2] / "art/Uller/Motion"
+
+
+def flight_audio(manifest, dest):
+    """Leave footfalls, impact and shutdown intact. Retime only the jet interval."""
+    original = json.loads((BASE / "motion.json").read_text())
+    assert manifest["fps"] == original["fps"] == 30
+    assert manifest["playlist"] == original["playlist"]
+    rate = 48000
+    per_frame = rate // manifest["fps"]
+
+    def counts(lib):
+        lengths = {clip["name"]: clip["frames"] for clip in lib["clips"]}
+        return [lengths[key] * per_frame for key in lib["playlist"]]
+
+    src, target = counts(original), counts(manifest)
+    pos = original["playlist"].index("Airborne")
+    assert src[:pos] == target[:pos] and src[pos + 1 :] == target[pos + 1 :]
+    a, b = sum(src[:pos]), sum(src[: pos + 1])
+    # Keep the attack of the landing sound exactly at the next action boundary.
+    n = target[pos]
+    tempo = (b - a) / n
+    assert 0.5 <= tempo <= 2
+    filters = (
+        "[0:a:0]asplit=3[ground][jump][land];"
+        f"[ground]atrim=end_sample={a},asetpts=PTS-STARTPTS[pre];"
+        f"[jump]atrim=start_sample={a}:end_sample={b},asetpts=PTS-STARTPTS,"
+        f"atempo={tempo},apad=whole_len={n},atrim=end_sample={n}[mid];"
+        f"[land]atrim=start_sample={b}:end_sample={sum(src)},asetpts=PTS-STARTPTS[post];"
+        "[pre][mid][post]concat=n=3:v=0:a=1[track]"
+    )
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-nostdin",
+            "-y",
+            "-i",
+            str(BASE / "Uller-Motion.mp4"),
+            "-filter_complex",
+            filters,
+            "-map",
+            "[track]",
+            "-ar",
+            str(rate),
+            "-ac",
+            "2",
+            "-c:a",
+            "pcm_s16le",
+            str(dest),
+        ],
+        check=True,
+    )
+    with wave.open(str(dest)) as wav:
+        assert wav.getnchannels() == 2
+        assert wav.getframerate() == rate
+        assert wav.getnframes() == sum(target)

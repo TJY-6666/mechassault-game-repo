@@ -73,7 +73,7 @@ def main():
     rig = skeleton(sc)
     rig.animation_data_create()
     names, parents, axes, bind = editor.skeleton(rig)
-    assert len(names) == 51 and names[0] == "Root"
+    assert len(names) == cfg.JOINT_COUNT and names[0] == "Root"
     assert np.allclose(bind[names.index("Root")], np.eye(4), atol=1e-6)
     samples = {}
     clips = {}
