@@ -44,6 +44,17 @@ def validate(folder, stem):
     level = np.sqrt(np.mean(pcm**2, axis=0))
     assert np.isfinite(pcm).all() and (level > 0.01).all() and np.max(abs(pcm)) < 1
     assert np.max(abs(pcm[:, 0] - pcm[:, 1])) > 0.01
+    if manifest["mech"] == "Puma":
+        cues = manifest["playlist"]
+        start = sum(frames[name] for name in cues[: cues.index("Recoil")])
+        samples = 48000 // manifest["fps"]
+        shot = pcm[start * samples : (start + frames["Recoil"]) * samples].reshape(
+            -1, samples, 2
+        )
+        rms = np.sqrt(np.mean(shot**2, axis=(1, 2)))
+        attack = np.flatnonzero(rms > 0.26)
+        assert len(attack) and 20 <= attack.min() <= 22 and attack.max() < 27
+        assert rms.min() > 0.01
     page = (folder / "Inspect.html").read_bytes()
     data = page.split(b'id="inline">', 1)[1].split(b"</script>", 1)[0]
     assert (

@@ -9,7 +9,7 @@ BASE = Path(__file__).resolve().parents[2] / "art/Uller/Motion"
 
 
 def flight_audio(manifest, dest):
-    """Leave footfalls, impact and shutdown intact. Retime only the jet interval."""
+    """Fit flight time and, for Puma, release the existing right-arm impact once."""
     original = json.loads((BASE / "motion.json").read_text())
     assert manifest["fps"] == original["fps"] == 30
     assert manifest["playlist"] == original["playlist"]
@@ -28,9 +28,34 @@ def flight_audio(manifest, dest):
     n = target[pos]
     tempo = (b - a) / n
     assert 0.5 <= tempo <= 2
-    filters = (
-        "[0:a:0]asplit=3[ground][jump][land];"
-        f"[ground]atrim=end_sample={a},asetpts=PTS-STARTPTS[pre];"
+    if manifest["mech"] == "Puma":
+        # The source has two impacts at clip frames 10 and 27. Keep only
+        # the latter, shifting its attack to frame 20 without pitch change.
+        recoil = original["playlist"].index("Recoil")
+        assert src[recoil] == 54 * per_frame
+        r = sum(src[:recoil])
+        fade = 384
+        intro = 18 * per_frame + fade
+        decay = 23 * per_frame + fade
+        filters = (
+            "[0:a:0]asplit=7[ground][brace][hit][tail][lift][jump][land];"
+            f"[ground]atrim=end_sample={r},asetpts=PTS-STARTPTS[walk];"
+            f"[brace]atrim=start_sample={r}:end_sample={r + 9 * per_frame},asetpts=PTS-STARTPTS,"
+            f"atempo=0.7,atempo={9 * per_frame / (intro + 3 * per_frame) / 0.7},atrim=end_sample={intro}[before];"
+            f"[hit]atrim=start_sample={r + 25 * per_frame}:end_sample={r + 38 * per_frame},asetpts=PTS-STARTPTS[attack];"
+            f"[tail]atrim=start_sample={r + 38 * per_frame}:end_sample={r + 54 * per_frame},asetpts=PTS-STARTPTS,"
+            f"atempo={16 * per_frame / (decay + 2 * per_frame)},atrim=end_sample={decay}[after];"
+            f"[lift]atrim=start_sample={r + 54 * per_frame}:end_sample={a},asetpts=PTS-STARTPTS[up];"
+            f"[before][attack]acrossfade=ns={fade}[beat];"
+            f"[beat][after]acrossfade=ns={fade}[single];"
+            "[walk][single][up]concat=n=3:v=0:a=1[pre];"
+        )
+    else:
+        filters = (
+            "[0:a:0]asplit=3[ground][jump][land];"
+            f"[ground]atrim=end_sample={a},asetpts=PTS-STARTPTS[pre];"
+        )
+    filters += (
         f"[jump]atrim=start_sample={a}:end_sample={b},asetpts=PTS-STARTPTS,"
         f"atempo={tempo},apad=whole_len={n},atrim=end_sample={n}[mid];"
         f"[land]atrim=start_sample={b}:end_sample={sum(src)},asetpts=PTS-STARTPTS[post];"
