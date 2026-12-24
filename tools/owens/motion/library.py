@@ -20,7 +20,10 @@ def main():
     if x[0] <= 0 or x[1] >= 0 or z[1] <= z[0]:
         raise ValueError("Check axis orientation and left/right foot assignment")
     data.update(
-        mech=cfg.MODEL, ground=cfg.GROUND, soles={"footX": x, "footZ": z.tolist()}
+        mech=cfg.MODEL,
+        ground=cfg.GROUND,
+        stride=cfg.DIST,
+        soles={"footX": x, "footZ": z.tolist()}
     )
     for clip in data["clips"]:
         if clip["name"] == "Recoil":

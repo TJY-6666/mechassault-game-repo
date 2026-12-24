@@ -7,10 +7,11 @@ import { fileURLToPath } from 'node:url'
 const [name, count, socketCount] = process.argv.slice(2)
 const root = fileURLToPath(new URL('../../art/'+name+'/', import.meta.url))
 const read = path => readFileSync(resolve(root,path))
-const {fps,ground,clips,playlist,mech} = JSON.parse(read('Motion/motion.json'))
+const {fps,ground,clips,playlist,mech,stride} = JSON.parse(read('Motion/motion.json'))
 assert.equal(name,mech)
 assert.equal(fps,30)
 assert.ok(Number.isFinite(ground))
+assert.ok(Number.isFinite(stride) && stride > 0)
 const byName = new Map(clips.map(c=>[c.name,c]))
 assert.equal(byName.size,clips.length)
 assert.deepEqual(new Set([...playlist,'Walk In Place']), new Set(byName.keys()))
@@ -68,6 +69,17 @@ for (let n=0;n<4;n++) {
   assert.deepEqual(doc.skins,base.doc.skins)
   assert.ok(acc(skin.inverseBindMatrices).equals(base.acc(skin.inverseBindMatrices)))
   assert.deepEqual(doc.animations,base.doc.animations)
+  // Each stride is a complete two-step cycle in the exported glTF +Z direction.
+  const walk=doc.animations.find(a=>a.name==='Walk Forward')
+  const rootMove=walk.channels.find(({target})=>
+    doc.nodes[target.node].name==='Root' && target.path==='translation')
+  const output=walk.samplers[rootMove.sampler].output
+  const motion=acc(output)
+  assert.equal(doc.accessors[output].type,'VEC3')
+  assert.equal(doc.accessors[output].componentType,5126)
+  assert.equal(motion.length,12*doc.accessors[output].count)
+  const traveled=motion.readFloatLE(motion.length-4)-motion.readFloatLE(8)
+  assert.ok(Math.abs(traveled-stride)<1e-6, name+' '+level+' stride differs from root motion')
   for(const clip of doc.animations) {
     const samples=byName.get(clip.name).frames+1
     for(const {target,sampler} of clip.channels) {

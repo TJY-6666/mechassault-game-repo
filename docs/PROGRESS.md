@@ -2,7 +2,7 @@
 
 ## 第一批轻型机甲 · Owens
 
-新目标已启动。共 18 台，已交付 1 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
+共 18 台，已交付 2 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
 
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
 - [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。前斜图保留原件。
@@ -22,7 +22,8 @@
 - [x] 已按同价预算提交一次私密 PBR 任务，生成成功，实扣 45，余额 675。见[任务记录](../art/Hackman/Hi3D/README.md#hi3d-重建与积分)，重连时仅查询原任务。
 - [x] 提交 `4f6bdc1` 将同一任务的两份 GLB 和[原始母版](../art/Hackman/Hi3D/README.md#原始模型)归档。复开工程，验证四向投影、两张 8K 贴图、在线和离线 360°。仅压缩版本有 12 个零面积面。
 - [x] 提交 `1c95c10` 在未压缩母版的副本上修复顶盖投影、重做液压机构并分离 [40 个封闭件](../art/Hackman/Mechanical/README.md)。核对顶盖与六个前端黄环，复开工程和 GLB，复测网页与离线版。
-- [x] 完成[四级模型与 27 个凸包](../art/Hackman/GameReady/README.md)。复开 Blender 工程，核对 12 张烘焙贴图、24 组前端黄环取样、八向轮廓、网页下载和联动分屏。
+- [x] 提交 `4940c28` 完成[四级模型与 27 个凸包](../art/Hackman/GameReady/README.md)。复开 Blender 工程，核对 12 张烘焙贴图、24 组前端黄环取样、八向轮廓、网页下载和联动分屏。
+- [x] 完成[绑定与 16 段动作](../art/Hackman/Motion/README.md)。逐级检查 1,045 个独立采样和 323 对非承接零件，校正动作表的步幅，四级导出均检出 19 次落脚。核验 35.8 秒双声道样片、网页和离线包。详见[单机交付记录](../art/Hackman/README.md)。
 
 ## Uller · 既有基准
 
