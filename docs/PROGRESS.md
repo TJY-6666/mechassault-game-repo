@@ -55,7 +55,9 @@
 - [x] 核对[攻略图卡、说明书与第四关六张实机原图](../art/Uziel/Research/README.md)。双 PPC 分别置于两臂，机枪和 Crossbow 出口待核。
 - [x] 制作[前斜图](../art/Uziel/concepts/README.md)和[四张独立视图](../art/Uziel/Hi3D/Review.html)。校正侧面横臂投影，保留宽站距和双段小腿。
 - [x] 提交 `35e360e` 存档四视图。已按 45 积分实时报价发起[唯一一次重建](../art/Uziel/Hi3D/README.md)。提交 `df381c6` 记录任务编号，下载成功后核实实扣 45 积分，余额 540。
-- [x] 存档[原模与贴图](../art/Uziel/Hi3D/README.md#原模复检)，验证两种 GLB、Blender 母版和 360° 对照页。两腿反向、脚掌重复和机背多余支架须在副本修复。
+- [x] 存档[原模与贴图](../art/Uziel/Hi3D/README.md#原模复检)，验证两种 GLB、Blender 母版和 360° 对照页。两腿反向、脚掌重复和机背多余支架均在副本处理。
+- [x] [修模与拆件](../art/Uziel/Mechanical/README.md)完成，45 个封闭件，重新标定两膝与两踝的八个销轴。左右侧轮廓交并比从 33.17% 和 33.09% 提升至 76.44% 和 76.25%。
+- [x] [四级模型与 26 个碰撞凸包](../art/Uziel/GameReady/README.md)复开通过。提高远景圆筒的面数后，250 条开口射线全部通过。网页复测拆解、试姿、分屏与手机布局。
 
 ## Uller · 既有基准
 

@@ -65,9 +65,16 @@ def compare(reference, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    root = parser.parse_args().source
+    parser.add_argument(
+        "--renders",
+        type=Path,
+        help="Alternative set of four renders, e.g. after repair",
+    )
+    args = parser.parse_args()
+    root = args.source
+    renders = args.renders or root / "renders"
     results = {
-        n: compare(root / (n + ".png"), root / "renders" / (n + ".png"))
+        n: compare(root / (n + ".png"), renders / (n + ".png"))
         for n in ("front", "back", "left", "right")
     }
     print(json.dumps(results, indent=2, allow_nan=False))

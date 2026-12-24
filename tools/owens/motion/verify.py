@@ -183,6 +183,12 @@ def check(level):
         assert set(strokes) == {"Knee", "Ankle"}
         assert all(hi - lo > 0.005 for lo, hi in strokes.values())
         result["strokeRatios"] = strokes
+        overlap = {
+            key: sum(cfg.PROFILE["ramLength"][key.lower()]) - hi
+            for key, (_, hi) in strokes.items()
+        }
+        assert min(overlap.values()) > 0.04, overlap
+        result["minimumRodEngagement"] = overlap
     if cfg.MODEL == "Puma":
         assert len(response) == 2
         result["cradleDegrees"] = response

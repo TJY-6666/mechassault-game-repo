@@ -11,17 +11,30 @@ from mathutils import Vector
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--name", default="Owens")
-    name = parser.parse_args().name
+    parser.add_argument(
+        "--mechanical", action="store_true", help="渲染修复后的机械装配"
+    )
+    args = parser.parse_args()
+    name = args.name
+    stage = "Mechanical" if args.mechanical else "Hi3D"
     if not all(w.isalpha() for w in name.split(" ")):
         parser.error("机体名格式不正确")
-    root = Path(__file__).resolve().parents[3] / "art" / name / "Hi3D"
+    root = Path(__file__).resolve().parents[3] / "art" / name / stage
     bpy.ops.wm.open_mainfile(
-        filepath=str(root / f"{name}-Hi3D.blend"), use_scripts=False, load_ui=False
+        filepath=str(root / f"{name}-{stage}.blend"), use_scripts=False, load_ui=False
     )
     scene = bpy.context.scene
     camera = scene.camera
-    (body,) = [o for o in scene.objects if o.type == "MESH"]
-    bounds = np.array([body.matrix_world @ Vector(p) for p in body.bound_box])
+    (root / "renders").mkdir(exist_ok=True)
+    bpy.context.view_layer.update()
+    bounds = np.array(
+        [
+            ob.matrix_world @ Vector(p)
+            for ob in scene.objects
+            if ob.type == "MESH"
+            for p in ob.bound_box
+        ]
+    )
     center = Vector((bounds.min(0) + bounds.max(0)) / 2)
     scale = np.ptp(bounds, axis=0).max()
     camera.data.type = "ORTHO"

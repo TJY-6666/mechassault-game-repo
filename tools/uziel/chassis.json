@@ -1,8 +1,9 @@
 {
   "bodies": {
     "Pelvis": [null, 5200],
-    "Chassis": ["Pelvis", 26800],
-    "Roof": ["Chassis", 3250]
+    "Chassis": ["Pelvis", 25300],
+    "Roof": ["Chassis", 3250],
+    "Engine": ["Chassis", 1620]
   },
   "limbs": {
     "Jet": ["Chassis", 1050],
@@ -21,10 +22,12 @@
     "Turntable": ["Chassis", 56, 14, 160],
     "ShoulderAxle": ["Shoulder", 19, 15, 128],
     "ElbowAxle": ["Pod", 14, 13, 112],
-    "HipAxle": ["Thigh", 37, 24, 150],
-    "KneeAxle": ["Shin", 32, 22, 150],
-    "AnkleAxle": ["Foot", 24, 23, 124]
+    "HipAxle": ["Thigh", 37, 38, 150],
+    "KneeAxle": ["Shin", 35, 22, 150],
+    "AnkleAxle": ["Foot", 34, 23, 124]
   },
+  "detailBudget": {"Roof": [3250, 1624, 1320, 960]},
+  "ramLength": {"knee": [0.56, 0.56], "ankle": [0.58, 0.55]},
   "accent": "334264",
   "stride": 0.30,
   "jump": {

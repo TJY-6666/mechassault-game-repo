@@ -25,7 +25,7 @@ const cougar = {
 // Uziel carries its barrels at the ends of lateral struts and has two rear vents.
 const uziel = {
   Pelvis:[0,0,0], Turntable:[0,99,0], Chassis:[0,210,0], Roof:[0,460,0],
-  Jet:[105,190,-323], ShoulderAxle:[135,210,0], Shoulder:[233,210,0],
+  Engine:[0,235,-306], Jet:[147,190,-323], ShoulderAxle:[135,210,0], Shoulder:[233,210,0],
   ElbowAxle:[358,210,0], Pod:[459,210,0], Muzzle:[459,210,190],
   HipAxle:[71,-127,0], Thigh:[190,-140,0], KneeAxle:[195,-293,0],
   Shin:[194,-407,0], AnkleAxle:[192,-558,0], Foot:[194,-689,0],
@@ -57,10 +57,10 @@ export function assembly(model) {
     return parts.get(name).node
   }
   for (const key of Object.keys(spread)) {
-    if (['Chassis', 'Pelvis', 'Roof', 'Turntable'].includes(key) || (key==='Jet' && !isUziel)) get(key)
+    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine'].includes(key) || (key==='Jet' && !isUziel)) get(key)
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== (isUziel ? 44 : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
+  if (parts.size !== (isUziel ? 45 : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {

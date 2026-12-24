@@ -33,10 +33,20 @@ def main():
         )
         assert col.hide_viewport == col.hide_render == (i > 0)
         col.hide_viewport = True
-    assert (
-        sum(c.type == "DAMPED_TRACK" for b in rig.pose.bones for c in b.constraints)
-        == 4
-    )
+    expected = {
+        (prefix + rod + side, prefix + pin + side)
+        for prefix in ("", "Ankle")
+        for side in cfg.SIDES
+        for rod, pin in (("Cylinder", "LowerPin"), ("Piston", "UpperPin"))
+        if prefix + rod + side in cfg.PARTS
+    }
+    tracks = [
+        (b.name, c.subtarget)
+        for b in rig.pose.bones
+        for c in b.constraints
+        if c.type == "DAMPED_TRACK"
+    ]
+    assert len(tracks) == len(expected) and set(tracks) == expected
     assert sum(c.type == "IK" for b in rig.pose.bones for c in b.constraints) == 2
     combined = sample(sc, rig, names, axes, sc.frame_end + 1)
     clips = {}

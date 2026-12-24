@@ -67,6 +67,7 @@ mats = [
     metal("Rim", "aca296", 0.75, 0.36),
     metal("Gunmetal", "494749", 0.77, 0.48),
     metal("Bore", "090a0c", 0.08, 0.84),
+    metal("Vent glass", "389ffc", 0.23, 0.29),
 ]
 parts = {}
 origins = {}
@@ -177,9 +178,13 @@ def ram(side, top, bottom, r, prefix="", source="Thigh", target="Shin"):
     a, b = np.asarray(top, float), np.asarray(bottom, float)
     axis = b - a
     length = np.linalg.norm(axis)
-    outer = 0.655 * length
-    inner = 0.56 * length
-    for key, parent, anchor in (("UpperPin", "Thigh", a), ("LowerPin", "Shin", b)):
+    outer, inner = (PROFILE or {}).get("ramLength", {}).get(
+        "ankle" if prefix else "knee", (0.655, 0.56)
+    )
+    assert outer + inner > 1.0
+    outer *= length
+    inner *= length
+    for key, parent, anchor in (("UpperPin", source, a), ("LowerPin", target, b)):
         spindle(
             prefix + key + side,
             parent + side,
@@ -233,6 +238,80 @@ def ram(side, top, bottom, r, prefix="", source="Thigh", target="Shin"):
         hydraulics,
     )
 
+
+if MODEL == "Uziel":
+    # The original geometry fused the rear plate into a spurious third arm.
+    # Use the circular rear cover and twin ports visible in the guide.
+    spindle(
+        "Engine",
+        "Chassis",
+        (0, 99, 248),
+        (0, 1, 0),
+        [
+            (-8, 92, 1),
+            (1, 101, 2),
+            (16, 101, 2),
+            (20, 98, 4),
+            (21, 93, 3),
+            (23, 92, 1),
+            (24, 92, 1),
+            (27, 96, 3),
+            (34, 96, 5),
+            (36, 91, 3),
+            (36, 82, 4),
+            (30, 81, 1),
+            (30, 75, 6),
+            (37, 74, 2),
+            (44, 73, 5),
+            (47, 70, 4),
+            (47, 64, 3),
+            (43, 63, 1),
+            (43, 49, 2),
+            (46, 48, 3),
+            (55, 47, 5),
+            (58, 40, 4),
+            (58, 33, 3),
+            (56, 30, 1),
+            (56, 25, 5),
+            (62, 24, 4),
+            (63, 20, 3),
+            (61, 19, 1),
+        ],
+        n=80,
+    )
+    for side, sign in [(".L", 1), (".R", -1)]:
+        spindle(
+            "Jet" + side,
+            "Chassis",
+            (sign * 143, 94, 164),
+            (0, 0, -1),
+            [
+                (-28, 24, 1),
+                (-17, 31, 2),
+                (9, 31, 2),
+                (12, 30, 4),
+                (13, 27, 1),
+                (15, 27, 1),
+                (15, 29, 7),
+                (22, 29, 7),
+                (22, 26, 1),
+                (24, 26, 1),
+                (26, 30, 5),
+                (31, 30, 3),
+                (34, 25, 5),
+                (46, 23, 5),
+                (48, 25, 3),
+                (52, 25, 5),
+                (54, 23, 4),
+                (54, 18, 3),
+                (51, 16, 1),
+                (42, 16, 6),
+                (41, 14, 3),
+                (37, 13, 1),
+                (37, 10, 6),
+            ],
+            n=56,
+        )
 
 if PROFILE:
     for name, (child, radius, half, _) in PROFILE["bearings"].items():

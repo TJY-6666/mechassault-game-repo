@@ -10,7 +10,7 @@ from source import CACHE, SHARED, nodes
 # isort: split
 import charts
 import reduce
-from variant import BUDGETS
+from variant import BUDGETS, PROFILE
 
 TARGETS = {
     "Chassis": 16500,
@@ -41,6 +41,8 @@ TARGETS = {
 def budget(name, level):
     kind = name.split(".")[0]
     size = (BUDGETS or TARGETS)[kind]
+    if kind in (PROFILE or {}).get("detailBudget", {}):
+        return PROFILE["detailBudget"][kind][level]
     if size <= 160:
         return (size, 60, 36, 24)[level]
     if kind.startswith(("Hex", "Ring", "Muzzle")) or kind.endswith(

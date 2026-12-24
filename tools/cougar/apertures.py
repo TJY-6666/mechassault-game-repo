@@ -29,16 +29,17 @@ def first_surface(triangles, x, y):
 def scan(path, sockets):
     doc, _, read = open_glb(path)
     result = {}
+    drum = "Roof" if MODEL == "Uziel" else "Chassis"
     for node in doc["nodes"]:
         key = node["name"]
-        if not (key.startswith("Muzzle") or key == "Chassis"):
+        if not (key.startswith("Muzzle") or key == drum):
             continue
         chunks = []
         for prim in doc["meshes"][node["mesh"]]["primitives"]:
             v = read(prim["attributes"]["POSITION"]) + world(key)
             chunks.append(v[read(prim["indices"]).reshape(-1, 3)])
         tri = np.concatenate(chunks)
-        if key == "Chassis":
+        if key == drum:
             points = {
                 k: v["origin"] for k, v in sockets.items() if k.startswith("Bank")
             }
@@ -56,16 +57,14 @@ def scan(path, sockets):
 
 
 def main():
-    assert MODEL in {"Cougar", "Puma"}
+    expected = {"Cougar": 12, "Puma": 16, "Uziel": 10}[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}
     for i in range(4):
         results[f"LOD{i}"] = scan(OUT / f"LOD{i}" / f"{MODEL}-LOD{i}.glb", sockets)
     for label in results["Master"]:
         print(label, *[entry[label] for entry in results.values()])
-    assert all(
-        len(entry) == (16 if MODEL == "Puma" else 12) for entry in results.values()
-    )
+    assert all(len(entry) == expected for entry in results.values())
     assert min(v for entry in results.values() for v in entry.values()) > 0.006
     (OUT / "apertures.json").write_text(json.dumps(results, indent=2) + "\n")
 
