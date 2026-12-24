@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Belial · 第五关武器与机背核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121619;color:#f4f1ea;font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+main{width:min(94%,1150px);margin:3vh auto}header,nav,footer,.strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(28px,5vw,44px);line-height:1.4}h1 span{font-size:18px;color:#bcc2c6;font-weight:400}
+small,time{color:#f2c273;font:600 14px/1.5 ui-monospace,monospace;letter-spacing:.05em}
+a{color:#efd2a0;text-decoration:none}a:hover{text-decoration:underline}
+article{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:26px;align-items:center;margin:20px 0}
+img{display:block;width:100%;aspect-ratio:222/173;object-fit:contain}aside p,footer{color:#c1cbd1}aside p{min-height:6.7em;margin:10px 0}h2{font-size:26px}
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+button{background:#20282e;color:inherit;font:inherit;cursor:pointer;border:1px solid #40484d;border-radius:4px;padding:6px 14px}
+button:hover{border-color:#f2c273}button[aria-pressed=true]{color:#231515;background:#f2c273}
+.strip button{padding:3px 3px 6px;font-size:14px}.strip img{margin-bottom:4px}
+footer{font-size:14px;border-top:1px solid #394148;padding:14px 0;margin-top:20px}
+@media(max-width:750px){article{grid-template-columns:auto;gap:12px;margin:12px 0}aside p{min-height:0;margin:6px 0}.strip{grid-template-columns:repeat(3,1fr);gap:4px}main{margin:10px auto}h2{font-size:21px}header{gap:6px}}
+</style>
+<main>
+<header><div><small>MECHASSAULT　/　MISSION 05</small><h1>Belial <span>双臂与跳喷</span></h1></div>
+<nav><a href="Prima-p17.jpg">攻略原图</a><a href="../views/">四视图 →</a></nav></header>
+<article>
+<figure><a id="full" target="_blank" rel="noopener"><img id="shot" alt="第五关实机帧"></a></figure>
+<aside aria-live="polite"><time></time><h2></h2><p></p><nav><button id="prev">← 上一张</button><button id="next">下一张 →</button></nav></aside>
+</article>
+<section class="strip" aria-label="选择实机帧"></section>
+<footer><div>Sailing Away　·　Prima 攻略 PDF 第 52–53 页　·　222 × 173<br>按 PDF 内的图像编号查阅，各图为独立截图。</div><a href="../">前斜图对照 ↗</a></footer>
+</main>
+<script>
+const frames=[[685, "浅水行进", "可见背部中央深色圆盖，橙红外壳、浅色环带和细长横臂。两道蓝光分列腰部。"], [682, "右腿抬起", "髋部两侧比膝和踝更靠近中线，双腿向外展开。蓝光出现在上半身下缘。"], [683, "起跳喷流", "图注提到用跳喷飞入基地。黄色亮流集中在机背中央下方，画面不足以判断实际喷口个数。"], [684, "中央亮点", "两侧蓝光之间有白色亮点，位置高于腰轴。前方和脚下还有其他特效，不能据此确定装备挂位。"], [675, "红白分色", "外肩与机背环带分色清晰，两只炮座伸向外侧，后壳中央有深色圆盘。"], [671, "双条光迹", "可见向远处汇聚的两条蓝绿色光迹。双臂各安装一门 Gauss Rifle 是结合配装与图卡做出的判断，图注未说明此处武器。"]]
+const el=s=>document.querySelector(s)
+const src=i=>'Prima-'+frames[i][0]+'.jpg'
+let active=0
+const buttons=frames.map(([id,title],i)=>{
+ const b=document.createElement('button'),im=new Image()
+ im.src=src(i);im.alt='';b.append(im,title);b.onclick=()=>show(i)
+ el('.strip').append(b);return b
+})
+function show(i) {
+ active=(i+frames.length)%frames.length
+ const [f,t,d]=frames[active]
+ el('#full').href=el('#shot').src=src(active);el('#shot').alt=t
+ el('time').textContent='PDF '+(f>=680 ? 52:53)+'　/　图 '+f+'　·　'+(active+1)+' / '+frames.length
+ el('h2').textContent=t;el('aside p').textContent=d
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(active===k)))
+ history.replaceState(null,'','#'+f)
+}
+el('#prev').onclick=()=>show(active-1);el('#next').onclick=()=>show(active+1)
+addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft')show(active-1)
+ if(e.key==='ArrowRight')show(active+1)
+})
+const start=frames.findIndex(f=>f[0]===Number(location.hash.slice(1)))
+show(start>=0?start:0)
+</script>
+</html>
