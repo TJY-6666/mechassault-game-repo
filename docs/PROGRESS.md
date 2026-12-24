@@ -30,6 +30,7 @@
 - [x] 复核[两本书和七张实机原帧](../art/Cougar/Research/README.md)，记录 35 吨、40 mph、Jump Jets 和三组武器。实机画面用于核对背部与落地姿态。
 - [x] 提交 `c228303` 制作[前斜图](../art/Cougar/concepts/README.md)，去除侧甲的重复开孔并验证[四张独立视图](../art/Cougar/Hi3D/README.md)、网页与离线下载。
 - [x] 核对账户与历史任务，在确认的 765 积分上限内提交[本机 45 积分私密任务](../art/Cougar/Hi3D/README.md#hi3d-重建与积分)，提交 `f4c1a2a` 已记录任务编号。生成成功，实扣 45，账户余额和剩余预算均为 630。
+- [x] 原始文件与账本已归档于 `08c9ee5`。复开[母版](../art/Cougar/Hi3D/README.md#母版验收)，核对 8K 贴图、四面轮廓与网页和离线交互。
 
 ## Uller · 既有基准
 

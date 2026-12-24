@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**已交付 2 / 18 台。** [Owens](../art/Owens/README.md) 和 [Hackman](../art/Hackman/README.md) 均已完成四级动画、工程、交互预览和有声样片。Cougar 正在复核原始网格与贴图。累计实扣 135 积分，剩余预算 630。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 2 / 18 台。** [Owens](../art/Owens/README.md) 和 [Hackman](../art/Hackman/README.md) 均已完成四级动画、工程、交互预览和有声样片。Cougar 已复核原模，正在拆件。累计实扣 135 积分，剩余预算 630。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -30,7 +30,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | 轻型 | Owens | 16 | 已交付 | 核对右侧橙色条纹、双舱背板和后折腿。背面有补绘，具体射口待核。 | [四视图](../art/Owens/Hi3D/Review.html) · [运动标定](../art/Owens/Fit/README.md) · [记录](../art/Owens/Hi3D/README.md) · [原模](../art/Owens/Hi3D/Owens-Hi3D.glb) · [拆件](../art/Owens/Mechanical/README.md) · [LOD](../art/Owens/GameReady/README.md) · [交付](../art/Owens/README.md) · [动作](../art/Owens/Motion/README.md) |
 | 02 | 轻型 | Hackman | 16 | 已交付 | 与 Owens 共用底盘。保留紫色边甲、黄环与 Null Signature。高斯炮和导弹射口待核。 | [资料](../art/Hackman/Research/README.md) · [四视图](../art/Hackman/Hi3D/Review.html) · [记录](../art/Hackman/Hi3D/README.md) · [原模](../art/Hackman/Hi3D/Hackman-Hi3D.glb) · [拆件](../art/Hackman/Mechanical/README.md) · [LOD](../art/Hackman/GameReady/README.md) · [交付](../art/Hackman/README.md) · [动作](../art/Hackman/Motion/README.md) |
-| 03 | 轻型 | Cougar | 16 | 母版复检中 | 保留低矮机体、后折腿和背部中央喷射机构。武器出口待核。 | [资料](../art/Cougar/Research/README.md) · [四视图](../art/Cougar/Hi3D/Review.html) · [记录](../art/Cougar/Hi3D/README.md) |
+| 03 | 轻型 | Cougar | 16 | 机械拆件中 | 保留低矮机体、后折腿和背部中央喷射机构。武器出口待核。 | [资料](../art/Cougar/Research/README.md) · [四视图](../art/Cougar/Hi3D/Review.html) · [记录](../art/Cougar/Hi3D/README.md) · [原模](../art/Cougar/Hi3D/Cougar-Hi3D.glb) |
 | 04 | 轻型 | Puma | 17 | 待制作 | 复核 PPC 与双机枪配置、腿部行程和跳跃姿态。 | — |
 | 05 | 中型 | Uziel | 17 | 待制作 | 双 PPC 的转腰净空，核对说明书和攻略的设备差异。 | — |
 | 06 | 中型 | Belial | 17 | 待制作 | 检查双高斯瞄准包络与落地缓冲。 | — |
