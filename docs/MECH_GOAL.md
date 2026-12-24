@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**已交付 4 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md) 和 [Puma](../art/Puma/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型批次已完成，中型 Uziel 已完成四视图，待核价。累计实扣 180 积分，剩余预算 585。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 4 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md) 和 [Puma](../art/Puma/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型批次已完成，中型 Uziel 已提交一次 45 积分任务，待核对实扣。累计实扣 180 积分，剩余预算 585。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -32,7 +32,7 @@
 | 02 | 轻型 | Hackman | 16 | 已交付 | 与 Owens 共用底盘。保留紫色边甲、黄环与 Null Signature。高斯炮和导弹射口待核。 | [资料](../art/Hackman/Research/README.md) · [四视图](../art/Hackman/Hi3D/Review.html) · [记录](../art/Hackman/Hi3D/README.md) · [原模](../art/Hackman/Hi3D/Hackman-Hi3D.glb) · [拆件](../art/Hackman/Mechanical/README.md) · [LOD](../art/Hackman/GameReady/README.md) · [交付](../art/Hackman/README.md) · [动作](../art/Hackman/Motion/README.md) |
 | 03 | 轻型 | Cougar | 16 | 已交付 | 保留低矮机体、后折腿和背部中央喷射机构。武器出口待核。 | [资料](../art/Cougar/Research/README.md) · [四视图](../art/Cougar/Hi3D/Review.html) · [记录](../art/Cougar/Hi3D/README.md) · [原模](../art/Cougar/Hi3D/Cougar-Hi3D.glb) · [拆件](../art/Cougar/Mechanical/README.md) · [LOD](../art/Cougar/GameReady/README.md) · [交付](../art/Cougar/README.md) · [动作](../art/Cougar/Motion/README.md) |
 | 04 | 轻型 | Puma | 17 | 已交付 | 第二关放电帧指向右臂，PPC 上下管口待核。已复测跳喷及隐匿。 | [资料](../art/Puma/Research/README.md) · [四视图](../art/Puma/Hi3D/Review.html) · [记录](../art/Puma/Hi3D/README.md) · [原模](../art/Puma/Hi3D/Puma-Hi3D.glb) · [拆件](../art/Puma/Mechanical/README.md) · [LOD](../art/Puma/GameReady/README.md) · [交付](../art/Puma/README.md) · [动作](../art/Puma/Motion/README.md) |
-| 05 | 中型 | Uziel | 17 | 四视图复查 | 双 PPC 参考第四关两侧蓄能。跳喷和 AMS 采用攻略，说明书另记目标干扰。 | [资料](../art/Uziel/Research/README.md) · [四视图](../art/Uziel/Hi3D/Review.html) |
+| 05 | 中型 | Uziel | 17 | Hi3D 生成中 | 双 PPC 参考第四关两侧蓄能。跳喷和 AMS 采用攻略，说明书另记目标干扰。 | [资料](../art/Uziel/Research/README.md) · [四视图](../art/Uziel/Hi3D/Review.html) · [记录](../art/Uziel/Hi3D/README.md) |
 | 06 | 中型 | Belial | 17 | 待制作 | 检查双高斯瞄准包络与落地缓冲。 | — |
 | 07 | 中型 | Vulture | 18 | 待制作 | 高肩、前伸头部、鸟形腿和大型导弹架。 | — |
 | 08 | 中型 | Mad Dog | 18 | 待制作 | 比较 Vulture 的外形差异，分别核对三类武器和转向。 | — |

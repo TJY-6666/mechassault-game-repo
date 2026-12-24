@@ -54,6 +54,7 @@
 
 - [x] 核对[攻略图卡、说明书与第四关六张实机原图](../art/Uziel/Research/README.md)。双 PPC 分别置于两臂，机枪和 Crossbow 出口待核。
 - [x] 制作[前斜图](../art/Uziel/concepts/README.md)和[四张独立视图](../art/Uziel/Hi3D/Review.html)。校正侧面横臂投影，保留宽站距和双段小腿。
+- [x] 提交 `35e360e` 存档四视图。已按 45 积分实时报价发起[唯一一次重建](../art/Uziel/Hi3D/README.md)，待核实扣费。
 
 ## Uller · 既有基准
 
