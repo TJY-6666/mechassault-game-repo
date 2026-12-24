@@ -50,6 +50,11 @@
 
 四台机体各提交一次，实扣共 180 积分，剩余预算 585。以 `npm test` 复检四级静态和动画 GLB。按[批次命令](../tools/mech-plan/README.md#批次复检)核对 4 个离线 ZIP 包中的 50 个文件、27 个预览页面和 329 个二进制分段。复开播放器，按实际帧数核对时间轴，按百分之一秒核对时钟显示。明确区分 1,219 帧除以 30 的精确时长与界面显示的 40.63 秒。
 
+## 第二批中型机甲 · Uziel
+
+- [x] 核对[攻略图卡、说明书与第四关六张实机原图](../art/Uziel/Research/README.md)。双 PPC 分别置于两臂，机枪和 Crossbow 出口待核。
+- [x] 制作[前斜图](../art/Uziel/concepts/README.md)和[四张独立视图](../art/Uziel/Hi3D/Review.html)。校正侧面横臂投影，保留宽站距和双段小腿。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
