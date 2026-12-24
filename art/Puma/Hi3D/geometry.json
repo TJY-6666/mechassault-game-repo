@@ -1,0 +1,102 @@
+{
+  "sha256": "cf296e97008e6e9fb6d7208c3199af7298bfbd399980386d37c15114ab5dccd8",
+  "bounds": {
+    "min": [
+      -0.4777238070964813,
+      -0.5000813007354736,
+      -0.3382536470890045
+    ],
+    "max": [
+      0.47752949595451355,
+      0.4988708794116974,
+      0.33791500329971313
+    ]
+  },
+  "topology": {
+    "vertices": 1011038,
+    "unused_vertices": 0,
+    "welded_positions": 988522,
+    "triangles": 1977156,
+    "zero_area_faces": 0,
+    "edges": 2965734,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_conflicts": 0,
+    "components": 4,
+    "largest_component_triangles": [
+      1976316,
+      724,
+      114,
+      2
+    ]
+  },
+  "feet_estimate": {
+    "center_x": 0,
+    "left": {
+      "vertices": 4766,
+      "min": [
+        0.14449380338191986,
+        -0.5000813007354736,
+        -0.1657208353281021
+      ],
+      "max": [
+        0.25699061155319214,
+        -0.49009284377098083,
+        0.25196436047554016
+      ]
+    },
+    "right": {
+      "vertices": 4543,
+      "min": [
+        -0.2570773959159851,
+        -0.5000664591789246,
+        -0.16578614711761475
+      ],
+      "max": [
+        -0.14450910687446594,
+        -0.4900818467140198,
+        0.2519970238208771
+      ]
+    }
+  },
+  "images": [
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "eccfd5722a7fda25ac233606feae7a35b6657546077c782267da1972552d4799"
+    },
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "499db4ab34082da88cc9f1bd6b354cd9caae61e1567b720f0d7bed8909caea20"
+    }
+  ],
+  "material_textures": [
+    {
+      "baseColorTexture": 0,
+      "metallicRoughnessTexture": 1
+    }
+  ],
+  "primitives": [
+    {
+      "triangles": 1977156,
+      "material": 0,
+      "uv": {
+        "min": [
+          1.5899999198154546e-05,
+          1.0728836059570312e-06
+        ],
+        "max": [
+          0.9882354140281677,
+          0.9999881982803345
+        ]
+      }
+    }
+  ]
+}
