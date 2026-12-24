@@ -24,3 +24,11 @@
 [sum]: https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=13
 [mission]: https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=52
 [manual]: https://archive.org/download/xboxmanual_MechAssault/MechAssault.pdf#page=6
+
+## 大幅插图复查
+
+![攻略第 59 页原始大图](Prima-p59.jpg)
+
+PDF 第 59 页对象 620 为 600 × 459 JPEG。[第 108 页对象 1364](Prima-p108.jpg)为同一姿势的 481 × 368 版本。保留嵌入图原件。两处均能看见顶筒左右的短管、驾驶员右臂主炮下的小管口、浅灰环带与向后伸出的足跟。左臂同一位置被炮座遮挡。图卡和装备表没有把这些管口分配给具体武器。
+
+这两张大图在四图提交后核得。机体修正以大图为依据，原始四张视图与生成任务保持不变。

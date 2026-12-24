@@ -27,3 +27,9 @@
 [sum]: https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=13
 [mission]: https://ogxbox.co.uk/media/com_eshop/attachments/Mech_Assault_Strategy_Guide_2004_Book.pdf#page=48
 [manual]: https://archive.org/download/xboxmanual_MechAssault/MechAssault.pdf#page=6
+
+## 补充大图
+
+PDF [第 55 页对象 656](Prima-p55.jpg)和[第 91 页对象 876](Prima-p91.jpg)重复了图卡的姿势，原始 JPEG 分别为 767 × 627 和 746 × 610。大图中可辨认顶筒旁的两根短管、驾驶员左臂下方的小管口和伸向后方的足跟。大图未标注武器名称。
+
+此资料在 Uziel 交付后补入。目前交付版的顶部八孔、附加短管缺失和三爪足与原画存在差异。原件与已验证的动画包保留，未把小管口指认为机枪。
