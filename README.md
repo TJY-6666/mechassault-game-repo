@@ -2,9 +2,17 @@
 
 [18 台机甲制作队列](docs/MECH_GOAL.md) · [资产制作计划](docs/PRODUCTION_PLAN.md) · [进度](docs/PROGRESS.md) · [Uller 配装与损毁资料](docs/ULLER_EVIDENCE.md) · [Owens 资料卡](art/Owens/Research/README.md)
 
-**01 / 18 · Owens**　[四视图与生成记录](art/Owens/Hi3D/README.md) · [关节和步态标定](art/Owens/Fit/README.md) · [前斜图与两本书对照](art/Owens/concepts/Review.html) · [交付索引](tools/mech-plan/README.md)
+## 初代机甲交付
 
-[静态母版](art/Owens/Hi3D/Owens-Hi3D.blend)、[拆件](art/Owens/Mechanical/README.md)、[四级 LOD 和碰撞体](art/Owens/GameReady/README.md)、[正式绑定、16 段动作与有声样片](art/Owens/Motion/README.md)已复检。下一台为 Hackman。实扣 45 积分，目标上限 765 积分。保留已完成的 Kit Fox 与 Uller 作为基准。
+[交付索引和批次复检](tools/mech-plan/README.md) · [每台进度与预算](docs/MECH_GOAL.md) · [实扣记录](tools/mech-plan/credits.json)
+
+| 队列 | 机体 | 资料与建模 | 交付 |
+| --- | --- | --- | --- |
+| 01 | [Owens](art/Owens/README.md) | [两书对照](art/Owens/concepts/Review.html) · [关节和步态标定](art/Owens/Fit/README.md) | [四级游戏版](art/Owens/GameReady/README.md) · [16 段动作与样片](art/Owens/Motion/README.md) |
+| 02 | [Hackman](art/Hackman/README.md) | [图卡与配装](art/Hackman/Research/README.md) · [肩舱修整](art/Hackman/Mechanical/README.md) | [四级游戏版](art/Hackman/GameReady/README.md) · [16 段动作与样片](art/Hackman/Motion/README.md) |
+| 03 | [Cougar](art/Cougar/README.md) | [第一关实机喷跳](art/Cougar/Research/README.md) · [多轴悬臂](art/Cougar/Mechanical/README.md) | [四级游戏版](art/Cougar/GameReady/README.md) · [19 段动作与样片](art/Cougar/Motion/README.md) |
+
+运行 `npm test` 核对已交付机体的四级静态模型、碰撞体、蒙皮和动作。用 `npm run lod` 和 `npm run motion` 生成相应预览。Kit Fox 与 Uller 作为原有基准保留。
 
 **Uller 机械动作库**　[39.5 秒有声样片](art/Uller/Motion/Uller-Motion.mp4) · [动作列表与操作](art/Uller/Motion/README.md) · [Blender](art/Uller/Motion/Uller-Motion.blend) · [动画 GLB](art/Uller/Motion/Uller-Motion-LOD0.glb) · [空中收腿](art/Uller/Motion/Airborne.png)
 

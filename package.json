@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "build": "npm run viewers && npm run lod && npm run rig && npm run walk && npm run motion",
-    "test": "node art/KitFox/validate.mjs && node art/PulseLaser/validate.mjs && node art/Uller/Mechanical/validate.mjs && node art/Uller/GameReady/validate.mjs && node art/Uller/Rig/validate.mjs && node art/Uller/Walk/validate.mjs && node art/Uller/Motion/validate.mjs && node tools/mech-lod/validate.mjs Owens 40 27 27 && node tools/mech-motion/validate.mjs Owens 51 10 && node tools/mech-lod/validate.mjs Hackman 40 27 27 && node tools/mech-motion/validate.mjs Hackman 51 10",
+    "test": "node art/KitFox/validate.mjs && node art/PulseLaser/validate.mjs && node art/Uller/Mechanical/validate.mjs && node art/Uller/GameReady/validate.mjs && node art/Uller/Rig/validate.mjs && node art/Uller/Walk/validate.mjs && node art/Uller/Motion/validate.mjs && node tools/mech-plan/roster.mjs test",
     "viewers": "node art/KitFox/Walk/viewer.mjs && node art/KitFox/Hi3D/viewer.mjs && node art/KitFox/viewer.mjs && node art/PulseLaser/viewer.mjs && node art/Uller/Hi3D/viewer.mjs && node art/Uller/Mechanical/viewer.mjs",
-    "lod": "node art/Uller/GameReady/viewer.mjs && node tools/mech-lod/viewer.mjs Owens && node tools/mech-lod/viewer.mjs Hackman",
+    "lod": "node art/Uller/GameReady/viewer.mjs && node tools/mech-plan/roster.mjs lod",
     "rig": "node art/Uller/Rig/viewer.mjs",
     "walk": "node art/Uller/Walk/viewer.mjs",
-    "motion": "node art/Uller/Motion/viewer.mjs && node art/Owens/Motion/viewer.mjs && node art/Hackman/Motion/viewer.mjs"
+    "motion": "node art/Uller/Motion/viewer.mjs && node tools/mech-plan/roster.mjs motion"
   },
   "dependencies": {
     "@fontsource/barlow-condensed": "^5.2.5",

@@ -28,3 +28,5 @@ python tools/mech-plan/deliveries.py --count 4 --archives /workspace --site http
 ```
 
 复核原始图、原模和工程摘要，检查四级文件、八向轮廓、碰撞体、跳喷适用性、动作采样、文档相对链接和压缩包成员。指定站点时，逐一访问图卡对照、四图、母版、拆件、LOD 和动作页面。该检查与逐台 WebGL 测试分别进行。
+
+在机体验收通过后，将其零件数、活动组数、凸包数和挂点数加入 [roster.mjs](roster.mjs)。运行 `npm test` 会核对该清单与生产队列的交付顺序，并逐台检查静态和动画导出。预览构建 `npm run lod` 和 `npm run motion` 使用同一清单。
