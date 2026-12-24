@@ -81,6 +81,11 @@ def main():
     files.append(
         folder.parent / "GameReady" / "Collision" / f"{args.name}-Collision.glb"
     )
+    if any(
+        c["name"] == "Airborne"
+        for c in json.loads((folder / "motion.json").read_text())["clips"]
+    ):
+        files.append(folder / "Airborne.png")
     summary = "\n".join(f"{digest(f)}  {f.name}" for f in files) + "\n"
     (folder / "SHA256SUMS").write_text(summary)
     args.output.mkdir(parents=True, exist_ok=True)

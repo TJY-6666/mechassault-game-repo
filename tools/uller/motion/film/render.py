@@ -67,7 +67,7 @@ def screen_lighting(seq, scratch, ctx):
 
 
 class Studio:
-    def __init__(self, seq, cam, scratch, width):
+    def __init__(self, seq, cam, scratch, width, effect=None):
         self.seq = seq
         self.cam = cam
         self.size = (width, width * 9 // 16)
@@ -79,6 +79,8 @@ class Studio:
             vertex_shader=VERTEX, fragment_shader="#version 430\nvoid main(){}"
         )
         self.shadow = shadow
+        self.effect = effect
+        post_src = (HERE / "post.frag").read_text()
         self.post = post = ctx.program(
             vertex_shader="""#version 430
 out vec2 st;
@@ -86,7 +88,7 @@ void main(){
   st=vec2(gl_VertexID%2,gl_VertexID/2);
   gl_Position=vec4(st*2.-1.,0.,1.);
 }""",
-            fragment_shader=(HERE / "post.frag").read_text(),
+            fragment_shader=effect.shader(post_src) if effect else post_src,
         )
         self.quad = ctx.vertex_array(post, [])
         nd = ctx.texture(self.size, 4, dtype="f2")
@@ -155,6 +157,8 @@ void main(){
         assert len(strikes) <= 3
         post["count"].value = len(strikes)
         post["contacts"].value = strikes + [(0.0, 0.0, 0.0, 0.0)] * (3 - len(strikes))
+        if self.effect:
+            self.effect.update(frame, post)
         self.quad.render(gl.TRIANGLE_STRIP, vertices=4)
         return self.output.read(components=3, alignment=1)
 

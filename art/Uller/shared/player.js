@@ -390,7 +390,7 @@ function prepareFilm() {
   }
 }
 
-async function start({fps,init,change,tick,jumpClearance,ground=-.501,footX=[.18,-.162],footZ=[-.15,.027],cameraViews={},armHydraulics=true}, connectFilm) {
+async function start({fps,init,change,tick,effect,jumpClearance,ground=-.501,footX=[.18,-.162],footZ=[-.15,.027],cameraViews={},armHydraulics=true}, connectFilm) {
   const renderer = new T.WebGLRenderer({ canvas, antialias:true, alpha:true })
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
@@ -416,6 +416,7 @@ async function start({fps,init,change,tick,jumpClearance,ground=-.501,footX=[.18
   const root = bones.get('Root')
   if (!skin || !root || !left || !right) throw Error('Incomplete mechanical skeleton')
   const sequence = makeSequence(model,root,animations,fps)
+  const updateEffect = effect?.({scene,bones,skin})
   // Initialize the pin references once. Switching clips must not redefine them.
   sequence.select([animations[0].name])
   sequence.pose(0)
@@ -517,6 +518,7 @@ async function start({fps,init,change,tick,jumpClearance,ground=-.501,footX=[.18
     if (playing && stamp) move(time + (now - stamp) * speed * fps / 1000)
     stamp = now
     const {travel,yaw:heading,entry} = sequence.pose(time,change)
+    updateEffect?.(entry,time-entry.start)
     floor.map.offset.set(travel.x / floor.width,travel.z / floor.length)
     for (const pin of feet) pin.world.copy(pin.local).applyMatrix4(pin.bone.matrixWorld)
     if (trackers[view]) {

@@ -20,7 +20,8 @@ def run(browser, offline):
     page.set_default_timeout(110000)
     page.on("pageerror", lambda err: mistakes.append(str(err)))
     page.on(
-        "console", lambda m: print(m.type, m.text[:110]) if m.type == "error" else None
+        "console",
+        lambda m: mistakes.append(m.text[:240]) if m.type == "error" else None,
     )
     if offline:
         local = "http://localhost/Inspect.html"
@@ -62,6 +63,16 @@ def run(browser, offline):
         page.click('[data-clip="' + spec["name"] + '"]')
         assert int(page.get_attribute("#timeline", "max")) == spec["frames"] - 1
         assert page.inner_text("#current") == spec["label"]
+    if any(clip["name"] == "Airborne" for clip in lib["clips"]):
+        page.click('[data-clip="Airborne"]')
+        page.click("#play")
+        page.click('[data-view="back"]')
+        page.locator("#timeline").evaluate(
+            "el=>{el.value='14'; el.dispatchEvent(new Event('input'))}"
+        )
+        expect(page.locator("#timeline")).to_have_value("14")
+        shot("jets")
+        page.click('[data-view="home"]')
     page.click('[data-clip="Walk Forward"]')
     page.click("#play")
     page.locator("#timeline").evaluate(

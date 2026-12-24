@@ -81,7 +81,12 @@ def main():
             flight_audio(seq.manifest, wav)
         else:
             render.soundtrack(seq, cam, wav)
-    studio = render.Studio(seq, cam, scratch, params.width)
+    effect = None
+    if cfg.JUMP and "Socket.Thruster" in seq.names:
+        from exhaust import Exhaust
+
+        effect = Exhaust(seq)
+    studio = render.Studio(seq, cam, scratch, params.width, effect)
     if params.test:
         for i in params.test:
             studio.still(studio.draw(i), scratch / f"shot{i:04}.png")
