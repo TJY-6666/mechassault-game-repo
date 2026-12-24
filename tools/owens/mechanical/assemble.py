@@ -172,8 +172,8 @@ def bearing(name, child, radius, half, axis=(1, 0, 0)):
     )
 
 
-def ram(side, top, bottom, r):
-    """缸筒随大腿，上下销分别位于大腿和胫甲。活塞杆在静止位置伸入缸内。"""
+def ram(side, top, bottom, r, prefix="", source="Thigh", target="Shin"):
+    """缸筒跟随起点，活塞跟随终点。活塞杆在静止位置伸入缸内。"""
     a, b = np.asarray(top, float), np.asarray(bottom, float)
     axis = b - a
     length = np.linalg.norm(axis)
@@ -181,7 +181,7 @@ def ram(side, top, bottom, r):
     inner = 0.56 * length
     for key, parent, anchor in (("UpperPin", "Thigh", a), ("LowerPin", "Shin", b)):
         spindle(
-            key + side,
+            prefix + key + side,
             parent + side,
             anchor,
             (1, 0, 0),
@@ -199,8 +199,8 @@ def ram(side, top, bottom, r):
             36,
         )
     spindle(
-        "Cylinder" + side,
-        "Thigh" + side,
+        prefix + "Cylinder" + side,
+        source + side,
         a,
         axis,
         [
@@ -218,8 +218,8 @@ def ram(side, top, bottom, r):
         hydraulics,
     )
     spindle(
-        "Piston" + side,
-        "Shin" + side,
+        prefix + "Piston" + side,
+        target + side,
         b,
         -axis,
         [
@@ -258,6 +258,17 @@ for s, sign in [(".L", 1), (".R", -1)]:
     if HACKMAN or PROFILE:
         pin = json.loads((cache / "pins.json").read_text())[s]
         ram(s, pin["upper"], pin["lower"], pin["radius"])
+        if "ankle" in pin:
+            ankle = pin["ankle"]
+            ram(
+                s,
+                ankle["upper"],
+                ankle["lower"],
+                ankle["radius"],
+                "Ankle",
+                "Shin",
+                "Foot",
+            )
     else:
         ram(s, (sign * 210, 136.2, -31.2), (sign * 210, 64.3, -171.35), 14.32)
 

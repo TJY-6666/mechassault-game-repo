@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = environ.get("MECH_ASSET") or environ.get("OWENS_VARIANT", "Owens")
-PROFILES = {"Cougar": "cougar", "Puma": "puma"}
+PROFILES = {"Cougar": "cougar", "Puma": "puma", "Uziel": "uziel"}
 if MODEL not in {"Owens", "Hackman", *PROFILES}:
     raise ValueError(f"Unknown chassis {MODEL!r}")
 ART = ROOT / "art" / MODEL
@@ -34,11 +34,13 @@ if MODEL in PROFILES:
         MOUNTED.add(label)
         for side in ("",) if child in bodies else (".L", ".R"):
             PARENTS[label + side] = PARENTS[child + side]
-    for pin, parent in [("UpperPin", "Thigh"), ("LowerPin", "Shin")]:
-        MOUNTED.add(pin)
-        BUDGETS[pin] = 84
-        for side in (".L", ".R"):
-            PARENTS[pin + side] = parent + side
+    for drive, (parent, _) in limbs.items():
+        if drive.endswith(("Cylinder", "Piston")):
+            pin = drive.replace("Cylinder", "UpperPin").replace("Piston", "LowerPin")
+            MOUNTED.add(pin)
+            BUDGETS[pin] = 84
+            for side in (".L", ".R"):
+                PARENTS[pin + side] = parent + side
     PART_COUNT = len(PARENTS)
     for part in PARENTS:
         visited = set()

@@ -52,16 +52,18 @@ export function verify(bytes, count = 40) {
     const expected = s==='.L' ? [-12,-10,12,-2] : [8,9,-7,-2]
     for (const [i,key] of ['Shoulder','Thigh','Shin','Foot'].entries())
       assert(Math.abs(degrees(byName.get(key+s).rotation.x)-expected[i])<1e-6)
-    for (const [body,start,end] of [['Cylinder','UpperPin','LowerPin'], ['Piston','LowerPin','UpperPin']]) {
-      const axis = rest(end+s).sub(rest(start+s)).normalize()
-      const transform = byName.get(body+s).matrixWorld.clone().multiply(original.get(body+s).clone().invert())
-      axis.transformDirection(transform)
-      assert(pos(body+s).distanceTo(pos(start+s))<1e-6,body+s+' 脱销')
-      assert(axis.distanceTo(pos(end+s).sub(pos(start+s)).normalize())<1e-6,body+s+' 未对准')
+    for (const prefix of byName.has('AnkleCylinder'+s) ? ['', 'Ankle'] : ['']) {
+      for (const [body,start,end] of [['Cylinder','UpperPin','LowerPin'], ['Piston','LowerPin','UpperPin']]) {
+        const axis = rest(prefix+end+s).sub(rest(prefix+start+s)).normalize()
+        const transform = byName.get(prefix+body+s).matrixWorld.clone().multiply(original.get(prefix+body+s).clone().invert())
+        axis.transformDirection(transform)
+        assert(pos(prefix+body+s).distanceTo(pos(prefix+start+s))<1e-6,body+s+' 脱销')
+        assert(axis.distanceTo(pos(prefix+end+s).sub(pos(prefix+start+s)).normalize())<1e-6,body+s+' 未对准')
+      }
+      const current = pos(prefix+'UpperPin'+s).distanceTo(pos(prefix+'LowerPin'+s))
+      const initial = rest(prefix+'UpperPin'+s).distanceTo(rest(prefix+'LowerPin'+s))
+      assert(current > .655*initial && current < 1.215*initial, s+' 活塞超出行程')
     }
-    const current = pos('UpperPin'+s).distanceTo(pos('LowerPin'+s))
-    const initial = rest('UpperPin'+s).distanceTo(rest('LowerPin'+s))
-    assert(current > .655*initial && current < 1.215*initial, s+' 活塞超出行程')
   }
   set(0)
   for (const [key,m] of original) assert(byName.get(key).matrixWorld.equals(m),key+' 复位漂移')

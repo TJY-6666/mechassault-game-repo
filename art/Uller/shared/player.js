@@ -219,13 +219,13 @@ function makeOverlay(bones, camera) {
   const edges = []
   for (const [name,bone] of bones) {
     if (/^(Root|Socket|CTRL|Anchor)/.test(name)) continue
-    const piston = /^(Rod|Link|Cylinder|Piston)/.test(name)
+    const piston = /^(Rod|Link|(Ankle)?(Cylinder|Piston))/.test(name)
     const limb = /^(Thigh|Shin|Ankle|Foot|Cylinder|Piston)/.test(name) ? 'leg' : 'hydro'
     joints.set(bone, { point: new T.Vector3(), piston, limb, side: name.at(-1) })
-    if (name.startsWith('Cylinder')) continue
+    if (/^(Ankle)?Cylinder/.test(name)) continue
     // Rear barrel and sliding shaft pivot independently on the leg. Show
     // the physical linkage, not the separate parents of the two pins.
-    const parent = name.startsWith('Piston') ? bones.get('Cylinder'+name.at(-1)) : bone.parent
+    const parent = /^(Ankle)?Piston/.test(name) ? bones.get(name.replace('Piston','Cylinder')) : bone.parent
     edges.push([parent,bone])
   }
   const cyan = '#73efff', gold = '#ffd385', edge = '#061322'
@@ -432,7 +432,17 @@ async function start({fps,init,change,tick,effect,jumpClearance,ground=-.501,foo
   // Distances use the exported pin centers. Normalize to the first frame
   // because the asset has no calibrated scale in meters.
   const trackers = {}
-  for (const [key, from, to] of [['hydro','Link','Rod'], ['leg','Cylinder','Piston']]) {
+  const pairs = [['hydro','Link','Rod'], ['leg','Cylinder','Piston']]
+  if (bones.has('AnkleCylinderL')) {
+    pairs.push(['ankle','AnkleCylinder','AnklePiston'])
+    const leg = document.querySelector('[data-view="leg"]')
+    leg.textContent = '膝缸'
+    const ankle = leg.cloneNode(false)
+    ankle.dataset.view = 'ankle'
+    ankle.textContent = '踝缸'
+    leg.after(ankle)
+  }
+  for (const [key, from, to] of pairs) {
     if (!armHydraulics && key === 'hydro') continue
     trackers[key] = {}
     for (const side of ['L','R']) {
@@ -453,7 +463,7 @@ async function start({fps,init,change,tick,effect,jumpClearance,ground=-.501,foo
   controls.zoomToCursor = true
   const presets = {
     home: [2.62,.875,2.14], side: [3.45,.24,.02], back: [0,.57,-3.4],
-    follow: [0,.88,-1.74], hydro: [3,.28,1.6], leg: [1.8,.3,-3], ...cameraViews
+    follow: [0,.88,-1.74], hydro: [3,.28,1.6], leg: [1.8,.3,-3], ankle: [3,.35,1.7], ...cameraViews
   }
   const buttons = document.querySelectorAll('[data-view]')
   let view, width, height, frames, names, time = 0, lastFrame = -1, stamp = 0, queued = 0
@@ -492,7 +502,7 @@ async function start({fps,init,change,tick,effect,jumpClearance,ground=-.501,foo
     if (view === 'follow' || trackers[view]) camera.position.applyAxisAngle(up,yaw)
     if (!trackers[view]) controls.target.y += rise
     camera.position.add(controls.target)
-    camera.zoom = view === 'hydro' ? 4.7 : view === 'leg' ? 2.7 : view === 'follow' ? .46 : 1
+    camera.zoom = view === 'hydro' ? 4.7 : view === 'ankle' ? 3.5 : view === 'leg' ? 2.7 : view === 'follow' ? .46 : 1
     camera.updateProjectionMatrix()
     controls.update()
     refresh()
@@ -547,7 +557,7 @@ async function start({fps,init,change,tick,effect,jumpClearance,ground=-.501,foo
       tick?.(frame - entry.start,entry.frames)
     }
     renderer.render(scene,camera)
-    if (!overlay.hidden) drawOverlay(width,height,trackers[view] && view,side)
+    if (!overlay.hidden) drawOverlay(width,height,trackers[view] && (view === 'ankle' ? 'leg' : view),side)
     if (!ready) {
       ready = true
       for (const item of document.querySelectorAll('button,input')) item.disabled = false

@@ -8,7 +8,7 @@ import { verify } from './verify.mjs'
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url))
 const name = process.env.MECH_ASSET ?? process.env.OWENS_VARIANT ?? 'Owens'
-const count = new Map([['Owens',40], ['Hackman',40], ['Cougar',41], ['Puma',41]]).get(name)
+const count = new Map([['Owens',40], ['Hackman',40], ['Cougar',41], ['Puma',41], ['Uziel',44]]).get(name)
 if (!count) throw Error('不支持的底盘型号')
 const file = name + '-Mechanical.glb'
 const model = resolve(root, 'art', name, 'Mechanical', file)

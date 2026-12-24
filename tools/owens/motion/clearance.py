@@ -23,7 +23,10 @@ def inspect(level):
             continue
         a, b = sorted([n, k])
         # Each telescoping pair intentionally overlaps, as do the two bearing mounts.
-        if a[-2:] == b[-2:] and (a[:-2], b[:-2]) in {("Cylinder", "Piston")}:
+        if a[-2:] == b[-2:] and (a[:-2], b[:-2]) in {
+            ("Cylinder", "Piston"),
+            ("AnkleCylinder", "AnklePiston"),
+        }:
             continue
         pairs.append((n, k))
     result = {}

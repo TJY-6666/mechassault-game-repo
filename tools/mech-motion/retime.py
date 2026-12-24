@@ -9,7 +9,7 @@ BASE = Path(__file__).resolve().parents[2] / "art/Uller/Motion"
 
 
 def flight_audio(manifest, dest):
-    """Fit flight time and, for Puma, release the existing right-arm impact once."""
+    """Fit flight time and align a single release to the existing impact."""
     original = json.loads((BASE / "motion.json").read_text())
     assert manifest["fps"] == original["fps"] == 30
     assert manifest["playlist"] == original["playlist"]
@@ -28,7 +28,7 @@ def flight_audio(manifest, dest):
     n = target[pos]
     tempo = (b - a) / n
     assert 0.5 <= tempo <= 2
-    if manifest["mech"] == "Puma":
+    if manifest["mech"] in {"Puma", "Uziel"}:
         # The source has two impacts at clip frames 10 and 27. Keep only
         # the latter, shifting its attack to frame 20 without pitch change.
         recoil = original["playlist"].index("Recoil")

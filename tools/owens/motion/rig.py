@@ -65,14 +65,22 @@ def skeleton(sc):
             "Shin": "Foot",
             "Cylinder": "LowerPin",
             "Piston": "UpperPin",
+            "AnkleCylinder": "AnkleLowerPin",
+            "AnklePiston": "AnkleUpperPin",
         }.get(key)
         end = world(dest + suffix) if dest else None
-        if key in ("Cylinder", "Piston"):
+        if key.endswith(("Cylinder", "Piston")):
             # A nearly reversed Blender rest bone is sensitive to float rounding.
             # Move only its display tip, never the pivot, target or mesh.
             tip = (cfg.PROFILE or {}).get("pistonBoneFraction", 0.56)
-            end = pos + (0.655 if key == "Cylinder" else tip) * (end - pos)
+            end = pos + (0.655 if key.endswith("Cylinder") else tip) * (end - pos)
         b = add(name, pos, record["parent"] or "Root", end, group)
+        if key in ("Thigh", "Shin"):
+            h, k, a = [world(j + suffix) for j in ("Thigh", "Shin", "Foot")]
+            if np.ptp([h[0], k[0], a[0]]) > 1e-7:
+                # The IK pole angle assumes the local X axis normal to the bend plane.
+                normal = bv(np.cross(a - h, k - h)).normalized()
+                b.align_roll(normal.cross(b.tail - b.head))
         if key in ("Shin", "Foot"):
             b.use_connect = True
         if name in cfg.SOCKETS:
@@ -114,9 +122,12 @@ def skeleton(sc):
         ik.pole_subtarget = "CTRL.Knee" + s
         ik.pole_angle = pi / 2
         target("Foot" + s, "COPY_ROTATION", "CTRL.Foot" + s)
-        for part, pin in [("Cylinder", "LowerPin"), ("Piston", "UpperPin")]:
-            c = target(part + s, "DAMPED_TRACK", pin + s)
-            c.track_axis = "TRACK_Y"
+        for prefix in ("", "Ankle"):
+            if prefix + "Cylinder" + s not in cfg.PARTS:
+                continue
+            for part, pin in [("Cylinder", "LowerPin"), ("Piston", "UpperPin")]:
+                c = target(prefix + part + s, "DAMPED_TRACK", prefix + pin + s)
+                c.track_axis = "TRACK_Y"
     arm.display_type = "BBONE"
     for b in arm.bones:
         b.bbone_x = b.bbone_z = 0.007

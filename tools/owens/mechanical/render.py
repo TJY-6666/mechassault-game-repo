@@ -33,6 +33,12 @@ if MODEL in {"Cougar", "Puma"}:
         ("hydraulic", (2.6, 1.45, -0.17), (0.189, 0.082, -0.187), 0.405),
         ("link", (1.85, -2.2, 0.16), (0.428, -0.147, 0.137), 0.481),
     ]
+if MODEL == "Uziel":
+    views[1:] = [
+        ("panel", (0.44, 2.8, -0.55), (0, 0.27, 0.26), 0.54),
+        ("hydraulic", (2.65, -1.5, 0.1), (0.335, 0.115, -0.219), 0.461),
+        ("link", (2.0, -2.28, 0.37), (0.392, -0.108, 0.26), 0.589),
+    ]
 for key, direction, target, span in views:
     d = Vector(direction)
     camera.location = Vector(target) + d

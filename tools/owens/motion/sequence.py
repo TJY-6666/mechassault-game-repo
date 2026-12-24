@@ -301,6 +301,23 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
+    elif name == "Recoil" and MODEL == "Uziel":
+        # Both outrigger tips glow in the guide's mission four shots. Brace
+        # before the single discharge and damp the chassis after the arm kick.
+        charge = glide(t, 0, 0.58) * (1 - glide(t, 0.72, 1.47))
+        d = t - 20 / FPS
+        kick = curve(d, (0, 0), (0.067, 1), (0.2, 0.31), (0.37, -0.09), (0.56, 0))
+        rock = curve(d, (0, 0), (0.15, 1), (0.4, -0.21), (0.71, 0.045), (0.94, 0))
+        p.shift = vec(0, -0.008 * charge - 0.006 * rock, 0.003 * charge - 0.013 * rock)
+        p.pelvis = angles(0, 0, -0.8 * rock)
+        p.chest = angles(0, 0, 0.94 * charge - 2.8 * rock)
+        for side in SIDES:
+            p.arm(
+                side,
+                -5 - 8 * charge - 5.1 * kick,
+                4 - 2.6 * charge + 1.72 * kick,
+                0.006 - 0.003 * kick,
+            )
     elif name == "Recoil" and MODEL == "Puma":
         # Mission two, 12:11.167 to 12:11.600. Charge on pilot right,
         # react with both hips. Never choose between the two obscured bores.

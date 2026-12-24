@@ -22,14 +22,27 @@ const cougar = {
   UpperPin: [-73, -168, 151], Cylinder: [-73, -252, 151],
   Piston: [-73, -367, 151], LowerPin: [-73, -447, 151]
 }
+// Uziel carries its barrels at the ends of lateral struts and has two rear vents.
+const uziel = {
+  Pelvis:[0,0,0], Turntable:[0,99,0], Chassis:[0,210,0], Roof:[0,460,0],
+  Jet:[105,190,-323], ShoulderAxle:[135,210,0], Shoulder:[233,210,0],
+  ElbowAxle:[358,210,0], Pod:[459,210,0], Muzzle:[459,210,190],
+  HipAxle:[71,-127,0], Thigh:[190,-140,0], KneeAxle:[195,-293,0],
+  Shin:[194,-407,0], AnkleAxle:[192,-558,0], Foot:[194,-689,0],
+  UpperPin:[-105,-190,150], Cylinder:[-105,-301,150],
+  Piston:[-105,-424,150], LowerPin:[-105,-552,150],
+  AnkleUpperPin:[-242,-270,324], AnkleCylinder:[-242,-345,324],
+  AnklePiston:[-242,-462,324], AnkleLowerPin:[-242,-560,324]
+}
 const pitch = {Shoulder: [-12, 8], Thigh: [-10, 9], Shin: [12, -7], Foot: [-2, -2]}
 const point = node => node.getWorldPosition(new T.Vector3())
 const rotation = node => node.getWorldQuaternion(new T.Quaternion())
 
 export function assembly(model) {
-  let isCougar = false
-  model.traverse(node => { if(node.userData.name === 'Cradle.L') isCougar = true })
-  const spread = isCougar ? cougar : original
+  const labels = new Set()
+  model.traverse(node => labels.add(node.userData.name))
+  const isCougar = labels.has('Cradle.L'), isUziel = labels.has('Muzzle.L')
+  const spread = isUziel ? uziel : isCougar ? cougar : original
   const parts = new Map()
   model.traverse(node => {
     const name = node.userData.name
@@ -44,19 +57,21 @@ export function assembly(model) {
     return parts.get(name).node
   }
   for (const key of Object.keys(spread)) {
-    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Jet'].includes(key)) get(key)
+    if (['Chassis', 'Pelvis', 'Roof', 'Turntable'].includes(key) || (key==='Jet' && !isUziel)) get(key)
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== (isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
+  if (parts.size !== (isUziel ? 44 : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {
-    const upper = get('UpperPin'+side), lower = get('LowerPin'+side)
-    for (const [node, start, end] of [
-      [get('Cylinder'+side), upper, lower], [get('Piston'+side), lower, upper]
-    ]) {
-      const axis = point(end).sub(point(start)).normalize().applyQuaternion(rotation(node).invert())
-      rods.push({node, start, end, axis})
+    for (const prefix of isUziel ? ['', 'Ankle'] : ['']) {
+      const upper = get(prefix+'UpperPin'+side), lower = get(prefix+'LowerPin'+side)
+      for (const [node, start, end] of [
+        [get(prefix+'Cylinder'+side), upper, lower], [get(prefix+'Piston'+side), lower, upper]
+      ]) {
+        const axis = point(end).sub(point(start)).normalize().applyQuaternion(rotation(node).invert())
+        rods.push({node, start, end, axis})
+      }
     }
   }
   const pose = id => {
@@ -69,7 +84,7 @@ export function assembly(model) {
         moves.set(node, new T.Vector3(right ? -x : x, y, z).multiplyScalar(.001))
       } else if (id === 2) {
         if (key==='Chassis') node.rotateY(T.MathUtils.degToRad(-10))
-        if (isCougar && key==='Pod') node.rotateX(T.MathUtils.degToRad(right ? -7 : 9))
+        if ((isCougar || isUziel) && key==='Pod') node.rotateX(T.MathUtils.degToRad(right ? -7 : 9))
         if (isCougar && key==='Cradle') node.rotateX(T.MathUtils.degToRad(right ? 4 : -5))
         if (pitch[key]) node.rotateX(T.MathUtils.degToRad(pitch[key][right ? 1 : 0]))
       }

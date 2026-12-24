@@ -116,8 +116,13 @@ def check_layout():
             else ("RingLow", "RingMiddle", "RingHigh", "HexLow", "HexHigh")
         ):
             assert parent[child + side] == "Pod" + side
-        for part, pin in (("Cylinder", "UpperPin"), ("Piston", "LowerPin")):
-            assert np.allclose(world(part + side), world(pin + side), atol=1e-7)
+        for prefix in ("", "Ankle"):
+            if prefix + "Cylinder" + side not in nodes:
+                continue
+            for part, pin in (("Cylinder", "UpperPin"), ("Piston", "LowerPin")):
+                assert np.allclose(
+                    world(prefix + part + side), world(prefix + pin + side), atol=1e-7
+                )
     parts = MASTER.with_name("parts.json")
     if parts.exists():
         records = json.loads(parts.read_text())

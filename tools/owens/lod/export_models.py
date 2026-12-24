@@ -27,10 +27,10 @@ def fit_motion(batches):
             y = (soles[key] + slope * v[:, 2, None]).max(1)
             contact = v[:, 1] - y < 0.0013
             v[contact, 1] = y[contact]
-        if not key.startswith("Cylinder."):
+        if not key[:-2].endswith("Cylinder"):
             return
         # Leave both pins in place. Allow space between the raised collar and shin rails.
-        axis = world("Piston" + key[-2:]) - world(key)
+        axis = world(key.replace("Cylinder", "Piston")) - world(key)
         axis /= np.linalg.norm(axis)
         transform = 0.9 * np.eye(3) + 0.1 * np.outer(axis, axis)
         v[:, :3] = v[:, :3] @ transform

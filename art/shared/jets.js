@@ -4,11 +4,11 @@ import * as T from 'three'
 
 export function jumpJets(vents) {
   return ({scene, bones, skin}) => {
-    const jet = bones.get('Jet')
-    const nozzle = bones.get('SocketThruster')
-    if (!jet || !nozzle) throw Error('Missing jet attachment')
+    const twin = bones.has('SocketThrusterL')
+    const jet = bones.get(twin ? 'Chassis' : 'Jet')
+    const nozzles = twin ? ['SocketThrusterL','SocketThrusterR'] : ['SocketThruster']
+    if (!jet || nozzles.some(n => !bones.has(n))) throw Error('Missing jet attachment')
     const inverse = bone => skin.boneInverses[skin.bones.indexOf(bone)]
-    const base = new T.Vector3().setFromMatrixPosition(inverse(nozzle).clone().invert())
     const plume = new T.Group()
     plume.matrixAutoUpdate = false
     scene.add(plume)
@@ -49,8 +49,11 @@ export function jumpJets(vents) {
         port.add(new T.Mesh(geometry,material))
       }
     }
-    attach(base, new T.Vector3(0,-1,0),.038,.57,true)
-    for (const s of [-1,1]) {
+    for (const name of nozzles) {
+      const base = new T.Vector3().setFromMatrixPosition(inverse(bones.get(name)).clone().invert())
+      attach(base, new T.Vector3(0,-1,0),twin ? .024 : .038,twin ? .43 : .57,true)
+    }
+    if (!twin) for (const s of [-1,1]) {
       const [x,y,z] = vents
       attach(new T.Vector3(s*x,y,z),new T.Vector3(s*.61,-.42,-.66),.0135,.152,false)
     }

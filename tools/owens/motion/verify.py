@@ -54,6 +54,7 @@ def check(level):
     frames = 0
     seam = contact = alignment = slip = error = 0.0
     low, high = 2.0, 0.0
+    strokes = {}
     states = {}
     allposes = []
     index = m.names.index
@@ -79,6 +80,15 @@ def check(level):
             allposes.append(pose)
         skin = pose @ m.bind
         assert np.max(abs(np.linalg.det(skin[:, :, :3, :3]) - 1)) < 2e-5
+        if cfg.MODEL == "Uziel" and name == "Recoil":
+            relative = np.linalg.inv(skin[:, index("Chassis")])
+            axes = [relative @ skin[:, index("Muzzle" + side)] for side in cfg.SIDES]
+            pitch = np.rad2deg([np.arctan2(-m[:, 1, 2], m[:, 2, 2]) for m in axes])
+            assert np.max(abs(pitch[0] - pitch[1])) < 0.001
+            for side, values in zip(cfg.SIDES, pitch, strict=True):
+                peak = np.argmax(abs(values - values[0]))
+                response[side] = float(abs(values[peak] - values[0]))
+                assert 21 <= peak <= 23 and response[side] > 7
         if cfg.MODEL == "Puma" and name == "Recoil":
             # Measure actual wrist elevation in chest space on the serialized skin.
             # With the torso transform removed, a turn cannot fake a right-arm lead.
@@ -94,27 +104,34 @@ def check(level):
             def bone(key, pose=pose, s=s):
                 return pose[:, index(key + s)]
 
-            a, b = bone("Cylinder"), bone("Piston")
-            pin1, pin2 = bone("UpperPin"), bone("LowerPin")
-            axis = b[:, :3, 3] - a[:, :3, 3]
-            length = np.linalg.norm(axis, axis=1)
-            ratio = length / np.linalg.norm(
-                cfg.world("UpperPin" + s) - cfg.world("LowerPin" + s)
-            )
-            low = min(low, float(min(ratio)))
-            high = max(high, float(max(ratio)))
-            alignment = max(
-                alignment,
-                *[
-                    float(np.abs(val).max())
-                    for val in (
-                        a[:, :3, 3] - pin1[:, :3, 3],
-                        b[:, :3, 3] - pin2[:, :3, 3],
-                        axis / length[:, None] - a[:, :3, 1],
-                        axis / length[:, None] + b[:, :3, 1],
-                    )
-                ],
-            )
+            for prefix in ("", "Ankle"):
+                if prefix + "Cylinder" + s not in cfg.PARTS:
+                    continue
+                a, b = bone(prefix + "Cylinder"), bone(prefix + "Piston")
+                pin1, pin2 = bone(prefix + "UpperPin"), bone(prefix + "LowerPin")
+                axis = b[:, :3, 3] - a[:, :3, 3]
+                length = np.linalg.norm(axis, axis=1)
+                ratio = length / np.linalg.norm(
+                    cfg.world(prefix + "UpperPin" + s)
+                    - cfg.world(prefix + "LowerPin" + s)
+                )
+                bounds = strokes.setdefault(prefix or "Knee", [2.0, 0.0])
+                bounds[0] = min(bounds[0], float(min(ratio)))
+                bounds[1] = max(bounds[1], float(max(ratio)))
+                low = min(low, float(min(ratio)))
+                high = max(high, float(max(ratio)))
+                alignment = max(
+                    alignment,
+                    *[
+                        float(np.abs(val).max())
+                        for val in (
+                            a[:, :3, 3] - pin1[:, :3, 3],
+                            b[:, :3, 3] - pin2[:, :3, 3],
+                            axis / length[:, None] - a[:, :3, 1],
+                            axis / length[:, None] + b[:, :3, 1],
+                        )
+                    ],
+                )
             foot = skin[:, index("Foot" + s)]
             v = m.vertices[m.vertices[:, -1] == index("Foot" + s), :3].astype(float)
             sole = v[v[:, 1] < v[:, 1].min() + 0.045]
@@ -160,6 +177,12 @@ def check(level):
             names=m.names,
             transforms=np.concatenate(allposes) @ m.bind,
         )
+    if cfg.MODEL == "Uziel":
+        assert len(response) == 2
+        result["synchronousPitchDegrees"] = response
+        assert set(strokes) == {"Knee", "Ankle"}
+        assert all(hi - lo > 0.005 for lo, hi in strokes.values())
+        result["strokeRatios"] = strokes
     if cfg.MODEL == "Puma":
         assert len(response) == 2
         result["cradleDegrees"] = response

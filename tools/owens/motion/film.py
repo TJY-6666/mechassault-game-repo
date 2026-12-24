@@ -72,7 +72,15 @@ def main():
         )
     if cfg.MODEL == "Puma":
         camera.MOVES[8] = ("Aim", (-15, 14, 4.3, 5.1, 7.8), (-35, 16, 5.4, 5.6, 7.95))
-        camera.MOVES[9] = ("Recoil", (-48, 12, 4.6, 5.1, 7.92), (-65, 15, 4.4, 5.1, 7.8))
+        camera.MOVES[9] = (
+            "Recoil",
+            (-48, 12, 4.6, 5.1, 7.92),
+            (-65, 15, 4.4, 5.1, 7.8),
+        )
+    if cfg.MODEL == "Uziel":
+        # Frame both arm tips during the symmetrical charge.
+        camera.MOVES[8] = ("Aim", (34, 12, 4.45, 5.2, 9.9), (8, 15, 5.0, 5.15, 9.8))
+        camera.MOVES[9] = ("Recoil", (16, 10, 5.1, 5.4, 9.9), (-19, 10, 4.9, 5.5, 9.6))
     cam = camera.Camera(seq)
     scratch = cfg.CACHE / "film"
     scratch.mkdir(exist_ok=True)
@@ -85,7 +93,7 @@ def main():
         else:
             render.soundtrack(seq, cam, wav)
     effect = None
-    if cfg.JUMP and "Socket.Thruster" in seq.names:
+    if cfg.JUMP and any(n.startswith("Socket.Thruster") for n in seq.names):
         from exhaust import Exhaust
 
         effect = Exhaust(seq)

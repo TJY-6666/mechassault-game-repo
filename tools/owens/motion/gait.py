@@ -124,12 +124,61 @@ def leg(t, s):
     return solve_leg(s, *body(t), *foot(t, s))
 
 
+def splayed(h, k0, a0, h0, a, heading, shoe, lift):
+    """Keep actual, laterally offset hip, knee and ankle centres on wide stances.
+
+    Transport the rest bend plane with the shaft between hip and ankle. The
+    chain can roll with weight transfer without straightening out its side bend.
+    """
+
+    def frame(v):
+        x, y, z = v
+        tilt = atan2(x, -y)
+        return rz(tilt) @ rx(atan2(-z, np.hypot(x, y))), tilt
+
+    def unit(v):
+        return v / np.linalg.norm(v)
+
+    first, second = k0 - h0, a0 - k0
+    upper, lower = np.linalg.norm(first), np.linalg.norm(second)
+    r = np.linalg.norm(a - h)
+    assert abs(upper - lower) < r < upper + lower
+    rest, tilt0 = frame(a0 - h0)
+    target, tilt = frame(ry(-heading) @ (a - h))
+    d = unit(a0 - h0)
+    n = unit(np.cross(d, first))
+    axes = np.column_stack((d, np.cross(n, d), n))
+    world_axes = ry(heading) @ target @ rest.T @ axes
+
+    def initial(v):
+        return atan2(v @ axes[:, 1], v @ d)
+
+    u = acos((upper**2 + r * r - lower**2) / (2 * upper * r)) - initial(first)
+    v = -acos((lower**2 + r * r - upper**2) / (2 * lower * r)) - initial(second)
+    thigh = world_axes @ rz(u) @ axes.T
+    shin = world_axes @ rz(v) @ axes.T
+    k = h + thigh @ first
+    assert np.linalg.norm(k + shin @ second - a) < 1e-8
+    angle = atan2(-shoe[1, 2], shoe[1, 1])
+    return (
+        h,
+        thigh,
+        k,
+        shin,
+        a,
+        shoe,
+        lift,
+        np.degrees([u, v - u, angle - v, tilt - tilt0]),
+    )
+
+
 def solve_leg(s, offset, body_rot, a, shoe, lift, heading=0):
     """Solve one 2-link leg, including hip roll and the planted foot's heading."""
     H, K, A = [world(k + s) for k in ["Thigh", "Shin", "Ankle"]]
-    H[0] = K[0]
     root = world("Pelvis")
     h = root + offset + body_rot @ (H - root)
+    if np.ptp([H[0], K[0], A[0]]) > 1e-7:
+        return splayed(h, K, A, H, a, heading, shoe, lift)
     # Align the rigid knee plane with both end points before solving sagittal angles.
     d = a - h
     local = ry(-heading) @ d

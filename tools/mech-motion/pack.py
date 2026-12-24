@@ -44,7 +44,7 @@ def validate(folder, stem):
     level = np.sqrt(np.mean(pcm**2, axis=0))
     assert np.isfinite(pcm).all() and (level > 0.01).all() and np.max(abs(pcm)) < 1
     assert np.max(abs(pcm[:, 0] - pcm[:, 1])) > 0.01
-    if manifest["mech"] == "Puma":
+    if manifest["mech"] in {"Puma", "Uziel"}:
         cues = manifest["playlist"]
         start = sum(frames[name] for name in cues[: cues.index("Recoil")])
         samples = 48000 // manifest["fps"]
@@ -102,13 +102,18 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     target = args.output / (stem + ".zip")
     tmp = target.with_suffix(".zip.tmp")
+    mount = (
+        "左右臂端的 Muzzle 标记双 PPC，Thruster 标记背部跳喷口，其余开口用途待核。"
+        if args.name == "Uziel"
+        else "每个 Socket 仅标记对应开口的几何轴心，不指派武器。"
+    )
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED) as out:
         for f in files:
             out.write(f, f.name)
         out.writestr("SHA256SUMS", summary)
         out.writestr(
             "使用说明.txt",
-            f"{args.name}   /   {len(json.loads((folder / 'motion.json').read_text())['clips'])} 段动作\n\n双击 Inspect.html 断网旋转、逐帧和检查液压。按空格暂停，方向键逐帧，B 显示骨架。\n单独打开 {stem}.mp4 播放有声样片。Blender 4.5.3 可打开 {stem}.blend。\n四级 GLB 均已嵌入贴图与动作。碰撞 GLB 是独立刚体代理。\n每个 Socket 仅标记对应开口的几何轴心，不指派武器。\n",
+            f"{args.name}   /   {len(json.loads((folder / 'motion.json').read_text())['clips'])} 段动作\n\n双击 Inspect.html 断网旋转、逐帧和检查液压。按空格暂停，方向键逐帧，B 显示骨架。\n单独打开 {stem}.mp4 播放有声样片。Blender 4.5.3 可打开 {stem}.blend。\n四级 GLB 均已嵌入贴图与动作。碰撞 GLB 是独立刚体代理。\n{mount}\n",
         )
     with zipfile.ZipFile(tmp) as z:
         assert z.testzip() is None and len(z.namelist()) == len(files) + 2

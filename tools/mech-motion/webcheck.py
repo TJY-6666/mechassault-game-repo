@@ -85,6 +85,33 @@ def run(browser, offline):
     page.click('[data-view="leg"]')
     assert page.is_visible("#stroke")
     shot("piston")
+    if name == "Uziel":
+        page.click('[data-view="ankle"]')
+        assert page.is_visible("#stroke")
+        for side in ("L", "R"):
+            page.click(f'[data-side="{side}"]')
+            values = set()
+            for sample in (0, 7, 16, 24, 31, 38, 46, 54):
+                page.locator("#timeline").evaluate(
+                    "(el,n)=>{el.value=n; el.dispatchEvent(new Event('input'))}", sample
+                )
+                page.wait_for_function(
+                    "n=>document.querySelector('#timeline').getAttribute('aria-valuetext')==='第 '+(n+1)+' 帧'",
+                    arg=sample,
+                )
+                values.add(page.inner_text("#extension"))
+            assert len(values) >= 3, values
+            shot("ankle-" + side)
+        page.click('[data-view="home"]')
+        page.click('[data-clip="Recoil"]')
+        page.locator("#timeline").evaluate(
+            "el=>{el.value=21; el.dispatchEvent(new Event('input'))}"
+        )
+        expect(page.locator("#timeline")).to_have_attribute(
+            "aria-valuetext", "第 22 帧"
+        )
+        shot("charge")
+        page.click('[data-view="leg"]')
     page.click('[data-side="R"]')
     page.click("#bones")
     assert page.is_visible("#legend") and "%" in page.inner_text("#extension")
