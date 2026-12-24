@@ -1,6 +1,6 @@
 # MechAssault 初代 Xbox · Prima 机甲图鉴索引
 
-[Kit Fox 武器资料](KIT_FOX_WARHAMMER.md) · [机甲参数对照](MECH_INVENTORY.md) · [武器参数对照](WEAPON_INVENTORY.md)
+[大幅机甲插图](review/plates/README.md) · [Kit Fox 武器资料](KIT_FOX_WARHAMMER.md) · [机甲参数对照](MECH_INVENTORY.md) · [武器参数对照](WEAPON_INVENTORY.md)
 
 Joe Grant Bell《MechAssault: Prima’s Official Strategy Guide》（2004）的[总表，PDF 13 / 纸 10][p13]列出 **20 款 BattleMech 和 1 款动力装甲**。20 款机甲合计 55 组、120 件武器。Kit Fox 由用户确认已完成，保留现有工程。Uller 已有模型与动作库。各机制作进度详见[机甲队列](MECH_GOAL.md)。
 

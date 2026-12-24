@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Vulture",
+    "cardPage": 18,
+    "filename": "Vulture.jpg",
+    "pdfPage": 70,
+    "xref": 847,
+    "width": 543,
+    "height": 560,
+    "sha256": "c9a3a0390ee905621569902df26fd2594ef553a60254f204429ec51aff390521"
+  },
+  {
+    "name": "Mad Dog",
+    "cardPage": 18,
+    "filename": "MadDog.jpg",
+    "pdfPage": 81,
+    "xref": 1660,
+    "width": 529,
+    "height": 661,
+    "sha256": "ecff13fb7139bbe5566c829dcd26cb3f693975334061bacbc088b70bb831da9f"
+  },
+  {
+    "name": "Catapult",
+    "cardPage": 19,
+    "filename": "Catapult.jpg",
+    "pdfPage": 7,
+    "xref": 1110,
+    "width": 313,
+    "height": 360,
+    "sha256": "ca4742878650f8742678e67749fb8c490762ea6e754ed8d1c1b8194171ee5d90"
+  },
+  {
+    "name": "Bowman",
+    "cardPage": 19,
+    "filename": "Bowman.jpg",
+    "pdfPage": 3,
+    "xref": 46,
+    "width": 548,
+    "height": 725,
+    "sha256": "984230ee3b24ae99ae6ac0f76ff7d7d507294a7e6408808611a47c38405ec620"
+  },
+  {
+    "name": "Thor",
+    "cardPage": 20,
+    "filename": "Thor.jpg",
+    "pdfPage": 72,
+    "xref": 831,
+    "width": 549,
+    "height": 757,
+    "sha256": "aa288181bfbf4624d252b15974d2d012b228af0fa1ea2e99f41141068f8294cd"
+  },
+  {
+    "name": "Summoner",
+    "cardPage": 20,
+    "filename": "Summoner.jpg",
+    "pdfPage": 79,
+    "xref": 703,
+    "width": 560,
+    "height": 740,
+    "sha256": "99827348ff6613629864cf8c82ec20766f5a349a6ee3c9615568ca8660ac363b"
+  },
+  {
+    "name": "Mad Cat",
+    "cardPage": 20,
+    "filename": "MadCat.jpg",
+    "pdfPage": 46,
+    "xref": 396,
+    "width": 529,
+    "height": 622,
+    "sha256": "5f243813de01ee0b1efcfa0780eff7bc5f0d32063fe59ad39370b8dff982b150"
+  },
+  {
+    "name": "Timber Wolf",
+    "cardPage": 21,
+    "filename": "TimberWolf.jpg",
+    "pdfPage": 99,
+    "xref": 1166,
+    "width": 509,
+    "height": 664,
+    "sha256": "5c47e01eba676a207c3946796c84854c361fe656a1898373c7ab7192bce639d5"
+  },
+  {
+    "name": "Atlas",
+    "cardPage": 21,
+    "filename": "Atlas.jpg",
+    "pdfPage": 49,
+    "xref": 320,
+    "width": 344,
+    "height": 323,
+    "sha256": "7986b2a1110d4a5540ccd65b7297d333dbfb4b7a3ed699e927850f2254656098"
+  },
+  {
+    "name": "Prometheus",
+    "cardPage": 22,
+    "filename": "Prometheus.jpg",
+    "pdfPage": 38,
+    "xref": 1568,
+    "width": 476,
+    "height": 602,
+    "sha256": "8f935d2e1e4aebe8254b91839ac8304dec96ddbdcf02b4e6bf990c03b93bad5a"
+  }
+]
