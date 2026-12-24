@@ -27,3 +27,14 @@ python tools/hi3d/test_shells.py
 ## 服务端压缩副本
 
 `node tools/hi3d/unpack_meshopt.mjs art/Hackman/Hi3D/Hackman-Meshopt.glb tmp/hackman-expanded.glb` 只用于对照服务端的量化副本。输出文件须为新路径。使用 Three.js 附带的 MeshoptDecoder 解码单网格、单套 UV、无骨架的 Hi3D 副本，并将节点缩放和平移还原到浮点位置。原始 JPEG 字节不变。解码无法恢复量化前的精度。用 inspect_glb.py 核对解码文件，生产母版优先取同一任务的未压缩 GLB。
+
+## 已完成的任务与实扣核对
+
+Uziel 起，在本机用下载收据、已登记的任务号、报价快照和原始 GLB 做交叉核验。平台未返回实际费用字段时，按同次生成前后余额之差登记。若期间有其他收支导致数值不符，停止写入并核对平台记录。
+
+```sh
+python tools/hi3d/receipt.py Uziel /workspace/uziel-receipt.json
+python tools/hi3d/receipt.py Uziel /workspace/uziel-receipt.json --record
+```
+
+第一条只读，第二条在本地写入精简收据及积分表。重复运行不会累计扣款。两条命令均无网络操作。原始下载地址和授权信息不入库。
