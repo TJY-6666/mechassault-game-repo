@@ -22,11 +22,18 @@ scene.render.resolution_percentage = 100
 scene.cycles.samples = 6
 scene.render.threads_mode = "FIXED"
 scene.render.threads = 3
-for key, direction, target, span in [
+views = [
     (MODEL, (-1.75, -2.9, 0.69), (0, 0, 0), 1.22),
     ("panel", (0.6, -0.9, 2.8), (0.372, 0.038, 0.36), 0.38),
     ("hydraulic", (2, -1, 0.46), (0.21, 0.10, -0.11), 0.39),
-]:
+]
+if MODEL == "Cougar":
+    views[1:] = [
+        ("panel", (0.55, 2.7, -0.42), (0, 0.261, 0.281), 0.51),
+        ("hydraulic", (2.6, 1.45, -0.17), (0.189, 0.082, -0.187), 0.405),
+        ("link", (1.85, -2.2, 0.16), (0.428, -0.147, 0.137), 0.481),
+    ]
+for key, direction, target, span in views:
     d = Vector(direction)
     camera.location = Vector(target) + d
     camera.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
