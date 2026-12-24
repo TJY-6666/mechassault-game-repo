@@ -26,8 +26,8 @@ def check(page, filename, items):
         assert page.inner_text("#title") == current["name"]
     assert page.locator(".card").count() == 18
     spent = sum(item["spent"] for item in items)
-    assert f'实扣 {spent} / {BUDGET["limit"]} 积分' in page.inner_text("#spend")
-    assert f'剩余预算 {BUDGET["limit"] - spent} 积分' in page.inner_text("#spend")
+    assert f"实扣 {spent} / {BUDGET['limit']} 积分" in page.inner_text("#spend")
+    assert f"剩余预算 {BUDGET['limit'] - spent} 积分" in page.inner_text("#spend")
     assert "不自动重试或充值" in page.inner_text("#estimate")
     groups = page.locator("#batches button")
     assert groups.count() == 4
@@ -50,6 +50,12 @@ def check(page, filename, items):
             target = item["url"] if filename == "index.html" else None
             assert preview.is_visible() == bool(target)
             assert preview.get_attribute("href") == target
+            extras = page.locator("#previews a")
+            expected = item["previews"] if target else {}
+            assert extras.count() == len(expected)
+            for label, route in expected.items():
+                a = extras.get_by_text(label, exact=True)
+                assert a.is_visible() and a.get_attribute("href") == route != target
             seen.add(name)
     assert len(seen) == 20
     page.click("#active" if current else "#all")

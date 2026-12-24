@@ -55,6 +55,7 @@ def load_data():
             raise ValueError(f"Guide page mismatch for {name}")
         group, tons = weight.split()
         url = None
+        previews = {}
         if name in queue:
             order, batch, _, number, status, note, record = queue[name]
             if group != batch or number != str(ref["pdf_page"]):
@@ -62,6 +63,12 @@ def load_data():
             links = re.findall(r"\]\(([^)]+)\)", record)
             if status == "已交付" and not links:
                 raise ValueError(f"Missing delivery record for {name}")
+            unit = ROOT / "art" / name
+            site = "/" + name.lower().replace(" ", "-") + "/"
+            if (unit / "concepts" / f"{name}.png").is_file():
+                previews["前斜图"] = site
+            if (unit / "Research/index.html").is_file():
+                previews["实机"] = site + "reference/"
             for link in links:
                 if link.startswith("../art/"):
                     if not (DOCS / link.split("#")[0]).is_file():
@@ -78,15 +85,20 @@ def load_data():
                             "GameReady": "lod",
                             "Motion": "motion",
                         }[link.split("/")[-2]]
-                        url = "/" + name.lower().replace(" ", "-") + "/" + stage + "/"
+                        label = {
+                            "mechanical": "拆件",
+                            "lod": "四级 LOD",
+                            "motion": "动作库",
+                        }[stage]
+                        url = previews[label] = site + stage + "/"
                     elif "/Hi3D/" in link and link.endswith("-Hi3D.glb"):
-                        url = "/" + name.lower().replace(" ", "-") + "/360/"
+                        url = previews["原模"] = site + "360/"
                     elif link.endswith("/Fit/README.md"):
-                        url = "/" + name.lower().replace(" ", "-") + "/fit/"
+                        url = previews["步态"] = site + "fit/"
+                    elif link.endswith("/Hi3D/Review.html"):
+                        url = previews["四视图"] = site + "views/"
                     elif link.endswith(".html"):
-                        url = "/" + name.lower().replace(" ", "-") + "/"
-                        if link.endswith("/Hi3D/Review.html"):
-                            url += "views/"
+                        url = previews["前斜图"] = site
         else:
             order, status = "—", "模型已保留"
             if name == "Uller":
@@ -111,6 +123,9 @@ def load_data():
                 "pos": ref["position"],
                 "spent": credits.get(name, 0),
                 "url": url,
+                "previews": {
+                    key: path for key, path in previews.items() if path != url
+                },
                 "img": "data:image/jpeg;base64," + base64.b64encode(data).decode(),
             }
         )
@@ -137,6 +152,7 @@ def main():
         if filename != "index.html":
             for item in items:
                 item["url"] = None
+                item["previews"] = {}
         payload = json.dumps(items, ensure_ascii=False).replace("<", r"\u003c")
         output = template.replace("%%STAGES%%", checklist).replace("%%ITEMS%%", payload)
         output = output.replace("%%BUDGET%%", json.dumps(BUDGET))

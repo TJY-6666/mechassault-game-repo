@@ -20,7 +20,7 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def check_site(site, name, unit):
+def check_site(site, name, unit, previews):
     """A working HTML shell may still point at stale or missing binary chunks."""
     slug = name.lower().replace(" ", "-")
     host = site.rstrip("/") + "/" + slug + "/"
@@ -49,6 +49,9 @@ def check_site(site, name, unit):
             ],
         ),
     }
+    for url in previews.values():
+        assert url.startswith("/" + slug + "/"), url
+        routes.setdefault(url.removeprefix("/" + slug + "/"), ())
     size = 4_000_000
     total = 0
     for route, assets in routes.items():
@@ -141,7 +144,7 @@ def check(item, site, archives):
                     file,
                 )
     if site:
-        check_site(site, name, unit)
+        check_site(site, name, unit, item["previews"])
     print(
         name, "PASS", len(lengths), "clips,", len(links), "archive hashes", flush=True
     )
