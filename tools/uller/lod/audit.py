@@ -41,7 +41,7 @@ def masks(p, f):
     return out
 
 
-def inspect(path, mesh_count=25, hull_count=23):
+def inspect(path, mesh_count=25, hull_count=23, *, view_scale=1.0):
     data, buf, read = open_glb(path)
     master = path == MASTER
     collision = path.parent.name == "Collision"
@@ -108,6 +108,17 @@ def inspect(path, mesh_count=25, hull_count=23):
         "textures": sizes,
         "rgba8MipMiB": round(sum(s * s for s in sizes) * 4 * 4 / 3 / 2**20, 2),
     }
+    # Determine one camera scale from the high-poly master only. Wide arm tips
+    # can clear the frame in front view but cross the border at 45 degrees.
+    if master:
+        axis = np.abs(v).max()
+        diagonal = (np.abs(v[:, 0]) + np.abs(v[:, 2])).max() / np.sqrt(2)
+        extent = float(max(axis, diagonal))
+        if extent > 0.545:
+            view_scale = 0.535 / extent
+            info["silhouetteScale"] = view_scale
+    if view_scale != 1.0:
+        v *= view_scale
     return info, None if collision else masks(v, f)
 
 
@@ -115,7 +126,12 @@ def audit(model="Uller", mesh_count=25, hull_count=23):
     stats = {}
     stats["Master"], ref = inspect(MASTER)
     for name in ["LOD0", "LOD1", "LOD2", "LOD3", "Collision"]:
-        info, mask = inspect(OUT / name / f"{model}-{name}.glb", mesh_count, hull_count)
+        info, mask = inspect(
+            OUT / name / f"{model}-{name}.glb",
+            mesh_count,
+            hull_count,
+            view_scale=stats["Master"].get("silhouetteScale", 1.0),
+        )
         if mask is not None:
             iou = (mask & ref).sum((1, 2)) / (mask | ref).sum((1, 2))
             info.update(

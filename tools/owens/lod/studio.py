@@ -106,7 +106,9 @@ for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
     if k == "LOD0":
         for label, view, span, target in [
             ("back", (0, 3, 0.12), 1.13, (0, 0, 0)),
-            ("pod", (1.05, -2.8, 1.43), 0.408, (0.377, 0.01, 0.295)),
+            ("pod", (1.45, -2.3, 0.3), 0.42, (0.446, -0.186, 0.075))
+            if MODEL == "Cougar"
+            else ("pod", (1.05, -2.8, 1.43), 0.408, (0.377, 0.01, 0.295)),
         ]:
             aim(view, span, target)
             sc.render.filepath = str(out / "renders" / f"{label}.png")

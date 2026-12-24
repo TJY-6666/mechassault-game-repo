@@ -1,0 +1,72 @@
+{
+  "Master": {
+    "MuzzleHigh.L": 0.0429876,
+    "MuzzleLow.L": 0.0582056,
+    "MuzzleHigh.R": 0.0431047,
+    "MuzzleLow.R": 0.0582064,
+    "Bank1.L": 0.0505556,
+    "Bank2.L": 0.0485585,
+    "Bank3.L": 0.044996,
+    "Bank4.L": 0.042191,
+    "Bank1.R": 0.0508207,
+    "Bank2.R": 0.0485868,
+    "Bank3.R": 0.0448567,
+    "Bank4.R": 0.042051
+  },
+  "LOD0": {
+    "MuzzleHigh.L": 0.0430709,
+    "MuzzleLow.L": 0.0582992,
+    "MuzzleHigh.R": 0.0431031,
+    "MuzzleLow.R": 0.058157,
+    "Bank1.L": 0.0505119,
+    "Bank2.L": 0.0486201,
+    "Bank3.L": 0.0449971,
+    "Bank4.L": 0.0422414,
+    "Bank1.R": 0.0508929,
+    "Bank2.R": 0.0485707,
+    "Bank3.R": 0.044914,
+    "Bank4.R": 0.0420295
+  },
+  "LOD1": {
+    "MuzzleHigh.L": 0.043048,
+    "MuzzleLow.L": 0.0582183,
+    "MuzzleHigh.R": 0.0430769,
+    "MuzzleLow.R": 0.0580633,
+    "Bank1.L": 0.0505075,
+    "Bank2.L": 0.0486703,
+    "Bank3.L": 0.0450863,
+    "Bank4.L": 0.0422823,
+    "Bank1.R": 0.0508477,
+    "Bank2.R": 0.0484729,
+    "Bank3.R": 0.0448283,
+    "Bank4.R": 0.0421148
+  },
+  "LOD2": {
+    "MuzzleHigh.L": 0.0432473,
+    "MuzzleLow.L": 0.0587951,
+    "MuzzleHigh.R": 0.0433278,
+    "MuzzleLow.R": 0.0585277,
+    "Bank1.L": 0.0505424,
+    "Bank2.L": 0.0486596,
+    "Bank3.L": 0.0451619,
+    "Bank4.L": 0.0422532,
+    "Bank1.R": 0.0509215,
+    "Bank2.R": 0.0488788,
+    "Bank3.R": 0.0450412,
+    "Bank4.R": 0.0421214
+  },
+  "LOD3": {
+    "MuzzleHigh.L": 0.0436263,
+    "MuzzleLow.L": 0.0585605,
+    "MuzzleHigh.R": 0.0437949,
+    "MuzzleLow.R": 0.0586215,
+    "Bank1.L": 0.0505308,
+    "Bank2.L": 0.0488185,
+    "Bank3.L": 0.0453964,
+    "Bank4.L": 0.0423224,
+    "Bank1.R": 0.051243,
+    "Bank2.R": 0.0489769,
+    "Bank3.R": 0.0452129,
+    "Bank4.R": 0.042233
+  }
+}
