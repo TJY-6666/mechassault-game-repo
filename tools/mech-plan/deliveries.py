@@ -20,6 +20,61 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def check_site(site, name, unit):
+    """A working HTML shell may still point at stale or missing binary chunks."""
+    slug = name.lower().replace(" ", "-")
+    host = site.rstrip("/") + "/" + slug + "/"
+    opener = build_opener(ProxyHandler({}))
+    mechanical = unit / "Mechanical" / f"{name}-Mechanical.glb"
+    game = unit / "GameReady"
+    media = unit / "Motion"
+    routes = {
+        "": (),
+        "views/": (),
+        "360/": (slug, [unit / "Hi3D" / f"{name}-Hi3D.glb"]),
+        "mechanical/": ("assembly", [mechanical]),
+        "lod/": (
+            "lod",
+            [
+                mechanical,
+                *(game / f"LOD{i}" / f"{name}-LOD{i}.glb" for i in range(4)),
+                game / "Collision" / f"{name}-Collision.glb",
+            ],
+        ),
+        "motion/": (
+            "motion",
+            [
+                media / f"{name}-Motion-LOD0.glb",
+                media / f"{name}-Motion.mp4",
+            ],
+        ),
+    }
+    size = 4_000_000
+    total = 0
+    for route, assets in routes.items():
+        page = host + route
+        with opener.open(page, timeout=20) as resp:
+            html = resp.read()
+            assert resp.status == 200 and name.lower().encode() in html.lower(), page
+        if not assets:
+            continue
+        stem, paths = assets
+        for path in paths:
+            prefix = f"{stem}-{digest(path)[:12]}-"
+            assert prefix.encode() in html, (page, path.name, "stale manifest")
+            with path.open("rb") as source:
+                i = 0
+                while chunk := source.read(size):
+                    url = f"{page}{prefix}{i}.bin"
+                    with opener.open(url, timeout=20) as response:
+                        assert (
+                            response.status == 200 and response.read(size + 1) == chunk
+                        ), url
+                    i += 1
+                    total += 1
+    print(name, len(routes), "routes,", total, "verified chunks", flush=True)
+
+
 def check(item, site, archives):
     name = item["name"]
     unit = ROOT / "art" / name
@@ -86,13 +141,7 @@ def check(item, site, archives):
                     file,
                 )
     if site:
-        host = site.rstrip("/") + "/" + name.lower().replace(" ", "-") + "/"
-        opener = build_opener(ProxyHandler({}))
-        for route in ("", "views/", "360/", "mechanical/", "lod/", "motion/"):
-            with opener.open(host + route, timeout=10) as resp:
-                assert (
-                    resp.status == 200 and name.lower().encode() in resp.read().lower()
-                ), host + route
+        check_site(site, name, unit)
     print(
         name, "PASS", len(lengths), "clips,", len(links), "archive hashes", flush=True
     )
