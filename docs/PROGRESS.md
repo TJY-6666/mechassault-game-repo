@@ -127,9 +127,11 @@
 - [x] 核对[第 3 页、第 19 页右栏及 Xbox 说明书](../art/Bowman/Research/README.md)，双 Laser、双 Machine Gun、双 Hammer Missile、跳跃喷口和 AMS。实际发射孔待核。
 - [x] 提交 `e1d215a` 存档[前斜图](../art/Bowman/concepts/README.md)和[四张独立视图](../art/Bowman/Hi3D/Review.html)。网页与离线预览通过五档屏宽、下载、拖动、触控和键盘检查。
 
-- [x] 提交 `e1d215a` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Bowman/Hi3D/README.md)，待核实扣费。
+- [x] 提交 `e1d215a` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Bowman/Hi3D/README.md)。提交 `b8df37f` 记录任务编号，下载成功后核实实扣 45 积分，余额 315。
 
 - [x] 提交 `9f8a99d` 修正 Catapult 和 Bowman 四视图页的吨位至 65，复测在线与离线版，两份原图压缩包校验值均不变。交付索引增加页眉核对。
+
+- [x] [高模工程及四向渲染](../art/Bowman/Hi3D/README.md#原模复检)已复开，存档 1,979,850 面，实测在线和离线交互。
 
 ## 第三批重型机甲 · Thor
 
