@@ -82,7 +82,9 @@
 - [x] 核对[攻略第 18 页、第 70 页与说明书第 6 页](../art/Vulture/Research/README.md)的高肩、前伸机首、关节与配装。保留两本书的防御设备差异。
 - [x] 完成[前斜图](../art/Vulture/concepts/README.md)和[四张独立视图](../art/Vulture/Hi3D/Review.html)。正背及左右侧轮廓对照、五种屏宽和原件下载检查通过。
 
-- [x] 提交 `b47a8b5` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Vulture/Hi3D/README.md)，待核实扣费。
+- [x] 提交 `b47a8b5` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Vulture/Hi3D/README.md)。提交 `d3aa22e` 记录任务编号，下载成功后核实实扣 45 积分，余额 450。
+
+- [x] [Hi3D 原模和 Blender 母版复开](../art/Vulture/Hi3D/README.md#原模复检)，四向轮廓、原贴图与网页、离线 360° 测试通过。保留母版中的两片碎片，在拆件时移除。
 
 ## Uller · 既有基准
 

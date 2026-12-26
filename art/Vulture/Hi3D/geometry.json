@@ -1,0 +1,101 @@
+{
+  "sha256": "be9e1a53e753f1dfee7b3436e5d7ca8bda2a1cc6bb3e69003985f6d7ddd43892",
+  "bounds": {
+    "min": [
+      -0.4396900236606598,
+      -0.5000649690628052,
+      -0.4508630931377411
+    ],
+    "max": [
+      0.43991297483444214,
+      0.4998159408569336,
+      0.4487049877643585
+    ]
+  },
+  "topology": {
+    "vertices": 1005234,
+    "unused_vertices": 0,
+    "welded_positions": 983479,
+    "triangles": 1967030,
+    "zero_area_faces": 0,
+    "edges": 2950545,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_conflicts": 0,
+    "components": 3,
+    "largest_component_triangles": [
+      1965314,
+      1184,
+      532
+    ]
+  },
+  "feet_estimate": {
+    "center_x": 0,
+    "left": {
+      "vertices": 7403,
+      "min": [
+        0.08139435946941376,
+        -0.5000649690628052,
+        -0.25785693526268005
+      ],
+      "max": [
+        0.4390551447868347,
+        -0.4900664687156677,
+        0.19255392253398895
+      ]
+    },
+    "right": {
+      "vertices": 7826,
+      "min": [
+        -0.43902552127838135,
+        -0.49981552362442017,
+        -0.2588528096675873
+      ],
+      "max": [
+        -0.08133590966463089,
+        -0.48981690406799316,
+        0.19201357662677765
+      ]
+    }
+  },
+  "images": [
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "20688e27c749bf24b0c69dc218e0b5933ef5ecd50e5222bf4298e16fe0cf6db4"
+    },
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "cdedbae5ccd461c171d2305ad8de34330cbc7f7682de1bdbe41d1f7e1dcfcf26"
+    }
+  ],
+  "material_textures": [
+    {
+      "baseColorTexture": 0,
+      "metallicRoughnessTexture": 1
+    }
+  ],
+  "primitives": [
+    {
+      "triangles": 1967030,
+      "material": 0,
+      "uv": {
+        "min": [
+          9.309999768447597e-06,
+          1.3113021850585938e-06
+        ],
+        "max": [
+          0.9869719743728638,
+          0.9999995231628418
+        ]
+      }
+    }
+  ]
+}
