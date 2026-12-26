@@ -1,0 +1,39 @@
+{
+  "viewsCommit": "b47a8b5",
+  "sha256": {
+    "front.png": "3e8d14065fe94becdcfa39a714d92c2ddb44585382fb2923dc9e23b7a2e9aaa5",
+    "back.png": "2e1deb238c29b2e1d4592b399a410fa03742591a1522035655a91f869f77ba52",
+    "left.png": "f9c42c4c71500d9031459a1f916d882f3a03895e62b31fa8c86b642a6cab553b",
+    "right.png": "8296eb65041e381b48c66fd4e254eca6b1f087c62920c26ea25764f61f4bb736"
+  },
+  "targetTrianglesAfterOptimization": [
+    60000,
+    100000
+  ],
+  "quoteSnapshot": {
+    "parameters": {
+      "version": "v3.0",
+      "model_type": "quality",
+      "generation_type": "both",
+      "output_format": "GLB",
+      "license": "private",
+      "pbr": true,
+      "backend_model_type": "standard",
+      "prompt": "",
+      "source_image_index": 0
+    },
+    "estimated_points": 45,
+    "expires_at": "2026-12-26T01:37:54.159Z"
+  },
+  "fields": {
+    "model": "hi3dv3.0",
+    "resolution": "2048quality",
+    "request_type": "3",
+    "format": "2",
+    "pbr": "1",
+    "multi_images_bit": "1111"
+  },
+  "estimatedCredits": {
+    "generation": 45
+  }
+}
