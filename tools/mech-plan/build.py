@@ -65,6 +65,12 @@ def load_data():
             if status == "已交付" and not links:
                 raise ValueError(f"Missing delivery record for {name}")
             unit = ROOT / "art" / name
+            review = unit / "Hi3D/Review.html"
+            if review.is_file():
+                header = review.read_text(encoding="utf-8").split("</header>", 1)[0]
+                labels = (f"{order} / 18", f"<h1>{name}<", f"{group}机甲　·　{tons} 吨")
+                if not all(label in header for label in labels):
+                    raise ValueError(f"Review header mismatch for {name}: {weight}")
             site = "/" + name.lower().replace(" ", "-") + "/"
             if (unit / "concepts" / f"{name}.png").is_file():
                 previews["前斜图"] = site
