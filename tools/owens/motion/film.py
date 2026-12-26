@@ -116,6 +116,37 @@ def main():
             (-18, 12, 5.1, 4.18, 10.69),
             (29, 15, 5.0, 4.24, 10.68),
         )
+    if cfg.MODEL == "Thor":
+        # Allow extra headroom above the drum, especially in profile.
+        for i, height in (
+            (3, 0.28),
+            (4, 0.12),
+            (5, 0.61),
+            (6, 0.52),
+            (10, 0.3),
+            (11, 0.24),
+        ):
+            name, *ends = camera.MOVES[i]
+            camera.MOVES[i] = (
+                name,
+                *((a, r, z, h + height, span + 0.22) for a, r, z, h, span in ends),
+            )
+        # Keep the left shoulder tube and both forearms in the recoil frame.
+        camera.MOVES[0] = (
+            "Startup",
+            (38, 16, 3.5, 3.96, 11.3),
+            (21, 17, 4.2, 4.08, 11.1),
+        )
+        camera.MOVES[8] = (
+            "Aim",
+            (42, 13, 4.85, 4.15, 11.42),
+            (15, 12, 5.25, 4.14, 11.35),
+        )
+        camera.MOVES[9] = (
+            "Recoil",
+            (-23, 12, 5.82, 5.64, 8.1),
+            (20, 13, 5.95, 5.68, 8.0),
+        )
     cam = camera.Camera(seq)
     scratch = cfg.CACHE / "film"
     scratch.mkdir(exist_ok=True)

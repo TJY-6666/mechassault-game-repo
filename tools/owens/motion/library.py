@@ -51,6 +51,8 @@ def main():
             clip["label"] = "双臂交替瞄准"
         if cfg.MODEL in {"Catapult", "Bowman"} and clip["name"] == "Recoil":
             clip["label"] = "双弹舱交替抬升"
+        if cfg.MODEL == "Thor" and clip["name"] == "Recoil":
+            clip["label"] = "肩筒与双臂联动"
         if cfg.MODEL == "Belial" and clip["name"] == "Recoil":
             clip["label"] = "双高斯后坐"
         if cfg.MODEL == "Puma" and clip["name"] == "Recoil":

@@ -60,7 +60,7 @@ def skeleton(sc):
         group = "Links" if name in cfg.mesh else "Pins"
         if key == "Muzzle" and (cfg.PROFILE or {}).get("barrelTravel"):
             group = "Drive"
-        if key in ("Chassis", "Pelvis", "Shoulder", "Pod"):
+        if key in ("Chassis", "Pelvis", "Shoulder", "Pod", "Tower"):
             group = "Drive"
         dest = {
             "Thigh": "Shin",
@@ -79,7 +79,9 @@ def skeleton(sc):
         b = add(name, pos, record["parent"] or "Root", end, group)
         if key in ("Thigh", "Shin"):
             h, k, a = [world(j + suffix) for j in ("Thigh", "Shin", "Foot")]
-            if np.ptp([h[0], k[0], a[0]]) > 1e-7:
+            if (cfg.PROFILE or {}).get("forwardKnee") or np.ptp(
+                [h[0], k[0], a[0]]
+            ) > 1e-7:
                 # The IK pole angle assumes the local X axis normal to the bend plane.
                 normal = bv(np.cross(a - h, k - h)).normalized()
                 b.align_roll(normal.cross(b.tail - b.head))
@@ -149,6 +151,8 @@ def inputs(p):
         "Pelvis": (p.shift, p.pelvis),
         "Chassis": (None, p.pelvis.T @ p.chest),
     }
+    if "Tower" in cfg.PARTS:
+        q["Tower"] = (None, rx(p.tower))
     for side in SIDES:
         h, _t, k, _r, a, f, *_ = p.leg(side)
         q["CTRL.Foot" + side] = (a - world("Foot" + side), f)
@@ -166,6 +170,12 @@ def inputs(p):
             q["Shoulder" + side] = (None, rx(swing))
             q["Pod" + side] = (None, rx(elbow))
             q["Cradle" + side] = (None, rx(pitch - swing - elbow))
+            continue
+        if cfg.MODEL == "Thor":
+            swing = 0.42 * (shoulder + np.deg2rad(5))
+            pitch = 0.65 * (shoulder + cradle + np.deg2rad(1)) + (0.006 - shock)
+            q["Shoulder" + side] = (None, rx(swing))
+            q["Pod" + side] = (None, rx(pitch - swing))
             continue
         if cfg.MODEL in {"Catapult", "Bowman"}:
             # Fixed struts support the boxes. The nose barrels always follow the hull.

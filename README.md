@@ -18,6 +18,7 @@
 | 08 | [Mad Dog](art/Mad%20Dog/README.md) | [攻略与图卡](art/Mad%20Dog/Research/README.md) · [修模和机械拆件](art/Mad%20Dog/Mechanical/README.md) | [四级游戏版](art/Mad%20Dog/GameReady/README.md) · [16 段动作与样片](art/Mad%20Dog/Motion/README.md) |
 | 09 | [Catapult](art/Catapult/README.md) | [攻略与图卡](art/Catapult/Research/README.md) · [修模和机械拆件](art/Catapult/Mechanical/README.md) | [四级游戏版](art/Catapult/GameReady/README.md) · [19 段动作与样片](art/Catapult/Motion/README.md) |
 | 10 | [Bowman](art/Bowman/README.md) | [攻略与图卡](art/Bowman/Research/README.md) · [修模和机械拆件](art/Bowman/Mechanical/README.md) | [四级游戏版](art/Bowman/GameReady/README.md) · [19 段动作与样片](art/Bowman/Motion/README.md) |
+| 11 | [Thor](art/Thor/README.md) | [攻略与图卡](art/Thor/Research/README.md) · [修模和机械拆件](art/Thor/Mechanical/README.md) | [四级游戏版](art/Thor/GameReady/README.md) · [19 段动作与样片](art/Thor/Motion/README.md) |
 
 运行 `npm test` 核对已交付机体的四级静态模型、碰撞体、蒙皮和动作。用 `npm run lod` 和 `npm run motion` 生成相应预览。Kit Fox 与 Uller 作为原有基准保留。
 

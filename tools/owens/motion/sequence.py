@@ -72,6 +72,7 @@ class Pose:
     delta: np.ndarray = field(default_factory=vec)
     yaw: float = 0.0
     recoil: float = 0.0
+    tower: float = 0.0
     shift: np.ndarray = field(default_factory=vec)
     pelvis: np.ndarray = field(default_factory=angles)
     chest: np.ndarray = field(default_factory=angles)
@@ -307,6 +308,21 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
+    elif name == "Recoil" and MODEL == "Thor":
+        # Shoulder elevation is independent of the two forearm trunnions.
+        frame = t * FPS
+        brace = glide(frame, 0, 11) * (1 - glide(frame, 35, 53))
+        p.tower = radians(
+            -8.5 * curve(frame, (0, 0), (12, 0.58), (23, 1), (30, 0.87), (48, 0))
+        )
+        p.shift = vec(-0.003 * brace, -0.008 * brace, -0.003 * brace)
+        p.pelvis = angles(0, 0.32 * brace, 0.6 * brace)
+        p.chest = angles(-1.1 * brace, 0.49 * brace, -0.85 * brace)
+        for side, peak in [(".R", 14), (".L", 32)]:
+            track = curve(
+                frame - peak, (-13, 0), (-6, 0.43), (0, 1), (5, 0.82), (18, 0)
+            )
+            p.arm(side, -5 - 5 * track, 4 - 7 * track)
     elif name == "Recoil" and MODEL in {"Catapult", "Bowman"}:
         # The large racks slew to elevation one at a time. The hull settles later.
         frame = t * FPS
@@ -504,6 +520,8 @@ def evaluate(clip, i):
         change_heading(p, name, u)
     else:
         raise KeyError(name)
+    if MODEL == "Thor" and name == "Aim":
+        p.tower = radians(-6.0 * curve(u, (0, 0), (0.32, 1), (0.72, 0.48), (1, 0)))
     if MODEL in {"Catapult", "Bowman"}:
         # The skirt and the nose occupy the same radius outside a narrow sweep.
         # Keep full foot travel and damp only the relative movement at the waist.

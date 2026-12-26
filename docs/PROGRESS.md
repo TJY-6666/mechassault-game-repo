@@ -151,6 +151,9 @@
 - [x] 提交 `b7d5614` 存档原模。[41 件机械拆分](../art/Thor/Mechanical/README.md)单独分出七孔肩筒、两只前臂和后部喷口，修正转盘边界、下管孔底与膝部液压。36 处接触、展开与试姿通过。
 - [x] [四级 PBR 和 25 个碰撞凸包](../art/Thor/GameReady/README.md)复检通过。确认四个前臂管口与 7 个肩筒孔保持凹入，检查 275 条射线和 32 组轮廓。
 
+- [x] 提交 `82e9857` 存档机械与 LOD。复开[动作工程与 19 段动作](../art/Thor/Motion/README.md)。55 个关节含 13 个挂点，四级分别复测 1,183 个姿态、每帧 274 对部件，未见相交。
+- [x] [整机交付](../art/Thor/README.md)。左右臂与肩筒独立响应、液压、起跳与重落地、40.30 秒有声样片、在线与离线预览通过，已核对 Thor-Motion.zip。
+
 ## 第三批重型机甲 · Summoner
 
 - [x] [攻略第 20、79 页与说明书第 8 页](../art/Summoner/Research/README.md)核对四门 Pulse Laser、两门 Autocannon、一组 Hammer Missile 和跳跃喷口。

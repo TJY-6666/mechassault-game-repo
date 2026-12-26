@@ -184,7 +184,7 @@ def solve_leg(s, offset, body_rot, a, shoe, lift, heading=0):
     H, K, A = [world(k + s) for k in ["Thigh", "Shin", "Ankle"]]
     root = world("Pelvis")
     h = root + offset + body_rot @ (H - root)
-    if np.ptp([H[0], K[0], A[0]]) > 1e-7:
+    if (CHASSIS or {}).get("forwardKnee") or np.ptp([H[0], K[0], A[0]]) > 1e-7:
         return splayed(h, K, A, H, a, heading, shoe, lift)
     # Align the rigid knee plane with both end points before solving sagittal angles.
     d = a - h
