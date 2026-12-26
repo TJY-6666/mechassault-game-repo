@@ -302,6 +302,27 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
+    elif name == "Recoil" and MODEL == "Vulture":
+        # The heavy shoulder boxes stay with the upper hull. The arm pods
+        # acquire in succession, with the waist following the lateral load.
+        frame = t * FPS
+        brace = glide(frame, 0, 9) * (1 - glide(frame, 36, 52))
+        sway = 0.0
+        settle = 0.0
+        for side, start, sign in [(".R", 10, -1), (".L", 27, 1)]:
+            d = frame - start
+            elevate = curve(
+                d, (-9, 0), (-1, 0.87), (2, 1), (6, 0.71), (11, 0.29), (16, 0)
+            )
+            reaction = curve(d, (0, 0), (4, 1), (10, -0.14), (17, 0))
+            p.arm(
+                side, -5 - 2.8 * brace - 5.4 * elevate, 4 - 1.2 * brace - 1.7 * elevate
+            )
+            sway += sign * elevate
+            settle += reaction
+        p.shift = vec(0.006 * sway, -0.007 * brace - 0.0025 * settle, -0.004 * settle)
+        p.pelvis = angles(sway, -0.6 * sway, 0.55 * brace)
+        p.chest = angles(-3.5 * sway, 0.4 * sway, -0.95 * settle)
     elif name == "Recoil" and MODEL == "Belial":
         # Brief settling into aim, then a simultaneous impulse with no PPC charge.
         # Damping at the waist is slower than the return of the two sliding barrels.

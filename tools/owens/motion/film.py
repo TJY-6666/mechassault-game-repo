@@ -84,6 +84,22 @@ def main():
     if cfg.MODEL == "Belial":
         camera.MOVES[8] = ("Aim", (-38, 14, 4.3, 5.15, 10.3), (-15, 13, 5.1, 5.1, 10.0))
         camera.MOVES[9] = ("Recoil", (-13, 13, 5.0, 5.25, 9.7), (27, 14, 4.9, 5.3, 9.8))
+    if cfg.MODEL == "Vulture":
+        camera.MOVES[0] = (
+            "Startup",
+            (-40, 18, 3.85, 3.9, 11.8),
+            (-25, 14, 4.5, 4.0, 11.1),
+        )
+        camera.MOVES[8] = (
+            "Aim",
+            (-46, 15, 4.6, 4.18, 10.81),
+            (-17, 13, 5.4, 4.2, 10.72),
+        )
+        camera.MOVES[9] = (
+            "Recoil",
+            (-18, 12, 5.1, 4.18, 10.69),
+            (29, 15, 5.0, 4.24, 10.68),
+        )
     cam = camera.Camera(seq)
     scratch = cfg.CACHE / "film"
     scratch.mkdir(exist_ok=True)
@@ -93,6 +109,10 @@ def main():
             from retime import flight_audio
 
             flight_audio(seq.manifest, wav)
+        elif cfg.MODEL == "Vulture":
+            from retime import ground_audio
+
+            ground_audio(seq.manifest, wav)
         else:
             render.soundtrack(seq, cam, wav)
     effect = None

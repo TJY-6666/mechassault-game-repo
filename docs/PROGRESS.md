@@ -89,6 +89,9 @@
 - [x] 提交 `aa053cd` 存档原模。完成 [40 件机械拆分](../art/Vulture/Mechanical/README.md)，肩架格栅与活动臂分开。31 处安装接触、装配展开与试姿通过。
 - [x] [四级 PBR 和 25 个碰撞凸包](../art/Vulture/GameReady/README.md)复检通过。修复最远档的右肩孔，核对 725 条射线和 32 组轮廓。下载核验使用最终机械版重新打包。
 
+- [x] 提交 `58ca4c6` 存档机械与 LOD。复开[动作工程与 16 段地面动作](../art/Vulture/Motion/README.md)。70 个关节含 29 个挂点，四级分别复测 1,045 个姿态、每帧 274 对部件，未见相交。
+- [x] [整机交付](../art/Vulture/README.md)。限位、双臂交替动作、液压特写、35.8 秒有声样片及网页、离线预览通过，已核对 Vulture-Motion.zip。
+
 ## 第二批中型机甲 · Mad Dog
 
 - [x] 核实[第 18 页图卡与第 81 页大图](../art/Mad%20Dog/Research/README.md)。多人模式，35 mph，三类武器，无特殊装置。

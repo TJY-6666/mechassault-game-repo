@@ -122,7 +122,7 @@ def racks(top):
         rack = other
     rack[0][:, 0] = 191 + (rack[0][:, 0] - 191) * 0.971
     # Seat the underside on the chassis. Keep the aft cover clear of the engine.
-    rx, ry, rz = rack[0].T
+    _, ry, rz = rack[0].T
     rz += np.clip((ry - 230) * 0.15, 0, 7) - 1.8
     pair("Rack", rack, "Chassis", (191, 192, 251))
     sockets = {}

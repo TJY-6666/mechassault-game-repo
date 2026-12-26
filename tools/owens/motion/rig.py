@@ -167,6 +167,14 @@ def inputs(p):
             q["Pod" + side] = (None, rx(elbow))
             q["Cradle" + side] = (None, rx(pitch - swing - elbow))
             continue
+        if cfg.MODEL == "Vulture":
+            # Short shoulder travel keeps the angled braces under the fixed rack.
+            # The pod contributes the rest of the commanded elevation.
+            swing = np.clip(0.0625 * shoulder, -np.deg2rad(1), np.deg2rad(1))
+            pitch = 0.50 * shoulder + 0.46 * cradle + (0.006 - shock)
+            q["Shoulder" + side] = (None, rx(swing))
+            q["Pod" + side] = (None, rx(max(pitch - swing, -np.deg2rad(8.2))))
+            continue
         q["Shoulder" + side] = (None, rx(0.72 * shoulder))
         q["Pod" + side] = (None, rx(0.72 * cradle + (0.006 - shock) * 1.5))
     return q

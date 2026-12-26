@@ -59,6 +59,16 @@ def check(level):
     allposes = []
     index = m.names.index
     response = {}
+    # Verify exported socket locations against the surveyed bore centres, then
+    # track each point through every clip, including clips outside the reel.
+    markers = {key: (key, pos) for key, pos in cfg.SOCKETS.items()}
+    markers.update({key: (v["parent"], v["origin"]) for key, v in cfg.EXTRA.items()})
+    marker_ids = [index("Socket." + key) for key in markers]
+    owners = [index(parent) for parent, position in markers.values()]
+    for owner, child in zip(owners, marker_ids):
+        assert child in m.nodes[owner].get("children", []), m.names[child]
+    offsets = np.array([list(position) + [1] for parent, position in markers.values()])
+    drift = 0.0
     for c in LIB["clips"]:
         name = c["name"]
         clip = motions[name]
@@ -79,6 +89,10 @@ def check(level):
         if level == 0:
             allposes.append(pose)
         skin = pose @ m.bind
+        if marker_ids:
+            targets = (skin[:, owners] @ offsets[..., None])[..., 0]
+            drift = max(drift, float(np.max(abs(pose[:, marker_ids][..., 3] - targets))))
+            assert drift < 3e-6, (name, level, drift)
         assert np.max(abs(np.linalg.det(skin[:, :, :3, :3]) - 1)) < 2e-5
         if cfg.MODEL in {"Uziel", "Belial"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
@@ -99,6 +113,23 @@ def check(level):
                     assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
                     assert np.max(np.abs(stroke[:21])) < 1e-6
                     assert np.max(np.abs(stroke[29:])) < 1e-6
+        if cfg.MODEL == "Vulture" and name == "Recoil":
+            relative = np.linalg.inv(skin[:, index("Chassis")])
+            for side, peak in ((".R", 12), (".L", 29)):
+                pod = relative @ skin[:, index("Pod" + side)]
+                pitch = np.rad2deg(np.arctan2(-pod[:, 1, 2], pod[:, 2, 2]))
+                delta = np.abs(pitch - pitch[0])
+                assert np.argmax(delta) == peak and delta[peak] > 5
+                for bore in ("MuzzleHigh", "MuzzleLow"):
+                    assert (
+                        np.max(np.abs(relative @ skin[:, index(bore + side)] - pod))
+                        < 1e-5
+                    )
+                assert (
+                    np.max(np.abs(relative @ skin[:, index("Rack" + side)] - np.eye(4)))
+                    < 1e-5
+                )
+                response[side] = {"peakFrame": peak, "degrees": float(delta[peak])}
         if cfg.MODEL == "Puma" and name == "Recoil":
             # Measure actual wrist elevation in chest space on the serialized skin.
             # With the torso transform removed, a turn cannot fake a right-arm lead.
@@ -201,6 +232,15 @@ def check(level):
         }
         assert min(overlap.values()) > 0.04, overlap
         result["minimumRodEngagement"] = overlap
+    if cfg.MODEL == "Vulture":
+        assert len(response) == 2 and set(strokes) == {"Knee"}
+        result["armPitch"] = response
+        result["socketDrift"] = drift
+        result["strokeRatios"] = strokes
+        lo, hi = strokes["Knee"]
+        engaged = sum(cfg.PROFILE["ramLength"]["knee"]) - hi
+        assert hi - lo > 0.005 and engaged > 0.04
+        result["minimumRodEngagement"] = {"Knee": engaged}
     if cfg.MODEL == "Puma":
         assert len(response) == 2
         result["cradleDegrees"] = response

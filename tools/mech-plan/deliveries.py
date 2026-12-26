@@ -6,6 +6,7 @@ import json
 import re
 import zipfile
 from pathlib import Path
+from urllib.parse import unquote
 from urllib.request import ProxyHandler, build_opener
 
 from build import ROOT, load_data
@@ -121,7 +122,7 @@ def check(item, site, archives):
     for doc in unit.rglob("*.md"):
         for link in re.findall(r"\]\(([^)#]+)", doc.read_text()):
             if "://" not in link:
-                assert (doc.parent / link).exists(), (doc, link)
+                assert (doc.parent / unquote(link)).exists(), (doc, link)
     with zipfile.ZipFile(archives / f"{name}-Motion.zip") as bundle:
         listing = (motion / "SHA256SUMS").read_bytes()
         assert bundle.read("SHA256SUMS") == listing

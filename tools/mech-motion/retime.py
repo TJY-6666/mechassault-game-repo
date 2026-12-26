@@ -1,4 +1,4 @@
-"""Fit an existing workshop effects recording to a revised flight duration."""
+"""Reuse the workshop mechanical effects on matching ground and flight actions."""
 
 import json
 import subprocess
@@ -88,3 +88,47 @@ def flight_audio(manifest, dest):
         assert wav.getnchannels() == 2
         assert wav.getframerate() == rate
         assert wav.getnframes() == sum(target)
+
+
+def ground_audio(manifest, dest):
+    """Use Owens' mechanical effects only with an identical ground playlist."""
+    base = BASE.parents[1] / "Owens/Motion"
+    ref = json.loads((base / "motion.json").read_text())
+
+    def timing(d):
+        lengths = {clip["name"]: clip["frames"] for clip in d["clips"]}
+        return [(name, lengths[name]) for name in d["playlist"]]
+
+    assert ref["fps"] == manifest["fps"] == 30
+    assert timing(ref) == timing(manifest)
+    rate = 48000
+    samples = sum(n for _, n in timing(ref)) * (rate // ref["fps"])
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-nostdin",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            str(base / "Owens-Motion.mp4"),
+            "-map",
+            "0:a:0",
+            "-af",
+            f"atrim=end_sample={samples}",
+            "-ar",
+            str(rate),
+            "-ac",
+            "2",
+            "-c:a",
+            "pcm_s16le",
+            str(dest),
+        ],
+        check=True,
+    )
+    with wave.open(str(dest)) as audio:
+        assert (
+            audio.getnchannels() == 2
+            and audio.getframerate() == rate
+            and audio.getnframes() == samples
+        )
