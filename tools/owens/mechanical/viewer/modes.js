@@ -67,6 +67,19 @@ const catapult = {
   UpperPin:[-205,-194,155], Cylinder:[-205,-297,155],
   Piston:[-205,-425,155], LowerPin:[-205,-536,155]
 }
+// A single upper drum pivots above the left shoulder. The forearms carry
+// their own emitters, unlike the lower tubes on the Catapult hull.
+const thor = {
+  Pelvis:[0,0,0], Turntable:[0,93,0], Chassis:[0,238,0], Roof:[-85,454,135],
+  Engine:[0,254,-337], Jet:[204,88,-334], TowerAxle:[196,413,0], Tower:[134,539,0],
+  ShoulderAxle:[144,230,0], Shoulder:[305,235,0], ElbowAxle:[442,210,0],
+  Pod:[580,220,0], MuzzleHigh:[552,283,219], MuzzleLow:[552,140,219],
+  HipAxle:[99,-131,0], Thigh:[260,-179,0], KneeAxle:[249,-356,0],
+  Shin:[248,-469,0], AnkleAxle:[247,-616,0], Foot:[247,-717,0],
+  UpperPin:[-116,-207,114], Cylinder:[-116,-327,114],
+  Piston:[-116,-469,114], LowerPin:[-116,-573,114]
+}
+
 const pitch = {Shoulder: [-12, 8], Thigh: [-10, 9], Shin: [12, -7], Foot: [-2, -2]}
 const point = node => node.getWorldPosition(new T.Vector3())
 const rotation = node => node.getWorldQuaternion(new T.Quaternion())
@@ -76,11 +89,12 @@ export function assembly(model) {
   model.traverse(node => labels.add(node.userData.name))
   const isCougar = labels.has('Cradle.L'), isUziel = labels.has('AnkleCylinder.L')
   const isVulture = labels.has('Rack.L')
-  const isCatapult = labels.has('Jet.L') && labels.has('MuzzleHigh.L')
+  const isThor = labels.has('Tower')
+  const isCatapult = !isThor && labels.has('Jet.L') && labels.has('MuzzleHigh.L')
   const isMadDog = isVulture && labels.has('Muzzle.L')
   const isBelial = isUziel && labels.has('Vent.L')
   const details = labels.has('RingAux') ? {RingBrow:[90,356,274],RingAux:[labels.has('Jet.L') ? 459 : -459,42,186]} : {}
-  const spread = isCatapult ? catapult : isMadDog ? madDog : isVulture ? vulture : isBelial
+  const spread = isThor ? thor : isCatapult ? catapult : isMadDog ? madDog : isVulture ? vulture : isBelial
     ? {...uziel, ...details, Jet:[0,25,-358], Vent:[155,150,-369]}
     : isUziel ? {...uziel, ...details} : isCougar ? cougar : original
   const parts = new Map()
@@ -97,10 +111,10 @@ export function assembly(model) {
     return parts.get(name).node
   }
   for (const key of Object.keys(spread)) {
-    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine', 'RingAux'].includes(key) || (key==='Jet' && !isCatapult && (!isUziel || isBelial))) get(key)
+    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine', 'RingAux', 'Tower', 'TowerAxle'].includes(key) || (key==='Jet' && !isThor && !isCatapult && (!isUziel || isBelial))) get(key)
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== (isCatapult ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
+  if (parts.size !== (isThor ? 41 : isCatapult ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {
@@ -124,6 +138,11 @@ export function assembly(model) {
         moves.set(node, new T.Vector3(right ? -x : x, y, z).multiplyScalar(.001))
       } else if (id === 2) {
         if (key==='Chassis') node.rotateY(T.MathUtils.degToRad(-10))
+        if (isThor) {
+          const test = {Tower:[-7,-7], Shoulder:[-4,3], Pod:[-5,2], Thigh:[-7,5], Shin:[11,-5], Foot:[-4,0]}
+          if (test[key]) node.rotateX(T.MathUtils.degToRad(test[key][right ? 1 : 0]))
+          continue
+        }
         if (isVulture && key==='Pod') node.rotateX(T.MathUtils.degToRad(right ? 6 : -7.5))
         if ((isCougar || isUziel) && key==='Pod') node.rotateX(T.MathUtils.degToRad(right ? -7 : 9))
         if (isCougar && key==='Cradle') node.rotateX(T.MathUtils.degToRad(right ? 4 : -5))

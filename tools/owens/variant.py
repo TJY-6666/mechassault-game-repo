@@ -1,4 +1,4 @@
-"""Machine selection and rigid assembly layout for the reverse-knee asset tools."""
+"""Machine selection and rigid assembly layout for the mech asset tools."""
 
 import json
 from os import environ
@@ -15,6 +15,7 @@ PROFILES = {
     "Mad Dog": "mad-dog",
     "Catapult": "catapult",
     "Bowman": "bowman",
+    "Thor": "thor",
 }
 if MODEL not in {"Owens", "Hackman", *PROFILES}:
     raise ValueError(f"Unknown chassis {MODEL!r}")

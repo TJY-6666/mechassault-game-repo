@@ -366,7 +366,8 @@ if MODEL == "Uziel":
 if PROFILE:
     for name, (child, radius, half, _) in PROFILE["bearings"].items():
         if child in PROFILE["bodies"]:
-            bearing(name, child, radius, half, (0, 0, 1))
+            axis = PROFILE.get("bearingAxes", {}).get(name, (0, 0, 1))
+            bearing(name, child, radius, half, axis)
         else:
             for side in (".L", ".R"):
                 bearing(name + side, child + side, radius, half)

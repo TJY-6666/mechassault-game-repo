@@ -148,6 +148,9 @@
 
 - [x] [高模工程及四向渲染](../art/Thor/Hi3D/README.md#原模复检)已复开，存档 1,974,314 面，实测在线和离线交互。
 
+- [x] 提交 `b7d5614` 存档原模。[41 件机械拆分](../art/Thor/Mechanical/README.md)单独分出七孔肩筒、两只前臂和后部喷口，修正转盘边界、下管孔底与膝部液压。36 处接触、展开与试姿通过。
+- [x] [四级 PBR 和 25 个碰撞凸包](../art/Thor/GameReady/README.md)复检通过。确认四个前臂管口与 7 个肩筒孔保持凹入，检查 275 条射线和 32 组轮廓。
+
 ## 第三批重型机甲 · Summoner
 
 - [x] [攻略第 20、79 页与说明书第 8 页](../art/Summoner/Research/README.md)核对四门 Pulse Laser、两门 Autocannon、一组 Hammer Missile 和跳跃喷口。
