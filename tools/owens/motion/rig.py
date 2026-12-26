@@ -167,6 +167,12 @@ def inputs(p):
             q["Pod" + side] = (None, rx(elbow))
             q["Cradle" + side] = (None, rx(pitch - swing - elbow))
             continue
+        if cfg.MODEL == "Catapult":
+            # Fixed struts support the boxes. The nose barrels always follow the hull.
+            tilt = 0.58 * (shoulder + np.deg2rad(5)) + 0.32 * (cradle - np.deg2rad(4))
+            q["Shoulder" + side] = (None, rx(0.0))
+            q["Pod" + side] = (None, rx(np.clip(tilt, -np.deg2rad(12), np.deg2rad(4))))
+            continue
         if cfg.MODEL in {"Vulture", "Mad Dog"}:
             # Short shoulder travel keeps the angled braces under the fixed rack.
             # The pod contributes the rest of the commanded elevation.

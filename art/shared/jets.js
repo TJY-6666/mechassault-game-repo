@@ -2,10 +2,10 @@
 // Attach the assembly to the animated pack in rest space via its inverse bind.
 import * as T from 'three'
 
-export function jumpJets(vents) {
+export function jumpJets(vents, thruster = {}) {
   return ({scene, bones, skin}) => {
     const twin = bones.has('SocketThrusterL')
-    const jet = bones.get(twin ? 'Chassis' : 'Jet')
+    const jet = bones.get(thruster.mount ?? (twin ? 'Chassis' : 'Jet'))
     const nozzles = twin ? ['SocketThrusterL','SocketThrusterR'] : ['SocketThruster']
     if (!jet || nozzles.some(n => !bones.has(n))) throw Error('Missing jet attachment')
     const inverse = bone => skin.boneInverses[skin.bones.indexOf(bone)]
@@ -51,7 +51,7 @@ export function jumpJets(vents) {
     }
     for (const name of nozzles) {
       const base = new T.Vector3().setFromMatrixPosition(inverse(bones.get(name)).clone().invert())
-      attach(base, new T.Vector3(0,-1,0),twin ? .024 : .038,twin ? .43 : .57,true)
+      attach(base, new T.Vector3(...(thruster.axis ?? [0,-1,0])),twin ? .024 : .038,twin ? .43 : .57,true)
     }
     if (!twin && vents) for (const s of [-1,1]) {
       const [x,y,z] = vents

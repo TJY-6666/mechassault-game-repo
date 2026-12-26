@@ -297,11 +297,31 @@ def torso(p, name, t, u):
             (0.76, -24),
             (1, 0),
         )
+        if MODEL == "Catapult":
+            # Full-length chin mounts sweep close to the inner thigh at full yaw.
+            yaw *= 0.64
+            # Share the traverse with the hips so the chin clears the front skirt.
+            p.pelvis = angles(0.40 * yaw)
         rise = curve(u, (0, 0), (0.26, 1), (0.42, 0.82), (0.73, 0.48), (1, 0))
         p.chest = angles(yaw, 0, -2 * rise)
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
+    elif name == "Recoil" and MODEL == "Catapult":
+        # The large racks slew to elevation one at a time. The hull settles later.
+        frame = t * FPS
+        brace = glide(frame, 0, 9) * (1 - glide(frame, 37, 52))
+        roll = load = 0.0
+        for side, start, sign in [(".R", 10, -1), (".L", 27, 1)]:
+            d = frame - start
+            tip = curve(d, (-10, 0), (-2, 0.78), (2, 1), (8, 0.69), (19, 0))
+            kick = curve(d, (0, 0), (4, 1), (11, -0.17), (20, 0))
+            p.arm(side, -5 - 13 * tip - 2 * brace, 4 - 2 * tip)
+            roll += sign * (tip - 0.35 * kick)
+            load += kick
+        p.shift = vec(0.0037 * roll, -0.009 * brace - 0.002 * load, -0.005 * load)
+        p.pelvis = angles(0, -0.37 * roll, 0.42 * brace)
+        p.chest = angles(-2.1 * roll, 0.58 * roll, -1.5 * load)
     elif name == "Recoil" and MODEL in {"Vulture", "Mad Dog"}:
         # The heavy shoulder boxes stay with the upper hull. The arm pods
         # acquire in succession, with the waist following the lateral load.
@@ -484,4 +504,9 @@ def evaluate(clip, i):
         change_heading(p, name, u)
     else:
         raise KeyError(name)
+    if MODEL == "Catapult":
+        # The skirt and the nose occupy the same radius outside a narrow sweep.
+        # Keep full foot travel and damp only the relative movement at the waist.
+        follow = {"Aim": 0.94, "Hit Reaction": 0.5}.get(name, 0.76)
+        p.chest = orientation(p.pelvis, p.chest, follow)
     return p

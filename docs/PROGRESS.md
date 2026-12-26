@@ -119,6 +119,9 @@
 - [x] 提交 `9ac7f4d` 存档原模。[39 件机械拆分](../art/Catapult/Mechanical/README.md)分离机首双层管口、左右弹舱与后部喷口，修正髋盖、后格栅、转腰空间与膝销。34 处接触、展开与试姿通过。
 - [x] [四级 PBR 和 24 个碰撞凸包](../art/Catapult/GameReady/README.md)复检通过。确认四个机首管口与 32 个弹舱孔保持凹入，检查 900 条射线和 32 组轮廓。
 
+- [x] 提交 `1f2119a` 存档机械与 LOD。复开[动作工程与 19 段动作](../art/Catapult/Motion/README.md)。78 个关节含 38 个挂点，四级分别复测 1,188 个姿态、每帧 251 对部件，未见相交。
+- [x] [整机交付](../art/Catapult/README.md)。双舱交替抬升、液压、起跳与重落地、40.47 秒有声样片、在线与离线预览通过，已核对 Catapult-Motion.zip。
+
 ## 第二批中型机甲 · Bowman
 
 - [x] 核对[第 3 页、第 19 页右栏及 Xbox 说明书](../art/Bowman/Research/README.md)，双 Laser、双 Machine Gun、双 Hammer Missile、跳跃喷口和 AMS。实际发射孔待核。

@@ -115,6 +115,29 @@ def check(level):
                     assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
                     assert np.max(np.abs(stroke[:21])) < 1e-6
                     assert np.max(np.abs(stroke[29:])) < 1e-6
+        if cfg.MODEL == "Catapult":
+            relative = np.linalg.inv(skin[:, index("Chassis")])
+            for side, peak in ((".R", 12), (".L", 29)):
+                assert (
+                    np.max(
+                        np.abs(skin[:, index("Jet" + side)] - skin[:, index("Pelvis")])
+                    )
+                    < 1e-5
+                )
+                assert cfg.EXTRA["Thruster" + side]["axis"] == LIB["thruster"]["axis"]
+                for fixed in ("Shoulder", "MuzzleHigh", "MuzzleLow"):
+                    assert (
+                        np.max(
+                            np.abs(relative @ skin[:, index(fixed + side)] - np.eye(4))
+                        )
+                        < 1e-5
+                    )
+                pod = relative @ skin[:, index("Pod" + side)]
+                pitch = np.rad2deg(np.arctan2(-pod[:, 1, 2], pod[:, 2, 2]))
+                assert pitch.min() >= -12.001 and pitch.max() <= 4.001
+                if name == "Recoil":
+                    assert np.argmin(pitch) == peak and pitch[peak] < -8
+                    response[side] = {"peakFrame": peak, "degrees": float(-pitch[peak])}
         if cfg.MODEL in {"Vulture", "Mad Dog"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
             left_peak = 24 if cfg.MODEL == "Mad Dog" else 29
@@ -240,9 +263,9 @@ def check(level):
         }
         assert min(overlap.values()) > 0.04, overlap
         result["minimumRodEngagement"] = overlap
-    if cfg.MODEL in {"Vulture", "Mad Dog"}:
+    if cfg.MODEL in {"Vulture", "Mad Dog", "Catapult"}:
         assert len(response) == 2 and set(strokes) == {"Knee"}
-        result["armPitch"] = response
+        result["podPitch" if cfg.MODEL == "Catapult" else "armPitch"] = response
         result["socketDrift"] = drift
         result["strokeRatios"] = strokes
         lo, hi = strokes["Knee"]

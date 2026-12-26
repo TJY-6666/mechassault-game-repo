@@ -26,6 +26,8 @@ def main():
         soles={"footX": x, "footZ": z.tolist()},
     )
     if cfg.JUMP:
+        if "thruster" in cfg.PROFILE:
+            data["thruster"] = cfg.PROFILE["thruster"]
         if "sideVent" in cfg.PROFILE:
             data["sideVent"] = cfg.PROFILE["sideVent"]
         template = json.loads((cfg.ROOT / "art/Uller/Motion/motion.json").read_text())
@@ -47,6 +49,8 @@ def main():
             clip["label"] = "双臂同步蓄力"
         if cfg.MODEL in {"Vulture", "Mad Dog"} and clip["name"] == "Recoil":
             clip["label"] = "双臂交替瞄准"
+        if cfg.MODEL == "Catapult" and clip["name"] == "Recoil":
+            clip["label"] = "双弹舱交替抬升"
         if cfg.MODEL == "Belial" and clip["name"] == "Recoil":
             clip["label"] = "双高斯后坐"
         if cfg.MODEL == "Puma" and clip["name"] == "Recoil":

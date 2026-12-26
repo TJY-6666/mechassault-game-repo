@@ -8,7 +8,11 @@ import numpy as np
 class Exhaust:
     def __init__(self, seq):
         self.twin = "Socket.Thruster.L" in seq.names
-        self.mount = seq.names.index("Chassis" if self.twin else "Jet")
+        nozzle = seq.manifest.get("thruster", {})
+        self.axis = nozzle.get("axis", [0, -1, 0])
+        self.mount = seq.names.index(
+            nozzle.get("mount", "Chassis" if self.twin else "Jet")
+        )
         self.nozzles = [
             seq.names.index("Socket.Thruster" + side)
             for side in ((".L", ".R") if self.twin else ("",))
@@ -62,7 +66,7 @@ class Exhaust:
         post["portCount"].value = 1 if self.gauss else 2 if self.twin else 3
         if self.twin or self.gauss:
             centers = [tuple(self.seq.pose[frame, j, :3, 3]) for j in self.nozzles]
-            axis = mat[:3, :3] @ [0, -1, 0]
+            axis = mat[:3, :3] @ self.axis
             post["port"].value = centers + [(0.0, 0.0, 0.0)] * (3 - len(centers))
             post["axis"].value = [tuple(axis / np.linalg.norm(axis))] * 3
             return

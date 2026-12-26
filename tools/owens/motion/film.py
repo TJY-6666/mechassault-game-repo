@@ -77,6 +77,22 @@ def main():
             (-48, 12, 4.6, 5.1, 7.92),
             (-65, 15, 4.4, 5.1, 7.8),
         )
+    if cfg.MODEL == "Catapult":
+        camera.MOVES[3] = (
+            "Walk Forward",
+            (58, 19.0, 3.25, 4.11, 11.25),
+            (80, 21.5, 4.8, 4.07, 11.05),
+        )
+        camera.MOVES[8] = (
+            "Aim",
+            (-46, 18, 4.65, 4.21, 11.38),
+            (-23, 16, 5.15, 4.31, 11.2),
+        )
+        camera.MOVES[9] = (
+            "Recoil",
+            (-18, 13, 6.32, 5.74, 7.31),
+            (27, 14, 6.77, 5.8, 7.21),
+        )
     if cfg.MODEL == "Uziel":
         # Frame both arm tips during the symmetrical charge.
         camera.MOVES[8] = ("Aim", (34, 12, 4.45, 5.2, 9.9), (8, 15, 5.0, 5.15, 9.8))
