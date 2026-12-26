@@ -116,6 +116,11 @@
 
 - [x] [高模工程及四向渲染](../art/Catapult/Hi3D/README.md#原模复检)已复开，存档 1,979,226 面，实测在线和离线交互。
 
+## 第二批中型机甲 · Bowman
+
+- [x] 核对[第 3 页、第 19 页右栏及 Xbox 说明书](../art/Bowman/Research/README.md)，双 Laser、双 Machine Gun、双 Hammer Missile、跳跃喷口和 AMS。实际发射孔待核。
+- [x] 提交 `e1d215a` 存档[前斜图](../art/Bowman/concepts/README.md)和[四张独立视图](../art/Bowman/Hi3D/Review.html)。网页与离线预览通过五档屏宽、下载、拖动、触控和键盘检查。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。

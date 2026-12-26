@@ -37,7 +37,7 @@
 | 07 | 中型 | Vulture | 18 | 已交付 | 攻略列 AMS，说明书列 Chaff。双肩导弹架有依据，管口分配待核。 | [资料](../art/Vulture/Research/README.md) · [四视图](../art/Vulture/Hi3D/Review.html) · [记录](../art/Vulture/Hi3D/README.md) · [原模](../art/Vulture/Hi3D/Vulture-Hi3D.glb) · [拆件](../art/Vulture/Mechanical/README.md) · [LOD](../art/Vulture/GameReady/README.md) · [交付](../art/Vulture/README.md) · [动作](../art/Vulture/Motion/README.md) |
 | 08 | 中型 | Mad Dog | 18 | 已交付 | 攻略仅列多人模式。三根管与导弹挂点的对应关系待核。 | [资料](../art/Mad%20Dog/Research/README.md) · [四视图](../art/Mad%20Dog/Hi3D/Review.html) · [记录](../art/Mad%20Dog/Hi3D/README.md) · [原模](../art/Mad%20Dog/Hi3D/Mad%20Dog-Hi3D.glb) · [拆件](../art/Mad%20Dog/Mechanical/README.md) · [LOD](../art/Mad%20Dog/GameReady/README.md) · [交付](../art/Mad%20Dog/README.md) · [动作](../art/Mad%20Dog/Motion/README.md) |
 | 09 | 中型 | Catapult | 19 | 修模与拆件 | 两座高位弹舱，机首四管。跳喷与目标干扰见两本书。 | [资料](../art/Catapult/Research/README.md) · [四视图](../art/Catapult/Hi3D/Review.html) · [记录](../art/Catapult/Hi3D/README.md) · [原模](../art/Catapult/Hi3D/Catapult-Hi3D.glb) |
-| 10 | 中型 | Bowman | 19 | 待制作 | 核对双 Hammer 和双机枪，不能按数量推断左右。 | — |
+| 10 | 中型 | Bowman | 19 | 四视图就绪 | 双 Hammer、双机枪和双激光。内下角疑为封盖，挂位待核。 | [资料](../art/Bowman/Research/README.md) · [四视图](../art/Bowman/Hi3D/Review.html) · [记录](../art/Bowman/Hi3D/README.md) |
 | 11 | 重型 | Thor | 20 | 待制作 | 复核重量分类冲突、四挺机枪以及起跳时的关节间隙。 | — |
 | 12 | 重型 | Summoner | 20 | 待制作 | 核查双炮及 Hammer 的安装空间和后坐范围。 | — |
 | 13 | 重型 | Mad Cat | 20 | 待制作 | 按图卡核对 75 吨机型，记录说明书的不同数值。 | — |
