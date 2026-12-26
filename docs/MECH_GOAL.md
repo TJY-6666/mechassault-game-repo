@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**已交付 8 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md)、[Belial](../art/Belial/README.md)、[Vulture](../art/Vulture/README.md) 和 [Mad Dog](../art/Mad%20Dog/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型批次已完成，Catapult 正在核价。累计实扣 360 积分，剩余预算 405。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 8 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md)、[Belial](../art/Belial/README.md)、[Vulture](../art/Vulture/README.md) 和 [Mad Dog](../art/Mad%20Dog/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型批次已完成，Catapult 已提交一次 45 积分任务，待核对实扣。累计实扣 360 积分，剩余预算 405。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -36,7 +36,7 @@
 | 06 | 中型 | Belial | 17 | 已交付 | 攻略确认双高斯和跳喷，无 AMS。脉冲激光和导弹出口待核。 | [资料](../art/Belial/Research/README.md) · [四视图](../art/Belial/Hi3D/Review.html) · [记录](../art/Belial/Hi3D/README.md) · [原模](../art/Belial/Hi3D/Belial-Hi3D.glb) · [拆件](../art/Belial/Mechanical/README.md) · [LOD](../art/Belial/GameReady/README.md) · [交付](../art/Belial/README.md) · [动作](../art/Belial/Motion/README.md) |
 | 07 | 中型 | Vulture | 18 | 已交付 | 攻略列 AMS，说明书列 Chaff。双肩导弹架有依据，管口分配待核。 | [资料](../art/Vulture/Research/README.md) · [四视图](../art/Vulture/Hi3D/Review.html) · [记录](../art/Vulture/Hi3D/README.md) · [原模](../art/Vulture/Hi3D/Vulture-Hi3D.glb) · [拆件](../art/Vulture/Mechanical/README.md) · [LOD](../art/Vulture/GameReady/README.md) · [交付](../art/Vulture/README.md) · [动作](../art/Vulture/Motion/README.md) |
 | 08 | 中型 | Mad Dog | 18 | 已交付 | 攻略仅列多人模式。三根管与导弹挂点的对应关系待核。 | [资料](../art/Mad%20Dog/Research/README.md) · [四视图](../art/Mad%20Dog/Hi3D/Review.html) · [记录](../art/Mad%20Dog/Hi3D/README.md) · [原模](../art/Mad%20Dog/Hi3D/Mad%20Dog-Hi3D.glb) · [拆件](../art/Mad%20Dog/Mechanical/README.md) · [LOD](../art/Mad%20Dog/GameReady/README.md) · [交付](../art/Mad%20Dog/README.md) · [动作](../art/Mad%20Dog/Motion/README.md) |
-| 09 | 中型 | Catapult | 19 | 核价 | 两座高位弹舱，机首四管。跳喷与目标干扰见两本书。 | [资料](../art/Catapult/Research/README.md) · [四视图](../art/Catapult/Hi3D/Review.html) · [记录](../art/Catapult/Hi3D/README.md) |
+| 09 | 中型 | Catapult | 19 | Hi3D 生成中 | 两座高位弹舱，机首四管。跳喷与目标干扰见两本书。 | [资料](../art/Catapult/Research/README.md) · [四视图](../art/Catapult/Hi3D/Review.html) · [记录](../art/Catapult/Hi3D/README.md) |
 | 10 | 中型 | Bowman | 19 | 待制作 | 核对双 Hammer 和双机枪，不能按数量推断左右。 | — |
 | 11 | 重型 | Thor | 20 | 待制作 | 复核重量分类冲突、四挺机枪以及起跳时的关节间隙。 | — |
 | 12 | 重型 | Summoner | 20 | 待制作 | 核查双炮及 Hammer 的安装空间和后坐范围。 | — |
