@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**已交付 6 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md) 和 [Belial](../art/Belial/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型批次已完成，Vulture 正在修模与拆件。累计实扣 315 积分，剩余预算 450。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 6 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md) 和 [Belial](../art/Belial/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型批次已完成，Vulture 正在复检动画与样片。累计实扣 315 积分，剩余预算 450。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -34,7 +34,7 @@
 | 04 | 轻型 | Puma | 17 | 已交付 | 第二关放电帧指向右臂，PPC 上下管口待核。已复测跳喷及隐匿。 | [资料](../art/Puma/Research/README.md) · [四视图](../art/Puma/Hi3D/Review.html) · [记录](../art/Puma/Hi3D/README.md) · [原模](../art/Puma/Hi3D/Puma-Hi3D.glb) · [拆件](../art/Puma/Mechanical/README.md) · [LOD](../art/Puma/GameReady/README.md) · [交付](../art/Puma/README.md) · [动作](../art/Puma/Motion/README.md) |
 | 05 | 中型 | Uziel | 17 | 已交付 | 双 PPC 参考第四关两侧蓄能。跳喷和 AMS 采用攻略，说明书另记目标干扰。 | [资料](../art/Uziel/Research/README.md) · [四视图](../art/Uziel/Hi3D/Review.html) · [记录](../art/Uziel/Hi3D/README.md) · [原模](../art/Uziel/Hi3D/Uziel-Hi3D.glb) · [拆件](../art/Uziel/Mechanical/README.md) · [LOD](../art/Uziel/GameReady/README.md) · [交付](../art/Uziel/README.md) · [动作](../art/Uziel/Motion/README.md) |
 | 06 | 中型 | Belial | 17 | 已交付 | 攻略确认双高斯和跳喷，无 AMS。脉冲激光和导弹出口待核。 | [资料](../art/Belial/Research/README.md) · [四视图](../art/Belial/Hi3D/Review.html) · [记录](../art/Belial/Hi3D/README.md) · [原模](../art/Belial/Hi3D/Belial-Hi3D.glb) · [拆件](../art/Belial/Mechanical/README.md) · [LOD](../art/Belial/GameReady/README.md) · [交付](../art/Belial/README.md) · [动作](../art/Belial/Motion/README.md) |
-| 07 | 中型 | Vulture | 18 | 修模与拆件 | 攻略列 AMS，说明书列 Chaff。双肩导弹架有依据，管口分配待核。 | [资料](../art/Vulture/Research/README.md) · [四视图](../art/Vulture/Hi3D/Review.html) · [记录](../art/Vulture/Hi3D/README.md) · [原模](../art/Vulture/Hi3D/Vulture-Hi3D.glb) |
+| 07 | 中型 | Vulture | 18 | 动作复检 | 攻略列 AMS，说明书列 Chaff。双肩导弹架有依据，管口分配待核。 | [资料](../art/Vulture/Research/README.md) · [四视图](../art/Vulture/Hi3D/Review.html) · [记录](../art/Vulture/Hi3D/README.md) · [原模](../art/Vulture/Hi3D/Vulture-Hi3D.glb) · [拆件](../art/Vulture/Mechanical/README.md) · [LOD](../art/Vulture/GameReady/README.md) |
 | 08 | 中型 | Mad Dog | 18 | 四视图完成 | 攻略仅列多人模式。三根管与导弹挂点的对应关系待核。 | [资料](../art/Mad%20Dog/Research/README.md) · [四视图](../art/Mad%20Dog/Hi3D/Review.html) · [记录](../art/Mad%20Dog/Hi3D/README.md) |
 | 09 | 中型 | Catapult | 19 | 待制作 | 大型弹舱与腿部遮挡、转向和落地稳定性。 | — |
 | 10 | 中型 | Bowman | 19 | 待制作 | 核对双 Hammer 和双机枪，不能按数量推断左右。 | — |

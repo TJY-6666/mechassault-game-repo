@@ -8,14 +8,14 @@ import { verify } from './verify.mjs'
 
 const root = fileURLToPath(new URL('../../../../', import.meta.url))
 const name = process.env.MECH_ASSET ?? process.env.OWENS_VARIANT ?? 'Owens'
-const count = new Map([['Owens',40], ['Hackman',40], ['Cougar',41], ['Puma',41], ['Uziel',48], ['Belial',49]]).get(name)
+const count = new Map([['Owens',40], ['Hackman',40], ['Cougar',41], ['Puma',41], ['Uziel',48], ['Belial',49], ['Vulture',40]]).get(name)
 if (!count) throw Error('不支持的底盘型号')
 const file = name + '-Mechanical.glb'
 const model = resolve(root, 'art', name, 'Mechanical', file)
 const glb = readFileSync(model)
 verify(glb,count)
 const prefix = 'assembly-' + createHash('sha256').update(glb).digest('hex').slice(0, 12) + '-'
-const output = resolve(root, 'tmp', name.toLowerCase() + '-assembly')
+const output = resolve(root, 'tmp', name.toLowerCase().replaceAll(' ', '-') + '-assembly')
 const offline = resolve(root, 'tmp', name + '-Mechanical.html')
 mkdirSync(resolve(root,'tmp'), {recursive:true})
 const work = mkdtempSync(resolve(root, 'tmp/owens-assembly-build-'))

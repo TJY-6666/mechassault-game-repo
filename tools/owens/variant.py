@@ -6,7 +6,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = environ.get("MECH_ASSET") or environ.get("OWENS_VARIANT", "Owens")
-PROFILES = {"Cougar": "cougar", "Puma": "puma", "Uziel": "uziel", "Belial": "belial"}
+PROFILES = {
+    "Cougar": "cougar",
+    "Puma": "puma",
+    "Uziel": "uziel",
+    "Belial": "belial",
+    "Vulture": "vulture",
+}
 if MODEL not in {"Owens", "Hackman", *PROFILES}:
     raise ValueError(f"Unknown chassis {MODEL!r}")
 ART = ROOT / "art" / MODEL

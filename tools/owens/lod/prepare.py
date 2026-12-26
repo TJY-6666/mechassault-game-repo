@@ -4,6 +4,8 @@ import os
 import subprocess
 from concurrent.futures import ProcessPoolExecutor
 
+import numpy as np
+
 # isort: split
 from source import CACHE, SHARED, nodes
 
@@ -56,6 +58,18 @@ def part(name):
     reduce.simplify(name, budget)
 
 
+def paired_lod():
+    """Use one collapse order for the two sides of identical perforated shells."""
+    for kind in (PROFILE or {}).get("mirrorLowest", []):
+        left, right = kind + ".L", kind + ".R"
+        assert budget(left, 3) == budget(right, 3)
+        with np.load(CACHE / f"{left}-3.npz") as mesh:
+            p, f = mesh["p"].copy(), mesh["f"][:, ::-1].copy()
+        p[:, 0] *= -1
+        assert reduce.quality(p.astype(float), f)
+        np.savez(CACHE / f"{right}-3.npz", p=p, f=f)
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     print(
@@ -79,6 +93,7 @@ def main():
     ordered = sorted(nodes, key=lambda k: -budget(k, 0))
     with ProcessPoolExecutor(max_workers=int(os.getenv("LOD_WORKERS", "2"))) as pool:
         list(pool.map(part, ordered))
+    paired_lod()
     for i in range(4):
         charts.charts(i)
 

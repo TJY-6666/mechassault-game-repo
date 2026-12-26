@@ -1,0 +1,120 @@
+{
+  "Master": {
+    "triangles": 2093904,
+    "vertices": 1133932,
+    "primitives": 107,
+    "materials": 5,
+    "bytes": 65465092,
+    "textures": [
+      8192,
+      8192
+    ],
+    "rgba8MipMiB": 682.67,
+    "silhouetteScale": 0.944714497404369
+  },
+  "LOD0": {
+    "triangles": 99152,
+    "vertices": 74921,
+    "primitives": 25,
+    "materials": 1,
+    "bytes": 37211660,
+    "textures": [
+      4096,
+      4096,
+      4096
+    ],
+    "rgba8MipMiB": 256.0,
+    "yawIoU": [
+      0.999097,
+      0.998621,
+      0.998421,
+      0.998583,
+      0.999097,
+      0.998621,
+      0.998421,
+      0.998583
+    ],
+    "meanIoU": 0.99868
+  },
+  "LOD1": {
+    "triangles": 49894,
+    "vertices": 42417,
+    "primitives": 25,
+    "materials": 1,
+    "bytes": 12955900,
+    "textures": [
+      2048,
+      2048,
+      2048
+    ],
+    "rgba8MipMiB": 64.0,
+    "yawIoU": [
+      0.998374,
+      0.997922,
+      0.997503,
+      0.99788,
+      0.998374,
+      0.997922,
+      0.997503,
+      0.99788
+    ],
+    "meanIoU": 0.99792
+  },
+  "LOD2": {
+    "triangles": 21752,
+    "vertices": 21085,
+    "primitives": 25,
+    "materials": 1,
+    "bytes": 4588868,
+    "textures": [
+      1024,
+      1024,
+      1024
+    ],
+    "rgba8MipMiB": 16.0,
+    "yawIoU": [
+      0.996471,
+      0.996269,
+      0.996358,
+      0.996308,
+      0.996471,
+      0.996269,
+      0.996358,
+      0.996308
+    ],
+    "meanIoU": 0.996351
+  },
+  "LOD3": {
+    "triangles": 9780,
+    "vertices": 10845,
+    "primitives": 25,
+    "materials": 1,
+    "bytes": 1686844,
+    "textures": [
+      512,
+      512,
+      512
+    ],
+    "rgba8MipMiB": 4.0,
+    "yawIoU": [
+      0.991468,
+      0.992628,
+      0.992196,
+      0.992547,
+      0.991468,
+      0.992628,
+      0.992196,
+      0.992547
+    ],
+    "meanIoU": 0.99221
+  },
+  "Collision": {
+    "triangles": 2300,
+    "vertices": 1200,
+    "primitives": 25,
+    "materials": 0,
+    "bytes": 44460,
+    "textures": [],
+    "rgba8MipMiB": 0.0
+  }
+}

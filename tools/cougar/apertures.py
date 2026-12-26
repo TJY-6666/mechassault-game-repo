@@ -29,20 +29,22 @@ def first_surface(triangles, x, y):
 def scan(path, sockets):
     doc, _, read = open_glb(path)
     result = {}
-    drum = "Roof" if MODEL in {"Uziel", "Belial"} else "Chassis"
+    # Each bank is measured against its own moving part in assembly coordinates.
+    banks = {}
+    for label, socket in sockets.items():
+        if label.startswith("Bank"):
+            banks.setdefault(socket["parent"], {})[label] = socket["origin"]
     for node in doc["nodes"]:
         key = node["name"]
-        if not (key.startswith(("Muzzle", "RingBrow", "RingAux")) or key == drum):
+        if not (key.startswith(("Muzzle", "RingBrow", "RingAux")) or key in banks):
             continue
         chunks = []
         for prim in doc["meshes"][node["mesh"]]["primitives"]:
             v = read(prim["attributes"]["POSITION"]) + world(key)
             chunks.append(v[read(prim["indices"]).reshape(-1, 3)])
         tri = np.concatenate(chunks)
-        if key == drum:
-            points = {
-                k: v["origin"] for k, v in sockets.items() if k.startswith("Bank")
-            }
+        if key in banks:
+            points = banks[key]
         else:
             x, y, z = world(key)
             points = {key: [x, y, tri[:, :, 2].max()]}
@@ -57,7 +59,9 @@ def scan(path, sockets):
 
 
 def main():
-    expected = {"Cougar": 12, "Puma": 16, "Uziel": 13, "Belial": 11}[MODEL]
+    expected = {"Cougar": 12, "Puma": 16, "Uziel": 13, "Belial": 11, "Vulture": 29}[
+        MODEL
+    ]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}
     for i in range(4):

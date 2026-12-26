@@ -1,0 +1,43 @@
+{
+  "bodies": {
+    "Pelvis": [null, 6400],
+    "Chassis": ["Pelvis", 9380],
+    "Roof": ["Chassis", 4220],
+    "Engine": ["Chassis", 2830],
+    "RingAux": ["Chassis", 510]
+  },
+  "limbs": {
+    "Rack": ["Chassis", 7600],
+    "Shoulder": ["Chassis", 2540],
+    "Pod": ["Shoulder", 3970],
+    "MuzzleHigh": ["Pod", 820],
+    "MuzzleLow": ["Pod", 820],
+    "Thigh": ["Pelvis", 5950],
+    "Shin": ["Thigh", 7050],
+    "Foot": ["Shin", 7510],
+    "Cylinder": ["Thigh", 420],
+    "Piston": ["Shin", 308]
+  },
+  "bearings": {
+    "Turntable": ["Chassis", 68, 21, 160],
+    "ShoulderAxle": ["Shoulder", 29, 26, 132],
+    "ElbowAxle": ["Pod", 28, 18, 112],
+    "HipAxle": ["Thigh", 46, 32, 150],
+    "KneeAxle": ["Shin", 31, 32, 150],
+    "AnkleAxle": ["Foot", 32, 24, 126]
+  },
+  "detailBudget": {
+    "Rack": [7600, 3820, 2190, 1490],
+    "Chassis": [9380, 4690, 1876, 620],
+    "Roof": [4220, 2110, 844, 214],
+    "Pelvis": [6400, 3200, 1280, 416],
+    "Foot": [7510, 3754, 1502, 540],
+    "Shin": [7050, 3524, 1410, 532]
+  },
+  "mirrorLowest": ["Rack"],
+  "mounts": ["Rack", "Roof", "Engine"],
+  "accent": "c59427",
+  "ramLength": {"knee": [0.60, 0.56]},
+  "soleSteps": 16400,
+  "stride": 0.304
+}

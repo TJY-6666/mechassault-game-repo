@@ -49,9 +49,14 @@ export function verify(bytes, count = 40) {
   const degrees = T.MathUtils.radToDeg
   assert(Math.abs(degrees(byName.get('Chassis').rotation.y)+10)<1e-6)
   for (const s of ['.L','.R']) {
-    const expected = s==='.L' ? [-12,-10,12,-2] : [8,9,-7,-2]
+    const isVulture = byName.has('Rack.L')
+    const expected = isVulture ? (s==='.L' ? [-.75,-4,6,-2] : [.75,8,-6,-2]) : s==='.L' ? [-12,-10,12,-2] : [8,9,-7,-2]
     for (const [i,key] of ['Shoulder','Thigh','Shin','Foot'].entries())
       assert(Math.abs(degrees(byName.get(key+s).rotation.x)-expected[i])<1e-6)
+    if (isVulture) {
+      assert(Math.abs(degrees(byName.get('Pod'+s).rotation.x)-(s==='.L' ? -7.5 : 6))<1e-6)
+      assert(byName.get('Rack'+s).rotation.x===0)
+    }
     for (const prefix of byName.has('AnkleCylinder'+s) ? ['', 'Ankle'] : ['']) {
       for (const [body,start,end] of [['Cylinder','UpperPin','LowerPin'], ['Piston','LowerPin','UpperPin']]) {
         const axis = rest(prefix+end+s).sub(rest(prefix+start+s)).normalize()
@@ -62,7 +67,8 @@ export function verify(bytes, count = 40) {
       }
       const current = pos(prefix+'UpperPin'+s).distanceTo(pos(prefix+'LowerPin'+s))
       const initial = rest(prefix+'UpperPin'+s).distanceTo(rest(prefix+'LowerPin'+s))
-      assert(current > .655*initial && current < 1.215*initial, s+' 活塞超出行程')
+      const [minimum, maximum] = isVulture ? [.60, 1.16] : [.655, 1.215]
+      assert(current > minimum*initial && current < maximum*initial, s+' 活塞超出行程')
     }
   }
   set(0)

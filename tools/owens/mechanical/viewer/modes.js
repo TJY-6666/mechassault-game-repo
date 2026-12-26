@@ -34,6 +34,17 @@ const uziel = {
   AnkleUpperPin:[-242,-270,324], AnkleCylinder:[-242,-345,324],
   AnklePiston:[-242,-462,324], AnkleLowerPin:[-242,-560,324]
 }
+// Vulture has high shoulder racks fixed to the torso and separate paired arm tubes.
+const vulture = {
+  Pelvis:[0,0,0], Turntable:[0,104,0], Chassis:[0,223,0], Roof:[0,475,152],
+  Engine:[0,250,-368], RingAux:[0,133,410], Rack:[122,341,382],
+  ShoulderAxle:[186,223,0], Shoulder:[320,220,0], ElbowAxle:[425,212,0],
+  Pod:[545,204,0], MuzzleHigh:[547,290,221], MuzzleLow:[547,134,221],
+  HipAxle:[75,-132,0], Thigh:[231,-150,0], KneeAxle:[231,-305,0],
+  Shin:[231,-410,0], AnkleAxle:[231,-521,0], Foot:[231,-637,0],
+  UpperPin:[-110,-208,122], Cylinder:[-110,-308,122],
+  Piston:[-110,-428,122], LowerPin:[-110,-545,122]
+}
 const pitch = {Shoulder: [-12, 8], Thigh: [-10, 9], Shin: [12, -7], Foot: [-2, -2]}
 const point = node => node.getWorldPosition(new T.Vector3())
 const rotation = node => node.getWorldQuaternion(new T.Quaternion())
@@ -42,9 +53,10 @@ export function assembly(model) {
   const labels = new Set()
   model.traverse(node => labels.add(node.userData.name))
   const isCougar = labels.has('Cradle.L'), isUziel = labels.has('Muzzle.L')
+  const isVulture = labels.has('Rack.L')
   const isBelial = isUziel && labels.has('Vent.L')
   const details = labels.has('RingAux') ? {RingBrow:[90,356,274],RingAux:[labels.has('Jet.L') ? 459 : -459,42,186]} : {}
-  const spread = isBelial
+  const spread = isVulture ? vulture : isBelial
     ? {...uziel, ...details, Jet:[0,25,-358], Vent:[155,150,-369]}
     : isUziel ? {...uziel, ...details} : isCougar ? cougar : original
   const parts = new Map()
@@ -88,9 +100,13 @@ export function assembly(model) {
         moves.set(node, new T.Vector3(right ? -x : x, y, z).multiplyScalar(.001))
       } else if (id === 2) {
         if (key==='Chassis') node.rotateY(T.MathUtils.degToRad(-10))
+        if (isVulture && key==='Pod') node.rotateX(T.MathUtils.degToRad(right ? 6 : -7.5))
         if ((isCougar || isUziel) && key==='Pod') node.rotateX(T.MathUtils.degToRad(right ? -7 : 9))
         if (isCougar && key==='Cradle') node.rotateX(T.MathUtils.degToRad(right ? 4 : -5))
-        if (pitch[key]) node.rotateX(T.MathUtils.degToRad(pitch[key][right ? 1 : 0]))
+        if (isVulture && key==='Shoulder') node.rotateX(T.MathUtils.degToRad(right ? 0.75 : -0.75))
+        else if (isVulture && key==='Shin') node.rotateX(T.MathUtils.degToRad(right ? -6 : 6))
+        else if (isVulture && key==='Thigh') node.rotateX(T.MathUtils.degToRad(right ? 8 : -4))
+        else if (pitch[key]) node.rotateX(T.MathUtils.degToRad(pitch[key][right ? 1 : 0]))
       }
     }
     // 扣除父件已有的整机位移，避免按层级重复展开。

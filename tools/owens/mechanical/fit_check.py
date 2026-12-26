@@ -46,7 +46,11 @@ def check():
         if obj.type != "MESH" or not obj.parent:
             continue
         key = obj.name.split(".")[0]
-        if key.endswith("Pin") or key in {"Vent", "RingBrow", "RingAux"}:
+        if (
+            key.endswith("Pin")
+            or key in {"Vent", "RingBrow", "RingAux"}
+            or key in PROFILE.get("mounts", [])
+        ):
             hosts = [obj.parent.name]
         elif key in PROFILE["bearings"]:
             child = PROFILE["bearings"][key][0]

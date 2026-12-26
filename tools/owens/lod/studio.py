@@ -100,13 +100,18 @@ assert sum(bool(im.packed_file) for im in bpy.data.images) == 12
 print(f"复开 {MODEL} 四级及碰撞集合通过", flush=True)
 for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
     select(k)
-    aim((-1.75, -2.9, 0.69), 1.22)
+    if MODEL == "Vulture":
+        aim((-1.75, -2.9, 0.69), 1.31, (0, 0, 0.025))
+    else:
+        aim((-1.75, -2.9, 0.69), 1.22)
     sc.render.filepath = str(out / "renders" / f"{k}.png")
     bpy.ops.render.render(write_still=True)
     if k == "LOD0":
         for label, view, span, target in [
             ("back", (0, 3, 0.12), 1.13, (0, 0, 0)),
-            ("pod", (2, -1.98, 0.43), 0.57, (0.39, -0.116, 0.26))
+            ("pod", (1.03, -2.5, 0.89), 0.52, (0.247, -0.033, 0.30))
+            if MODEL == "Vulture"
+            else ("pod", (2, -1.98, 0.43), 0.57, (0.39, -0.116, 0.26))
             if MODEL in {"Uziel", "Belial"}
             else ("pod", (1.45, -2.3, 0.3), 0.42, (0.446, -0.186, 0.075))
             if MODEL in {"Cougar", "Puma"}

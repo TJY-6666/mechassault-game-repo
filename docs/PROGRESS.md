@@ -86,6 +86,9 @@
 
 - [x] [Hi3D 原模和 Blender 母版复开](../art/Vulture/Hi3D/README.md#原模复检)，四向轮廓、原贴图与网页、离线 360° 测试通过。保留母版中的两片碎片，在拆件时移除。
 
+- [x] 提交 `aa053cd` 存档原模。完成 [40 件机械拆分](../art/Vulture/Mechanical/README.md)，肩架格栅与活动臂分开。31 处安装接触、装配展开与试姿通过。
+- [x] [四级 PBR 和 25 个碰撞凸包](../art/Vulture/GameReady/README.md)复检通过。修复最远档的右肩孔，核对 725 条射线和 32 组轮廓。下载核验使用最终机械版重新打包。
+
 ## 第二批中型机甲 · Mad Dog
 
 - [x] 核实[第 18 页图卡与第 81 页大图](../art/Mad%20Dog/Research/README.md)。多人模式，35 mph，三类武器，无特殊装置。
