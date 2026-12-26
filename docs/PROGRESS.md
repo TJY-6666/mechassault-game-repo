@@ -86,6 +86,11 @@
 
 - [x] [Hi3D 原模和 Blender 母版复开](../art/Vulture/Hi3D/README.md#原模复检)，四向轮廓、原贴图与网页、离线 360° 测试通过。保留母版中的两片碎片，在拆件时移除。
 
+## 第二批中型机甲 · Mad Dog
+
+- [x] 核实[第 18 页图卡与第 81 页大图](../art/Mad%20Dog/Research/README.md)。多人模式，35 mph，三类武器，无特殊装置。
+- [x] [前斜图](../art/Mad%20Dog/concepts/README.md)和[四视图](../art/Mad%20Dog/Hi3D/Review.html)检查通过。原始 PNG 为竖向构图，按实际像素尺寸逐张复核网页和离线下载。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。

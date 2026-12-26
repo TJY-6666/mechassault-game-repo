@@ -6,6 +6,7 @@ import json
 import re
 from html import escape
 from pathlib import Path
+from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -71,7 +72,7 @@ def load_data():
                 previews["实机"] = site + "reference/"
             for link in links:
                 if link.startswith("../art/"):
-                    if not (DOCS / link.split("#")[0]).is_file():
+                    if not (DOCS / unquote(link.split("#")[0])).is_file():
                         raise ValueError(f"Missing record for {name}: {link}")
                     if link.endswith(
                         (

@@ -35,7 +35,7 @@
 | 05 | 中型 | Uziel | 17 | 已交付 | 双 PPC 参考第四关两侧蓄能。跳喷和 AMS 采用攻略，说明书另记目标干扰。 | [资料](../art/Uziel/Research/README.md) · [四视图](../art/Uziel/Hi3D/Review.html) · [记录](../art/Uziel/Hi3D/README.md) · [原模](../art/Uziel/Hi3D/Uziel-Hi3D.glb) · [拆件](../art/Uziel/Mechanical/README.md) · [LOD](../art/Uziel/GameReady/README.md) · [交付](../art/Uziel/README.md) · [动作](../art/Uziel/Motion/README.md) |
 | 06 | 中型 | Belial | 17 | 已交付 | 攻略确认双高斯和跳喷，无 AMS。脉冲激光和导弹出口待核。 | [资料](../art/Belial/Research/README.md) · [四视图](../art/Belial/Hi3D/Review.html) · [记录](../art/Belial/Hi3D/README.md) · [原模](../art/Belial/Hi3D/Belial-Hi3D.glb) · [拆件](../art/Belial/Mechanical/README.md) · [LOD](../art/Belial/GameReady/README.md) · [交付](../art/Belial/README.md) · [动作](../art/Belial/Motion/README.md) |
 | 07 | 中型 | Vulture | 18 | 修模与拆件 | 攻略列 AMS，说明书列 Chaff。双肩导弹架有依据，管口分配待核。 | [资料](../art/Vulture/Research/README.md) · [四视图](../art/Vulture/Hi3D/Review.html) · [记录](../art/Vulture/Hi3D/README.md) · [原模](../art/Vulture/Hi3D/Vulture-Hi3D.glb) |
-| 08 | 中型 | Mad Dog | 18 | 待制作 | 比较 Vulture 的外形差异，分别核对三类武器和转向。 | — |
+| 08 | 中型 | Mad Dog | 18 | 四视图完成 | 攻略仅列多人模式。三根管与导弹挂点的对应关系待核。 | [资料](../art/Mad%20Dog/Research/README.md) · [四视图](../art/Mad%20Dog/Hi3D/Review.html) · [记录](../art/Mad%20Dog/Hi3D/README.md) |
 | 09 | 中型 | Catapult | 19 | 待制作 | 大型弹舱与腿部遮挡、转向和落地稳定性。 | — |
 | 10 | 中型 | Bowman | 19 | 待制作 | 核对双 Hammer 和双机枪，不能按数量推断左右。 | — |
 | 11 | 重型 | Thor | 20 | 待制作 | 复核重量分类冲突、四挺机枪以及起跳时的关节间隙。 | — |

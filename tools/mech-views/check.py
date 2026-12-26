@@ -3,6 +3,7 @@
 import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from struct import unpack
 from threading import Thread
 from zipfile import ZipFile
 
@@ -35,9 +36,14 @@ def verify(page, url):
         button.click()
         assert button.get_attribute("aria-pressed") == "true"
         assert page.locator("button[aria-pressed=true]").count() == 1
+        with asset.open("rb") as source:
+            header = source.read(24)
+        assert header[:8] == b"\x89PNG\r\n\x1a\n" and header[12:16] == b"IHDR"
+        size = list(unpack(">II", header[16:24]))
+        assert min(size) > 0
         assert page.locator("#view").evaluate(
-            "async e=>{await e.decode();return e.naturalWidth===e.naturalHeight && e.naturalWidth>0}"
-        )
+            "async e=>{await e.decode();return [e.naturalWidth,e.naturalHeight]}"
+        ) == size
         assert page.locator("#message").is_hidden()
         with page.expect_download() as result:
             page.locator("#download").click()
