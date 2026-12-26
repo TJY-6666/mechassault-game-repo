@@ -45,7 +45,7 @@ def main():
             clip["label"] = "单次后坐"
         if cfg.MODEL == "Uziel" and clip["name"] == "Recoil":
             clip["label"] = "双臂同步蓄力"
-        if cfg.MODEL == "Vulture" and clip["name"] == "Recoil":
+        if cfg.MODEL in {"Vulture", "Mad Dog"} and clip["name"] == "Recoil":
             clip["label"] = "双臂交替瞄准"
         if cfg.MODEL == "Belial" and clip["name"] == "Recoil":
             clip["label"] = "双高斯后坐"

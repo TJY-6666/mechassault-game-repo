@@ -1,0 +1,165 @@
+{
+  "fps": 30,
+  "ground": -0.5000709891319275,
+  "clips": [
+    {
+      "name": "Startup",
+      "label": "启动",
+      "group": "机体",
+      "frames": 72,
+      "from": "off",
+      "to": "idle"
+    },
+    {
+      "name": "Idle",
+      "label": "待机",
+      "group": "机体",
+      "frames": 90,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Accelerate",
+      "label": "起步加速",
+      "group": "行进",
+      "frames": 45,
+      "from": "idle",
+      "to": "stride"
+    },
+    {
+      "name": "Walk Forward",
+      "label": "向前行走",
+      "group": "行进",
+      "frames": 60,
+      "from": "stride",
+      "to": "stride"
+    },
+    {
+      "name": "Walk In Place",
+      "label": "原地行走",
+      "group": "行进",
+      "frames": 60,
+      "from": "stride",
+      "to": "stride"
+    },
+    {
+      "name": "Decelerate",
+      "label": "减速收步",
+      "group": "行进",
+      "frames": 60,
+      "from": "stride",
+      "to": "idle"
+    },
+    {
+      "name": "Walk Backward",
+      "label": "向后退步",
+      "group": "行进",
+      "frames": 78,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Turn Left",
+      "label": "向左转身",
+      "group": "变向",
+      "frames": 66,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Turn Right",
+      "label": "向右转身",
+      "group": "变向",
+      "frames": 66,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Strafe Left",
+      "label": "左侧移",
+      "group": "变向",
+      "frames": 66,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Strafe Right",
+      "label": "右侧移",
+      "group": "变向",
+      "frames": 66,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Heavy Stop",
+      "label": "重刹停步",
+      "group": "行进",
+      "frames": 39,
+      "from": "stride",
+      "to": "idle"
+    },
+    {
+      "name": "Aim",
+      "label": "转腰瞄准",
+      "group": "上身",
+      "frames": 96,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Recoil",
+      "label": "双臂交替瞄准",
+      "group": "上身",
+      "frames": 54,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Hit Reaction",
+      "label": "受击回稳",
+      "group": "上身",
+      "frames": 45,
+      "from": "idle",
+      "to": "idle"
+    },
+    {
+      "name": "Shutdown",
+      "label": "关机",
+      "group": "机体",
+      "frames": 66,
+      "from": "idle",
+      "to": "off"
+    }
+  ],
+  "playlist": [
+    "Startup",
+    "Idle",
+    "Accelerate",
+    "Walk Forward",
+    "Decelerate",
+    "Walk Backward",
+    "Turn Left",
+    "Turn Right",
+    "Strafe Left",
+    "Strafe Right",
+    "Accelerate",
+    "Walk Forward",
+    "Heavy Stop",
+    "Aim",
+    "Recoil",
+    "Hit Reaction",
+    "Shutdown"
+  ],
+  "stride": 0.328,
+  "mech": "Mad Dog",
+  "soles": {
+    "footX": [
+      0.15791133046150208,
+      -0.15791133046150208
+    ],
+    "footZ": [
+      -0.09647193819284439,
+      0.0825757646560669
+    ]
+  }
+}

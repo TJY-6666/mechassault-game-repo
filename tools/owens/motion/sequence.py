@@ -302,14 +302,16 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
-    elif name == "Recoil" and MODEL == "Vulture":
+    elif name == "Recoil" and MODEL in {"Vulture", "Mad Dog"}:
         # The heavy shoulder boxes stay with the upper hull. The arm pods
         # acquire in succession, with the waist following the lateral load.
         frame = t * FPS
         brace = glide(frame, 0, 9) * (1 - glide(frame, 36, 52))
         sway = 0.0
         settle = 0.0
-        for side, start, sign in [(".R", 10, -1), (".L", 27, 1)]:
+        # The lighter single barrels of Mad Dog traverse in quicker succession.
+        second = 22 if MODEL == "Mad Dog" else 27
+        for side, start, sign in [(".R", 10, -1), (".L", second, 1)]:
             d = frame - start
             elevate = curve(
                 d, (-9, 0), (-1, 0.87), (2, 1), (6, 0.71), (11, 0.29), (16, 0)

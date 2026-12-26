@@ -132,3 +132,28 @@ def ground_audio(manifest, dest):
             and audio.getframerate() == rate
             and audio.getnframes() == samples
         )
+    if manifest["mech"] == "Mad Dog":
+        # The second arm starts moving five frames earlier on this chassis.
+        # Slip just this effect between two short ambience crossfades. Keep
+        # the original samples for the gait, brake and subsequent shutdown.
+        import numpy as np
+
+        with wave.open(str(dest), "rb") as wav:
+            params = wav.getparams()
+            assert params.sampwidth == 2
+            track = np.frombuffer(wav.readframes(samples), "<i2").reshape(-1, 2).copy()
+        cues = timing(manifest)
+        hit = cues.index(("Recoil", 54))
+        unit = rate // manifest["fps"]
+        start = sum(frames for _, frames in cues[:hit]) * unit
+        shift = 5 * unit
+        a, b = start + 20 * unit, start + 46 * unit
+        fade = np.ones((b - a, 1))
+        fade[:unit, 0] = np.sin(np.linspace(0, np.pi / 2, unit)) ** 2
+        fade[-unit:] = fade[:unit][::-1]
+        track[a:b] = np.rint(
+            track[a:b] * (1 - fade) + track[a + shift : b + shift] * fade
+        )
+        with wave.open(str(dest), "wb") as wav:
+            wav.setparams(params)
+            wav.writeframes(track.tobytes())

@@ -104,6 +104,9 @@
 - [x] 提交 `9312a97` 存档原模。[38 件机械拆分](../art/Mad%20Dog/Mechanical/README.md)去掉两处悬空炮管，调整肩部护罩的切口与腰部净空。31 处接触、展开与试姿通过。
 - [x] [四级 PBR 和 23 个碰撞凸包](../art/Mad%20Dog/GameReady/README.md)复检通过。确认三根炮管保持凹孔，检查 75 条射线和 32 组轮廓。
 
+- [x] 提交 `0fed930` 存档机械与 LOD。复开[动作工程与 16 段地面动作](../art/Mad%20Dog/Motion/README.md)。46 个关节含 7 个挂点，四级分别复测 1,045 个姿态、每帧 229 对部件，未见相交。
+- [x] [整机交付](../art/Mad%20Dog/README.md)。双臂交替瞄准、液压、35.8 秒有声样片、在线与离线预览通过，已核对 Mad Dog-Motion.zip。
+
 ## 第二批中型机甲 · Catapult
 
 - [x] 核对 [Prima 第 19 页与 Xbox 说明书](../art/Catapult/Research/README.md)，四门 Pulse Laser、四组 Javelin LRM、跳跃喷口与目标干扰。

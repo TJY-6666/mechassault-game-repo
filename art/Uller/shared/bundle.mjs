@@ -33,7 +33,7 @@ function finishedFilm(name) {
 export async function buildViewer(url, project, poster, mech='Uller', template='preview.html') {
   const root = fileURLToPath(new URL('.', url))
   const stem = mech + '-' + project
-  const id = stem.toLowerCase()
+  const id = stem.toLowerCase().replaceAll(' ', '-')
   const read = file => readFileSync(resolve(root, file))
   const offline = process.argv[2] === '--offline'
   const dest = offline ? root : resolve(process.argv[2] || resolve(root, '../../../tmp/' + id))

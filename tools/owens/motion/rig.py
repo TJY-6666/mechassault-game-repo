@@ -167,7 +167,7 @@ def inputs(p):
             q["Pod" + side] = (None, rx(elbow))
             q["Cradle" + side] = (None, rx(pitch - swing - elbow))
             continue
-        if cfg.MODEL == "Vulture":
+        if cfg.MODEL in {"Vulture", "Mad Dog"}:
             # Short shoulder travel keeps the angled braces under the fixed rack.
             # The pod contributes the rest of the commanded elevation.
             swing = np.clip(0.0625 * shoulder, -np.deg2rad(1), np.deg2rad(1))

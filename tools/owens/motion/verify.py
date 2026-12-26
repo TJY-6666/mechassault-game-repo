@@ -91,7 +91,9 @@ def check(level):
         skin = pose @ m.bind
         if marker_ids:
             targets = (skin[:, owners] @ offsets[..., None])[..., 0]
-            drift = max(drift, float(np.max(abs(pose[:, marker_ids][..., 3] - targets))))
+            drift = max(
+                drift, float(np.max(abs(pose[:, marker_ids][..., 3] - targets)))
+            )
             assert drift < 3e-6, (name, level, drift)
         assert np.max(abs(np.linalg.det(skin[:, :, :3, :3]) - 1)) < 2e-5
         if cfg.MODEL in {"Uziel", "Belial"} and name == "Recoil":
@@ -113,14 +115,20 @@ def check(level):
                     assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
                     assert np.max(np.abs(stroke[:21])) < 1e-6
                     assert np.max(np.abs(stroke[29:])) < 1e-6
-        if cfg.MODEL == "Vulture" and name == "Recoil":
+        if cfg.MODEL in {"Vulture", "Mad Dog"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
-            for side, peak in ((".R", 12), (".L", 29)):
+            left_peak = 24 if cfg.MODEL == "Mad Dog" else 29
+            for side, peak in ((".R", 12), (".L", left_peak)):
                 pod = relative @ skin[:, index("Pod" + side)]
                 pitch = np.rad2deg(np.arctan2(-pod[:, 1, 2], pod[:, 2, 2]))
                 delta = np.abs(pitch - pitch[0])
                 assert np.argmax(delta) == peak and delta[peak] > 5
-                for bore in ("MuzzleHigh", "MuzzleLow"):
+                bores = (
+                    ("Muzzle",)
+                    if cfg.MODEL == "Mad Dog"
+                    else ("MuzzleHigh", "MuzzleLow")
+                )
+                for bore in bores:
                     assert (
                         np.max(np.abs(relative @ skin[:, index(bore + side)] - pod))
                         < 1e-5
@@ -232,7 +240,7 @@ def check(level):
         }
         assert min(overlap.values()) > 0.04, overlap
         result["minimumRodEngagement"] = overlap
-    if cfg.MODEL == "Vulture":
+    if cfg.MODEL in {"Vulture", "Mad Dog"}:
         assert len(response) == 2 and set(strokes) == {"Knee"}
         result["armPitch"] = response
         result["socketDrift"] = drift
