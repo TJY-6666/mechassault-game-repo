@@ -73,6 +73,11 @@
 
 - [x] 提交 `b077b8e` 存档原模。完成[49 件机械拆分](../art/Belial/Mechanical/README.md)，修正后跟和伸缩机构。35 处安装检查、双臂各 53 个伸缩位置与拆件预览复测通过。
 
+## 第二批中型机甲 · Vulture
+
+- [x] 核对[攻略第 18 页、第 70 页与说明书第 6 页](../art/Vulture/Research/README.md)的高肩、前伸机首、关节与配装。保留两本书的防御设备差异。
+- [x] 完成[前斜图](../art/Vulture/concepts/README.md)和[四张独立视图](../art/Vulture/Hi3D/Review.html)。正背及左右侧轮廓对照、五种屏宽和原件下载检查通过。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
