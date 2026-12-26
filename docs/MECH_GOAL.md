@@ -38,7 +38,7 @@
 | 08 | 中型 | Mad Dog | 18 | 已交付 | 攻略仅列多人模式。三根管与导弹挂点的对应关系待核。 | [资料](../art/Mad%20Dog/Research/README.md) · [四视图](../art/Mad%20Dog/Hi3D/Review.html) · [记录](../art/Mad%20Dog/Hi3D/README.md) · [原模](../art/Mad%20Dog/Hi3D/Mad%20Dog-Hi3D.glb) · [拆件](../art/Mad%20Dog/Mechanical/README.md) · [LOD](../art/Mad%20Dog/GameReady/README.md) · [交付](../art/Mad%20Dog/README.md) · [动作](../art/Mad%20Dog/Motion/README.md) |
 | 09 | 中型 | Catapult | 19 | 已交付 | 两座高位弹舱，机首四管。跳喷与目标干扰见两本书。 | [资料](../art/Catapult/Research/README.md) · [四视图](../art/Catapult/Hi3D/Review.html) · [记录](../art/Catapult/Hi3D/README.md) · [原模](../art/Catapult/Hi3D/Catapult-Hi3D.glb) · [拆件](../art/Catapult/Mechanical/README.md) · [LOD](../art/Catapult/GameReady/README.md) · [交付](../art/Catapult/README.md) · [动作](../art/Catapult/Motion/README.md) |
 | 10 | 中型 | Bowman | 19 | Hi3D 生成中 | 双 Hammer、双机枪和双激光。内下角疑为封盖，挂位待核。 | [资料](../art/Bowman/Research/README.md) · [四视图](../art/Bowman/Hi3D/Review.html) · [记录](../art/Bowman/Hi3D/README.md) |
-| 11 | 重型 | Thor | 20 | 待制作 | 复核重量分类冲突、四挺机枪以及起跳时的关节间隙。 | — |
+| 11 | 重型 | Thor | 20 | 四视图就绪 | 攻略列重型 35 mph，说明书列中型 30 mph。四挺机枪的位置待核。 | [资料](../art/Thor/Research/README.md) · [四视图](../art/Thor/Hi3D/Review.html) · [记录](../art/Thor/Hi3D/README.md) |
 | 12 | 重型 | Summoner | 20 | 待制作 | 核查双炮及 Hammer 的安装空间和后坐范围。 | — |
 | 13 | 重型 | Mad Cat | 20 | 待制作 | 按图卡核对 75 吨机型，记录说明书的不同数值。 | — |
 | 14 | 重型 | Timber Wolf | 21 | 待制作 | 双高斯与四组 Crossbow 的轮廓、遮挡和承重。 | — |
