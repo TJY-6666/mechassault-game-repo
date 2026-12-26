@@ -112,7 +112,9 @@
 - [x] 核对 [Prima 第 19 页与 Xbox 说明书](../art/Catapult/Research/README.md)，四门 Pulse Laser、四组 Javelin LRM、跳跃喷口与目标干扰。
 - [x] [前斜图](../art/Catapult/concepts/README.md)和[四张独立视图](../art/Catapult/Hi3D/Review.html)通过在线与离线检查，存档 0bcc671。
 
-- [x] 提交 `0bcc671` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Catapult/Hi3D/README.md)，待核实扣费。
+- [x] 提交 `0bcc671` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Catapult/Hi3D/README.md)。提交 `23c60ca` 记录任务编号，下载成功后核实实扣 45 积分，余额 360。
+
+- [x] [高模工程及四向渲染](../art/Catapult/Hi3D/README.md#原模复检)已复开，存档 1,979,226 面，实测在线和离线交互。
 
 ## Uller · 既有基准
 

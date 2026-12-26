@@ -18,3 +18,19 @@
 ## Hi3D 重建与积分
 
 提交 `0bcc671` 的四图与[报价及输入摘要](inputs.json)、ZIP 原件逐项相同。提交前确认 Mad Dog 是最近一笔成功任务，服务端余额 405，报价 45 积分，当前总预算上限 765。提交一次，任务编号 `0446e65c4df54c249739ec7b56773ce7`。inputs.json 中 fields 用于本地检查，服务端参数见 quoteSnapshot。
+
+任务已完成。[余额和下载摘要](receipt.json)显示余额从 405 降至 360，本次实扣 45 积分。原始 [Catapult-Hi3D.glb](Catapult-Hi3D.glb) 共 50,937,400 字节，SHA-256 为 `82a67a0416dce483c6a8b1cdcb6f757a8e667cf04f368ac5f0f8bc09053ef35c`。未另购拆件、重拓扑或贴图。
+
+## 原模复检
+
+![Catapult 原始重建](renders/Catapult.png)
+
+[未压缩模型](Catapult-Hi3D.glb) · [压缩模型](Catapult-Meshopt.glb) · [Blender 母版](Catapult-Hi3D.blend) · [拓扑与材质](geometry.json) · [复开检查](blender.json) · [四向比较](comparison.json)
+
+GLB 有 1,005,706 个顶点、1,979,226 个三角面。未检出零面积面、开放边、非流形边或反向共边。Blender 4.5.3 复开检查 5,937,678 个 UV 角点，内置两张 8192 × 8192 贴图。基础色使用 sRGB，金属度与粗糙度按非颜色数据读取。
+
+| 视图 | 正 | 背 | 左 | 右 |
+| --- | ---: | ---: | ---: | ---: |
+| 原模与参考图同高对齐后的轮廓交并比 | [79.50%](renders/front.png) | [79.69%](renders/back.png) | [93.69%](renders/left.png) | [93.36%](renders/right.png) |
+
+正、背图的脚底阴影使常规算法在填洞时把两腿之间也算进参考轮廓。[独立复测](shadow-check.json)只对参考图最下方 10% 改用 RGB 最小值小于 150、175、200 三档阈值，在三档下正背交并比均约 94%。图像和模型未改动。原件是一整张连通网格，左右弹舱各 16 个凹孔，机首四个管口均有深度，支架、髋轴和后部双喷口连在机身上。 保留原件，后续在副本上拆件。已验证网页与离线版绘制、旋转、缩放、参考图、灰模、线框与触控。
