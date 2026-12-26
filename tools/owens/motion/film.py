@@ -77,7 +77,7 @@ def main():
             (-48, 12, 4.6, 5.1, 7.92),
             (-65, 15, 4.4, 5.1, 7.8),
         )
-    if cfg.MODEL == "Catapult":
+    if cfg.MODEL in {"Catapult", "Bowman"}:
         camera.MOVES[3] = (
             "Walk Forward",
             (58, 19.0, 3.25, 4.11, 11.25),

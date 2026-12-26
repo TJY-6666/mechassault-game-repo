@@ -115,7 +115,7 @@ def check(level):
                     assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
                     assert np.max(np.abs(stroke[:21])) < 1e-6
                     assert np.max(np.abs(stroke[29:])) < 1e-6
-        if cfg.MODEL == "Catapult":
+        if cfg.MODEL in {"Catapult", "Bowman"}:
             relative = np.linalg.inv(skin[:, index("Chassis")])
             for side, peak in ((".R", 12), (".L", 29)):
                 assert (
@@ -263,9 +263,11 @@ def check(level):
         }
         assert min(overlap.values()) > 0.04, overlap
         result["minimumRodEngagement"] = overlap
-    if cfg.MODEL in {"Vulture", "Mad Dog", "Catapult"}:
+    if cfg.MODEL in {"Vulture", "Mad Dog", "Catapult", "Bowman"}:
         assert len(response) == 2 and set(strokes) == {"Knee"}
-        result["podPitch" if cfg.MODEL == "Catapult" else "armPitch"] = response
+        result["podPitch" if cfg.MODEL in {"Catapult", "Bowman"} else "armPitch"] = (
+            response
+        )
         result["socketDrift"] = drift
         result["strokeRatios"] = strokes
         lo, hi = strokes["Knee"]

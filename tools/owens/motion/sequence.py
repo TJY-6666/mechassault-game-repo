@@ -297,7 +297,7 @@ def torso(p, name, t, u):
             (0.76, -24),
             (1, 0),
         )
-        if MODEL == "Catapult":
+        if MODEL in {"Catapult", "Bowman"}:
             # Full-length chin mounts sweep close to the inner thigh at full yaw.
             yaw *= 0.64
             # Share the traverse with the hips so the chin clears the front skirt.
@@ -307,7 +307,7 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
-    elif name == "Recoil" and MODEL == "Catapult":
+    elif name == "Recoil" and MODEL in {"Catapult", "Bowman"}:
         # The large racks slew to elevation one at a time. The hull settles later.
         frame = t * FPS
         brace = glide(frame, 0, 9) * (1 - glide(frame, 37, 52))
@@ -504,7 +504,7 @@ def evaluate(clip, i):
         change_heading(p, name, u)
     else:
         raise KeyError(name)
-    if MODEL == "Catapult":
+    if MODEL in {"Catapult", "Bowman"}:
         # The skirt and the nose occupy the same radius outside a narrow sweep.
         # Keep full foot travel and damp only the relative movement at the waist.
         follow = {"Aim": 0.94, "Hit Reaction": 0.5}.get(name, 0.76)

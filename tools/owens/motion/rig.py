@@ -167,7 +167,7 @@ def inputs(p):
             q["Pod" + side] = (None, rx(elbow))
             q["Cradle" + side] = (None, rx(pitch - swing - elbow))
             continue
-        if cfg.MODEL == "Catapult":
+        if cfg.MODEL in {"Catapult", "Bowman"}:
             # Fixed struts support the boxes. The nose barrels always follow the hull.
             tilt = 0.58 * (shoulder + np.deg2rad(5)) + 0.32 * (cradle - np.deg2rad(4))
             q["Shoulder" + side] = (None, rx(0.0))
