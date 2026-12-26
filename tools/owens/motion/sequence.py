@@ -71,6 +71,7 @@ def target(s, x=0, z=0, lift=0, pitch=0, heading=0):
 class Pose:
     delta: np.ndarray = field(default_factory=vec)
     yaw: float = 0.0
+    recoil: float = 0.0
     shift: np.ndarray = field(default_factory=vec)
     pelvis: np.ndarray = field(default_factory=angles)
     chest: np.ndarray = field(default_factory=angles)
@@ -301,6 +302,19 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
+    elif name == "Recoil" and MODEL == "Belial":
+        # Brief settling into aim, then a simultaneous impulse with no PPC charge.
+        # Damping at the waist is slower than the return of the two sliding barrels.
+        aim = glide(t, 0, 0.37) * (1 - glide(t, 1.05, 1.71))
+        d = t - 20 / FPS
+        p.recoil = curve(d, (0, 0), (1 / FPS, 1), (0.09, 0.83), (0.17, 0.38), (0.28, 0))
+        kick = curve(d, (0, 0), (2 / FPS, 1), (0.16, 0.43), (0.32, -0.13), (0.51, 0))
+        rock = curve(d, (0, 0), (0.13, 1), (0.36, -0.23), (0.59, 0.075), (0.89, 0))
+        p.shift = vec(0, -0.006 * aim - 0.009 * rock, 0.002 * aim - 0.017 * rock)
+        p.pelvis = angles(0, 0, -1.2 * rock)
+        p.chest = angles(0, 0, 0.85 * aim - 3.5 * rock)
+        for side in SIDES:
+            p.arm(side, -5 - 6.4 * aim - 6.5 * kick, 4 - 1.6 * aim + 1.7 * kick)
     elif name == "Recoil" and MODEL == "Uziel":
         # Both outrigger tips glow in the guide's mission four shots. Brace
         # before the single discharge and damp the chassis after the arm kick.

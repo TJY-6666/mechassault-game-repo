@@ -30,17 +30,18 @@
     "AnkleAxle": ["Foot", 33, 23, 124]
   },
   "detailBudget": {
-    "Roof": [3250, 1624, 1320, 720],
+    "Roof": [3250, 1624, 1320, 612],
     "Muzzle": [1580, 990, 580, 356],
-    "Pod": [3470, 1780, 960, 560],
-    "Shoulder": [2660, 1330, 532, 144],
-    "Chassis": [23300, 11650, 4660, 1700],
-    "Pelvis": [5200, 2600, 1040, 380]
+    "Pod": [3470, 1780, 960, 790],
+    "Shoulder": [2660, 1330, 532, 120],
+    "Chassis": [23300, 11650, 4660, 1480],
+    "Pelvis": [5200, 2600, 1040, 338]
   },
   "ramLength": {"knee": [0.56, 0.56], "ankle": [0.58, 0.55]},
   "barrelTravel": 0.013,
   "shortTubes": {"RingBrow.L": [[103, -48, 370], 12, 79], "RingBrow.R": [[-103, -48, 370], 12, 79], "RingAux": [[-426, -78, 201], 11.4, 91]},
   "accent": "c54a29",
+  "soleSteps": 16400,
   "stride": 0.295,
   "jump": {
     "frames": {"Jump Takeoff": 30, "Airborne": 66, "Heavy Landing": 45},

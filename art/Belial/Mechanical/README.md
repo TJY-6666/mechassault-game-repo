@@ -40,6 +40,7 @@ Blender 4.5.3 复开高模工程并重新导入 GLB，核对几何、层级、�
 
 ```sh
 export MECH_ASSET=Belial
+python tools/belial/test_sleeve.py
 python tools/belial/separate.py
 python tools/owens/mechanical/assemble.py
 python tools/owens/mechanical/check.py

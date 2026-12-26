@@ -1,0 +1,119 @@
+{
+  "Master": {
+    "triangles": 1893302,
+    "vertices": 1030904,
+    "primitives": 167,
+    "materials": 8,
+    "bytes": 58501920,
+    "textures": [
+      8192,
+      8192
+    ],
+    "rgba8MipMiB": 682.67
+  },
+  "LOD0": {
+    "triangles": 99622,
+    "vertices": 79110,
+    "primitives": 30,
+    "materials": 1,
+    "bytes": 39252792,
+    "textures": [
+      4096,
+      4096,
+      4096
+    ],
+    "rgba8MipMiB": 256.0,
+    "yawIoU": [
+      0.998851,
+      0.998079,
+      0.997666,
+      0.998103,
+      0.998851,
+      0.998079,
+      0.997666,
+      0.998103
+    ],
+    "meanIoU": 0.998175
+  },
+  "LOD1": {
+    "triangles": 50676,
+    "vertices": 44726,
+    "primitives": 30,
+    "materials": 1,
+    "bytes": 13823048,
+    "textures": [
+      2048,
+      2048,
+      2048
+    ],
+    "rgba8MipMiB": 64.0,
+    "yawIoU": [
+      0.997731,
+      0.997089,
+      0.997074,
+      0.997225,
+      0.997731,
+      0.997089,
+      0.997074,
+      0.997225
+    ],
+    "meanIoU": 0.99728
+  },
+  "LOD2": {
+    "triangles": 22272,
+    "vertices": 22026,
+    "primitives": 30,
+    "materials": 1,
+    "bytes": 4882376,
+    "textures": [
+      1024,
+      1024,
+      1024
+    ],
+    "rgba8MipMiB": 16.0,
+    "yawIoU": [
+      0.995436,
+      0.994864,
+      0.994712,
+      0.995221,
+      0.995439,
+      0.994861,
+      0.994712,
+      0.995221
+    ],
+    "meanIoU": 0.995058
+  },
+  "LOD3": {
+    "triangles": 9880,
+    "vertices": 10451,
+    "primitives": 30,
+    "materials": 1,
+    "bytes": 1730612,
+    "textures": [
+      512,
+      512,
+      512
+    ],
+    "rgba8MipMiB": 4.0,
+    "yawIoU": [
+      0.98854,
+      0.988924,
+      0.989075,
+      0.989533,
+      0.98854,
+      0.988924,
+      0.989075,
+      0.989533
+    ],
+    "meanIoU": 0.989018
+  },
+  "Collision": {
+    "triangles": 2760,
+    "vertices": 1440,
+    "primitives": 30,
+    "materials": 0,
+    "bytes": 53532,
+    "textures": [],
+    "rgba8MipMiB": 0.0
+  }
+}

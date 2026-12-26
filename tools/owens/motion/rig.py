@@ -58,6 +58,8 @@ def skeleton(sc):
         suffix = "." + side[0] if side else ""
         pos = world(name)
         group = "Links" if name in cfg.mesh else "Pins"
+        if key == "Muzzle" and (cfg.PROFILE or {}).get("barrelTravel"):
+            group = "Drive"
         if key in ("Chassis", "Pelvis", "Shoulder", "Pod"):
             group = "Drive"
         dest = {
@@ -153,6 +155,9 @@ def inputs(p):
         rest = pole(*[world(j + side) for j in ("Thigh", "Shin", "Foot")])
         q["CTRL.Knee" + side] = (pole(h, k, a) - rest, None)
         shoulder, cradle, shock = p.arms[side]
+        if (cfg.PROFILE or {}).get("barrelTravel"):
+            travel = cfg.PROFILE["barrelTravel"] * p.recoil
+            q["Muzzle" + side] = (np.array([0, 0, -travel]), None)
         if "Cradle" + side in cfg.PARTS:
             # Shoulder, intermediate link and wrist control elevation separately.
             swing = 0.64 * shoulder

@@ -85,7 +85,7 @@ def run(browser, offline):
     page.click('[data-view="leg"]')
     assert page.is_visible("#stroke")
     shot("piston")
-    if name == "Uziel":
+    if name in {"Uziel", "Belial"}:
         page.click('[data-view="ankle"]')
         assert page.is_visible("#stroke")
         for side in ("L", "R"):

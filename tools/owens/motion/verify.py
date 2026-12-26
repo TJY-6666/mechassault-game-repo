@@ -80,7 +80,7 @@ def check(level):
             allposes.append(pose)
         skin = pose @ m.bind
         assert np.max(abs(np.linalg.det(skin[:, :, :3, :3]) - 1)) < 2e-5
-        if cfg.MODEL == "Uziel" and name == "Recoil":
+        if cfg.MODEL in {"Uziel", "Belial"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
             axes = [relative @ skin[:, index("Muzzle" + side)] for side in cfg.SIDES]
             pitch = np.rad2deg([np.arctan2(-m[:, 1, 2], m[:, 2, 2]) for m in axes])
@@ -89,6 +89,16 @@ def check(level):
                 peak = np.argmax(abs(values - values[0]))
                 response[side] = float(abs(values[peak] - values[0]))
                 assert 21 <= peak <= 23 and response[side] > 7
+                if cfg.MODEL == "Belial":
+                    # Isolate actual barrel translation in its own housing, independent of pitch.
+                    inv = np.linalg.inv(skin[:, index("Pod" + side)])
+                    slide = inv @ skin[:, index("Muzzle" + side)]
+                    assert np.max(np.abs(slide[:, :2, 3])) < 1e-5
+                    stroke = -slide[:, 2, 3]
+                    assert np.argmax(stroke) == 21 and np.min(stroke) >= -1e-6
+                    assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
+                    assert np.max(np.abs(stroke[:21])) < 1e-6
+                    assert np.max(np.abs(stroke[29:])) < 1e-6
         if cfg.MODEL == "Puma" and name == "Recoil":
             # Measure actual wrist elevation in chest space on the serialized skin.
             # With the torso transform removed, a turn cannot fake a right-arm lead.
@@ -177,9 +187,11 @@ def check(level):
             names=m.names,
             transforms=np.concatenate(allposes) @ m.bind,
         )
-    if cfg.MODEL == "Uziel":
+    if cfg.MODEL in {"Uziel", "Belial"}:
         assert len(response) == 2
         result["synchronousPitchDegrees"] = response
+        if cfg.MODEL == "Belial":
+            result["barrelTravel"] = cfg.PROFILE["barrelTravel"]
         assert set(strokes) == {"Knee", "Ankle"}
         assert all(hi - lo > 0.005 for lo, hi in strokes.values())
         result["strokeRatios"] = strokes

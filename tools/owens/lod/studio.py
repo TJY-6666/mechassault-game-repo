@@ -107,7 +107,7 @@ for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
         for label, view, span, target in [
             ("back", (0, 3, 0.12), 1.13, (0, 0, 0)),
             ("pod", (2, -1.98, 0.43), 0.57, (0.39, -0.116, 0.26))
-            if MODEL == "Uziel"
+            if MODEL in {"Uziel", "Belial"}
             else ("pod", (1.45, -2.3, 0.3), 0.42, (0.446, -0.186, 0.075))
             if MODEL in {"Cougar", "Puma"}
             else ("pod", (1.05, -2.8, 1.43), 0.408, (0.377, 0.01, 0.295)),

@@ -1,9 +1,10 @@
 uniform float throttle;
-uniform bool twinned;
+uniform int portCount;
 uniform vec3 port[3],axis[3];
 vec3 exhaust(vec3 rayDir, float depth) {
+    bool twinned=portCount==2;
     vec3 light=vec3(0.);
-    for(int j=0;j<(twinned?2:3);j++){
+    for(int j=0;j<portCount;j++){
         vec3 a=axis[j], delta=port[j]-eye;
         float alignment=dot(rayDir,a);
         float t=(dot(rayDir,delta)-alignment*dot(delta,a))/max(.001,1.-alignment*alignment);

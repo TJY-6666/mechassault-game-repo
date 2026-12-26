@@ -28,7 +28,7 @@ def flight_audio(manifest, dest):
     n = target[pos]
     tempo = (b - a) / n
     assert 0.5 <= tempo <= 2
-    if manifest["mech"] in {"Puma", "Uziel"}:
+    if manifest["mech"] in {"Puma", "Uziel", "Belial"}:
         # The source has two impacts at clip frames 10 and 27. Keep only
         # the latter, shifting its attack to frame 20 without pitch change.
         recoil = original["playlist"].index("Recoil")

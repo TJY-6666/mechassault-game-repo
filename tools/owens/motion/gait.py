@@ -5,6 +5,7 @@ from math import acos, atan2, cos, pi, radians, sin, sqrt
 
 import numpy as np
 from profile_owens import DIST, GROUND, SIDES, mesh, world
+from profile_owens import PROFILE as CHASSIS
 
 
 def rx(a):
@@ -48,14 +49,20 @@ def wave(t, keys):
 
 def sole_profile():
     # Use the true lower envelope, including the slightly beveled front and heel.
-    angles = np.linspace(-0.20, 0.21, 2051)
+    # Preserve narrow switches between heel and claw support on leveled feet.
+    steps = (CHASSIS or {}).get("soleSteps", 2050)
+    angles = np.linspace(-0.20, 0.21, steps + 1)
     profiles = {}
     for s in SIDES:
         v = mesh["Foot" + s] - world("Ankle" + s)
         v = np.unique(v[v[:, 1] < v[:, 1].min() + 0.025, 1:], axis=0)
-        h = np.max(
-            np.outer(np.sin(angles), v[:, 1]) - np.outer(np.cos(angles), v[:, 0]),
-            axis=1,
+        h = np.concatenate(
+            [
+                np.max(
+                    np.outer(np.sin(a), v[:, 1]) - np.outer(np.cos(a), v[:, 0]), axis=1
+                )
+                for a in np.array_split(angles, max(1, steps // 512))
+            ]
         )
         # Pure rolling requires dz/d(angle) = ankle height above contact.
         travel = np.r_[0, np.cumsum((h[1:] + h[:-1]) * (angles[1] - angles[0]) * 0.5)]

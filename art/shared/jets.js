@@ -53,7 +53,7 @@ export function jumpJets(vents) {
       const base = new T.Vector3().setFromMatrixPosition(inverse(bones.get(name)).clone().invert())
       attach(base, new T.Vector3(0,-1,0),twin ? .024 : .038,twin ? .43 : .57,true)
     }
-    if (!twin) for (const s of [-1,1]) {
+    if (!twin && vents) for (const s of [-1,1]) {
       const [x,y,z] = vents
       attach(new T.Vector3(s*x,y,z),new T.Vector3(s*.61,-.42,-.66),.0135,.152,false)
     }

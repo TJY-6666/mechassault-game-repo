@@ -44,7 +44,7 @@ def validate(folder, stem):
     level = np.sqrt(np.mean(pcm**2, axis=0))
     assert np.isfinite(pcm).all() and (level > 0.01).all() and np.max(abs(pcm)) < 1
     assert np.max(abs(pcm[:, 0] - pcm[:, 1])) > 0.01
-    if manifest["mech"] in {"Puma", "Uziel"}:
+    if manifest["mech"] in {"Puma", "Uziel", "Belial"}:
         cues = manifest["playlist"]
         start = sum(frames[name] for name in cues[: cues.index("Recoil")])
         samples = 48000 // manifest["fps"]
@@ -105,6 +105,8 @@ def main():
     mount = (
         "左右臂端的 Muzzle 标记双 PPC，Thruster 标记背部跳喷口，其余开口用途待核。"
         if args.name == "Uziel"
+        else "两臂 Muzzle 为推定的高斯炮口，Thruster 位于后背下缘。激光与导弹开口待核。"
+        if args.name == "Belial"
         else "每个 Socket 仅标记对应开口的几何轴心，不指派武器。"
     )
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_STORED) as out:

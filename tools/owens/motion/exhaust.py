@@ -13,7 +13,8 @@ class Exhaust:
             seq.names.index("Socket.Thruster" + side)
             for side in ((".L", ".R") if self.twin else ("",))
         ]
-        self.charge = seq.manifest["mech"] == "Uziel"
+        self.gauss = seq.manifest["mech"] == "Belial"
+        self.charge = self.gauss or seq.manifest["mech"] == "Uziel"
         if self.charge:
             self.muzzles = [seq.names.index("Socket.Muzzle" + s) for s in (".L", ".R")]
             self.recoil = seq.at("Recoil").first
@@ -24,6 +25,8 @@ class Exhaust:
         plume = Path(__file__).with_suffix(".glsl").read_text()
         if self.charge:
             glow = Path(__file__).with_name("charge.glsl").read_text()
+            if self.gauss:
+                glow = "#define TWIN_GAUSS\n" + glow
             src = src.replace("void main(){", glow + "\nvoid main(){").replace(
                 "float vign=",
                 "if(power>0.) col+=charge(dir,dst<.01?100.:dst);\n float vign=",
@@ -39,6 +42,8 @@ class Exhaust:
             energy = np.interp(
                 t, [0, 6, 18, 20, 21, 23, 27], [0, 0.13, 0.85, 1, 1.25, 0.35, 0]
             )
+            if self.gauss:
+                energy = np.interp(t, [19, 20, 21, 23, 25], [0, 1, 0.82, 0.2, 0])
             post["power"].value = float(energy)
             if energy > 0:
                 post["tips"].value = [
@@ -54,11 +59,11 @@ class Exhaust:
         if throttle <= 0:
             return
         mat = self.seq.skin[frame, self.mount]
-        post["twinned"].value = int(self.twin)
-        if self.twin:
+        post["portCount"].value = 1 if self.gauss else 2 if self.twin else 3
+        if self.twin or self.gauss:
             centers = [tuple(self.seq.pose[frame, j, :3, 3]) for j in self.nozzles]
             axis = mat[:3, :3] @ [0, -1, 0]
-            post["port"].value = [*centers, (0.0, 0.0, 0.0)]
+            post["port"].value = centers + [(0.0, 0.0, 0.0)] * (3 - len(centers))
             post["axis"].value = [tuple(axis / np.linalg.norm(axis))] * 3
             return
         # Lateral nozzle centres are measured on the back of the reconstructed jet.

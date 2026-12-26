@@ -81,6 +81,9 @@ def main():
         # Frame both arm tips during the symmetrical charge.
         camera.MOVES[8] = ("Aim", (34, 12, 4.45, 5.2, 9.9), (8, 15, 5.0, 5.15, 9.8))
         camera.MOVES[9] = ("Recoil", (16, 10, 5.1, 5.4, 9.9), (-19, 10, 4.9, 5.5, 9.6))
+    if cfg.MODEL == "Belial":
+        camera.MOVES[8] = ("Aim", (-38, 14, 4.3, 5.15, 10.3), (-15, 13, 5.1, 5.1, 10.0))
+        camera.MOVES[9] = ("Recoil", (-13, 13, 5.0, 5.25, 9.7), (27, 14, 4.9, 5.3, 9.8))
     cam = camera.Camera(seq)
     scratch = cfg.CACHE / "film"
     scratch.mkdir(exist_ok=True)

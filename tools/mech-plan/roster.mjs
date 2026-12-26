@@ -13,7 +13,8 @@ const expected = {
   Hackman: [40,27,27,10],
   Cougar: [41,24,24,13],
   Puma: [41,24,24,17],
-  Uziel: [48,29,29,15]
+  Uziel: [48,29,29,15],
+  Belial: [49,30,30,12]
 }
 const rows = readFileSync(new URL('../../docs/MECH_GOAL.md', import.meta.url),'utf8')
   .split('\n').filter(row => /^\| \d{2} \|/.test(row))

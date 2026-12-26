@@ -19,7 +19,14 @@ def inspect(level):
     shells = {n: (v[:, :3].astype("d"), f.tolist()) for n, v, f in parts(cfg, level)[0]}
     for n, k in combinations(shells, 2):
         # Direct parent joints include their own sealed cut faces and axle seats.
-        if cfg.PARTS[n]["parent"] == k or cfg.PARTS[k]["parent"] == n:
+        attached = cfg.PARTS[n]["parent"] == k or cfg.PARTS[k]["parent"] == n
+        # A sliding barrel runs in a real pocket. Test its inner seat even
+        # though this pair is directly connected in the animation tree.
+        sliding = (cfg.PROFILE or {}).get("barrelTravel") and {
+            k.split(".")[0],
+            n.split(".")[0],
+        } == {"Muzzle", "Pod"}
+        if attached and not sliding:
             continue
         a, b = sorted([n, k])
         # Each telescoping pair intentionally overlaps, as do the two bearing mounts.
