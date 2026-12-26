@@ -144,6 +144,8 @@
 - [x] [第 20、72 页图卡与说明书](../art/Thor/Research/README.md)均记 70 吨，分类与速度按攻略。正面以左肩单筒、右侧座舱和两个前臂为准。
 - [x] 提交 `a9b3ca9` 存档[前斜图](../art/Thor/concepts/README.md)和[四张独立视图](../art/Thor/Hi3D/Review.html)。网页与离线预览通过五档屏宽、下载、拖动、触控和键盘检查。未提交付费任务。
 
+- [x] 提交 `a9b3ca9` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Thor/Hi3D/README.md)，待核实扣费。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。

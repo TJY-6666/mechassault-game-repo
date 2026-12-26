@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**已交付 10 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md)、[Belial](../art/Belial/README.md)、[Vulture](../art/Vulture/README.md)、[Mad Dog](../art/Mad%20Dog/README.md)、[Catapult](../art/Catapult/README.md) 和 [Bowman](../art/Bowman/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型与中型批次已完成，Thor 正在核价。累计实扣 450 积分，剩余预算 315。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 10 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md)、[Belial](../art/Belial/README.md)、[Vulture](../art/Vulture/README.md)、[Mad Dog](../art/Mad%20Dog/README.md)、[Catapult](../art/Catapult/README.md) 和 [Bowman](../art/Bowman/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型与中型批次已完成，Thor 已提交一次 45 积分任务，待核对实扣。累计实扣 450 积分，剩余预算 315。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -38,7 +38,7 @@
 | 08 | 中型 | Mad Dog | 18 | 已交付 | 攻略仅列多人模式。三根管与导弹挂点的对应关系待核。 | [资料](../art/Mad%20Dog/Research/README.md) · [四视图](../art/Mad%20Dog/Hi3D/Review.html) · [记录](../art/Mad%20Dog/Hi3D/README.md) · [原模](../art/Mad%20Dog/Hi3D/Mad%20Dog-Hi3D.glb) · [拆件](../art/Mad%20Dog/Mechanical/README.md) · [LOD](../art/Mad%20Dog/GameReady/README.md) · [交付](../art/Mad%20Dog/README.md) · [动作](../art/Mad%20Dog/Motion/README.md) |
 | 09 | 中型 | Catapult | 19 | 已交付 | 两座高位弹舱，机首四管。跳喷与目标干扰见两本书。 | [资料](../art/Catapult/Research/README.md) · [四视图](../art/Catapult/Hi3D/Review.html) · [记录](../art/Catapult/Hi3D/README.md) · [原模](../art/Catapult/Hi3D/Catapult-Hi3D.glb) · [拆件](../art/Catapult/Mechanical/README.md) · [LOD](../art/Catapult/GameReady/README.md) · [交付](../art/Catapult/README.md) · [动作](../art/Catapult/Motion/README.md) |
 | 10 | 中型 | Bowman | 19 | 已交付 | 双 Hammer、双机枪和双激光。每舱 15 孔，内下角封盖。挂位待核。 | [资料](../art/Bowman/Research/README.md) · [四视图](../art/Bowman/Hi3D/Review.html) · [记录](../art/Bowman/Hi3D/README.md) · [原模](../art/Bowman/Hi3D/Bowman-Hi3D.glb) · [拆件](../art/Bowman/Mechanical/README.md) · [LOD](../art/Bowman/GameReady/README.md) · [交付](../art/Bowman/README.md) · [动作](../art/Bowman/Motion/README.md) |
-| 11 | 重型 | Thor | 20 | 核价 | 攻略列重型 35 mph，说明书列中型 30 mph。四挺机枪的位置待核。 | [资料](../art/Thor/Research/README.md) · [四视图](../art/Thor/Hi3D/Review.html) · [记录](../art/Thor/Hi3D/README.md) |
+| 11 | 重型 | Thor | 20 | Hi3D 生成中 | 攻略列重型 35 mph，说明书列中型 30 mph。四挺机枪的位置待核。 | [资料](../art/Thor/Research/README.md) · [四视图](../art/Thor/Hi3D/Review.html) · [记录](../art/Thor/Hi3D/README.md) |
 | 12 | 重型 | Summoner | 20 | 待制作 | 核查双炮及 Hammer 的安装空间和后坐范围。 | — |
 | 13 | 重型 | Mad Cat | 20 | 待制作 | 按图卡核对 75 吨机型，记录说明书的不同数值。 | — |
 | 14 | 重型 | Timber Wolf | 21 | 待制作 | 双高斯与四组 Crossbow 的轮廓、遮挡和承重。 | — |
