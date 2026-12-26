@@ -101,6 +101,9 @@
 
 - [x] [高模工程及四向渲染](../art/Mad%20Dog/Hi3D/README.md#原模复检)已复开，存档 1,977,304 面，实测在线和离线交互。
 
+- [x] 提交 `9312a97` 存档原模。[38 件机械拆分](../art/Mad%20Dog/Mechanical/README.md)去掉两处悬空炮管，调整肩部护罩的切口与腰部净空。31 处接触、展开与试姿通过。
+- [x] [四级 PBR 和 23 个碰撞凸包](../art/Mad%20Dog/GameReady/README.md)复检通过。确认三根炮管保持凹孔，检查 75 条射线和 32 组轮廓。
+
 ## 第二批中型机甲 · Catapult
 
 - [x] 核对 [Prima 第 19 页与 Xbox 说明书](../art/Catapult/Research/README.md)，四门 Pulse Laser、四组 Javelin LRM、跳跃喷口与目标干扰。

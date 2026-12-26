@@ -59,9 +59,14 @@ def scan(path, sockets):
 
 
 def main():
-    expected = {"Cougar": 12, "Puma": 16, "Uziel": 13, "Belial": 11, "Vulture": 29}[
-        MODEL
-    ]
+    expected = {
+        "Cougar": 12,
+        "Puma": 16,
+        "Uziel": 13,
+        "Belial": 11,
+        "Vulture": 29,
+        "Mad Dog": 3,
+    }[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}
     for i in range(4):

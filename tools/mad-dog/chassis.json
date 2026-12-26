@@ -1,0 +1,141 @@
+{
+  "bodies": {
+    "Pelvis": [
+      null,
+      6400
+    ],
+    "Chassis": [
+      "Pelvis",
+      12040
+    ],
+    "Roof": [
+      "Chassis",
+      5450
+    ],
+    "Engine": [
+      "Chassis",
+      3750
+    ],
+    "RingAux": [
+      "Chassis",
+      1100
+    ]
+  },
+  "limbs": {
+    "Rack": [
+      "Chassis",
+      4120
+    ],
+    "Shoulder": [
+      "Chassis",
+      3030
+    ],
+    "Pod": [
+      "Shoulder",
+      4490
+    ],
+    "Thigh": [
+      "Pelvis",
+      5950
+    ],
+    "Shin": [
+      "Thigh",
+      7050
+    ],
+    "Foot": [
+      "Shin",
+      7510
+    ],
+    "Cylinder": [
+      "Thigh",
+      420
+    ],
+    "Piston": [
+      "Shin",
+      308
+    ],
+    "Muzzle": [
+      "Pod",
+      1340
+    ]
+  },
+  "bearings": {
+    "Turntable": [
+      "Chassis",
+      68,
+      24,
+      160
+    ],
+    "ShoulderAxle": [
+      "Shoulder",
+      29,
+      26,
+      132
+    ],
+    "ElbowAxle": [
+      "Pod",
+      28,
+      18,
+      112
+    ],
+    "HipAxle": [
+      "Thigh",
+      46,
+      32,
+      150
+    ],
+    "KneeAxle": [
+      "Shin",
+      31,
+      32,
+      150
+    ],
+    "AnkleAxle": [
+      "Foot",
+      32,
+      24,
+      126
+    ]
+  },
+  "detailBudget": {
+    "Chassis": [
+      12040,
+      6020,
+      2408,
+      1012
+    ],
+    "Rack": [
+      4120,
+      2060,
+      920,
+      435
+    ],
+    "RingAux": [
+      1100,
+      630,
+      345,
+      226
+    ],
+    "Muzzle": [
+      1340,
+      710,
+      386,
+      212
+    ]
+  },
+  "mounts": [
+    "Rack",
+    "Roof",
+    "Engine"
+  ],
+  "accent": "ad2c26",
+  "ramLength": {
+    "knee": [
+      0.6,
+      0.56
+    ]
+  },
+  "soleSteps": 16400,
+  "pistonBoneFraction": 0.70,
+  "stride": 0.328
+}

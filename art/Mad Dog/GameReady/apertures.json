@@ -1,0 +1,27 @@
+{
+  "Master": {
+    "RingAux": 0.0590168,
+    "Muzzle.L": 0.0299503,
+    "Muzzle.R": 0.0299503
+  },
+  "LOD0": {
+    "RingAux": 0.059039,
+    "Muzzle.L": 0.0299386,
+    "Muzzle.R": 0.0299386
+  },
+  "LOD1": {
+    "RingAux": 0.0589099,
+    "Muzzle.L": 0.0299343,
+    "Muzzle.R": 0.0299343
+  },
+  "LOD2": {
+    "RingAux": 0.0588885,
+    "Muzzle.L": 0.0298021,
+    "Muzzle.R": 0.0298021
+  },
+  "LOD3": {
+    "RingAux": 0.0588735,
+    "Muzzle.L": 0.0297508,
+    "Muzzle.R": 0.0297508
+  }
+}
