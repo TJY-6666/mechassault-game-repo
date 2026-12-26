@@ -1,0 +1,78 @@
+{
+  "front": {
+    "reference_bounds": [
+      102,
+      36,
+      1018,
+      1359
+    ],
+    "render_bounds": [
+      199,
+      55,
+      800,
+      944
+    ],
+    "reference_aspect": 0.6925981873111783,
+    "render_aspect": 0.6764044943820224,
+    "iou": 0.7632056003585056,
+    "missing_fraction": 0.23262816911332507,
+    "excess_fraction": 0.005458857385496572
+  },
+  "back": {
+    "reference_bounds": [
+      100,
+      34,
+      1020,
+      1359
+    ],
+    "render_bounds": [
+      199,
+      55,
+      800,
+      944
+    ],
+    "reference_aspect": 0.6945701357466063,
+    "render_aspect": 0.6764044943820224,
+    "iou": 0.7613268459076428,
+    "missing_fraction": 0.23254074431049593,
+    "excess_fraction": 0.008054897597299776
+  },
+  "left": {
+    "reference_bounds": [
+      103,
+      24,
+      1020,
+      1349
+    ],
+    "render_bounds": [
+      199,
+      55,
+      800,
+      944
+    ],
+    "reference_aspect": 0.6923076923076923,
+    "render_aspect": 0.6764044943820224,
+    "iou": 0.8864525297332474,
+    "missing_fraction": 0.09467616141064768,
+    "excess_fraction": 0.021288572397422854
+  },
+  "right": {
+    "reference_bounds": [
+      125,
+      24,
+      1034,
+      1350
+    ],
+    "render_bounds": [
+      199,
+      55,
+      800,
+      944
+    ],
+    "reference_aspect": 0.6857573474001507,
+    "render_aspect": 0.6764044943820224,
+    "iou": 0.8899860086619406,
+    "missing_fraction": 0.0899639092712541,
+    "excess_fraction": 0.022528536259743985
+  }
+}

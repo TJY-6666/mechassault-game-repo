@@ -70,11 +70,22 @@ def paired_lod():
         np.savez(CACHE / f"{right}-3.npz", p=p, f=f)
 
 
+def targets():
+    """Check game budgets before atlas generation and high-resolution baking."""
+    counts = [sum(budget(k, i) for k in nodes) for i in range(4)]
+    if not 60_000 <= counts[0] <= 100_000:
+        raise ValueError(f"LOD0 target {counts[0]} outside 60,000–100,000 triangles")
+    for level, (low, high) in enumerate(((45, 55), (17, 23), (5, 10)), 1):
+        if not low * counts[0] <= counts[level] * 100 <= high * counts[0]:
+            raise ValueError(
+                f"LOD{level} target {counts[level]}/{counts[0]} outside {low}–{high}%"
+            )
+    return counts
+
+
 def main():
+    print("LOD 目标面数", targets(), flush=True)
     CACHE.mkdir(parents=True, exist_ok=True)
-    print(
-        "LOD 目标面数", [sum(budget(k, i) for k in nodes) for i in range(4)], flush=True
-    )
     subprocess.run(
         [
             "g++",

@@ -66,6 +66,7 @@ def main():
         "Belial": 11,
         "Vulture": 29,
         "Mad Dog": 3,
+        "Catapult": 36,
     }[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}

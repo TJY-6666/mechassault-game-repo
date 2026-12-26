@@ -116,6 +116,9 @@
 
 - [x] [高模工程及四向渲染](../art/Catapult/Hi3D/README.md#原模复检)已复开，存档 1,979,226 面，实测在线和离线交互。
 
+- [x] 提交 `9ac7f4d` 存档原模。[39 件机械拆分](../art/Catapult/Mechanical/README.md)分离机首双层管口、左右弹舱与后部喷口，修正髋盖、后格栅、转腰空间与膝销。34 处接触、展开与试姿通过。
+- [x] [四级 PBR 和 24 个碰撞凸包](../art/Catapult/GameReady/README.md)复检通过。确认四个机首管口与 32 个弹舱孔保持凹入，检查 900 条射线和 32 组轮廓。
+
 ## 第二批中型机甲 · Bowman
 
 - [x] 核对[第 3 页、第 19 页右栏及 Xbox 说明书](../art/Bowman/Research/README.md)，双 Laser、双 Machine Gun、双 Hammer Missile、跳跃喷口和 AMS。实际发射孔待核。

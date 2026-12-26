@@ -1,0 +1,140 @@
+{
+  "seats": {
+    "AnkleAxle.L / Shin.L": {
+      "crossings": 632,
+      "signedOffset": -7.56e-05
+    },
+    "AnkleAxle.L / Foot.L": {
+      "crossings": 209,
+      "signedOffset": 7.56e-05
+    },
+    "AnkleAxle.R / Shin.R": {
+      "crossings": 630,
+      "signedOffset": -7.56e-05
+    },
+    "AnkleAxle.R / Foot.R": {
+      "crossings": 209,
+      "signedOffset": 7.56e-05
+    },
+    "ElbowAxle.L / Shoulder.L": {
+      "crossings": 132,
+      "signedOffset": 0.0213733
+    },
+    "ElbowAxle.L / Pod.L": {
+      "crossings": 376,
+      "signedOffset": -0.0110444
+    },
+    "ElbowAxle.R / Shoulder.R": {
+      "crossings": 132,
+      "signedOffset": 0.0213733
+    },
+    "ElbowAxle.R / Pod.R": {
+      "crossings": 374,
+      "signedOffset": -0.0111439
+    },
+    "Engine / Chassis": {
+      "crossings": 3611,
+      "signedOffset": -6.73e-05
+    },
+    "HipAxle.L / Pelvis": {
+      "crossings": 182,
+      "signedOffset": 0.0439648
+    },
+    "HipAxle.L / Thigh.L": {
+      "crossings": 170,
+      "signedOffset": -0.0439648
+    },
+    "HipAxle.R / Pelvis": {
+      "crossings": 154,
+      "signedOffset": 0.0448498
+    },
+    "HipAxle.R / Thigh.R": {
+      "crossings": 170,
+      "signedOffset": -0.0439648
+    },
+    "Jet.L / Pelvis": {
+      "crossings": 1317,
+      "signedOffset": -0.0023851
+    },
+    "Jet.R / Pelvis": {
+      "crossings": 1248,
+      "signedOffset": -0.0013062
+    },
+    "KneeAxle.L / Thigh.L": {
+      "crossings": 161,
+      "signedOffset": 7.21e-05
+    },
+    "KneeAxle.L / Shin.L": {
+      "crossings": 144,
+      "signedOffset": -7.21e-05
+    },
+    "KneeAxle.R / Thigh.R": {
+      "crossings": 161,
+      "signedOffset": 7.21e-05
+    },
+    "KneeAxle.R / Shin.R": {
+      "crossings": 144,
+      "signedOffset": -7.21e-05
+    },
+    "LowerPin.L / Shin.L": {
+      "crossings": 158,
+      "signedOffset": 0.0137718
+    },
+    "LowerPin.R / Shin.R": {
+      "crossings": 158,
+      "signedOffset": 0.0137718
+    },
+    "MuzzleHigh.L / Chassis": {
+      "crossings": 971,
+      "signedOffset": -5.32e-05
+    },
+    "MuzzleHigh.R / Chassis": {
+      "crossings": 905,
+      "signedOffset": -5.32e-05
+    },
+    "MuzzleLow.L / Chassis": {
+      "crossings": 1427,
+      "signedOffset": 2e-06
+    },
+    "MuzzleLow.R / Chassis": {
+      "crossings": 697,
+      "signedOffset": 2e-06
+    },
+    "Roof / Chassis": {
+      "crossings": 2081,
+      "signedOffset": 2.21e-05
+    },
+    "ShoulderAxle.L / Chassis": {
+      "crossings": 275,
+      "signedOffset": 0.0027701
+    },
+    "ShoulderAxle.L / Shoulder.L": {
+      "crossings": 724,
+      "signedOffset": -0.0034912
+    },
+    "ShoulderAxle.R / Chassis": {
+      "crossings": 293,
+      "signedOffset": 0.0027701
+    },
+    "ShoulderAxle.R / Shoulder.R": {
+      "crossings": 724,
+      "signedOffset": -0.0034912
+    },
+    "Turntable / Pelvis": {
+      "crossings": 485,
+      "signedOffset": 0.0154436
+    },
+    "Turntable / Chassis": {
+      "crossings": 639,
+      "signedOffset": 0.0155564
+    },
+    "UpperPin.L / Thigh.L": {
+      "crossings": 108,
+      "signedOffset": 0.0166864
+    },
+    "UpperPin.R / Thigh.R": {
+      "crossings": 108,
+      "signedOffset": 0.0166864
+    }
+  }
+}

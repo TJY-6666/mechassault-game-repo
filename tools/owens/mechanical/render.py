@@ -53,6 +53,13 @@ if MODEL == "Mad Dog":
         ("hydraulic", (3.2, -1.05, 0.06), (0.164, 0.095, -0.102), 0.391),
         ("link", (1.58, -2.45, 0.54), (0.20, -0.078, 0.283), 0.66),
     ]
+if MODEL == "Catapult":
+    views = [
+        (MODEL, (-1.75, -2.9, 0.69), (0, 0, 0.025), 1.31),
+        ("panel", (1.4, 2.9, 0.16), (0.16, 0.155, 0.234), 0.498),
+        ("hydraulic", (2.8, -1.8, 0.17), (0.233, 0.093, -0.165), 0.384),
+        ("link", (1.13, -2.8, 0.12), (0.215, 0.062, 0.387), 0.491),
+    ]
 for key, direction, target, span in views:
     d = Vector(direction)
     camera.location = Vector(target) + d
