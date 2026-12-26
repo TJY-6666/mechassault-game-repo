@@ -1,0 +1,34 @@
+{
+  "blender": "4.5.3 LTS",
+  "glb_sha256": "8f59e7ade53c3917afe19c736e6f154df5e39bb1fcd276ceea92b2296fcbfb82",
+  "blend_sha256": "640dd48e1ec279c46f7332baee43fad2af1721a15e76d04ef0d0316031b801fa",
+  "vertices": 1009032,
+  "triangles": 1977304,
+  "uv_corners": 5931912,
+  "dimensions_xyz": [
+    0.6286359429359436,
+    0.7305842041969299,
+    1.0001237392425537
+  ],
+  "camera_fill": 0.8800003208366901,
+  "images": {
+    "BaseColor": {
+      "file": "textures/BaseColor.jpg",
+      "size": [
+        8192,
+        8192
+      ],
+      "space": "sRGB",
+      "sha256": "bd911fc8f24a98585637601c62ca892d946663bba777ee3f4eeaa534d03ff496"
+    },
+    "MetallicRoughness": {
+      "file": "textures/MetallicRoughness.jpg",
+      "size": [
+        8192,
+        8192
+      ],
+      "space": "Non-Color",
+      "sha256": "a2231cea13ccb96a4500736359e0560f5877cda4d8858d1ef1ae03b32604569c"
+    }
+  }
+}

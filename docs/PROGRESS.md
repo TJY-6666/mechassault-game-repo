@@ -97,7 +97,14 @@
 - [x] 核实[第 18 页图卡与第 81 页大图](../art/Mad%20Dog/Research/README.md)。多人模式，35 mph，三类武器，无特殊装置。
 - [x] [前斜图](../art/Mad%20Dog/concepts/README.md)和[四视图](../art/Mad%20Dog/Hi3D/Review.html)检查通过。原始 PNG 为竖向构图，按实际像素尺寸逐张复核网页和离线下载。
 
-- [x] 提交 `a8d7466` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Mad%20Dog/Hi3D/README.md)，待核实扣费。
+- [x] 提交 `a8d7466` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Mad%20Dog/Hi3D/README.md)。提交 `b9eb95f` 记录任务编号，下载成功后核实实扣 45 积分，余额 405。
+
+- [x] [高模工程及四向渲染](../art/Mad%20Dog/Hi3D/README.md#原模复检)已复开，存档 1,977,304 面，实测在线和离线交互。
+
+## 第二批中型机甲 · Catapult
+
+- [x] 核对 [Prima 第 19 页与 Xbox 说明书](../art/Catapult/Research/README.md)，四门 Pulse Laser、四组 Javelin LRM、跳跃喷口与目标干扰。
+- [x] [前斜图](../art/Catapult/concepts/README.md)和[四张独立视图](../art/Catapult/Hi3D/Review.html)通过在线与离线检查，存档 0bcc671。
 
 ## Uller · 既有基准
 
