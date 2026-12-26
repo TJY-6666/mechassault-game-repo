@@ -178,8 +178,10 @@ def ram(side, top, bottom, r, prefix="", source="Thigh", target="Shin"):
     a, b = np.asarray(top, float), np.asarray(bottom, float)
     axis = b - a
     length = np.linalg.norm(axis)
-    outer, inner = (PROFILE or {}).get("ramLength", {}).get(
-        "ankle" if prefix else "knee", (0.655, 0.56)
+    outer, inner = (
+        (PROFILE or {})
+        .get("ramLength", {})
+        .get("ankle" if prefix else "knee", (0.655, 0.56))
     )
     assert outer + inner > 1.0
     outer *= length
@@ -237,6 +239,33 @@ def ram(side, top, bottom, r, prefix="", source="Thigh", target="Shin"):
         ],
         hydraulics,
     )
+
+
+if (PROFILE or {}).get("shortTubes"):
+    # Prima pp. 55 and 59 show two upper stubs and one visible lower arm opening.
+    # They mark physical bores only. The guide never names these three sockets.
+    for tube, params in PROFILE["shortTubes"].items():
+        pos, radius, length = params
+        spindle(
+            tube,
+            PARENTS[tube],
+            pos,
+            (0, -1, 0),
+            [
+                (0, radius * 1.21, 1),
+                (length * 0.14, radius * 1.21, 5),
+                (length * 0.19, radius, 3),
+                (length * 0.74, radius, 5),
+                (length * 0.78, radius * 1.06, 3),
+                (length * 0.96, radius * 1.06, 5),
+                (length, radius, 3),
+                (length, radius * 0.65, 5),
+                (length * 0.93, radius * 0.6, 1),
+                (length * 0.46, radius * 0.6, 6),
+                (length * 0.41, radius * 0.54, 6),
+            ],
+            n=32,
+        )
 
 
 if MODEL == "Uziel":

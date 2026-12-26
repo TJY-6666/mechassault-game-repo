@@ -32,7 +32,7 @@ def scan(path, sockets):
     drum = "Roof" if MODEL == "Uziel" else "Chassis"
     for node in doc["nodes"]:
         key = node["name"]
-        if not (key.startswith("Muzzle") or key == drum):
+        if not (key.startswith(("Muzzle", "RingBrow", "RingAux")) or key == drum):
             continue
         chunks = []
         for prim in doc["meshes"][node["mesh"]]["primitives"]:
@@ -57,7 +57,7 @@ def scan(path, sockets):
 
 
 def main():
-    expected = {"Cougar": 12, "Puma": 16, "Uziel": 10}[MODEL]
+    expected = {"Cougar": 12, "Puma": 16, "Uziel": 13}[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}
     for i in range(4):

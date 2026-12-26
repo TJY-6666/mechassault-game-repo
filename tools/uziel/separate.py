@@ -123,6 +123,13 @@ def legs(bottom):
     p[:, 0] = 363 - (y - 276)
     p[:, 1] = -100 + (x + 365) * 1.12
     p[:, 2] = z + np.clip((z + 398) * 0.12, 0, 10)
+    # The larger plate on Prima p.55 resolves two forward claws and a rear heel.
+    # Reflect in the ankle plane and preserve winding, UVs and the contact patch.
+    foot = mirror(foot, 1)
+    q = foot[0]
+    q[:, 0] = 363 + (q[:, 0] - 363) * 0.79
+    fore = q[:, 1] - 90
+    q[:, 1] = -90 + np.where(fore < 0, fore * 1.44, fore * 0.82)
     pair("Foot", foot, "Shin", (363, -90, -327))
     return {
         side: {
@@ -131,7 +138,7 @@ def legs(bottom):
             "radius": 11.8,
             "ankle": {
                 "upper": [i * 325, -63, -232],
-                "lower": [i * 358, -143, -309],
+                "lower": [i * 371, -135, -309],
                 "radius": 9.6,
             },
         }

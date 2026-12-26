@@ -1,10 +1,10 @@
 {
   "Master": {
-    "triangles": 1410110,
-    "vertices": 766308,
-    "primitives": 147,
+    "triangles": 1412210,
+    "vertices": 768364,
+    "primitives": 159,
     "materials": 8,
-    "bytes": 42836280,
+    "bytes": 42890488,
     "textures": [
       8192,
       8192
@@ -13,11 +13,11 @@
     "silhouetteScale": 0.8754524539219211
   },
   "LOD0": {
-    "triangles": 97814,
-    "vertices": 76584,
-    "primitives": 26,
+    "triangles": 99350,
+    "vertices": 78115,
+    "primitives": 29,
     "materials": 1,
-    "bytes": 37286728,
+    "bytes": 37208240,
     "textures": [
       4096,
       4096,
@@ -25,23 +25,23 @@
     ],
     "rgba8MipMiB": 256.0,
     "yawIoU": [
-      0.998838,
-      0.998077,
-      0.99762,
-      0.998116,
-      0.998838,
-      0.998077,
-      0.99762,
-      0.998116
+      0.998851,
+      0.998139,
+      0.997647,
+      0.998131,
+      0.998851,
+      0.998139,
+      0.997647,
+      0.998131
     ],
-    "meanIoU": 0.998163
+    "meanIoU": 0.998192
   },
   "LOD1": {
-    "triangles": 49236,
-    "vertices": 43362,
-    "primitives": 26,
+    "triangles": 50094,
+    "vertices": 44023,
+    "primitives": 29,
     "materials": 1,
-    "bytes": 13158708,
+    "bytes": 13165296,
     "textures": [
       2048,
       2048,
@@ -49,23 +49,23 @@
     ],
     "rgba8MipMiB": 64.0,
     "yawIoU": [
-      0.998113,
-      0.997211,
-      0.996832,
-      0.997168,
-      0.998113,
-      0.997211,
-      0.996832,
-      0.997168
+      0.997951,
+      0.997154,
+      0.996887,
+      0.99713,
+      0.997951,
+      0.997154,
+      0.996887,
+      0.99713
     ],
-    "meanIoU": 0.997331
+    "meanIoU": 0.997281
   },
   "LOD2": {
-    "triangles": 20860,
-    "vertices": 20964,
-    "primitives": 26,
+    "triangles": 21286,
+    "vertices": 21347,
+    "primitives": 29,
     "materials": 1,
-    "bytes": 4674872,
+    "bytes": 4689104,
     "textures": [
       1024,
       1024,
@@ -73,23 +73,23 @@
     ],
     "rgba8MipMiB": 16.0,
     "yawIoU": [
-      0.995258,
-      0.995533,
-      0.994489,
-      0.995437,
-      0.995258,
-      0.995533,
-      0.994489,
-      0.995437
+      0.99524,
+      0.995461,
+      0.994513,
+      0.995193,
+      0.99524,
+      0.995461,
+      0.994513,
+      0.995193
     ],
-    "meanIoU": 0.995179
+    "meanIoU": 0.995102
   },
   "LOD3": {
-    "triangles": 9428,
-    "vertices": 10211,
-    "primitives": 26,
+    "triangles": 9638,
+    "vertices": 10465,
+    "primitives": 29,
     "materials": 1,
-    "bytes": 1667392,
+    "bytes": 1682432,
     "textures": [
       512,
       512,
@@ -97,23 +97,23 @@
     ],
     "rgba8MipMiB": 4.0,
     "yawIoU": [
-      0.988728,
-      0.987844,
-      0.990322,
-      0.987647,
-      0.988728,
-      0.987844,
-      0.990322,
-      0.987647
+      0.988949,
+      0.987915,
+      0.989904,
+      0.987928,
+      0.988949,
+      0.987915,
+      0.989904,
+      0.987928
     ],
-    "meanIoU": 0.988635
+    "meanIoU": 0.988674
   },
   "Collision": {
-    "triangles": 2392,
-    "vertices": 1248,
-    "primitives": 26,
+    "triangles": 2668,
+    "vertices": 1392,
+    "primitives": 29,
     "materials": 0,
-    "bytes": 46656,
+    "bytes": 51828,
     "textures": [],
     "rgba8MipMiB": 0.0
   }

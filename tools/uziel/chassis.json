@@ -3,10 +3,12 @@
     "Pelvis": [null, 5200],
     "Chassis": ["Pelvis", 25300],
     "Roof": ["Chassis", 3250],
-    "Engine": ["Chassis", 1620]
+    "Engine": ["Chassis", 1620],
+    "RingAux": ["Pod.L", 512]
   },
   "limbs": {
     "Jet": ["Chassis", 1050],
+    "RingBrow": ["Chassis", 512],
     "Shoulder": ["Chassis", 2660],
     "Pod": ["Shoulder", 3050],
     "Muzzle": ["Pod", 980],
@@ -28,6 +30,11 @@
   },
   "detailBudget": {"Roof": [3250, 1624, 1320, 960]},
   "ramLength": {"knee": [0.56, 0.56], "ankle": [0.58, 0.55]},
+  "shortTubes": {
+    "RingBrow.L": [[104, -190, 321], 12.2, 78],
+    "RingBrow.R": [[-104, -190, 321], 12.2, 78],
+    "RingAux": [[434, -200, 194], 11.4, 83]
+  },
   "accent": "334264",
   "stride": 0.30,
   "jump": {

@@ -8,15 +8,15 @@
     ],
     "render_bounds": [
       55,
-      103,
+      100,
       944,
-      896
+      899
     ],
     "reference_aspect": 1.0892531876138434,
-    "render_aspect": 1.1209068010075567,
-    "iou": 0.8190366545725184,
-    "missing_fraction": 0.09397005739984614,
-    "excess_fraction": 0.10621415725653949
+    "render_aspect": 1.1125,
+    "iou": 0.8087693632074362,
+    "missing_fraction": 0.11531168553837763,
+    "excess_fraction": 0.0938697170143847
   },
   "back": {
     "reference_bounds": [
@@ -27,15 +27,15 @@
     ],
     "render_bounds": [
       55,
-      103,
+      100,
       944,
-      896
+      899
     ],
     "reference_aspect": 1.1146318732525629,
-    "render_aspect": 1.1209068010075567,
-    "iou": 0.891748612736401,
-    "missing_fraction": 0.07448480871319713,
-    "excess_fraction": 0.037865580128895765
+    "render_aspect": 1.1125,
+    "iou": 0.8673540413845352,
+    "missing_fraction": 0.10293786362122666,
+    "excess_fraction": 0.034251405512350876
   },
   "left": {
     "reference_bounds": [
@@ -45,16 +45,16 @@
       1182
     ],
     "render_bounds": [
-      240,
-      103,
-      759,
-      896
+      238,
+      101,
+      760,
+      899
     ],
     "reference_aspect": 0.6889483065953654,
-    "render_aspect": 0.654911838790932,
-    "iou": 0.764408625287716,
-    "missing_fraction": 0.1370005705136463,
-    "excess_fraction": 0.12897657213316893
+    "render_aspect": 0.6545682102628285,
+    "iou": 0.7523331171994206,
+    "missing_fraction": 0.14158676408340543,
+    "excess_fraction": 0.14100152750427886
   },
   "right": {
     "reference_bounds": [
@@ -64,15 +64,15 @@
       1182
     ],
     "render_bounds": [
-      240,
-      103,
-      759,
-      896
+      239,
+      101,
+      761,
+      899
     ],
     "reference_aspect": 0.696078431372549,
-    "render_aspect": 0.654911838790932,
-    "iou": 0.7624643446075386,
-    "missing_fraction": 0.13931732820307596,
-    "excess_fraction": 0.12881694453521117
+    "render_aspect": 0.6545682102628285,
+    "iou": 0.7514288566249038,
+    "missing_fraction": 0.14320540733044268,
+    "excess_fraction": 0.14022050805702516
   }
 }
