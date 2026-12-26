@@ -44,7 +44,7 @@
 | 10 | 中型 | Bowman | 19 | 已交付 | 双 Hammer、双机枪和双激光。每舱 15 孔，内下角封盖。挂位待核。 | [资料](../art/Bowman/Research/README.md) · [四视图](../art/Bowman/Hi3D/Review.html) · [记录](../art/Bowman/Hi3D/README.md) · [原模](../art/Bowman/Hi3D/Bowman-Hi3D.glb) · [拆件](../art/Bowman/Mechanical/README.md) · [LOD](../art/Bowman/GameReady/README.md) · [交付](../art/Bowman/README.md) · [动作](../art/Bowman/Motion/README.md) |
 | 11 | 重型 | Thor | 20 | 已交付 | 攻略列重型 35 mph，说明书列中型 30 mph。四挺机枪的位置待核。 | [资料](../art/Thor/Research/README.md) · [四视图](../art/Thor/Hi3D/Review.html) · [记录](../art/Thor/Hi3D/README.md) · [原模](../art/Thor/Hi3D/Thor-Hi3D.glb) · [拆件](../art/Thor/Mechanical/README.md) · [LOD](../art/Thor/GameReady/README.md) · [交付](../art/Thor/README.md) · [动作](../art/Thor/Motion/README.md) |
 | 12 | 重型 | Summoner | 20 | Hi3D 生成中 | 左右两种前臂，肩筒暂取九孔。双炮、Hammer 的实际挂位待核。 | [资料](../art/Summoner/Research/README.md) · [四视图](../art/Summoner/Hi3D/Review.html) · [记录](../art/Summoner/Hi3D/README.md) |
-| 13 | 重型 | Mad Cat | 20 | 待制作 | 按图卡核对 75 吨机型，记录说明书的不同数值。 | — |
+| 13 | 重型 | Mad Cat | 20 | 四视图就绪 | 攻略列 75 吨、目标干扰，说明书列 100 吨、Chaff。内下角盖板和管口分配待核。 | [资料](../art/Mad%20Cat/Research/README.md) · [四视图](../art/Mad%20Cat/Hi3D/Review.html) · [记录](../art/Mad%20Cat/Hi3D/README.md) |
 | 14 | 重型 | Timber Wolf | 21 | 待制作 | 双高斯与四组 Crossbow 的轮廓、遮挡和承重。 | — |
 | 15 | 突击型 | Atlas | 21 | 待制作 | 100 吨机体的重心转移、停步惯性与装甲净空。 | — |
 | 16 | 突击型 | Prometheus | 22 | 待制作 | 比较 Atlas，核查三种武器配置和肩腰活动范围。 | — |
