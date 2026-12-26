@@ -1,0 +1,99 @@
+{
+  "sha256": "d1364b250b1b179e80c33aa81307f101efed8faabb673ac4436fcc808dd19faf",
+  "bounds": {
+    "min": [
+      -0.5000475645065308,
+      -0.48694199323654175,
+      -0.29033055901527405
+    ],
+    "max": [
+      0.5000799298286438,
+      0.48813876509666443,
+      0.29054349660873413
+    ]
+  },
+  "topology": {
+    "vertices": 1009186,
+    "unused_vertices": 0,
+    "welded_positions": 990503,
+    "triangles": 1981034,
+    "zero_area_faces": 0,
+    "edges": 2971551,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_conflicts": 0,
+    "components": 1,
+    "largest_component_triangles": [
+      1981034
+    ]
+  },
+  "feet_estimate": {
+    "center_x": 0,
+    "left": {
+      "vertices": 6039,
+      "min": [
+        0.17810183763504028,
+        -0.48694199323654175,
+        -0.06737902760505676
+      ],
+      "max": [
+        0.497983455657959,
+        -0.47719165682792664,
+        0.29054349660873413
+      ]
+    },
+    "right": {
+      "vertices": 6950,
+      "min": [
+        -0.4976024329662323,
+        -0.48641642928123474,
+        -0.06945861130952835
+      ],
+      "max": [
+        -0.177144855260849,
+        -0.4766664206981659,
+        0.2902776300907135
+      ]
+    }
+  },
+  "images": [
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "dd239f0925a240cb963b0bacfa7ec8d116caaf0baf80e102b3871a1ce0ba837a"
+    },
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "dcda54287b384568a9886455118a35b5577a8f028fd1f0bc956fceb3d0d715c3"
+    }
+  ],
+  "material_textures": [
+    {
+      "baseColorTexture": 0,
+      "metallicRoughnessTexture": 1
+    }
+  ],
+  "primitives": [
+    {
+      "triangles": 1981034,
+      "material": 0,
+      "uv": {
+        "min": [
+          2.999999892949745e-08,
+          6.282329559326172e-05
+        ],
+        "max": [
+          0.9989569187164307,
+          0.9999526739120483
+        ]
+      }
+    }
+  ]
+}

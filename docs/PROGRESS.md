@@ -66,7 +66,8 @@
 - [x] 按[攻略第 17 页右栏和第五关六张实机图](../art/Belial/Research/README.md)核对高斯炮、跳喷和浅色环带。两臂各一门高斯为结合配装的判断，激光和导弹出口待核。
 - [x] [前斜图](../art/Belial/concepts/README.md)和[四张独立视图](../art/Belial/Hi3D/Review.html)已完成。核对炮轴、腿型和足底高度，复测网页与离线文件。
 
-- [x] 提交 `a1de8d5` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Belial/Hi3D/README.md)，待核实扣费。
+- [x] 提交 `a1de8d5` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Belial/Hi3D/README.md)。提交 `281e516` 记录任务编号，下载成功后核实实扣 45 积分，余额 495。
+- [x] 复开并核对[原始 GLB、压缩 GLB 和 Blender 母版](../art/Belial/Hi3D/README.md#原模复检)，网页与离线版 360° 预览通过。右腿多余关节和脚趾在副本修复。
 
 ## Uller · 既有基准
 
