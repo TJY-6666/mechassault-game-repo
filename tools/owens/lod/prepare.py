@@ -58,6 +58,43 @@ def part(name):
     reduce.simplify(name, budget)
 
 
+def coarse_solids():
+    """Close small reconstruction tunnels only on explicitly solid LOD3 shells."""
+    for name in (PROFILE or {}).get("coarseSolidShells", []):
+        # Use LOD1 as the reference before the thin tunnels start to distort the
+        # surrounding plates. Constrain collapses to existing surface vertices.
+        with np.load(CACHE / f"{name}-1.npz") as base:
+            points, faces = base["p"].astype(float), base["f"]
+        target = budget(name, 3)
+        for threshold in (0.32, 0.25, 0.4, 0.19, 0.34, 0.52, 0.65, 0.1, 0.05):
+            ms = reduce.ml.MeshSet()
+            ms.add_mesh(reduce.ml.Mesh(points * 1000, faces))
+            ms.meshing_decimation_quadric_edge_collapse(
+                targetfacenum=target,
+                preservetopology=False,
+                preservenormal=True,
+                qualitythr=threshold,
+                optimalplacement=False,
+                autoclean=True,
+            )
+            mesh = ms.current_mesh()
+            p = (mesh.vertex_matrix() * 0.001).astype("f")
+            f = mesh.face_matrix().astype("i")
+            if len(f) != target or len(p) * 2 != len(f) + 4:
+                continue
+            if reduce.quality(p.astype(float), f):
+                topology = ms.get_topological_measures()
+                if (
+                    topology["connected_components_number"] == 1
+                    and topology["is_mesh_two_manifold"]
+                ):
+                    np.savez(CACHE / f"{name}-3.npz", p=p, f=f)
+                    print(name, "solid LOD3", len(f), flush=True)
+                    break
+        else:
+            raise ValueError(f"Cannot build closed solid LOD3 for {name}")
+
+
 def paired_lod():
     """Use one collapse order for the two sides of identical perforated shells."""
     for kind in (PROFILE or {}).get("mirrorLowest", []):
@@ -104,6 +141,7 @@ def main():
     ordered = sorted(nodes, key=lambda k: -budget(k, 0))
     with ProcessPoolExecutor(max_workers=int(os.getenv("LOD_WORKERS", "2"))) as pool:
         list(pool.map(part, ordered))
+    coarse_solids()
     paired_lod()
     for i in range(4):
         charts.charts(i)

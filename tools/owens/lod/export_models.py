@@ -10,7 +10,7 @@ from source import MODEL, OUT, groups, world
 # isort: split
 import audit
 import export
-from variant import GROUP_COUNT
+from variant import GROUP_COUNT, PROFILE
 
 
 def fit_motion(batches):
@@ -25,7 +25,9 @@ def fit_motion(batches):
     def adjust(key, level, v):
         if key in soles and level > 0:
             y = (soles[key] + slope * v[:, 2, None]).max(1)
-            contact = v[:, 1] - y < 0.0013
+            # Coarse toe caps can lose the original contact vertex.
+            band = (PROFILE or {}).get("coarseSoleBand", 0.0013) if level == 3 else 0.0013
+            contact = v[:, 1] - y < band
             v[contact, 1] = y[contact]
         if not key[:-2].endswith("Cylinder"):
             return

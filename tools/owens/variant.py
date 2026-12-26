@@ -14,6 +14,7 @@ PROFILES = {
     "Vulture": "vulture",
     "Mad Dog": "mad-dog",
     "Catapult": "catapult",
+    "Bowman": "bowman",
 }
 if MODEL not in {"Owens", "Hackman", *PROFILES}:
     raise ValueError(f"Unknown chassis {MODEL!r}")

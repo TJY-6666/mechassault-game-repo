@@ -58,7 +58,7 @@ const madDog = {
 }
 // The twin pods pitch independently. All four muzzle groups belong to the nose.
 const catapult = {
-  Pelvis:[0,0,0], Turntable:[0,87,0], Chassis:[0,232,0], Roof:[0,500,125],
+  Pelvis:[0,0,0], Turntable:[0,87,0], Chassis:[0,277,0], Roof:[0,500,125],
   Engine:[0,250,-384], Jet:[190,90,-324], ShoulderAxle:[184,228,0],
   Shoulder:[313,230,0], ElbowAxle:[462,231,0], Pod:[602,280,0],
   MuzzleHigh:[98,283,217], MuzzleLow:[126,158,217],
