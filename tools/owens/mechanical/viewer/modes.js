@@ -42,7 +42,11 @@ export function assembly(model) {
   const labels = new Set()
   model.traverse(node => labels.add(node.userData.name))
   const isCougar = labels.has('Cradle.L'), isUziel = labels.has('Muzzle.L')
-  const spread = isUziel ? uziel : isCougar ? cougar : original
+  const isBelial = isUziel && labels.has('Vent.L')
+  const details = labels.has('RingAux') ? {RingBrow:[90,356,274],RingAux:[labels.has('Jet.L') ? 459 : -459,42,186]} : {}
+  const spread = isBelial
+    ? {...uziel, ...details, Jet:[0,25,-358], Vent:[155,150,-369]}
+    : isUziel ? {...uziel, ...details} : isCougar ? cougar : original
   const parts = new Map()
   model.traverse(node => {
     const name = node.userData.name
@@ -57,10 +61,10 @@ export function assembly(model) {
     return parts.get(name).node
   }
   for (const key of Object.keys(spread)) {
-    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine'].includes(key) || (key==='Jet' && !isUziel)) get(key)
+    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine', 'RingAux'].includes(key) || (key==='Jet' && (!isUziel || isBelial))) get(key)
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== (isUziel ? 45 : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
+  if (parts.size !== (isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {

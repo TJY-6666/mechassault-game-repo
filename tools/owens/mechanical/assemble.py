@@ -268,6 +268,27 @@ if (PROFILE or {}).get("shortTubes"):
         )
 
 
+if MODEL == "Belial":
+    # Rear running lights flank the central jet in the mission images.
+    for side, sign in [(".L", 1), (".R", -1)]:
+        spindle(
+            "Vent" + side,
+            "Chassis",
+            (sign * 113, 200, 173),
+            (0, 1, 0),
+            [
+                (-6, 16, 1),
+                (9, 16, 5),
+                (12, 15, 3),
+                (13, 14, 5),
+                (13, 12, 1),
+                (11, 11, 6),
+                (12, 10, 7),
+            ],
+            n=32,
+        )
+
+
 if MODEL == "Uziel":
     # The original geometry fused the rear plate into a spurious third arm.
     # Use the circular rear cover and twin ports visible in the guide.

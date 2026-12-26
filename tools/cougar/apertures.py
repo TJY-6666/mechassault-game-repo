@@ -29,7 +29,7 @@ def first_surface(triangles, x, y):
 def scan(path, sockets):
     doc, _, read = open_glb(path)
     result = {}
-    drum = "Roof" if MODEL == "Uziel" else "Chassis"
+    drum = "Roof" if MODEL in {"Uziel", "Belial"} else "Chassis"
     for node in doc["nodes"]:
         key = node["name"]
         if not (key.startswith(("Muzzle", "RingBrow", "RingAux")) or key == drum):
@@ -57,7 +57,7 @@ def scan(path, sockets):
 
 
 def main():
-    expected = {"Cougar": 12, "Puma": 16, "Uziel": 13}[MODEL]
+    expected = {"Cougar": 12, "Puma": 16, "Uziel": 13, "Belial": 11}[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}
     for i in range(4):

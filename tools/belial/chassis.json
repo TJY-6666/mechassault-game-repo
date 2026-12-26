@@ -1,0 +1,51 @@
+{
+  "bodies": {
+    "Pelvis": [null, 5200],
+    "Chassis": ["Pelvis", 23300],
+    "Roof": ["Chassis", 3250],
+    "Engine": ["Chassis", 2010],
+    "RingAux": ["Pod.R", 510],
+    "Jet": ["Engine", 1060]
+  },
+  "limbs": {
+    "Vent": ["Chassis", 516],
+    "RingBrow": ["Chassis", 510],
+    "Shoulder": ["Chassis", 2660],
+    "Pod": ["Shoulder", 3050],
+    "Muzzle": ["Pod", 980],
+    "Thigh": ["Pelvis", 6350],
+    "Shin": ["Thigh", 7320],
+    "Foot": ["Shin", 7310],
+    "Cylinder": ["Thigh", 420],
+    "Piston": ["Shin", 306],
+    "AnkleCylinder": ["Shin", 400],
+    "AnklePiston": ["Foot", 296]
+  },
+  "bearings": {
+    "Turntable": ["Chassis", 56, 14, 160],
+    "ShoulderAxle": ["Shoulder", 19, 15, 128],
+    "ElbowAxle": ["Pod", 14, 13, 112],
+    "HipAxle": ["Thigh", 37, 38, 150],
+    "KneeAxle": ["Shin", 36, 22, 150],
+    "AnkleAxle": ["Foot", 33, 23, 124]
+  },
+  "detailBudget": {
+    "Roof": [3250, 1624, 1320, 720],
+    "Muzzle": [1580, 990, 580, 356],
+    "Pod": [3470, 1780, 960, 560],
+    "Shoulder": [2660, 1330, 532, 144],
+    "Chassis": [23300, 11650, 4660, 1700],
+    "Pelvis": [5200, 2600, 1040, 380]
+  },
+  "ramLength": {"knee": [0.56, 0.56], "ankle": [0.58, 0.55]},
+  "barrelTravel": 0.013,
+  "shortTubes": {"RingBrow.L": [[103, -48, 370], 12, 79], "RingBrow.R": [[-103, -48, 370], 12, 79], "RingAux": [[-426, -78, 201], 11.4, 91]},
+  "accent": "c54a29",
+  "stride": 0.295,
+  "jump": {
+    "frames": {"Jump Takeoff": 30, "Airborne": 66, "Heavy Landing": 45},
+    "height": 0.28,
+    "compression": 0.041,
+    "tuck": 0.027
+  }
+}

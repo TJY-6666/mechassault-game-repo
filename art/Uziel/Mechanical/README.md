@@ -17,7 +17,7 @@
 
 ## 机械结构
 
-15 个切分壳体、背部中心盘、两个喷口、三根短管、11 个轴件、8 个销、4 个缸筒及 4 根活塞杆共 48 件。两腿各有膝和踝两套液压，缸筒和活塞各绕自身销轴跟踪对端。胫甲与足背上的销位已按完整动作避让。
+15 个切分壳体、背部中心盘、两个喷口、三根短管、11 个轴件、8 个销、4 个缸筒及 4 根活塞杆共 48 件。两腿各有膝和踝两套液压，缸筒和活塞各绕自身销轴跟踪对端。胫甲与足背上的销位已按完整动作避让。[33 处安装接触检查](fit.json)通过。
 
 Blender 坐标乘 1000。前方为负 Y，驾驶员左为正 X，左右轴心沿 X 镜像。尺寸从模型表面测得。
 
@@ -44,6 +44,7 @@ export MECH_ASSET=Uziel
 python tools/uziel/separate.py
 python tools/owens/mechanical/assemble.py
 python tools/owens/mechanical/check.py
+python tools/owens/mechanical/fit_check.py
 python tools/owens/mechanical/render.py
 python tools/owens/master/views.py --name Uziel --mechanical
 python tools/hi3d/compare_views.py art/Uziel/Hi3D --renders art/Uziel/Mechanical/renders
