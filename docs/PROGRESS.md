@@ -191,7 +191,7 @@
 ## 第三批重型机甲 · Timber Wolf
 
 - [x] [攻略第 21、99 页与说明书第 8 页](../art/Timber%20Wolf/Research/README.md)核对双脉冲激光、双高斯炮与四组 Crossbow。无目标干扰或跳喷。
-- [x] 提交 `49630be` 存档[前斜图](../art/Timber%20Wolf/concepts/README.md)和[四张独立视图](../art/Timber%20Wolf/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比均为 98.97%。实测五档屏宽和下载。尚未提交重建。
+- [x] 提交 `49630be` 存档[前斜图](../art/Timber%20Wolf/concepts/README.md)和[四张独立视图](../art/Timber%20Wolf/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比均为 98.97%。实测五档屏宽和下载。已按 45 积分实时报价发起[唯一一次重建](../art/Timber%20Wolf/Hi3D/README.md)，待核对实扣。
 
 ## 第四批突击型机甲 · Atlas
 
