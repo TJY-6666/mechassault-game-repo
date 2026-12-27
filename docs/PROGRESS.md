@@ -204,7 +204,9 @@
 ## 第四批突击型机甲 · Atlas
 
 - [x] [核对图卡与配装](../art/Atlas/Research/README.md)。攻略第 21 页列 AMS，说明书第 7 页列无特殊设备。实际射口待核。
-- [x] 提交 `921d8dc` 存档[前斜图](../art/Atlas/concepts/README.md)和[四张独立视图](../art/Atlas/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 97.51%、97.86%。实测在线、离线、五档屏宽和下载。已按 45 积分实时报价发起[唯一一次重建](../art/Atlas/Hi3D/README.md)，待核对实扣。
+- [x] 提交 `921d8dc` 存档[前斜图](../art/Atlas/concepts/README.md)和[四张独立视图](../art/Atlas/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 97.51%、97.86%。实测在线、离线、五档屏宽和下载。已按 45 积分实时报价发起[唯一一次重建](../art/Atlas/Hi3D/README.md)。提交 `5c95a65` 记录任务，已核对原模与 45 积分实扣。
+
+- [x] [高模工程及四向渲染](../art/Atlas/Hi3D/README.md#原模复检)已复开，存档 1,980,814 面，实测在线和离线交互。
 
 ## 第四批突击型机甲 · Prometheus
 
