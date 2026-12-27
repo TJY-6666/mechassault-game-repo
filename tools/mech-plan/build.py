@@ -76,6 +76,12 @@ def load_data():
                 previews["前斜图"] = site
             if (unit / "Research/index.html").is_file():
                 previews["实机"] = site + "reference/"
+            if (
+                name == "Summoner"
+                and status == "待取回原模"
+                and (ROOT / "tools/summoner/reference.json").is_file()
+            ):
+                previews["骨架预检"] = site + "kinematics/"
             for link in links:
                 if link.startswith("../art/"):
                     if not (DOCS / unquote(link.split("#")[0])).is_file():

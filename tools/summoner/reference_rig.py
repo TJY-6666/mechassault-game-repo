@@ -108,6 +108,49 @@ def profile(out):
     return cfg
 
 
+def export_points(out, cfg, names, bind, library, samples):
+    """Only positions from the evaluated armature. No source mesh in this diagnostic."""
+    keys = [
+        name
+        for name in names
+        if name.split(".")[0] not in MOUNTED
+        and not name.startswith(("Piston.", "Cylinder."))
+    ]
+    keys.extend(k + s for s in cfg.SIDES for k in ("UpperPin", "LowerPin"))
+    indices = [names.index(k) for k in keys]
+    result = {
+        "names": keys + [f"Sole{i}" + s for s in cfg.SIDES for i in range(4)],
+        "clips": [],
+        "fps": cfg.FPS,
+    }
+    labels = {c["name"]: c["label"] for c in library["clips"]}
+    labels["all"] = "全部动作"
+    cursor = 0
+    with (out / "points.bin").open("wb") as f:
+        for key, stack in samples.items():
+            blocks = [stack[:, :, :3, 3][:, indices]]
+            for s in cfg.SIDES:
+                idx = names.index("Foot" + s)
+                m = stack[:, idx] @ np.linalg.inv(bind[idx])
+                blocks.append(
+                    cfg.mesh["Foot" + s] @ m[:, :3, :3].transpose(0, 2, 1)
+                    + m[:, None, :3, 3]
+                )
+            positions = np.concatenate(blocks, axis=1)
+            assert np.isfinite(positions).all()
+            positions.astype("<f4").tofile(f)
+            result["clips"].append(
+                {
+                    "key": key,
+                    "label": labels[key],
+                    "start": cursor,
+                    "frames": len(stack) - 1,
+                }
+            )
+            cursor += len(stack)
+    (out / "points.json").write_text(json.dumps(result, ensure_ascii=False))
+
+
 def check():
     out = ROOT / "tmp/summoner-reference"
     out.mkdir(parents=True, exist_ok=True)
@@ -136,6 +179,7 @@ def check():
     for key, value in sockets.items():
         assert names[parents[index("Socket." + key)]] == value["parent"]
     curves = {}
+    samples = {}
     ik = axis_error = mount_error = sole_error = 0.0
     ratios = []
     for clip in sequence.LIB["clips"]:
@@ -145,6 +189,7 @@ def check():
         ]
         rig.animation_data.action = editor.action(name, build.tracks(rig, poses))
         sampled = editor.sample(scene, rig, names, axes, len(poses))
+        samples[name] = sampled
         local = np.linalg.inv(sampled[:, 0, None]) @ sampled
         skin = sampled @ np.linalg.inv(bind)
         for side in cfg.SIDES:
@@ -221,6 +266,7 @@ def check():
     reopened = editor.sample(bpy.context.scene, rig, names, axes, len(run))
     report["reopenError"] = float(np.max(np.abs(authored - reopened)))
     assert report["reopenError"] < 4e-6
+    export_points(out, cfg, names, bind, sequence.LIB, {"all": reopened, **samples})
     (out / "reference.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
