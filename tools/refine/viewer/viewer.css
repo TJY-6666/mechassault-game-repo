@@ -1,0 +1,95 @@
+@font-face{font-family:Barlow;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:700;font-display:swap}
+* {box-sizing:border-box}
+:root {color:#20282d;font:14px Arial,"PingFang SC","Microsoft YaHei",sans-serif;--ink:#20282d;--accent:#ffb124;--space:clamp(16px,3.4vw,58px)}
+body {margin:0;overflow:hidden}
+main {position:fixed;inset:0;background:radial-gradient(ellipse at 50% 39%,#fbfcfb 0,#e1e5e4 53%,#bec6c7 100%);user-select:none}
+#stage {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage:active {cursor:grabbing}
+header, footer {display:flex;justify-content:space-between;align-items:flex-start;position:absolute;left:var(--space);right:var(--space);pointer-events:none}
+header {top:max(4.6vh,env(safe-area-inset-top))}
+.edition {display:flex;align-items:center;gap:9px;font-size:12px;font-weight:bold;letter-spacing:.14em}
+i {display:inline-block;width:6px;height:12px;transform:skew(-23deg);background:#ee9400;box-shadow:9px 0 #ee9400,18px 0 #ee9400;margin-right:19px}
+h1 {font:700 clamp(54px,6.4vw,108px)/.92 Barlow,sans-serif;letter-spacing:-.02em;margin:9px 0 0 -2px;max-width:24vw;text-transform:uppercase}
+nav, #controls, #tools {pointer-events:auto;display:flex}
+button, select {font:inherit;font-weight:600;background:none;color:inherit;cursor:pointer;outline-offset:3px;border:0;padding:0;display:flex;align-items:center;justify-content:center}
+button:disabled {opacity:.5;cursor:wait}
+button {transition:background-color .15s,color .15s}
+button:hover {background:#ffffff8f}
+button[aria-pressed=true] {color:white;background:var(--ink)}
+button[hidden],[hidden] {display:none!important}
+.toggle {background:#ffffff87;border:1px solid #34444933;border-radius:10px;padding:4px}
+.toggle button {border-radius:6px;width:94px;height:35px;gap:8px}
+kbd {font:11px ui-monospace,monospace;border:1px solid currentColor;border-radius:4px;padding:1px 4px;opacity:.72}
+@media(max-width:680px),(max-height:570px),(pointer:coarse) {kbd {display:none}}
+#tools, #cameras {position:absolute;top:49%;transform:translateY(-50%);flex-direction:column;gap:5px}
+#cameras {left:var(--space)}
+#cameras button {gap:13px;height:42px;border-radius:6px;padding:0 16px 0 13px;letter-spacing:.04em;background-color:#f5f7f585}
+#cameras button:hover {background-color:#fff}
+#cameras button[aria-pressed=true] {background:var(--ink)}
+b {font:700 16px Barlow,sans-serif;color:#596468}
+[aria-pressed=true] b {color:var(--accent)}
+#tools {right:var(--space)}
+#tools button {width:42px;height:42px;border-radius:7px;background-color:#f5f7f5cb}
+#tools button:hover {background-color:white}
+#tools button[aria-pressed=true] {background:var(--ink);color:var(--accent)}
+svg {height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+footer {bottom:max(3.5vh,env(safe-area-inset-bottom));align-items:center}
+.tips,.stats {color:#3e484c;font-size:12px;font-weight:500;width:23%}
+.stats {text-align:right;font-variant-numeric:tabular-nums}
+main.detail :is(.stats,.tips) {visibility:hidden}
+main.detail header>div {background:#f5f7f5eb;border-radius:8px;padding:10px 13px}
+main.detail h1 {font-size:clamp(30px,3.6vw,51px)}
+main.detail #cameras button:not([aria-pressed=true]) {background-color:#f5f7f5e8}
+#controls {align-items:center;gap:16px;padding:9px 20px 9px 11px;border-radius:12px;color:white;background:#1a2227;box-shadow:0 8px 30px #1a22272f;width:clamp(390px,44vw,586px)}
+#play {width:38px;height:38px;border-radius:7px;background:var(--accent);color:var(--ink);flex-shrink:0}
+#play:hover {background:#ffc95d}
+#play svg {width:24px;height:24px}
+label {position:relative;min-width:105px;width:26%;flex-shrink:0}
+select {height:35px;width:100%;appearance:none;font-size:14px;line-height:1.2;padding-right:20px;text-overflow:ellipsis}
+select option {background:#20282d;color:white}
+label svg {position:absolute;right:0;top:9px;pointer-events:none;width:17px;height:17px}
+#seek {appearance:none;width:100%;cursor:pointer;min-width:40px;margin:0;height:22px;--percent:0%;background:linear-gradient(to right,var(--accent) var(--percent),#5a656b var(--percent)) center/100% 3px no-repeat}
+#seek::-webkit-slider-thumb {appearance:none;width:12px;height:12px;border-radius:50%;background:#ffd375}
+#seek::-moz-range-thumb {width:12px;height:12px;border-radius:50%;background:#ffd375;border:none}
+#time {white-space:nowrap;font:13px ui-monospace,monospace;color:#e2e6e6}
+#status {position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);display:grid;gap:15px;justify-items:center;padding:24px;color:white;background:#192126e8;border-radius:8px;font-size:15px;text-align:center}
+progress {appearance:none;width:200px;height:3px;background:#697783;color:var(--accent);border:0}
+progress::-webkit-progress-bar {background:#697783}
+progress::-webkit-progress-value {background:var(--accent)}
+#retry {background:var(--accent);color:var(--ink);padding:8px 20px;border-radius:4px}
+@media(max-width:930px) {
+  .tips,.stats {display:none}
+  footer {justify-content:center}
+}
+@media(max-width:680px) and (orientation:portrait) {
+  header {top:max(20px,env(safe-area-inset-top))}
+  h1 {font-size:48px;max-width:49vw;margin-top:6px}
+  .toggle button {width:61px;height:32px;font-size:13px}
+  #cameras,#tools {flex-direction:row;transform:none;top:auto}
+  #tools {top:max(72px,calc(env(safe-area-inset-top) + 52px))}
+  #tools button {height:33px;width:33px}
+  #tools svg {width:18px;height:18px}
+  #cameras {bottom:calc(68px + max(14px,env(safe-area-inset-bottom)));right:var(--space)}
+  #cameras button {flex:1;padding:0;height:35px;gap:4px;font-size:13px}
+  b {font-size:13px}
+  footer {bottom:max(14px,env(safe-area-inset-bottom))}
+  #controls {width:100%;gap:10px;padding:8px 12px 8px 9px}
+  label {min-width:78px}
+  #time {font-size:11px}
+}
+@media(max-height:570px) {
+  :root {--space:12px}
+  h1 {font-size:34px;margin-top:4px}
+  .edition {font-size:10px}
+  header {top:12px}
+  #tools,#cameras {top:51%;gap:3px}
+  #cameras button,#tools button {height:32px;font-size:12px}
+  #cameras button {padding:0 10px;gap:6px}
+  #tools button {width:34px}
+  .toggle button {height:27px;width:60px;font-size:12px}
+  footer {bottom:10px}
+  #controls {gap:10px;padding:5px 10px;width:min(93vw,420px)}
+  #play {width:32px;height:32px}
+  #time {font-size:11px}
+}
+@media(max-width:360px) {b {display:none}}

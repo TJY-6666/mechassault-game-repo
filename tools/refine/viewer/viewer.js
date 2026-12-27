@@ -1,0 +1,298 @@
+import * as T from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { studio } from './studio.js'
+
+const assets = ASSETS, motion = MOTION
+const $ = id => document.getElementById(id)
+const variants = [...document.querySelectorAll('[data-asset]')]
+const views = [...document.querySelectorAll('[data-view]')]
+const cache = new Map()
+const ground = motion.ground ?? -.5
+
+// Each row is a tracking joint, bind-pose target, camera direction, and
+// minimum vertical and horizontal framing. Tune individual rigs here.
+function cameras(bones) {
+  if (motion.mech==='Ymir') return {
+    home:    [null,[-.014,-.031,0],[-.47,.23,1],1.41,1.03],
+    chassis: ['Chassis',[0,.192,.1],[.32,.27,1],.56,.52],
+    arm:     ['PodR',[-.281,.063,.19],[-.43,.25,1],.32,.27],
+    tower:   ['MuzzleTower',[-.175,.46,.102],[-.49,.34,1],.25,.225],
+    leg:     ['CylinderL',[.155,-.224,-.062],[1,.15,-.55],.46,.35]
+  }
+  // Other motion rigs can have shoulder banks, arm banks or a single pod.
+  // Scope the average to the chosen pod so a chest socket cannot pull the
+  // arm camera away from its target.
+  function center(bone) {
+    const pivot = bones.get(bone)
+    const sockets = new T.Box3()
+    pivot.traverse(node=>{
+      if (node.name.startsWith('Socket')) sockets.expandByPoint(node.getWorldPosition(new T.Vector3()))
+    })
+    if (sockets.isEmpty()) return pivot.getWorldPosition(new T.Vector3())
+    return sockets.getCenter(new T.Vector3())
+  }
+  const leg = bones.has('CylinderL') ? 'CylinderL' : 'ShinL'
+  const linkage = center(leg)
+  if (leg==='CylinderL' && bones.has('PistonL')) linkage.lerp(center('PistonL'),.5)
+  const pod = bones.has('PodR') ? 'PodR' : 'ShoulderR'
+  return {
+    home:    [null,[0,ground+.47,0],[-.47,.23,1],1.48,1.27],
+    chassis: ['Chassis',[0,.18,.1],[.32,.27,1],.65,.66],
+    arm:     [pod,center(pod).toArray(),[-.43,.25,1],.46,.45],
+    tower:   ['Chassis',[0,.2,-.09],[.49,.34,-1],.66,.74],
+    leg:     [leg,linkage.toArray(),[1,.15,-.55],.55,.47]
+  }
+}
+
+async function load(asset) {
+  const bytes = new Uint8Array(asset.size)
+  let offset = 0, received = 0
+  async function worker() {
+    while (offset < bytes.length) {
+      const start = offset
+      offset += asset.chunk
+      const path = asset.prefix+'-'+(start/asset.chunk)+'.bin'
+      const res = await fetch(path)
+      if (!res.ok) throw Error('模型分块请求失败 ' + res.status)
+      const part = new Uint8Array(await res.arrayBuffer())
+      if (part.length!==Math.min(asset.size-start, asset.chunk)) throw Error('模型下载不完整')
+      bytes.set(part,start)
+      received += part.length
+      $('progress').value = received / bytes.length
+      $('loading').textContent = '正在加载 ' + Math.round(received/bytes.length*100) + '%'
+    }
+  }
+  await Promise.all(Array.from({length:4},worker))
+  $('loading').textContent = '正在准备贴图与动作'
+  const {scene:model,animations} = await new GLTFLoader().parseAsync(bytes.buffer,'')
+  const mixer = new T.AnimationMixer(model)
+  const actions = new Map(animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
+  for (const item of motion.clips) if (!actions.has(item.name)) throw Error('模型缺少动作 ' + item.name)
+  const bones = new Map()
+  let triangles = 0
+  model.traverse(node=>{
+    if (node.isBone) bones.set(node.name.replace(/[._]/g,''),node)
+    if (!node.isMesh) return
+    node.castShadow = node.receiveShadow = true
+    if (node.isSkinnedMesh) node.frustumCulled = false
+    triangles += (node.geometry.index?.count ?? node.geometry.attributes.position.count)/3
+  })
+  model.updateMatrixWorld(true)
+  const root = bones.get('Root')
+  const origin = root.position.clone()
+  const feet = []
+  const {footX,footZ} = motion.soles ?? {footX:[.16,-.16],footZ:[-.13,.09]}
+  for (const [i,side] of ['L','R'].entries()) {
+    const bone = bones.get('Foot'+side)
+    if (!bone) continue
+    for (const z of [footZ[0],(footZ[0]+footZ[1])/2,footZ[1]]) {
+      feet.push({bone,local:bone.worldToLocal(new T.Vector3(footX[i],ground,z))})
+    }
+  }
+
+  // Points in the bind pose move with their real joints, even when the body
+  // twists or the shoulder turns. The inspection camera can still pan freely.
+  const presets = cameras(bones)
+  for (const [key,p] of Object.entries(presets)) {
+    const bone = bones.get(p[0])
+    const local = new T.Vector3(...p[1])
+    if (bone) bone.worldToLocal(local)
+    presets[key] = {bone,local,dir:new T.Vector3(...p[2]).normalize(),height:p[3],width:p[4]}
+  }
+  let current
+  function pose(name,time) {
+    const action = actions.get(name)
+    if (current !== action) {
+      current?.stop()
+      current = action
+      action.setLoop(T.LoopOnce,1)
+      action.clampWhenFinished = true
+      action.reset().play()
+    }
+    action.time = Math.min(time,action.getClip().duration)
+    mixer.update(0)
+    // Keep the tracked chassis over the plate. Retain bounce, recoil and yaw.
+    model.position.set(origin.x-root.position.x,0,origin.z-root.position.z)
+    model.updateMatrixWorld(true)
+  }
+  return {model,presets,pose,feet,triangles,asset,bytes}
+}
+
+async function start() {
+  if (motion.mech!=='Ymir') {
+    views.find(b=>b.dataset.view==='arm').lastChild.textContent = '挂舱'
+    views.find(b=>b.dataset.view==='tower').lastChild.textContent = '背部'
+  }
+  const canvas = $('stage')
+  const renderer = new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = T.PCFShadowMap
+  renderer.toneMapping = T.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.03
+  const {scene,updateFeet} = studio(renderer,ground)
+  const camera = new T.PerspectiveCamera(25,1,.008,18)
+  const controls = new OrbitControls(camera,canvas)
+  controls.minDistance = .17
+  controls.maxDistance = 8
+  controls.rotateSpeed = .68
+  controls.zoomSpeed = .94
+  controls.zoomToCursor = true
+  controls.autoRotateSpeed = 1.1
+
+  let active, view='home', busy=false, frame=0
+  let current = motion.clips.find(c=>c.name==='Idle') ?? motion.clips[0]
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let dirty=true, previous=0
+  const focus = new T.Vector3()
+  const point = new T.Vector3()
+  function tracking() {
+    const {local,bone} = active.presets[view]
+    point.copy(local)
+    if (bone) point.applyMatrix4(bone.matrixWorld)
+    return point
+  }
+  function spin(on) {
+    controls.autoRotate = on
+    $('spin').setAttribute('aria-pressed',on)
+    dirty = true
+  }
+  controls.addEventListener('start',()=>spin(false))
+  controls.addEventListener('change',()=>{dirty=true})
+  function preset(key) {
+    view = key
+    spin(false)
+    canvas.parentElement.classList.toggle('detail', key!=='home')
+    views.forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===key))
+    if (!active) return
+    const p = active.presets[view]
+    const scale = innerHeight<=570 ? 1.11 : camera.aspect<.85 ? 1.12 : 1
+    const height = Math.max(p.height*scale,p.width/camera.aspect)
+    const distance = height/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2)))
+    controls.target.copy(focus.copy(tracking()))
+    camera.position.copy(controls.target).addScaledVector(p.dir,distance)
+    controls.update()
+    dirty = true
+  }
+  function resize() {
+    const w=canvas.clientWidth,h=canvas.clientHeight
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(3_000_000/(w*h))))
+    renderer.setSize(w,h,false)
+    camera.aspect=w/h
+    camera.updateProjectionMatrix()
+    preset(view)
+  }
+  resize()
+  window.addEventListener('resize',resize)
+  function play(on) {
+    playing = on
+    $('glyph').setAttribute('d',on?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 3l14 9-14 9z')
+    $('play').setAttribute('aria-pressed',on)
+    dirty = true
+  }
+  function select(name) {
+    current = motion.clips.find(c=>c.name===name)
+    $('clips').value = name
+    $('seek').max = current.frames-1
+    frame=0
+    dirty=true
+  }
+  function seek(value) {
+    play(false)
+    frame = T.MathUtils.euclideanModulo(value,current.frames)
+  }
+  for (const {name,label} of motion.clips) $('clips').add(new Option(label,name))
+  $('clips').onchange = e=>{select(e.target.value);play(true)}
+  $('seek').oninput = e=>seek(Number(e.target.value))
+  $('play').onclick = ()=>play(!playing)
+  $('spin').onclick = ()=>spin(!controls.autoRotate)
+  $('reset').onclick = ()=>preset('home')
+  if (!document.fullscreenEnabled) $('expand').hidden=true
+  $('expand').onclick = ()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+  $('save').onclick = ()=>{
+    if (!active) return
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([active.bytes],{type:'model/gltf-binary'}))
+    a.download=active.asset.filename
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  }
+  $('save').disabled = true
+  select(current.name)
+  play(playing)
+
+  async function change(key) {
+    if (busy || (active && active===cache.get(key))) return
+    busy = true
+    // Pause both motion and orbit when comparing the exact same frame.
+    if (active) {play(false);spin(false)}
+    variants.forEach(el=>el.disabled=true)
+    $('progress').value = 0
+    $('loading').textContent = '正在加载模型'
+    $('status').hidden = false
+    if (!cache.has(key)) cache.set(key,await load(assets[key]))
+    const first = !active
+    if (active) scene.remove(active.model)
+    active = cache.get(key)
+    scene.add(active.model)
+    active.pose(current.name,frame/motion.fps)
+    if (first) preset(view)
+    $('stats').textContent = active.triangles.toLocaleString('en-US')+' 三角面　·　'+(active.asset.size/1e6).toFixed(1)+' MB'
+    $('save').disabled = false
+    variants.forEach(el=>{
+      el.setAttribute('aria-pressed',el.dataset.asset===key)
+      el.disabled=false
+    })
+    busy=false
+    $('status').hidden=true
+    dirty=true
+  }
+
+  variants.forEach(el=>el.onclick=()=>change(el.dataset.asset).catch(fail))
+  views.forEach(el=>el.onclick=()=>preset(el.dataset.view))
+  window.addEventListener('keydown',e=>{
+    if (e.altKey||e.ctrlKey||e.metaKey) return
+    if (e.code==='KeyA') change('original').catch(fail)
+    else if (e.code==='KeyB') change('refined').catch(fail)
+    else if (e.target.matches('input,select')) return
+    else if (e.code==='Space' && !e.target.matches('button')) play(!playing)
+    else if (e.key==='ArrowLeft') seek(Math.floor(frame)-1)
+    else if (e.key==='ArrowRight') seek(Math.floor(frame)+1)
+    else if (e.code==='KeyR') preset('home')
+    else if (e.key>='1'&&e.key<='5') views[Number(e.key)-1]?.click()
+    else return
+    e.preventDefault()
+  })
+  await change('refined')
+  const move = new T.Vector3()
+  function draw(now) {
+    const dt = previous?Math.min(.15,(now-previous)/1000):0
+    previous = now
+    if (!playing && !dirty && !controls.autoRotate) return
+    if (playing) frame = (frame+dt*motion.fps)%current.frames
+    active.pose(current.name,frame/motion.fps)
+    updateFeet(active.feet)
+    move.subVectors(tracking(),focus)
+    camera.position.add(move)
+    controls.target.add(move)
+    focus.copy(point)
+    controls.update(dt)
+    const index = Math.floor(frame)
+    $('seek').value = index
+    $('seek').style.setProperty('--percent',index/(current.frames-1)*100+'%')
+    $('time').textContent = (index+1)+' / '+current.frames
+    renderer.render(scene,camera)
+    dirty=false
+  }
+  renderer.setAnimationLoop(draw)
+}
+
+function fail(err) {
+  console.error(err)
+  $('status').hidden=false
+  $('loading').textContent = '加载失败 · '+err.message
+  $('progress').hidden=true
+  $('retry').hidden=false
+  $('retry').onclick = ()=>location.reload()
+}
+start().catch(fail)
