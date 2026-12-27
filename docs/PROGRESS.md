@@ -178,7 +178,9 @@
 ## 第三批重型机甲 · Mad Cat
 
 - [x] [攻略第 20、46 页与说明书第 7 页](../art/Mad%20Cat/Research/README.md)核对两门 PPC、两挺机枪与四组 Javelin LRM。保留分类、吨位、速度和特殊装备的差异。
-- [x] 提交 `7549b72` 存档[前斜图](../art/Mad%20Cat/concepts/README.md)和[四张独立视图](../art/Mad%20Cat/Hi3D/Review.html)。修正左侧肩舱排数和腿部折向，复测五档屏宽和下载。已按 45 积分实时报价发起[唯一一次重建](../art/Mad%20Cat/Hi3D/README.md)，待核对实扣。
+- [x] 提交 `7549b72` 存档[前斜图](../art/Mad%20Cat/concepts/README.md)和[四张独立视图](../art/Mad%20Cat/Hi3D/Review.html)。修正左侧肩舱排数和腿部折向，复测五档屏宽和下载。已按 45 积分实时报价发起[唯一一次重建](../art/Mad%20Cat/Hi3D/README.md)。提交 `0ec6531` 记录任务，已核对原模与 45 积分实扣。
+
+- [x] [高模工程及四向渲染](../art/Mad%20Cat/Hi3D/README.md#原模复检)已复开，存档 1,974,586 面，实测在线和离线交互。
 
 ## 第三批重型机甲 · Timber Wolf
 
