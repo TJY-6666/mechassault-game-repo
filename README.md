@@ -21,6 +21,7 @@
 | 11 | [Thor](art/Thor/README.md) | [攻略与图卡](art/Thor/Research/README.md) · [修模和机械拆件](art/Thor/Mechanical/README.md) | [四级游戏版](art/Thor/GameReady/README.md) · [19 段动作与样片](art/Thor/Motion/README.md) |
 | 12 | [Summoner](art/Summoner/README.md) | [攻略与图卡](art/Summoner/Research/README.md) · [修模和机械拆件](art/Summoner/Mechanical/README.md) | [四级游戏版](art/Summoner/GameReady/README.md) · [19 段动作与样片](art/Summoner/Motion/README.md) |
 | 13 | [Mad Cat](art/Mad%20Cat/README.md) | [攻略与图卡](art/Mad%20Cat/Research/README.md) · [修模和机械拆件](art/Mad%20Cat/Mechanical/README.md) | [四级游戏版](art/Mad%20Cat/GameReady/README.md) · [16 段动作与样片](art/Mad%20Cat/Motion/README.md) |
+| 14 | [Timber Wolf](art/Timber%20Wolf/README.md) | [攻略与图卡](art/Timber%20Wolf/Research/README.md) · [修模和机械拆件](art/Timber%20Wolf/Mechanical/README.md) | [四级游戏版](art/Timber%20Wolf/GameReady/README.md) · [16 段动作与样片](art/Timber%20Wolf/Motion/README.md) |
 
 运行 `npm test` 核对已交付机体的四级静态模型、碰撞体、蒙皮和动作。用 `npm run lod` 和 `npm run motion` 生成相应预览。Kit Fox 与 Uller 作为原有基准保留。
 

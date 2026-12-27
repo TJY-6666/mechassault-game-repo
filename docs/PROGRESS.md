@@ -198,6 +198,9 @@
 - [x] 提交 `219e42b` 存档原模。[41 件机械拆分](../art/Timber%20Wolf/Mechanical/README.md)保留两座肩舱、两对上下管口、座舱两侧短管，校准上下臂管、面颊管和肩舱孔位。复核 36 处连接、展开与试姿。
 - [x] [四级 PBR 和 26 个碰撞凸包](../art/Timber%20Wolf/GameReady/README.md)复检通过。确认 30 个肩舱孔、2 个面颊管和 4 个臂管保持凹入，检查 900 条射线和 32 组轮廓。
 
+- [x] 提交 `fd7642c` 存档机械与 LOD。复开[动作工程与 16 段动作](../art/Timber%20Wolf/Motion/README.md)。78 个关节含 36 个挂点，四级分别复测 1,045 个姿态、每帧 298 对部件，未见相交。
+- [x] [整机交付](../art/Timber%20Wolf/README.md)。双臂独立响应、肩舱跟随、膝部液压、脚掌落地、35.8 秒有声样片、在线与离线预览通过，已核对 Timber Wolf-Motion.zip。
+
 ## 第四批突击型机甲 · Atlas
 
 - [x] [核对图卡与配装](../art/Atlas/Research/README.md)。攻略第 21 页列 AMS，说明书第 7 页列无特殊设备。实际射口待核。
