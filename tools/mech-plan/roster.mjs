@@ -22,7 +22,8 @@ const expected = {
   Thor: [41,25,25,13],
   Summoner: [40,24,24,14],
   'Mad Cat': [39,24,24,34],
-  'Timber Wolf': [41,26,26,36]
+  'Timber Wolf': [41,26,26,36],
+  Atlas: [41,26,26,6]
 }
 const rows = readFileSync(new URL('../../docs/MECH_GOAL.md', import.meta.url),'utf8')
   .split('\n').filter(row => /^\| \d{2} \|/.test(row))

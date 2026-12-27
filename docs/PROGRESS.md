@@ -211,6 +211,9 @@
 - [x] 提交 `4e02f63` 存档原模。[41 件机械拆分](../art/Atlas/Mechanical/README.md)分出头甲、胸前装甲和双拳，校准膝部液压、拳部双孔和胸前短管。复核 36 处连接、展开与试姿。
 - [x] [四级 PBR 和 26 个碰撞凸包](../art/Atlas/GameReady/README.md)复检通过。确认 2 个胸前短管和 4 个拳部管口保持凹入，检查 150 条射线和 32 组轮廓。
 
+- [x] 提交 `1a951c5` 存档机械与 LOD。复开[动作工程与 16 段动作](../art/Atlas/Motion/README.md)。48 个关节含 6 个挂点，四级分别复测 1,045 个姿态、每帧 298 对部件，未见相交。
+- [x] [整机交付](../art/Atlas/README.md)。双臂独立响应、胸甲跟随、膝部液压、脚掌落地、35.8 秒有声样片、在线与离线预览通过，已核对 Atlas-Motion.zip。
+
 ## 第四批突击型机甲 · Prometheus
 
 - [x] [核对图卡与配装](../art/Prometheus/Research/README.md)。攻略第 22 页列三门 Laser、双高斯炮、双 Hammer 和 AMS。具体挂位待核。
