@@ -177,6 +177,11 @@
 - [x] [核对图卡与配装](../art/Atlas/Research/README.md)。攻略第 21 页列 AMS，说明书第 7 页列无特殊设备。实际射口待核。
 - [x] 提交 `921d8dc` 存档[前斜图](../art/Atlas/concepts/README.md)和[四张独立视图](../art/Atlas/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 97.51%、97.86%。实测在线、离线、五档屏宽和下载。尚未提交重建。
 
+## 第四批突击型机甲 · Prometheus
+
+- [x] [核对图卡与配装](../art/Prometheus/Research/README.md)。攻略第 22 页列三门 Laser、双高斯炮、双 Hammer 和 AMS。具体挂位待核。
+- [x] 提交 `6fe349d` 存档[前斜图](../art/Prometheus/concepts/README.md)和[四张独立视图](../art/Prometheus/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 97.35%、98.01%。实测在线、离线、五档屏宽和下载。尚未提交重建。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
