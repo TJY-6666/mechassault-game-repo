@@ -46,7 +46,7 @@
 | 12 | 重型 | Summoner | 20 | 待取回原模 | 左右两种前臂，肩筒暂取九孔。双炮、Hammer 的实际挂位待核。 | [资料](../art/Summoner/Research/README.md) · [四视图](../art/Summoner/Hi3D/Review.html) · [记录](../art/Summoner/Hi3D/README.md) |
 | 13 | 重型 | Mad Cat | 20 | 四视图就绪 | 攻略列 75 吨、目标干扰，说明书列 100 吨、Chaff。内下角盖板和管口分配待核。 | [资料](../art/Mad%20Cat/Research/README.md) · [四视图](../art/Mad%20Cat/Hi3D/Review.html) · [记录](../art/Mad%20Cat/Hi3D/README.md) |
 | 14 | 重型 | Timber Wolf | 21 | 四视图就绪 | 双高斯、四组 Crossbow，无目标干扰。肩舱内角封盖与各管口分工待核。 | [资料](../art/Timber%20Wolf/Research/README.md) · [四视图](../art/Timber%20Wolf/Hi3D/Review.html) · [记录](../art/Timber%20Wolf/Hi3D/README.md) |
-| 15 | 突击型 | Atlas | 21 | 待制作 | 100 吨机体的重心转移、停步惯性与装甲净空。 | — |
+| 15 | 突击型 | Atlas | 21 | 四视图就绪 | 攻略第 21 页列 AMS，说明书第 7 页列无特殊设备。实际射口待核。 | [资料](../art/Atlas/Research/README.md) · [四视图](../art/Atlas/Hi3D/Review.html) · [记录](../art/Atlas/Hi3D/README.md) |
 | 16 | 突击型 | Prometheus | 22 | 待制作 | 比较 Atlas，核查三种武器配置和肩腰活动范围。 | — |
 | 17 | 突击型 | Ragnarok | 97 | 待制作 | 单独核查 Lava Gun、护盾资料与重装姿态。 | — |
 | 18 | 突击型 | Ymir | 104 | 待制作 | 与 Ragnarok 分开登记，检查四门炮的结构和挂载空间。 | — |

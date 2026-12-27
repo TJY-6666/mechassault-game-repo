@@ -172,6 +172,11 @@
 - [x] [攻略第 21、99 页与说明书第 8 页](../art/Timber%20Wolf/Research/README.md)核对双脉冲激光、双高斯炮与四组 Crossbow。无目标干扰或跳喷。
 - [x] 提交 `49630be` 存档[前斜图](../art/Timber%20Wolf/concepts/README.md)和[四张独立视图](../art/Timber%20Wolf/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比均为 98.97%。实测五档屏宽和下载。尚未提交重建。
 
+## 第四批突击型机甲 · Atlas
+
+- [x] [核对图卡与配装](../art/Atlas/Research/README.md)。攻略第 21 页列 AMS，说明书第 7 页列无特殊设备。实际射口待核。
+- [x] 提交 `921d8dc` 存档[前斜图](../art/Atlas/concepts/README.md)和[四张独立视图](../art/Atlas/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 97.51%、97.86%。实测在线、离线、五档屏宽和下载。尚未提交重建。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
