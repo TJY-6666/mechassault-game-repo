@@ -224,6 +224,9 @@
 - [x] 提交 `c74bcbf` 存档原模。[41 件机械拆分](../art/Prometheus/Mechanical/README.md)分出头甲、胸前装甲和双拳，校准膝部液压、拳部双孔和胸前短管。复核 36 处连接、展开与试姿。
 - [x] [四级 PBR 和 26 个碰撞凸包](../art/Prometheus/GameReady/README.md)复检通过。确认 2 个胸前短管和 4 个拳部管口保持凹入，检查 150 条射线和 32 组轮廓。
 
+- [x] 提交 `f717fce` 存档机械与 LOD。复开[动作工程与 16 段动作](../art/Prometheus/Motion/README.md)。48 个关节含 6 个挂点，四级分别复测 1,045 个姿态、每帧 298 对部件，未见相交。
+- [x] [整机交付](../art/Prometheus/README.md)。双臂独立响应、胸甲跟随、膝部液压、脚掌落地、35.8 秒有声样片、在线与离线预览通过，已核对 Prometheus-Motion.zip。
+
 ## 第四批突击型机甲 · Ragnarok
 
 - [x] [核对图卡与配装](../art/Ragnarok/Research/README.md)。攻略第 97 页列 Lava Gun、双高斯炮、四组 Javelin 与护盾。开火图指向右肩。

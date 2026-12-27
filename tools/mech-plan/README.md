@@ -21,10 +21,10 @@ python tools/mech-plan/check.py
 
 ## 批次复检
 
-在构建离线预览和动作包后，可用下列命令检查生产队列前十五台。省略 `--count` 时检查标记为已交付的全部机体。默认读取 tmp/ 的 ZIP。可用 `--archives` 指向实际交付目录。未提供 `--site` 时只查文件。
+在构建离线预览和动作包后，可用下列命令检查生产队列前十六台。省略 `--count` 时检查标记为已交付的全部机体。默认读取 tmp/ 的 ZIP。可用 `--archives` 指向实际交付目录。未提供 `--site` 时只查文件。
 
 ```sh
-python tools/mech-plan/deliveries.py --count 15 --archives /workspace --site http://127.0.0.1:3000/
+python tools/mech-plan/deliveries.py --count 16 --archives /workspace --site http://127.0.0.1:3000/
 ```
 
 复核原始图、原模和工程摘要，检查四级文件、八向轮廓、碰撞体、跳喷适用性、动作采样、文档相对链接和压缩包成员。指定站点时，逐一访问图卡对照、四图、母版、拆件、LOD 和动作页面。该检查与逐台 WebGL 测试分别进行。
