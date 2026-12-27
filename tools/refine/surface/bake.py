@@ -17,6 +17,62 @@ import numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt
 from scipy.spatial import cKDTree
+from scipy.spatial.transform import Rotation
+
+# Measured bore radius and maximum coated length. Plane pairs correspond to
+# the rotating waist and tower seats. All sizes are thousandths of a GLB unit.
+RECESSES = {
+    "Ymir LOD0": (
+        {"MuzzleHigh": (16.6, 33), "MuzzleLow": (27.4, 196), "MuzzleTower": (36, 154)},
+        (7.08, 34.08, 315.85, 317, -181, -90),
+    ),
+    "Ragnarok LOD0": (
+        {
+            "MuzzleHigh": (15.45, 92),
+            "MuzzleLow": (24.25, 154),
+            "MuzzleTower": (36, 121),
+        },
+        (7.0, 34.0, 315.88, 317.08, -185, -96),
+    ),
+}
+
+
+def sockets(doc, material):
+    """Transform the port axes from socket space to the undeformed mesh."""
+    if material not in RECESSES:
+        return None
+    spec, seats = RECESSES[material]
+    bores = []
+
+    def walk(index, parent):
+        n = doc["nodes"][index]
+        if "matrix" in n:
+            local = np.array(n["matrix"]).reshape(4, 4).T
+        else:
+            local = np.eye(4)
+            q = Rotation.from_quat(n.get("rotation", [0, 0, 0, 1]))
+            local[:3, :3] = q.as_matrix() * n.get("scale", [1, 1, 1])
+            local[:3, 3] = n.get("translation", [0, 0, 0])
+        world = parent @ local
+        name = n.get("name", "")
+        kind = name.removeprefix("Socket.").split(".")[0]
+        if name.startswith("Socket.") and kind in spec:
+            # The two rigs use axial forward offsets and a tilted shoulder port.
+            # Quantize the measured frames to remove exporter float jitter.
+            centre = np.round(1000 * world[:3, 3], 2)
+            axis = world[:3, 2]
+            if abs(axis[0]) > 1e-5 or axis[2] < 0.9:
+                raise ValueError(f"Check socket direction on {name}")
+            pitch = np.deg2rad(round(np.rad2deg(np.arctan2(axis[1], axis[2])), 1))
+            bores.append([*centre, 0, np.sin(pitch), np.cos(pitch), *spec[kind]])
+        for child in n.get("children", []):
+            walk(child, world)
+
+    for node in doc["scenes"][doc.get("scene", 0)]["nodes"]:
+        walk(node, np.eye(4))
+    if len(bores) != 5:
+        raise ValueError(f"Expected five socket transforms for {material}")
+    return np.array(bores, dtype="f"), np.array(seats, dtype="f")
 
 
 def load(path):
@@ -82,7 +138,8 @@ def load(path):
     transform = np.array(
         [*((pos.max(0) + pos.min(0)) * 500), np.ptp(pos[:, 1])], dtype="f"
     )
-    return verts, faces, maps, ids, mat.get("name"), transform
+    material = mat.get("name")
+    return verts, faces, maps, ids, material, transform, sockets(doc, material)
 
 
 def creases(verts, faces):
@@ -145,7 +202,7 @@ def main():
     args = cli.parse_args()
     dest = args.output
     dest.mkdir(parents=True, exist_ok=True)
-    verts, faces, maps, ids, material, transform = load(args.source)
+    verts, faces, maps, ids, material, transform, profile = load(args.source)
     paths = [dest / f"{i}{ext}" for i, ext in zip(ids, (".jpg", ".png", ".png"))]
     if any(path.exists() for path in paths):
         raise FileExistsError("Choose an empty output directory for this bake")
@@ -177,7 +234,7 @@ def main():
                 yield ptr(x.ctypes.data)
 
         native.raster.argtypes = [ct.c_int, ct.c_int, ptr, ptr, ptr, ptr]
-        native.shade.argtypes = [ct.c_int] + [ptr] * 6
+        native.shade.argtypes = [ct.c_int, ct.c_int] + [ptr] * 6
         native.raster.restype = native.shade.restype = None
         native.raster(n, len(faces), *raw(verts, faces, surface, mask))
         print(f"{mask.mean():.2%} of texels covered", flush=True)
@@ -185,12 +242,17 @@ def main():
             raise ValueError("Insufficient UV coverage")
         curvature = edges(verts, faces, surface, mask)
         print("Edge fields baked", flush=True)
-        native.shade(n, *raw(surface, mask, curvature, *maps))
-        if material == "Ymir LOD0":
-            native.ymir.argtypes = [ct.c_int] + [ptr] * 5
-            native.ymir.restype = None
-            native.ymir(n, *raw(surface, mask, transform, *maps[:2]))
-            print("Ymir bore and contact masks baked", flush=True)
+        native.shade(
+            n, material == "Ragnarok LOD0", *raw(surface, mask, curvature, *maps)
+        )
+        if profile:
+            ports, seats = profile
+            native.recess.argtypes = [ct.c_int, ct.c_int] + [ptr] * 7
+            native.recess.restype = None
+            native.recess(
+                n, len(ports), *raw(surface, mask, transform, ports, seats, *maps[:2])
+            )
+            print(f"{material} bore and contact masks baked", flush=True)
         del surface, curvature
         # Duplicate the nearest occupied texel into padding, as in the LOD bake.
         nearest = distance_transform_edt(

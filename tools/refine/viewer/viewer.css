@@ -93,3 +93,4 @@ progress::-webkit-progress-value {background:var(--accent)}
   #time {font-size:11px}
 }
 @media(max-width:360px) {b {display:none}}
+@media(max-width:435px) {#cameras:has([data-view=back]) b {display:none}}

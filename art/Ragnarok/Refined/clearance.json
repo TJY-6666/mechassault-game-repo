@@ -1,0 +1,1 @@
+{"asset": "Ragnarok", "clips": 16, "bind": 1, "frames": 1045, "pairs": 648, "mounted": 119, "sliding": [{"rod": "Piston.L", "minOverlap": 0.006612200211721042, "maxTipError": 1.9038877313843747e-07}, {"rod": "Piston.R", "minOverlap": 0.006612120273632116, "maxTipError": 2.464366754888264e-07}], "failures": []}

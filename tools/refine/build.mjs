@@ -21,7 +21,13 @@ const finishes = {
   glass: [[.257,.021,.015], .28,.133,[.028,.001,.0006]],
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
-const recipes = {Ymir: doc=>[...upperDetails(),...legDetails(doc)]}
+const recipes = {
+  Ymir: doc=>[...upperDetails('Ymir'),...legDetails(doc)],
+  Ragnarok: async (doc,blocks)=>{
+    const {hydraulics}=await import('./hydraulics.mjs')
+    return [...upperDetails('Ragnarok'),...hydraulics(doc,blocks)]
+  }
+}
 const sha = data=>createHash('sha256').update(data).digest('hex')
 const pad=n=>(4-n%4)%4
 function unpack(b) {
@@ -102,7 +108,10 @@ function attach(doc,blocks,hardware) {
           lookup.set(key,pos.length/3)
           pos.push(...v)
           norm.push(...normal)
-          if (finish==='glass') uv.push(.5+v[0]/.089,.5-(v[1]-.273)/.0225)
+          if (finish==='glass') {
+            const [centre,height]=name==='Ragnarok'?[.2745,.0204]:[.273,.0225]
+            uv.push(.5+v[0]/.089,.5-(v[1]-centre)/height)
+          }
           else uv.push(v[(face+1)%3]/.056,v[(face+2)%3]/.056)
           ids.push(joint,0,0,0)
           weights.push(1,0,0,0)
@@ -167,7 +176,7 @@ const images=doc.images.map(({bufferView,mimeType},i)=>{
   blocks[bufferView]=bytes
   return sha(bytes)
 })
-const hardware=attach(doc,blocks,recipes[name](doc))
+const hardware=attach(doc,blocks,await recipes[name](doc,blocks))
 const result=repack(doc,blocks)
 const actual=unpack(result)
 for (const [i,block] of blocks.entries()) {

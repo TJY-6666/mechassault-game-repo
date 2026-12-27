@@ -111,7 +111,7 @@ static float scratch(float u, float v, float depth) {
     return (streak+secondary*.45f)*end*t*(.6f+.4f*sinf(depth*8+t));
 }
 
-extern "C" void shade(int size, const Surface *surface, const Byte *mask,
+extern "C" void shade(int size, int redEnamel, const Surface *surface, const Byte *mask,
                       const Edge *edge, Byte *color, Byte *orm, Byte *normal) {
     #pragma omp parallel for num_threads(2) schedule(dynamic, 512)
     for (int j=0; j<size*size; ++j) {
@@ -126,6 +126,13 @@ extern "C" void shade(int size, const Surface *surface, const Byte *mask,
         float amber=ramp(26,75,min(base.x,base.y)-base.z)*ramp(55,120,luma);
         float bare=ramp(.60f,.88f,metal)*(1-ramp(15,43,chroma))*ramp(63,118,luma);
         float opaque=ramp(15,55,luma)*(1-ramp(28,75,base.x-base.y));
+        // Red enamel sits on the shoulder stripes, toe boxes, roof and lower
+        // tube jackets. Exclude the dark red optic from the paint response.
+        float red=0;
+        if (redEnamel) {
+            red=ramp(19,48,base.x-base.y)*ramp(13,34,base.z)*ramp(40,103,base.x);
+            opaque=max(opaque,.91f*red);
+        }
         float outside=opaque*ramp(.12f,.84f,ao);
         float rise=edge[j].high, cut=edge[j].low;
         V gritGrad, skinGrad;
@@ -149,6 +156,13 @@ extern "C" void shade(int size, const Surface *surface, const Byte *mask,
         float abrasions=ramp(.19f,.63f,scrape)*ramp(.15f,.61f,uneven);
         // Minimise abrasion over the painted high visibility marks on the turret.
         float marking=amber*ramp(330,392,p.y);
+        if (redEnamel) {
+            float stripe=ramp(67,115,p.y)*ramp(263,220,p.y);
+            float pod=ramp(320,356,fabsf(p.x))*ramp(-9,17,p.y);
+            marking=max(marking,red*max(stripe,pod));
+            metal=mix(metal,.075f,red*.86f);
+            rough=mix(rough,.52f,red*.30f);
+        }
         float chipped=ramp(.642f,.813f,uneven+.21f*rise+.044f*lower+.012f*up);
         float wear=outside*sat((.26f+rise*.68f)*chipped+.63f*abrasions)
                    *(1-.67f*bare)*(1-.98f*marking);
@@ -187,12 +201,14 @@ extern "C" void shade(int size, const Surface *surface, const Byte *mask,
     }
 }
 
-// Additional Ymir-only pass, evaluated on the source atlas before re-padding.
-// All distances below are in thousandths of a glTF unit in the bind pose.
-extern "C" void ymir(int size, const Surface *surface, const Byte *mask,
-                     const float *bounds, Byte *color, Byte *orm) {
+// Model-specific seats and port frames in thousandths of a bind-space unit.
+struct Bore { V centre, axis; float radius, length; };
+static_assert(sizeof(Bore) == 32);
+
+extern "C" void recess(int size, int count, const Surface *surface, const Byte *mask,
+                       const float *bounds, const Bore *bores, const float *seats,
+                       Byte *color, Byte *orm) {
     V offset{bounds[0], bounds[1], bounds[2]};
-    const V tower{0, sinf(.28274334f), cosf(.28274334f)}; // 16.2 degrees
     #pragma omp parallel for num_threads(2) schedule(dynamic, 512)
     for (int j=0; j<size*size; ++j) {
         if (!mask[j]) continue;
@@ -222,13 +238,10 @@ extern "C" void ymir(int size, const Surface *surface, const Byte *mask,
             rough = mix(rough, 127 + 73*deep + carbon*25, interior);
             metal = mix(metal, 182 - 67*deep, interior);
         };
-        float side = p.x > 0 ? 281 : -281;
-        if (fabsf(p.x - side) < 31 && p.z > 33) {
-            bore({side,101,210.05f}, {0,0,1}, 16.6f, 33);
-            bore({side,23,230.87f}, {0,0,1}, 27.4f, 196);
+        for (int i=0; i<count; ++i) {
+            auto &port = bores[i];
+            bore(port.centre, port.axis, port.radius, port.length);
         }
-        if (p.x < -130 && p.y > 385)
-            bore({-174.58f,478.95f,140.93f}, tower, 36, 154);
 
         // Cap planes have smoothed vertex normals. Restrict the grease to the
         // contact planes themselves rather than relying on a normal threshold.
@@ -236,11 +249,11 @@ extern "C" void ymir(int size, const Surface *surface, const Byte *mask,
         auto plane = [&](float h) { return ramp(.72f, .12f, fabsf(p.y-h)); };
         if (fabsf(p.x) < 124 && fabsf(p.z+54) < 121 && p.y > 6 && p.y < 35) {
             radial = hypotf(p.x, p.z+54);
-            contact = max(plane(7.08f), plane(34.08f));
+            contact = max(plane(seats[0]), plane(seats[1]));
         }
-        if (p.x < -95 && p.x > -264 && p.y > 315 && p.y < 318) {
-            radial = hypotf(p.x+181, p.z+90);
-            contact = ramp(102, 92, radial) * max(plane(315.85f), plane(317));
+        if (p.x < -95 && p.x > seats[4]-83 && p.y > 315 && p.y < 318) {
+            radial = hypotf(p.x-seats[4], p.z-seats[5]);
+            contact = ramp(102, 92, radial) * max(plane(seats[2]), plane(seats[3]));
         }
         if (contact > 0) {
             float grime = .58f*noise(p*.22f) + .42f*noise(p*.75f);

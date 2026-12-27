@@ -20,6 +20,14 @@ function cameras(bones) {
     tower:   ['MuzzleTower',[-.175,.46,.102],[-.49,.34,1],.25,.225],
     leg:     ['CylinderL',[.155,-.224,-.062],[1,.15,-.55],.46,.35]
   }
+  if (motion.mech==='Ragnarok') return {
+    home:    [null,[-.014,-.031,0],[-.5,.235,1],1.41,1.03],
+    chassis: ['Chassis',[0,.192,.1],[.32,.27,1],.56,.52],
+    arm:     ['PodR',[-.284,.064,.192],[-.53,.25,1],.33,.28],
+    tower:   ['MuzzleTower',[-.181,.473,.106],[-.54,.2,1],.26,.23],
+    leg:     ['CylinderL',[.155,-.224,-.062],[1,.15,-.55],.46,.35],
+    back:    ['Engine',[0,.158,-.186],[.36,.23,-1],.46,.47]
+  }
   // Other motion rigs can have shoulder banks, arm banks or a single pod.
   // Scope the average to the chosen pod so a chest socket cannot pull the
   // arm camera away from its target.
@@ -120,7 +128,13 @@ async function load(asset) {
 }
 
 async function start() {
-  if (motion.mech!=='Ymir') {
+  if (motion.mech==='Ragnarok') {
+    const rear = document.createElement('button')
+    rear.dataset.view = 'back'
+    rear.innerHTML = '<b>06</b>背部'
+    $('cameras').append(rear)
+    views.push(rear)
+  } else if (motion.mech!=='Ymir') {
     views.find(b=>b.dataset.view==='arm').lastChild.textContent = '挂舱'
     views.find(b=>b.dataset.view==='tower').lastChild.textContent = '背部'
   }
@@ -259,7 +273,7 @@ async function start() {
     else if (e.key==='ArrowLeft') seek(Math.floor(frame)-1)
     else if (e.key==='ArrowRight') seek(Math.floor(frame)+1)
     else if (e.code==='KeyR') preset('home')
-    else if (e.key>='1'&&e.key<='5') views[Number(e.key)-1]?.click()
+    else if (e.key>='1'&&e.key<=String(views.length)) views[Number(e.key)-1]?.click()
     else return
     e.preventDefault()
   })

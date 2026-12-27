@@ -40,7 +40,7 @@ def serve(route):
 
 def shot(label):
     if target := os.getenv("CAPTURE"):
-        page.screenshot(path=Path(target) / f"{name}-{label}.png")
+        page.screenshot(path=Path(target) / f"{name}-{label}.png", animations="disabled")
 
 
 def check_variant(key):
@@ -114,7 +114,7 @@ with sync_playwright() as p:
     assert frame == page.input_value("#seek")
     page.select_option("#clips", "Idle")
     page.click("#play")
-    for view in ["chassis", "tower", "arm", "leg"]:
+    for view in page.locator("[data-view]").evaluate_all("buttons=>buttons.slice(1).map(b=>b.dataset.view)"):
         page.click(f'[data-view="{view}"]')
         expect(page.locator(f'[data-view="{view}"]')).to_have_attribute(
             "aria-pressed", "true"

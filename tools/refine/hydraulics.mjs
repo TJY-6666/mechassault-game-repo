@@ -1,0 +1,211 @@
+// Rigid hydraulic assemblies for the Motion LOD0 exports. Dimensions are
+// thousandths of a glTF unit. Measure each side instead of mirroring the rig.
+import {Matrix4, Quaternion, Ray, Vector3} from 'three'
+import {workshop} from './machining.mjs'
+
+const vec = a => new Vector3(...a)
+const along = (p, v, amount) => p.clone().addScaledVector(v, amount)
+const axisOf = (p, q) => q.clone().sub(p).normalize()
+const point = matrix => new Vector3().setFromMatrixPosition(matrix).multiplyScalar(1000)
+
+// blocks are bufferViews, already sliced to the start of each view.
+function survey(doc, blocks) {
+  function field(index) {
+    const a=doc.accessors[index], view=doc.bufferViews[a.bufferView], buf=blocks[a.bufferView]
+    const width={SCALAR:1,VEC3:3,VEC4:4,MAT4:16}[a.type]
+    const read={5121:'readUInt8',5123:'readUInt16LE',5125:'readUInt32LE',5126:'readFloatLE'}[a.componentType]
+    const size={5121:1,5123:2,5125:4,5126:4}[a.componentType]
+    if(!read || !width || a.sparse) throw Error('Unsupported rigid accessor '+index)
+    const stride=view.byteStride || width*size
+    const get=(i,j=0)=>buf[read]((a.byteOffset||0)+stride*i+j*size)
+    return {count:a.count,get,row:i=>Array.from({length:width},(_,j)=>get(i,j))}
+  }
+  const skin=doc.skins[0], inv=field(skin.inverseBindMatrices)
+  const joints=skin.joints.map(i=>doc.nodes[i].name)
+  const parents=new Map()
+  doc.nodes.forEach((n,i)=>n.children?.forEach(c=>parents.set(c,i)))
+  const pins=joints.map((_,i)=>point(new Matrix4().fromArray(inv.row(i)).invert()))
+  const p=doc.meshes[0].primitives[0], idx=field(p.indices)
+  const pos=field(p.attributes.POSITION), owner=field(p.attributes.JOINTS_0)
+  const groups=joints.map((name,i)=>({
+    name, id:skin.joints[i], pin:pins[i], parent:doc.nodes[parents.get(skin.joints[i])]?.name,
+    vertices:[], triangles:[]
+  }))
+  const points=Array.from({length:pos.count},(_,i)=>vec(pos.row(i)).multiplyScalar(1000))
+  points.forEach((v,i)=>groups[owner.get(i)].vertices.push(v))
+  for(let i=0;i<idx.count;i+=3) {
+    const a=idx.get(i), b=idx.get(i+1), c=idx.get(i+2)
+    groups[owner.get(a)].triangles.push([points[a],points[b],points[c]])
+  }
+  return {groups:new Map(groups.map(g=>[g.name,g])),parents,field}
+}
+
+// All Motion tracks are baked at common times per clip. Recover actual
+// pin travel so the sleeve never exits the bore or drives into the cap.
+function stroke(doc, rig, body, shaft) {
+  const chain=new Set()
+  for(const part of [body,shaft]) {
+    for(let i=part.id;i!==undefined;i=rig.parents.get(i)) chain.add(i)
+  }
+  const order=[...chain].sort((i,j)=>i-j)
+  const frames=new Map(order.map(i=>[i,new Matrix4()]))
+  const lengths=[body.pin.distanceTo(shaft.pin)]
+  for(const clip of doc.animations) {
+    const tracks=new Map(order.map(i=>[i,{}]))
+    const times=rig.field(clip.samplers[0].input)
+    for(const c of clip.channels) {
+      if(!chain.has(c.target.node)) continue
+      const s=clip.samplers[c.sampler], input=rig.field(s.input)
+      if(input.count!==times.count) throw Error('Expected common baked keys')
+      for(let k=0;k<times.count;k++) {
+        if(input.get(k)!==times.get(k)) throw Error('Inconsistent timeline '+clip.name)
+      }
+      tracks.get(c.target.node)[c.target.path]=rig.field(s.output)
+    }
+    for(let k=0;k<times.count;k++) {
+      for(const i of order) {
+        const node=doc.nodes[i], t=tracks.get(i), parent=rig.parents.get(i), m=frames.get(i)
+        if(t.scale || node.scale || node.matrix || parent>=i) throw Error('Expected ordered rigid joints')
+        const v=vec(t.translation?.row(k) || node.translation || [0,0,0])
+        const q=new Quaternion(...(t.rotation?.row(k) || node.rotation || [0,0,0,1]))
+        m.makeRotationFromQuaternion(q.normalize()).setPosition(v)
+        if(parent!==undefined) m.premultiply(frames.get(parent))
+      }
+      lengths.push(point(frames.get(body.id)).distanceTo(point(frames.get(shaft.id))))
+    }
+  }
+  return {min:Math.min(...lengths),max:Math.max(...lengths)}
+}
+
+// A turned tube has a long straight section between two vertex rings.
+// Use its measured radial envelope. End fillets and wide crimp collars
+// would otherwise overstate the radius of the working piston.
+function journal(part, axis) {
+  const stations=part.vertices.map(v=>{
+    const d=v.clone().sub(part.pin), z=d.dot(axis)
+    return {z,r:d.addScaledVector(axis,-z).length()}
+  }).sort((a,b)=>a.z-b.z)
+  if(stations.length<6) throw Error('No independent shell for '+part.name)
+  const end=stations.at(-1).z
+  let start=0,stop=0
+  for(let i=1;i<stations.length;i++) {
+    const left=stations[i-1].z, right=stations[i].z
+    if(right-left>stop-start) { start=left; stop=right }
+  }
+  const radius=Math.max(...stations.filter(s=>s.z>=start-.001*end && s.z<=stop+.001*end).map(s=>s.r))
+  if(!(end>0 && stop-start>.4*end && radius>0)) throw Error('Inspect shaft topology '+part.name)
+  return {radius,end,start,stop}
+}
+
+// Only attach a retention screw if the parent actually has a flat,
+// exposed pin face in the expected band. Probe its seat in six places.
+function retain(w, parent, pin, out, r) {
+  if(!parent) return
+  function depth(origin) {
+    const ray=new Ray(origin,out), hit=new Vector3()
+    let surface=0
+    for(const triangle of parent.triangles) {
+      if(ray.intersectTriangle(...triangle,false,hit)) surface=Math.max(surface,hit.distanceTo(origin))
+    }
+    return surface
+  }
+  const d=depth(pin)
+  if(d<1.25*r || d>2.5*r) return
+  const centre=along(pin,out,d)
+  let size=.65*r
+  for(let j=0;j<6;j++) {
+    const a=j*Math.PI/3, probe=pin.clone().add(vec([0,Math.cos(a),Math.sin(a)]).multiplyScalar(size))
+    if(Math.abs(depth(probe)-d)>.14*r) size=.45*r
+  }
+  w.mount(parent.name,centre.toArray(),out.toArray())
+  w.screw(0,0,.02*r,size,.15)
+}
+
+function mechanism(w, doc, rig, side, tune) {
+  const body=rig.groups.get('Cylinder.'+side), shaft=rig.groups.get('Piston.'+side)
+  const down=axisOf(body.pin,shaft.pin), up=down.clone().negate()
+  const out=vec([side==='L'?1:-1,0,0])
+  const radial=out.clone().addScaledVector(down,-out.dot(down)).normalize()
+  const travel=stroke(doc,rig,body,shaft)
+  const tube=journal(body,down), rod=journal(shaft,up)
+  const R=tube.radius, r=rod.radius, end=tube.end
+  const sleeve=r*1.042, lip=sleeve*1.048
+  const free=travel.min-end
+  if(lip>.91*R || free<5*r || travel.max>end+rod.end-.25*r)
+    throw Error('Check telescope dimensions on '+body.name)
+  function lathe(profile,n=24,phase=0) { w.turn(profile,n,0,0,phase) }
+
+  // Split seal, hexagonal lock ring and dirt wiper. All move with the barrel.
+  w.mount(body.name,body.pin.toArray(),down.toArray(),radial.toArray())
+  const shoulder=Math.min(tube.stop,end-1.2*R)
+  lathe([[.95*R,shoulder-R,'edge'],[1.076*R,shoulder-.91*R,'steel'],
+    [1.076*R,shoulder-.68*R,'oxide'],[1.02*R,shoulder-.6*R,'rubber'],
+    [1.02*R,shoulder-.48*R,'brass'],[1.055*R,shoulder-.43*R,'brass'],
+    [1.055*R,shoulder+.1*R,'oxide'],[.95*R,shoulder+.1*R,'oxide']])
+  lathe([[1.05*R,shoulder,'edge'],[1.235*R,shoulder+.13*R,'steel'],
+    [1.235*R,end-.36*R,'edge'],[1.12*R,end-.24*R,'oxide'],
+    [.91*R,end-.24*R,'oxide'],[.91*R,shoulder,'oxide']],10,.16)
+  lathe([[.98*R,end-.29*R,'oxide'],[1.036*R,end-.2*R,'titanium'],
+    [1.036*R,end+.07*R,'edge'],[.97*R,end+.15*R,'rubber'],
+    [.87*R,end+.15*R,'rubber'],[lip,end+.25*R,'rubber'],
+    [lip,end-.29*R,'oxide']])
+
+  // Pressure port and cap-end clamp stay clear of the moving pin seat.
+  const seat=Math.max(tube.start+R,tube.end*(tune.port ?? .26))
+  const band=seat+.64*R
+  if(band+R>shoulder-R) throw Error('No room for hydraulic collar '+body.name)
+  lathe([[.96*R,band,'edge'],[1.095*R,band+.1*R,'steel'],
+    [1.095*R,band+.4*R,'oxide'],[1.03*R,band+.47*R,'rubber'],
+    [1.03*R,band+.62*R,'brass'],[1.08*R,band+.66*R,'brass'],
+    [1.08*R,band+.77*R,'oxide'],[.96*R,band+.85*R,'oxide']])
+  w.mount(body.name,along(body.pin,down,seat).toArray(),radial.toArray(),down.toArray())
+  lathe([[.52*R,.76*R,'oxide'],[.52*R,1.14*R,'edge'],[.44*R,1.22*R,'brass'],
+    [.44*R,1.3*R,'dark'],[0,1.3*R,'dark'],[0,.76*R,'oxide']],16)
+  w.screw(0,0,1.31*R,.39*R,.21)
+
+  // The chrome jacket slides inside the wiper, sharing the rod's single
+  // weight. Retain part of the original shaft inside the barrel at full reach.
+  w.mount(shaft.name,shaft.pin.toArray(),up.toArray(),radial.toArray())
+  const collar=Math.max(rod.start+.16*r,(tune.lower ?? 4.2)*r)
+  if(collar+2*r>=free-.25*R) throw Error('Rod-end gland encroaches on piston')
+  const tip=rod.end-Math.min(.74*r,(rod.end+end-travel.max)*.4)
+  lathe([[sleeve,collar-.06*r,'chrome'],[sleeve,tip,'steel'],
+    [.97*r,tip,'steel'],[.97*r,collar-.06*r,'oxide']])
+  lathe([[1.28*r,collar,'edge'],[1.46*r,collar+.16*r,'titanium'],
+    [1.46*r,collar+.62*r,'edge'],[1.28*r,collar+.76*r,'oxide'],
+    [.97*r,collar+.76*r,'oxide'],[.97*r,collar,'dark']],10,.1)
+  lathe([[1.27*r,collar+.71*r,'rubber'],[1.27*r,collar+.96*r,'steel'],
+    [1.31*r,collar+1.02*r,'steel'],[1.31*r,collar+1.37*r,'edge'],
+    [1.2*r,collar+1.47*r,'oxide'],[r,collar+1.47*r,'oxide'],[r,collar+.71*r,'oxide']])
+  for(const part of [body,shaft]) retain(w,rig.groups.get(part.parent),part.pin,out,R)
+}
+
+// Ragnarok has a slightly domed oval recess. The surveyed semi-axes are
+// 46.12 and 33.39, and the right cover mirrors the left about the midline.
+function ragnarokCover(w, side) {
+  const sign=side==='L'?1:-1
+  const normal=[.95*sign,.31,.036], major=[.1761*sign,-.6278,.7582]
+  const across=vec(normal).cross(vec(major))
+  w.mount('Thigh.'+side,[182.203*sign,-106.1,-35.386],normal,across.toArray())
+  for(let j=0;j<8;j++) {
+    const a=(j+.5)*Math.PI/4
+    w.screw(37.4*Math.cos(a),26.3*Math.sin(a),.2,3.48,a+.19*j)
+  }
+  w.turn([[16.2,-.8,'oxide'],[16.2,.65,'steel'],[15.4,1.36,'titanium'],
+          [13.4,1.36,'oxide'],[12.8,.83,'rubber'],[11.6,.83,'brass'],
+          [11.6,1.48,'brass'],[10.85,1.91,'dark'],[0,1.91,'dark'],[0,-.8,'dark']],32)
+  w.turn([[9.85,1.67,'steel'],[9.85,3.22,'edge'],[9.03,4.04,'titanium'],
+          [4.95,4.04,'edge'],[4.33,3.5,'oxide'],[4.33,2.56,'dark'],
+          [0,2.56,'dark'],[0,1.67,'dark']],6,0,0,.12)
+}
+
+export function hydraulics(doc, blocks, tuning={}) {
+  const rig=survey(doc,blocks), w=workshop()
+  for(const side of ['L','R']) {
+    if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
+      throw Error('No independent cylinder and piston for '+side)
+    mechanism(w,doc,rig,side,tuning[side] ?? {})
+    if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)
+  }
+  return w.parts()
+}

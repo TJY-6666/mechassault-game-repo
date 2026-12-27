@@ -192,6 +192,41 @@ def sliding_joints(names, motion, pins, base, extra):
     return pairs
 
 
+def check_seats(original, added, joint):
+    """Every added assembly must touch its own moving support in bind space."""
+    def tree(g):
+        return BVHTree.FromPolygons(
+            g.reshape(-1, 3).tolist(),
+            np.arange(g.size // 3).reshape(-1, 3).tolist(),
+            all_triangles=True,
+        )
+
+    parent = list(range(len(added)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(i, j):
+        parent[root(i)] = root(j)
+
+    points = {}
+    for i, tri in enumerate(np.round(added, 7)):
+        for point in tri:
+            union(i, points.setdefault(tuple(point), i))
+    detail = tree(added)
+    for i, j in detail.overlap(detail):
+        union(i, j)
+    mounted = {root(i) for i, _ in detail.overlap(tree(original))}
+    loose = {root(i) for i in range(len(added))} - mounted
+    if loose:
+        raise ValueError((joint, "Unseated components", len(loose),
+                          added[min(loose)].mean(axis=0).tolist()))
+    return len(mounted)
+
+
 def check(name):
     path = (
         Path(__file__).resolve().parents[2]
@@ -205,6 +240,7 @@ def check(name):
     inverse = np.linalg.inv(motion)
     base, extra = [parts(mesh, read) for mesh in doc["meshes"]]
     assert extra and base and len(labels) > 1
+    mounted = sum(check_seats(base[i], a, names[i]) for i, a in extra.items())
     sliding = sliding_joints(names, motion, pins, base, extra)
     failures, count = [], 0
     for i, a in extra.items():
@@ -229,6 +265,7 @@ def check(name):
                 "bind": 1,
                 "frames": len(labels) - 1,
                 "pairs": count,
+                "mounted": mounted,
                 "sliding": list(sliding.values()),
                 "failures": failures,
             }
