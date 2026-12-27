@@ -1,0 +1,1 @@
+{"asset": "Prometheus", "clips": 16, "bind": 1, "frames": 1045, "pairs": 779, "mounted": 75, "sliding": [{"rod": "Piston.L", "minOverlap": 0.012596683291425048, "maxTipError": 2.4266322757504403e-07}, {"rod": "Piston.R", "minOverlap": 0.02369972508787649, "maxTipError": 2.1116084554865232e-07}], "failures": []}

@@ -111,7 +111,7 @@ static float scratch(float u, float v, float depth) {
     return (streak+secondary*.45f)*end*t*(.6f+.4f*sinf(depth*8+t));
 }
 
-extern "C" void shade(int size, int redEnamel, const Surface *surface, const Byte *mask,
+extern "C" void shade(int size, int scheme, const Surface *surface, const Byte *mask,
                       const Edge *edge, Byte *color, Byte *orm, Byte *normal) {
     #pragma omp parallel for num_threads(2) schedule(dynamic, 512)
     for (int j=0; j<size*size; ++j) {
@@ -129,9 +129,16 @@ extern "C" void shade(int size, int redEnamel, const Surface *surface, const Byt
         // Red enamel sits on the shoulder stripes, toe boxes, roof and lower
         // tube jackets. Exclude the dark red optic from the paint response.
         float red=0;
-        if (redEnamel) {
+        if (scheme==1) {
             red=ramp(19,48,base.x-base.y)*ramp(13,34,base.z)*ramp(40,103,base.x);
             opaque=max(opaque,.91f*red);
+        }
+        // On other machines treat only visibly chromatic areas as paint.
+        // Keep glass, decals and bare steel out of the heavy abrasion pass.
+        float paint=0;
+        if (scheme==2) {
+            paint=ramp(15,49,chroma)*ramp(52,107,luma);
+            opaque=max(opaque,.63f*paint);
         }
         float outside=opaque*ramp(.12f,.84f,ao);
         float rise=edge[j].high, cut=edge[j].low;
@@ -156,12 +163,20 @@ extern "C" void shade(int size, int redEnamel, const Surface *surface, const Byt
         float abrasions=ramp(.19f,.63f,scrape)*ramp(.15f,.61f,uneven);
         // Minimise abrasion over the painted high visibility marks on the turret.
         float marking=amber*ramp(330,392,p.y);
-        if (redEnamel) {
+        if (scheme==1) {
             float stripe=ramp(67,115,p.y)*ramp(263,220,p.y);
             float pod=ramp(320,356,fabsf(p.x))*ramp(-9,17,p.y);
             marking=max(marking,red*max(stripe,pod));
             metal=mix(metal,.075f,red*.86f);
             rough=mix(rough,.52f,red*.30f);
+        }
+        if (scheme==2) {
+            metal=mix(metal,.115f,.68f*paint);
+            rough=mix(rough,.50f,.23f*paint);
+            marking=max(marking, .72f*paint);
+            // Preserve the painted white stencils on dark armour.
+            marking=max(marking,ramp(138,184,luma)*(1-ramp(12,32,chroma)));
+            dust*=1-.55f*marking;
         }
         float chipped=ramp(.642f,.813f,uneven+.21f*rise+.044f*lower+.012f*up);
         float wear=outside*sat((.26f+rise*.68f)*chipped+.63f*abrasions)
@@ -205,7 +220,7 @@ extern "C" void shade(int size, int redEnamel, const Surface *surface, const Byt
 struct Bore { V centre, axis; float radius, length; };
 static_assert(sizeof(Bore) == 32);
 
-extern "C" void recess(int size, int count, const Surface *surface, const Byte *mask,
+extern "C" void recess(int size, int count, int measured, const Surface *surface, const Byte *mask,
                        const float *bounds, const Bore *bores, const float *seats,
                        Byte *color, Byte *orm) {
     V offset{bounds[0], bounds[1], bounds[2]};
@@ -229,10 +244,21 @@ extern "C" void recess(int size, int count, const Surface *surface, const Byte *
             if (r > radius + 2) return;
             float interior = ramp(radius+2, radius, r) * ramp(0, 3.4f, depth)
                              * ramp(length, length-4, depth);
+            if (measured) {
+                float fade = std::clamp(radius*.16f, .55f, 1.6f);
+                interior = ramp(radius+fade, radius-.2f, r)
+                           * ramp(0, min(3.4f, radius*.53f), depth)
+                           * ramp(length, length-4, depth);
+            }
             float deep = 1 - expf(-depth / (.47f * radius));
             float carbon = noise(p * .49f) * .6f + noise(p * .13f) * .4f;
             float steel = (10 + 6*carbon) + (1-deep)*(47 + 18*carbon);
             V lining{steel, steel+1.5f, steel+3};
+            if (measured) {
+                // Do not brighten a recess already blackened on the source.
+                float energy = base.dot({.2126f,.7152f,.0722f});
+                lining = lining * min(1.f,energy/(steel+1.5f));
+            }
             base = mix(base, lining, interior);
             ao = mix(ao, min(ao, 6 + 122*(1-deep)), interior);
             rough = mix(rough, 127 + 73*deep + carbon*25, interior);
@@ -247,11 +273,15 @@ extern "C" void recess(int size, int count, const Surface *surface, const Byte *
         // contact planes themselves rather than relying on a normal threshold.
         float contact = 0, radial = 0;
         auto plane = [&](float h) { return ramp(.72f, .12f, fabsf(p.y-h)); };
-        if (fabsf(p.x) < 124 && fabsf(p.z+54) < 121 && p.y > 6 && p.y < 35) {
+        if (measured && seats[1]>seats[0]) {
+            radial = hypotf(p.x-seats[2], p.z-seats[3]);
+            contact = ramp(131,109,radial)*max(plane(seats[0]),plane(seats[1]));
+        }
+        if (!measured && fabsf(p.x) < 124 && fabsf(p.z+54) < 121 && p.y > 6 && p.y < 35) {
             radial = hypotf(p.x, p.z+54);
             contact = max(plane(seats[0]), plane(seats[1]));
         }
-        if (p.x < -95 && p.x > seats[4]-83 && p.y > 315 && p.y < 318) {
+        if (!measured && p.x < -95 && p.x > seats[4]-83 && p.y > 315 && p.y < 318) {
             radial = hypotf(p.x-seats[4], p.z-seats[5]);
             contact = ramp(102, 92, radial) * max(plane(seats[2]), plane(seats[3]));
         }

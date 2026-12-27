@@ -6,6 +6,8 @@ import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {Vector3} from 'three'
 import {upperDetails} from './ymir.mjs'
+import {prometheus} from './prometheus.mjs'
+import {hydraulics} from './hydraulics.mjs'
 import {legDetails} from './legs.mjs'
 
 const finishes = {
@@ -19,14 +21,13 @@ const finishes = {
   rubber: [[.013,.016,.018], .025,.71],
   brass: [[.386,.226,.092], .87,.36],
   glass: [[.257,.021,.015], .28,.133,[.028,.001,.0006]],
+  lens: [[.036,.011,.004], .51,.16,[.057,.013,.001]],
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
 const recipes = {
   Ymir: doc=>[...upperDetails('Ymir'),...legDetails(doc)],
-  Ragnarok: async (doc,blocks)=>{
-    const {hydraulics}=await import('./hydraulics.mjs')
-    return [...upperDetails('Ragnarok'),...hydraulics(doc,blocks)]
-  }
+  Ragnarok: (doc,blocks)=>[...upperDetails('Ragnarok'),...hydraulics(doc,blocks)],
+  Prometheus: (doc,blocks)=>[...prometheus(doc,blocks),...hydraulics(doc,blocks)]
 }
 const sha = data=>createHash('sha256').update(data).digest('hex')
 const pad=n=>(4-n%4)%4
@@ -60,12 +61,12 @@ function repack(doc,blocks) {
   return Buffer.concat([h,json,Buffer.alloc(pad(json.length),32),b,...data,Buffer.alloc(pad(offset))])
 }
 
-function fittingsMaps(doc,blocks) {
+function fittingsMaps(doc,blocks,glass) {
   // These are separate from the original UV atlas and never touch its UVs.
   const data=execFileSync(process.env.PYTHON || 'python',[
     fileURLToPath(new URL('finish.py',import.meta.url))],{maxBuffer:5_000_000})
   let at=0
-  return ['Machining','Machining ORM','Laminated glass'].map(name=>{
+  return ['Machining','Machining ORM','Laminated glass'].slice(0,glass?3:2).map(name=>{
     const size=data.readUInt32LE(at)
     const bufferView=doc.bufferViews.push({buffer:0})-1
     blocks.push(data.subarray(at+4,at+4+size))
@@ -75,7 +76,7 @@ function fittingsMaps(doc,blocks) {
   })
 }
 function attach(doc,blocks,hardware) {
-  const [grain,orm,visor]=fittingsMaps(doc,blocks)
+  const [grain,orm,visor]=fittingsMaps(doc,blocks,hardware.some(p=>p.finish==='glass'))
   const skin=doc.skins[0]
   const names=skin.joints.map(i=>doc.nodes[i].name)
   const groups=new Map(), edges=new Map(), counts={}
@@ -140,7 +141,7 @@ function attach(doc,blocks,hardware) {
   for (const [finish,{pos,norm,uv,ids,weights,tri}] of groups) {
     if(pos.length/3>=65535)throw Error('Requires wider indices')
     const [rgb,metallicFactor,roughnessFactor,emissiveFactor]=finishes[finish]
-    const optic=['glass','wine'].includes(finish)
+    const optic=['glass','wine','lens'].includes(finish)
     const pbrMetallicRoughness={
       baseColorFactor:[...rgb.map(x=>optic?x:x*1.27),1],metallicFactor,
       roughnessFactor:roughnessFactor*(optic?1:1.25),

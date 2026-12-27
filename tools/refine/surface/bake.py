@@ -37,12 +37,113 @@ RECESSES = {
 }
 
 
-def sockets(doc, material):
-    """Transform the port axes from socket space to the undeformed mesh."""
-    if material not in RECESSES:
+def axial_depth(local):
+    """Earlier Motion assets lack a per-opening depth report. Check five rays."""
+    a, b, c = local.transpose(1, 0, 2)
+    u, v = b - a, c - a
+    det = u[:, 0] * v[:, 1] - u[:, 1] * v[:, 0]
+    ok = abs(det) > 1e-8
+    divisor = np.where(ok, det, 1)
+    depths = []
+    for x, y in ((0, 0), (1.5, 0), (-1.5, 0), (0, 1.5), (0, -1.5)):
+        dx, dy = x - a[:, 0], y - a[:, 1]
+        s = (dx * v[:, 1] - dy * v[:, 0]) / divisor
+        t = (dy * u[:, 0] - dx * u[:, 1]) / divisor
+        hit = ok & (s >= 0) & (t >= 0) & (s + t <= 1)
+        if not hit.any():
+            return None
+        depths.append(-(a[:, 2] + s * u[:, 2] + t * v[:, 2])[hit].max())
+    if min(depths) < 5 or max(depths) > 165 or max(depths) > 2 * min(depths):
         return None
-    spec, seats = RECESSES[material]
+    return min(depths)
+
+
+def aperture(tri, world, depth):
+    """Measure the first wall on 24 radial rays, partway into a known socket."""
+    origin = world[:3, 3] * 1000
+    frame = world[:3, :3]
+    frame = frame / np.linalg.norm(frame, axis=0)
+    # Restrict the section to triangles near this assembly before projecting.
+    local = (tri - origin) @ frame
+    local = local[(abs(local[:, :, :2]).max(2).min(1) < 68)]
+    if depth is None:
+        depth = axial_depth(local)
+        if depth is None:
+            return None
+    level = -min(8, depth * 0.34)
+    section = local[(local[:, :, 2].min(1) <= level) & (local[:, :, 2].max(1) > level)]
+    if not len(section):
+        return None
+    opposite = np.roll(section, 1, axis=1)
+    crossing = (section[:, :, 2] > level) != (opposite[:, :, 2] > level)
+    a, b = section[crossing], opposite[crossing]
+    t = (level - a[:, 2]) / (b[:, 2] - a[:, 2])
+    segments = (a[:, :2] + (b[:, :2] - a[:, :2]) * t[:, None]).reshape(-1, 2, 2)
+    # For a complete rim, every ray must hit a wall and the socket has
+    # to lie near the centre. Skip unverified or strongly asymmetric pockets.
+    angles = (np.arange(24) + 0.5) * np.pi / 12
+    directions = np.stack((np.cos(angles), np.sin(angles)))
+    perp = np.stack((-directions[1], directions[0]))
+    x, y = segments @ directions, segments @ perp
+    hit = (y[:, 0] > 0) != (y[:, 1] > 0)
+    frac = y[:, 0] / np.where(hit, y[:, 0] - y[:, 1], 1)
+    r = x[:, 0] + frac * (x[:, 1] - x[:, 0])
+    radii = np.where(hit & (r > 0), r, np.inf).min(0)
+    if not np.all(np.isfinite(radii)):
+        return None
+    low, radius, high = np.percentile(radii, [5, 65, 95])
+    if low < 2 or high > 48 or high > 1.8 * low:
+        return None
+    return [*origin, *frame[:, 2], radius, depth + max(4.5, 0.18 * depth)]
+
+
+def waist_planes(tri, pivot):
+    """Find broad opposing planar cuts above and below the waist bearing."""
+    if pivot is None:
+        return None
+    p = tri - pivot
+    a, b, c = p.transpose(1, 0, 2)
+    normal = np.cross(b - a, c - a)
+    area = abs(normal[:, 1]) * 0.5
+    mid = p.mean(1)
+    flat = (np.ptp(p[:, :, 1], axis=1) < 0.14) & (
+        np.linalg.norm(mid[:, [0, 2]], axis=1) < 120
+    )
+    cuts = []
+    for side in (-1, 1):
+        sel = (
+            flat
+            & (mid[:, 1] * side > 4)
+            & (mid[:, 1] * side < 30)
+            & (normal[:, 1] * side < 0)
+        )
+        y = mid[sel, 1]
+        if area[sel].sum() < 1000:
+            return None
+        labels = np.rint(y).astype(int) + 32
+        best = np.bincount(labels, weights=area[sel]).argmax()
+        if area[sel][labels == best].sum() < 1000:
+            return None
+        cuts.append(
+            pivot[1] + np.average(y[labels == best], weights=area[sel][labels == best])
+        )
+    if abs(sum(cuts) - 2 * pivot[1]) > 1:
+        return None
+    return [*cuts, *pivot[[0, 2]]]
+
+
+def sockets(doc, material, path, pos, faces):
+    """Transform the port axes from socket space to the undeformed mesh."""
+    spec, seats = RECESSES.get(material, ({}, None))
     bores = []
+    depths = {}
+    tri = None
+    bearing = []
+    if not spec:
+        tri = pos[faces] * 1000
+        measurements = path.parent.parent / "GameReady" / "apertures.json"
+        if measurements.is_file():
+            depths = json.loads(measurements.read_text()).get("LOD0", {})
 
     def walk(index, parent):
         n = doc["nodes"][index]
@@ -56,7 +157,20 @@ def sockets(doc, material):
         world = parent @ local
         name = n.get("name", "")
         kind = name.removeprefix("Socket.").split(".")[0]
-        if name.startswith("Socket.") and kind in spec:
+        label = name.removeprefix("Socket.")
+        if name == "Turntable":
+            bearing.append(world[:3, 3] * 1000)
+        # Ignore non-firing attachment markers such as cameras and thrusters.
+        legacy = not depths and label.startswith(("Muzzle", "Ring", "Hex"))
+        if not spec and name.startswith("Socket.") and (legacy or label in depths):
+            depth = None if legacy else depths[label] * 1000
+            row = aperture(tri, world, depth)
+            if row is None:
+                print(f"Uncertain rim {label}, kept original lining")
+            else:
+                print(f"{label} radius {row[-2]:.2f} coated length {row[-1]:.2f}")
+                bores.append(row)
+        elif name.startswith("Socket.") and kind in spec:
             # The two rigs use axial forward offsets and a tilted shoulder port.
             # Quantize the measured frames to remove exporter float jitter.
             centre = np.round(1000 * world[:3, 3], 2)
@@ -70,7 +184,15 @@ def sockets(doc, material):
 
     for node in doc["scenes"][doc.get("scene", 0)]["nodes"]:
         walk(node, np.eye(4))
-    if len(bores) != 5:
+    if not spec:
+        waist = waist_planes(tri, bearing[0]) if bearing else None
+        if not bores and not waist:
+            print("No verified seat or opening. Keeping only surface wear.")
+            return None
+        if waist:
+            print("Measured waist planes", np.round(waist[:2], 2))
+        seats = [*(waist or [0, 0, 0, 0]), 0, 0]
+    if spec and len(bores) != 5:
         raise ValueError(f"Expected five socket transforms for {material}")
     return np.array(bores, dtype="f"), np.array(seats, dtype="f")
 
@@ -139,7 +261,15 @@ def load(path):
         [*((pos.max(0) + pos.min(0)) * 500), np.ptp(pos[:, 1])], dtype="f"
     )
     material = mat.get("name")
-    return verts, faces, maps, ids, material, transform, sockets(doc, material)
+    return (
+        verts,
+        faces,
+        maps,
+        ids,
+        material,
+        transform,
+        sockets(doc, material, path, pos, faces),
+    )
 
 
 def creases(verts, faces):
@@ -243,14 +373,19 @@ def main():
         curvature = edges(verts, faces, surface, mask)
         print("Edge fields baked", flush=True)
         native.shade(
-            n, material == "Ragnarok LOD0", *raw(surface, mask, curvature, *maps)
+            n,
+            {"Ymir LOD0": 0, "Ragnarok LOD0": 1}.get(material, 2),
+            *raw(surface, mask, curvature, *maps),
         )
         if profile:
             ports, seats = profile
-            native.recess.argtypes = [ct.c_int, ct.c_int] + [ptr] * 7
+            native.recess.argtypes = [ct.c_int, ct.c_int, ct.c_int] + [ptr] * 7
             native.recess.restype = None
             native.recess(
-                n, len(ports), *raw(surface, mask, transform, ports, seats, *maps[:2])
+                n,
+                len(ports),
+                material not in RECESSES,
+                *raw(surface, mask, transform, ports, seats, *maps[:2]),
             )
             print(f"{material} bore and contact masks baked", flush=True)
         del surface, curvature

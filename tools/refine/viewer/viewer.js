@@ -28,6 +28,14 @@ function cameras(bones) {
     leg:     ['CylinderL',[.155,-.224,-.062],[1,.15,-.55],.46,.35],
     back:    ['Engine',[0,.158,-.186],[.36,.23,-1],.46,.47]
   }
+  if (motion.mech==='Prometheus') return {
+    home:    [null,[0,-.038,0],[-.53,.205,1],1.415,.975],
+    chassis: ['Chassis',[0,.282,.075],[.2,.11,1],.425,.51],
+    arm:     ['PodR',[-.267,.134,.14],[-.54,.24,1],.302,.33],
+    tower:   ['Roof',[0,.454,.01],[-.45,.19,1],.239,.289],
+    leg:     ['CylinderL',[.133,-.176,-.036],[1,.16,-.66],.51,.407],
+    left:    ['PodL',[.267,.134,.14],[.57,.2,1],.302,.33]
+  }
   // Other motion rigs can have shoulder banks, arm banks or a single pod.
   // Scope the average to the chosen pod so a chest socket cannot pull the
   // arm camera away from its target.
@@ -44,11 +52,15 @@ function cameras(bones) {
   const linkage = center(leg)
   if (leg==='CylinderL' && bones.has('PistonL')) linkage.lerp(center('PistonL'),.5)
   const pod = bones.has('PodR') ? 'PodR' : 'ShoulderR'
+  const chest = bones.get('Chassis').getWorldPosition(new T.Vector3())
+  const rear = bones.get('Engine')?.getWorldPosition(new T.Vector3()) ??
+    chest.clone().add(new T.Vector3(0,.13,-.14))
   return {
-    home:    [null,[0,ground+.47,0],[-.47,.23,1],1.48,1.27],
-    chassis: ['Chassis',[0,.18,.1],[.32,.27,1],.65,.66],
+    // Give the longest muzzles and forward toes room above the playback bar.
+    home:    [null,[0,ground+.435,0],[-.47,.23,1],1.5,1.34],
+    chassis: ['Chassis',[chest.x,chest.y+.13,chest.z+.15],[.32,.27,1],.65,.66],
     arm:     [pod,center(pod).toArray(),[-.43,.25,1],.46,.45],
-    tower:   ['Chassis',[0,.2,-.09],[.49,.34,-1],.66,.74],
+    tower:   [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.49,.34,-1],.66,.74],
     leg:     [leg,linkage.toArray(),[1,.15,-.55],.55,.47]
   }
 }
@@ -128,12 +140,18 @@ async function load(asset) {
 }
 
 async function start() {
-  if (motion.mech==='Ragnarok') {
-    const rear = document.createElement('button')
-    rear.dataset.view = 'back'
-    rear.innerHTML = '<b>06</b>背部'
-    $('cameras').append(rear)
-    views.push(rear)
+  if (motion.mech==='Ragnarok' || motion.mech==='Prometheus') {
+    const fists = motion.mech==='Prometheus'
+    if (fists) {
+      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '胸甲'
+      views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右臂'
+      views.find(b=>b.dataset.view==='tower').lastChild.textContent = '头甲'
+    }
+    const extra = document.createElement('button')
+    extra.dataset.view = fists ? 'left' : 'back'
+    extra.innerHTML = '<b>06</b>' + (fists ? '左臂' : '背部')
+    $('cameras').append(extra)
+    views.push(extra)
   } else if (motion.mech!=='Ymir') {
     views.find(b=>b.dataset.view==='arm').lastChild.textContent = '挂舱'
     views.find(b=>b.dataset.view==='tower').lastChild.textContent = '背部'

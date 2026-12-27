@@ -80,22 +80,34 @@ with sync_playwright() as p:
     check_variant("refined")
     shot("home")
     assert page.locator("#clips option").count() == len(motion["clips"])
-    for clip in motion["clips"]:
-        # Select and scrub in one task to remove timing dependence on GPU speed.
-        page.evaluate(
-            """({name,frames})=>{
-              const select = document.getElementById('clips')
+    # Wait for each actual draw instead of polling the DOM across the process
+    # boundary. Adjacent actions with the same duration must still redraw.
+    page.evaluate(
+        """async clips=>{
+          const select = document.getElementById('clips')
+          const seek = document.getElementById('seek')
+          const time = document.getElementById('time')
+          for (const {name,frames} of clips) {
+            const index = Math.floor(frames/2)
+            await new Promise((resolve,reject)=>{
+              const timer = setTimeout(()=>reject(Error('No draw for '+name)),30000)
+              const observer = new MutationObserver(()=>{
+                observer.disconnect()
+                clearTimeout(timer)
+                if (select.value!==name || time.textContent!==(index+1)+' / '+frames)
+                  reject(Error('Incorrect frame for '+name+' at '+time.textContent))
+                else resolve()
+              })
+              observer.observe(time,{childList:true})
               select.value = name
               select.dispatchEvent(new Event('change'))
-              const seek = document.getElementById('seek')
-              seek.value = Math.floor(frames/2)
+              seek.value = index
               seek.dispatchEvent(new Event('input'))
-            }""",
-            clip,
-        )
-        expect(page.locator("#time")).to_have_text(
-            f"{clip['frames']//2+1} / {clip['frames']}", timeout=30000
-        )
+            })
+          }
+        }""",
+        motion["clips"],
+    )
     print(len(motion["clips"]), "clips sampled", flush=True)
     names = {clip["name"] for clip in motion["clips"]}
     page.select_option("#clips", "Walk In Place" if "Walk In Place" in names else "Walk Forward")

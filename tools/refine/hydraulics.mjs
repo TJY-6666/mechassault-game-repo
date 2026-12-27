@@ -9,7 +9,7 @@ const axisOf = (p, q) => q.clone().sub(p).normalize()
 const point = matrix => new Vector3().setFromMatrixPosition(matrix).multiplyScalar(1000)
 
 // blocks are bufferViews, already sliced to the start of each view.
-function survey(doc, blocks) {
+export function survey(doc, blocks) {
   function field(index) {
     const a=doc.accessors[index], view=doc.bufferViews[a.bufferView], buf=blocks[a.bufferView]
     const width={SCALAR:1,VEC3:3,VEC4:4,MAT4:16}[a.type]
@@ -199,6 +199,34 @@ function ragnarokCover(w, side) {
           [0,2.56,'dark'],[0,1.67,'dark']],6,0,0,.12)
 }
 
+// The silver knee bezel on Prometheus surrounds a 19.6-unit clear seat.
+// It belongs to the shin shell, not the otherwise coincident thigh pivot.
+// Keep the white letters, enamel trim and lower-leg insignia uncovered.
+function prometheusCovers(w,side) {
+  const sign=side==='L'?1:-1
+  w.mount('Shin.'+side,[198.76*sign,-152.8,54.22],[.990*sign,.136,-.022])
+  w.turn([[19.25,-.65,'oxide'],[19.25,1.2,'edge'],[18.63,1.86,'rubber'],
+          [17.67,1.86,'oxide'],[17.31,1.41,'steel'],[16.98,1.41,'steel'],
+          [16.42,2.12,'titanium'],[10.25,2.12,'edge'],[9.62,2.72,'oxide'],
+          [8.4,2.72,'rubber'],[7.83,2.1,'oxide'],[0,2.1,'oxide'],[0,-.65,'dark']],32)
+  w.boltCircle(6,13.33,2.12,2.03,.16)
+  w.turn([[7.3,1.78,'steel'],[7.3,4.03,'edge'],[6.56,4.8,'titanium'],
+          [3.6,4.8,'edge'],[3.04,4.3,'oxide'],[3.04,2.61,'dark'],
+          [0,2.61,'dark'],[0,1.78,'dark']],6,0,0,.31)
+
+  // Slim recessed pull on the flat rectangular thigh panel. A thin gasket
+  // follows the existing bevel and keeps the brass-coloured latch visible.
+  w.mount('Thigh.'+side,[159*sign,-6,-27],[.947*sign,.26,-.19],[0,.866,-.50])
+  w.plate(0,6,1.98,36,62,3.2,4.8,'rubber','oxide',.52)
+  w.plate(0,6,2.7,34.6,60.6,1.24,4.36,'armor','steel',.48)
+  for(const x of [-12.7,12.7]) for(const y of [-18.6,30.6]) w.screw(x,y,2.7,2.44,x*.03+y*.025)
+  w.plate(0,6,3.22,20,11,.85,2.3,'oxide','steel',.29)
+  w.plate(0,6,3.43,18.6,9.6,.46,1.83,'dark','dark',.17)
+  for(const x of [-6.72,6.72]) w.plate(x,6,5.53,2.65,6.1,2.27,.63,'steel','edge',.24)
+  w.plate(0,6,5.8,14.6,2.76,1.58,.54,'steel','titanium',.22)
+  w.plate(0,3.25,3.81,4.6,1.28,.53,.4,'brass','brass',.12)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   for(const side of ['L','R']) {
@@ -206,6 +234,7 @@ export function hydraulics(doc, blocks, tuning={}) {
       throw Error('No independent cylinder and piston for '+side)
     mechanism(w,doc,rig,side,tuning[side] ?? {})
     if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)
+    if(doc.meshes[0].name?.startsWith('Prometheus-')) prometheusCovers(w,side)
   }
   return w.parts()
 }
