@@ -167,6 +167,11 @@
 - [x] [攻略第 20、46 页与说明书第 7 页](../art/Mad%20Cat/Research/README.md)核对两门 PPC、两挺机枪与四组 Javelin LRM。保留分类、吨位、速度和特殊装备的差异。
 - [x] 提交 `7549b72` 存档[前斜图](../art/Mad%20Cat/concepts/README.md)和[四张独立视图](../art/Mad%20Cat/Hi3D/Review.html)。修正左侧肩舱排数和腿部折向，复测五档屏宽和下载。尚未提交重建。
 
+## 第三批重型机甲 · Timber Wolf
+
+- [x] [攻略第 21、99 页与说明书第 8 页](../art/Timber%20Wolf/Research/README.md)核对双脉冲激光、双高斯炮与四组 Crossbow。无目标干扰或跳喷。
+- [x] 提交 `49630be` 存档[前斜图](../art/Timber%20Wolf/concepts/README.md)和[四张独立视图](../art/Timber%20Wolf/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比均为 98.97%。实测五档屏宽和下载。尚未提交重建。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。
