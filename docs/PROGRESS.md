@@ -217,7 +217,7 @@
 ## 第四批突击型机甲 · Prometheus
 
 - [x] [核对图卡与配装](../art/Prometheus/Research/README.md)。攻略第 22 页列三门 Laser、双高斯炮、双 Hammer 和 AMS。具体挂位待核。
-- [x] 提交 `6fe349d` 存档[前斜图](../art/Prometheus/concepts/README.md)和[四张独立视图](../art/Prometheus/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 97.35%、98.01%。实测在线、离线、五档屏宽和下载。尚未提交重建。
+- [x] 提交 `6fe349d` 存档[前斜图](../art/Prometheus/concepts/README.md)和[四张独立视图](../art/Prometheus/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 97.35%、98.01%。实测在线、离线、五档屏宽和下载。已按 45 积分实时报价发起[唯一一次重建](../art/Prometheus/Hi3D/README.md)，待核对实扣。
 
 ## 第四批突击型机甲 · Ragnarok
 
