@@ -27,11 +27,21 @@ class TestBudget(TestCase):
             self.now,
         )
 
-    def test_ceiling(self):
+    def test_original_ceiling(self):
+        self.budget["limit"] = 765
         self.assertEqual(self.verify(), 720)
         self.assertEqual(self.verify({i: 45 for i in range(16)}), 0)
         with self.assertRaises(ValueError):
             self.verify({i: 45 for i in range(17)})
+
+    def test_one_final_model_after_top_up(self):
+        self.assertEqual(self.budget["limit"], 810)
+        prior = {i: 45 for i in range(17)}
+        self.assertEqual(self.verify(prior, available_points=60), 0)
+        with self.assertRaises(ValueError):
+            self.verify(prior, available_points=10)
+        with self.assertRaises(ValueError):
+            self.verify({i: 45 for i in range(18)}, available_points=60)
 
     def test_duplicate(self):
         with self.assertRaises(ValueError):
