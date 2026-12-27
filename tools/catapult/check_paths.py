@@ -71,7 +71,7 @@ def main():
     count = sum(map(len, markers.values()))
     assert (
         count
-        == {"Catapult": 36, "Bowman": 34, "Thor": 11, "Summoner": 12, "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6, "Ragnarok": 5}[
+        == {"Catapult": 36, "Bowman": 34, "Thor": 11, "Summoner": 12, "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6, "Ragnarok": 5, "Ymir": 5}[
             cfg.MODEL
         ]
     )

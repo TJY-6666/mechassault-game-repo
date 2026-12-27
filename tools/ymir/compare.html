@@ -16,6 +16,7 @@ img{position:absolute;pointer-events:none}
 h1{font-size:32px;margin:0 0 10px;line-height:1.3}
 em{font:600 12px monospace;color:#ffda4e;letter-spacing:.12em}
 .row{display:flex;gap:6px;margin:10px 0;justify-content:space-between}
+#modes{display:grid;grid-template-columns:1fr 1fr}
 button{flex:1;color:inherit;background:#222c37;border:1px solid #40505e;padding:10px 0;font-size:15px;border-radius:6px;cursor:pointer}
 button[aria-pressed=true]{color:#111a23;background:#ffda4e;border-color:#ffda4e;font-weight:700}
 strong{font-size:26px;font-variant-numeric:tabular-nums;color:#67d4f6}
@@ -25,7 +26,7 @@ a{color:#9cdef9}footer{margin-top:20px;font-size:14px}
 </style>
 <main>
 <section id="sheet" aria-label="同高对齐的机体对比图">
-<img id="other" alt="Ragnarok">
+<img id="other" alt="对照视图">
 <div id="cut"><img id="target" alt="Ymir"></div><div id="line"></div>
 </section>
 <aside>
@@ -33,19 +34,20 @@ a{color:#9cdef9}footer{margin-top:20px;font-size:14px}
 <h1>Ymir 四视图校准</h1>
 <nav class="row" id="angles" aria-label="方向">
 <button value="front">正</button><button value="back">背</button><button value="left">左</button><button value="right">右</button></nav>
-<div id="modes" class="row"><button value="ragnarok">对照参考图</button><button value="assembly">对照拆件渲染</button></div>
-<div class="row"><b>Ymir</b><span id="caption"></span></div>
+<div id="modes" class="row"><button value="parts">Ymir 拆件</button><button value="master">Ymir 原模</button>
+<button value="assembly">Ragnarok 拆件</button><button value="ragnarok">Ragnarok 参考</button></div>
+<div class="row"><b>Ymir 参考图</b><span id="caption"></span></div>
 <input id="slide" type="range" aria-label="Ymir 显示比例" min="0" max="100" value="50">
-<p>拖动蓝线或滑块，向右显示更多 Ymir。左右侧以驾驶员为准。</p>
+<p>拖动蓝线或滑块，向右显示更多参考图。左右侧以驾驶员为准。</p>
 <div aria-live="polite"><strong id="score"></strong>　轮廓交并比
 <p id="height"></p></div>
-<small>图像按机高等比缩放并水平居中。读数仅用于检查外形。Ymir 尚无三维母版，管口与武器的对应关系待核。</small>
-<footer><a href="../views/">Ymir 原图</a>　<a href="../../ragnarok/mechanical/">Ragnarok 拆件</a></footer>
+<small>图像按机高等比缩放并水平居中。读数仅用于检查外形。管口与武器的对应关系待核。</small>
+<footer><a href="../views/">Ymir 原图</a>　<a href="../mechanical/">Ymir 拆件</a>　<a href="../../ragnarok/mechanical/">Ragnarok 拆件</a></footer>
 </aside></main>
 <script>
 const report=/*REPORT*/{};
 const el=id=>document.getElementById(id);
-let view='front',mode='ragnarok';
+let view='front',mode='parts';
 function place(id,info,url){
   const [x,y,right,bottom]=info.bounds, h=bottom-y+1;
   const img=el(id);
@@ -57,11 +59,11 @@ function place(id,info,url){
 function show(){
   const d=report[view];
   place('target',d.ymir,'../views/'+view+'.png');
-  place('other',d[mode],(mode==='assembly'?'./':'../../ragnarok/views/')+view+'.png');
-  el('caption').textContent=mode==='assembly'?'Ragnarok 拆件渲染':'Ragnarok 参考图';
+  place('other',d[mode],(mode==='ragnarok'?'../../ragnarok/views/':mode+'-')+view+'.png');
+  el('other').alt=el('caption').textContent=document.querySelector('#modes [value='+mode+']').textContent;
   el('score').textContent=d[mode].iou_pct.toFixed(2)+'%';
   const arm=d.ymir.arm_from_top_pct;
-  el('height').textContent=arm?'从机顶向下量，Ymir 上、下管口中心约在机高的 '+arm.map(x=>x.toFixed(2)+'%').join(' 和 ')+'。':'背面看不到前臂管口。检查右肩炮、背部散热格栅和脚跟。';
+  el('height').textContent=arm?'从机顶向下量，Ymir 参考图上、下管口中心约在机高的 '+arm.map(x=>x.toFixed(2)+'%').join(' 和 ')+'。':'背面看不到前臂管口。检查右肩炮、背部散热格栅和脚跟。';
   for(const btn of document.querySelectorAll('button'))
     btn.setAttribute('aria-pressed',[view,mode].includes(btn.value));
 }

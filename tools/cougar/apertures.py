@@ -27,7 +27,7 @@ def first_surface(triangles, x, y):
 
 
 def seated_bore(key, tri, load, sockets):
-    """Ragnarok has separately sealed annular tips. Trace into the receiver."""
+    """Ragnarok and Ymir have separately sealed annular tips. Trace into the receiver."""
     origin = world(key).copy()
     origin[2] = tri[...,2].max()
     if key == "MuzzleTower":
@@ -68,7 +68,7 @@ def scan(path, sockets):
         if not (key.startswith(("Muzzle", "RingBrow", "RingAux")) or key in banks):
             continue
         tri = load(key)
-        if MODEL == "Ragnarok":
+        if MODEL in {"Ragnarok", "Ymir"}:
             tri = seated_bore(key,tri,load,sockets)
             points = {key:[0.,0.,0.]}
         elif key in banks:
@@ -98,7 +98,7 @@ def main():
         "Bowman": 34,
         "Thor": 11,
         "Summoner": 12,
-        "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6, "Ragnarok": 5,
+        "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6, "Ragnarok": 5, "Ymir": 5,
     }[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}

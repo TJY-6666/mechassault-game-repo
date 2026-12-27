@@ -120,7 +120,7 @@ def check(level):
                     assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
                     assert np.max(np.abs(stroke[:21])) < 1e-6
                     assert np.max(np.abs(stroke[29:])) < 1e-6
-        if cfg.MODEL in {"Thor", "Summoner", "Ragnarok"}:
+        if cfg.MODEL in {"Thor", "Summoner", "Ragnarok", "Ymir"}:
             relative = np.linalg.inv(skin[:, index("Chassis")])
             drum = relative @ skin[:, index("Tower")]
             tilt = np.rad2deg(np.arctan2(-drum[:, 1, 2], drum[:, 2, 2]))
@@ -139,7 +139,7 @@ def check(level):
                     assert (
                         np.max(abs(relative @ skin[:, index(tube + side)] - pod)) < 1e-5
                     )
-                if cfg.MODEL == "Ragnarok":
+                if cfg.MODEL in {"Ragnarok", "Ymir"}:
                     tip = relative @ skin[:, index("MuzzleTower")]
                     assert np.max(abs(tip - drum)) < 1e-5
                 else:
@@ -318,8 +318,9 @@ def check(level):
         "Thor",
         "Summoner",
         "Ragnarok",
+        "Ymir",
     }:
-        assert len(response) == (3 if cfg.MODEL in {"Thor", "Summoner", "Ragnarok"} else 2)
+        assert len(response) == (3 if cfg.MODEL in {"Thor", "Summoner", "Ragnarok", "Ymir"} else 2)
         assert set(strokes) == {"Knee"}
         result["podPitch" if cfg.MODEL in {"Catapult", "Bowman"} else "armPitch"] = (
             response

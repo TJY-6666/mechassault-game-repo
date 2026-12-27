@@ -1,0 +1,37 @@
+{
+  "Master": {
+    "MuzzleHigh.L": 0.0244921,
+    "MuzzleLow.L": 0.1814707,
+    "MuzzleHigh.R": 0.0244921,
+    "MuzzleLow.R": 0.1814707,
+    "MuzzleTower": 0.1391783
+  },
+  "LOD0": {
+    "MuzzleHigh.L": 0.0244614,
+    "MuzzleLow.L": 0.1816596,
+    "MuzzleHigh.R": 0.0244614,
+    "MuzzleLow.R": 0.1816596,
+    "MuzzleTower": 0.1391855
+  },
+  "LOD1": {
+    "MuzzleHigh.L": 0.0244154,
+    "MuzzleLow.L": 0.1802118,
+    "MuzzleHigh.R": 0.0244154,
+    "MuzzleLow.R": 0.1802118,
+    "MuzzleTower": 0.1392156
+  },
+  "LOD2": {
+    "MuzzleHigh.L": 0.0244154,
+    "MuzzleLow.L": 0.1809082,
+    "MuzzleHigh.R": 0.0244154,
+    "MuzzleLow.R": 0.1809082,
+    "MuzzleTower": 0.1390463
+  },
+  "LOD3": {
+    "MuzzleHigh.L": 0.0242692,
+    "MuzzleLow.L": 0.1795511,
+    "MuzzleHigh.R": 0.0242692,
+    "MuzzleLow.R": 0.1795511,
+    "MuzzleTower": 0.1390832
+  }
+}

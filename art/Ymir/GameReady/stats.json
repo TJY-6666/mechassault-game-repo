@@ -1,0 +1,119 @@
+{
+  "Master": {
+    "triangles": 1843892,
+    "vertices": 1000829,
+    "primitives": 108,
+    "materials": 5,
+    "bytes": 55920844,
+    "textures": [
+      8192,
+      8192
+    ],
+    "rgba8MipMiB": 682.67
+  },
+  "LOD0": {
+    "triangles": 95166,
+    "vertices": 70977,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 33509196,
+    "textures": [
+      4096,
+      4096,
+      4096
+    ],
+    "rgba8MipMiB": 256.0,
+    "yawIoU": [
+      0.999298,
+      0.998471,
+      0.998553,
+      0.998513,
+      0.999298,
+      0.998471,
+      0.998553,
+      0.998513
+    ],
+    "meanIoU": 0.998709
+  },
+  "LOD1": {
+    "triangles": 47660,
+    "vertices": 39564,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 11969732,
+    "textures": [
+      2048,
+      2048,
+      2048
+    ],
+    "rgba8MipMiB": 64.0,
+    "yawIoU": [
+      0.998939,
+      0.998178,
+      0.998361,
+      0.998168,
+      0.998939,
+      0.998178,
+      0.998361,
+      0.998168
+    ],
+    "meanIoU": 0.998412
+  },
+  "LOD2": {
+    "triangles": 19444,
+    "vertices": 18661,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 4239284,
+    "textures": [
+      1024,
+      1024,
+      1024
+    ],
+    "rgba8MipMiB": 16.0,
+    "yawIoU": [
+      0.997352,
+      0.997356,
+      0.996625,
+      0.996899,
+      0.997352,
+      0.997356,
+      0.996625,
+      0.996899
+    ],
+    "meanIoU": 0.997058
+  },
+  "LOD3": {
+    "triangles": 9090,
+    "vertices": 9801,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 1576212,
+    "textures": [
+      512,
+      512,
+      512
+    ],
+    "rgba8MipMiB": 4.0,
+    "yawIoU": [
+      0.993325,
+      0.994227,
+      0.994239,
+      0.994217,
+      0.993325,
+      0.994227,
+      0.994239,
+      0.994217
+    ],
+    "meanIoU": 0.994002
+  },
+  "Collision": {
+    "triangles": 2208,
+    "vertices": 1152,
+    "primitives": 24,
+    "materials": 0,
+    "bytes": 43024,
+    "textures": [],
+    "rgba8MipMiB": 0.0
+  }
+}

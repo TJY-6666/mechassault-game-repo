@@ -1,4 +1,4 @@
-"""Measure archived source views and the assembled Ragnarok mesh in a common frame."""
+"""Measure archived source views and Ymir and Ragnarok geometry in a common frame."""
 import argparse
 import json
 import shutil
@@ -16,7 +16,8 @@ from compare_views import sample
 Y = ROOT / "art/Ymir"
 R = ROOT / "art/Ragnarok"
 FOLDERS = {"ymir": Y / "Hi3D", "ragnarok": R / "Hi3D",
-           "assembly": R / "Mechanical/renders"}
+           "assembly": R / "Mechanical/renders",
+           "master": Y / "Hi3D/renders", "parts": Y / "Mechanical/renders"}
 # Hand-read Ymir barrel centres, in image pixels. The front pair corresponds
 # to the pilot's right arm. Vertical order is upper, lower.
 CENTRES = {"front": [(196, 589), (196, 704)], "right": [(824, 573), (849, 678)],
@@ -27,7 +28,7 @@ def measure(view):
     masks, result = {}, {}
     for name, folder in FOLDERS.items():
         with Image.open(folder / (view + ".png")) as im:
-            if name == "assembly":
+            if name in ("assembly", "master", "parts"):
                 fg = np.asarray(im.getchannel("A")) > 127
             else:
                 rgb = np.asarray(im.convert("RGB"))
@@ -66,7 +67,8 @@ def main():
                 rel = view + ".png"
                 if (args.site / key / "views" / rel).read_bytes() != (FOLDERS[key] / rel).read_bytes():
                     raise ValueError(f"Stale website source for {key} {view}")
-            shutil.copyfile(FOLDERS["assembly"] / (view + ".png"), dest / (view + ".png"))
+            for key in ("assembly", "master", "parts"):
+                shutil.copyfile(FOLDERS[key] / (view + ".png"), dest / f"{key}-{view}.png")
         template = Path(__file__).with_name("compare.html").read_text()
         (dest / "index.html").write_text(template.replace("/*REPORT*/{}", report))
 
