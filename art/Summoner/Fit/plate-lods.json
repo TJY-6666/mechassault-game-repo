@@ -1,0 +1,148 @@
+{
+  "referenceOnly": true,
+  "views": [
+    "front",
+    "side",
+    "highOblique",
+    "lowOblique"
+  ],
+  "sourceTriangles": 8596,
+  "levels": [
+    {
+      "triangles": 6244,
+      "rayTests": 60,
+      "bytes": 499716,
+      "details": {
+        "Drum": {
+          "triangles": 4556,
+          "silhouetteIoU": [
+            1.0,
+            1.0,
+            0.99877,
+            0.99819
+          ]
+        },
+        "LeftOctagon": {
+          "triangles": 252,
+          "silhouetteIoU": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "RightDouble": {
+          "triangles": 1436,
+          "silhouetteIoU": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "triangles": 2980,
+      "rayTests": 60,
+      "bytes": 235528,
+      "details": {
+        "Drum": {
+          "triangles": 2012,
+          "silhouetteIoU": [
+            0.99556,
+            0.99467,
+            0.99101,
+            0.99374
+          ]
+        },
+        "LeftOctagon": {
+          "triangles": 204,
+          "silhouetteIoU": [
+            1.0,
+            0.99088,
+            0.99781,
+            0.9966
+          ]
+        },
+        "RightDouble": {
+          "triangles": 764,
+          "silhouetteIoU": [
+            1.0,
+            0.99728,
+            0.99916,
+            0.99906
+          ]
+        }
+      }
+    },
+    {
+      "triangles": 1620,
+      "rayTests": 60,
+      "bytes": 119628,
+      "details": {
+        "Drum": {
+          "triangles": 1052,
+          "silhouetteIoU": [
+            0.99112,
+            0.99822,
+            0.98903,
+            0.99235
+          ]
+        },
+        "LeftOctagon": {
+          "triangles": 172,
+          "silhouetteIoU": [
+            1.0,
+            0.98986,
+            0.99671,
+            0.99443
+          ]
+        },
+        "RightDouble": {
+          "triangles": 396,
+          "silhouetteIoU": [
+            1.0,
+            0.99277,
+            0.99749,
+            0.99593
+          ]
+        }
+      }
+    },
+    {
+      "triangles": 932,
+      "rayTests": 60,
+      "bytes": 68648,
+      "details": {
+        "Drum": {
+          "triangles": 588,
+          "silhouetteIoU": [
+            0.97781,
+            0.99067,
+            0.97819,
+            0.97342
+          ]
+        },
+        "LeftOctagon": {
+          "triangles": 124,
+          "silhouetteIoU": [
+            1.0,
+            0.98478,
+            0.98709,
+            0.97707
+          ]
+        },
+        "RightDouble": {
+          "triangles": 220,
+          "silhouetteIoU": [
+            1.0,
+            0.98871,
+            0.99749,
+            0.98246
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -20,7 +20,9 @@ nav{position:absolute;left:18px;top:16px;gap:5px}
 button,select{border:1px solid #40565c;border-radius:5px;padding:7px 12px;background:#18252b;color:var(--ink);cursor:pointer;font:inherit}
 button:hover,select:hover,button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
 #play{font-weight:bold;background:var(--blue);color:#102025;min-width:70px}
-#detail{position:absolute;right:14px;bottom:12px;max-width:132px}
+#controls{display:flex;gap:7px;position:absolute;right:12px;bottom:12px;max-width:calc(100% - 24px)}
+#controls select{font-size:13px;min-width:0;padding:7px 8px}
+@media(max-width:960px){#status{display:none}}
 #status{position:absolute;bottom:14px;left:18px;color:#b7c9ca;font-size:13px;pointer-events:none}
 aside{padding:22px;background:#0f191dc9;border-left:1px solid var(--fine);display:flex;flex-direction:column;justify-content:center}
 aside img{width:100%;height:clamp(105px,27svh,380px);object-fit:contain;background:white;border-radius:5px}
@@ -58,13 +60,16 @@ footer{gap:6px}
 <figure>
 <canvas aria-label="可拖动旋转的三维骨架"></canvas>
 <nav><button>斜视</button><button>正面</button><button>右侧</button><button>背面</button><button>左侧</button></nav>
+<div id="controls">
+<select id="lod" disabled aria-label="端盖细节等级"></select>
 <select id="detail" disabled aria-label="端盖特写"><option value="">整机骨架</option><option value="Socket.Bank05">肩筒 · 九孔</option><option value="Socket.MuzzleHigh.R">右臂 · 双孔</option><option value="Socket.MuzzleHigh.L">左臂 · 单孔</option></select>
+</div>
 <div id="status">拖动旋转　滚轮缩放　空格暂停　方向键逐帧</div>
 </figure>
 <aside>
 <img alt="Summoner 前斜建模参考" src="__CONCEPT__">
 <h2>端盖与关节联动预检</h2>
-<p>三个端盖按四视图单独建模。用右下菜单查看孔底。实际挂位、接地与穿插待原模复测。</p>
+<p>右下角切换端盖高模与四级 LOD，选择局部特写。面数仅统计三个端盖。实际挂位和装甲贴合待原模复测。</p>
 <div class="legend"><span style="color:var(--blue)">液压杆</span><span style="color:var(--amber)">喷口</span><span>关节</span></div>
 <div id="report">正在读取 Blender 采样</div>
 </aside>

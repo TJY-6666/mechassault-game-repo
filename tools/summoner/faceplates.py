@@ -58,7 +58,8 @@ def radial(n, phase=0):
 class Plate:
     """XY in front-view pixels with Y up, depth increases toward the viewer."""
 
-    def __init__(self, rig, name, parent, anchor):
+    def __init__(self, rig, name, parent, anchor, lod=None):
+        self.lod = lod
         self.name, self.parent, self.anchor = name, parent, anchor
         self.origin = rig.data.bones["Socket." + anchor].head_local.copy()
         self.verts, self.faces, self.colors, self.holes = [], [], [], []
@@ -69,6 +70,8 @@ class Plate:
 
     def lathe(self, shape, center, profile):
         # Profile runs back-to-front on the outside, rim-to-base in a bore.
+        if self.lod is not None:
+            shape, profile = self.lod(self.name, shape, profile)
         x, y = center
         prev = None
         for radius, depth, paint in profile:
@@ -141,8 +144,8 @@ class Plate:
         return self
 
 
-def shoulder(rig):
-    p = Plate(rig, "Drum", "Tower", "Bank05")
+def shoulder(rig, lod=None):
+    p = Plate(rig, "Drum", "Tower", "Bank05", lod)
     p.shell(
         radial(80),
         (0, 0),
@@ -184,8 +187,8 @@ def shoulder(rig):
     return p.build("copper")
 
 
-def left(rig):
-    p = Plate(rig, "LeftOctagon", "Pod.L", "MuzzleHigh.L")
+def left(rig, lod=None):
+    p = Plate(rig, "LeftOctagon", "Pod.L", "MuzzleHigh.L", lod)
     p.shell(
         radial(8, pi / 8),
         (0, 0),
@@ -218,8 +221,8 @@ def left(rig):
     return p.build("trim")
 
 
-def right(rig):
-    p = Plate(rig, "RightDouble", "Pod.R", "MuzzleHigh.R")
+def right(rig, lod=None):
+    p = Plate(rig, "RightDouble", "Pod.R", "MuzzleHigh.R", lod)
     outline = [
         (1, -0.69),
         (1, 0.69),

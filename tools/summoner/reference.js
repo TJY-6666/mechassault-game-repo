@@ -2,6 +2,11 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import plates from '../../tmp/summoner-reference/Summoner-Plates.glb'
+import lod0 from '../../tmp/summoner-reference/Summoner-Plates-LOD0.glb'
+import lod1 from '../../tmp/summoner-reference/Summoner-Plates-LOD1.glb'
+import lod2 from '../../tmp/summoner-reference/Summoner-Plates-LOD2.glb'
+import lod3 from '../../tmp/summoner-reference/Summoner-Plates-LOD3.glb'
+import stats from '../../tmp/summoner-reference/plate-lods.json'
 import axes from '../../tmp/summoner-reference/axes.bin'
 import {clips,names,fps,drives} from '../../tmp/summoner-reference/points.json'
 import points from '../../tmp/summoner-reference/points.bin'
@@ -94,7 +99,8 @@ joint('Pelvis',.045)
 joint('Roof',.035)
 joint('Engine')
 joint('Tower',.031)
-link('Tower','Socket.Bank05',.021,'fixed',.136)
+// Keep the end of the guide behind the 66 px floors, inside the 98 px drum.
+link('Tower','Socket.Bank05',.021,'fixed',.120)
 const sides=['.L','.R']
 const standing=clips.find(c=>c.key==='Idle').start
 const read=(key,index)=>V().fromArray(samples,(names.length*index+names.indexOf(key))*3)
@@ -128,7 +134,8 @@ for (const s of sides){
   }
 }
 const detail=el('detail')
-const fitted=[]
+const lod=el('lod')
+let fitted=[]
 const matrix=new T.Matrix4()
 function positionPlates(offset){
   for(const {part,channel,anchor} of fitted){
@@ -143,17 +150,42 @@ function positionPlates(offset){
     controls.target.copy(target)
   }
 }
-new GLTFLoader().parse(plates.slice().buffer,'',({scene:assembly})=>{
-  assembly.children.forEach(part=>{
+const loader=new GLTFLoader()
+const models=[plates,lod0,lod1,lod2,lod3]
+async function loadLevel(data,index) {
+  const {scene:assembly}=await loader.parseAsync(data.slice().buffer,'')
+  const parts=assembly.children.map(part=>{
     const anchor='Socket.'+part.userData.anchor,channel=drives.indexOf(part.userData.drive)
     if(!poses[anchor]||channel<0)throw new Error('端盖与联动轴不匹配')
-    fitted.push({part,channel,anchor})
+    return {part,channel,anchor}
   })
-  if(fitted.length!==3)throw new Error('缺少端盖')
-  scene.add(assembly)
-  positionPlates(active.start+frame)
-  detail.disabled=false
-},()=>{el('report').textContent='端盖数据读取失败'})
+  if(parts.length!==3)throw new Error('缺少端盖')
+  let triangles=0
+  assembly.traverse(mesh=>{
+    if(mesh.isMesh)triangles+=mesh.geometry.index.count/3
+  })
+  const expected=index===0?stats.sourceTriangles:stats.levels[index-1].triangles
+  if(triangles!==expected)throw new Error('端盖面数与报告不符')
+  assembly.visible=false
+  return {assembly,parts,triangles}
+}
+Promise.all(models.map(loadLevel)).then(levels=>{
+  for(const [i,{assembly,triangles}] of levels.entries()){
+    scene.add(assembly)
+    lod.add(new Option((i===0?'高模':'LOD'+(i-1))+' · '+triangles.toLocaleString('en-US')+' 面',String(i)))
+  }
+  lod.onchange=()=>{
+    const current=levels[lod.selectedIndex]
+    for(const level of levels)level.assembly.visible=level===current
+    fitted=current.parts
+    positionPlates(active.start+frame)
+  }
+  lod.onchange()
+  detail.disabled=lod.disabled=false
+}).catch(error=>{
+  console.error(error)
+  el('controls').textContent='端盖读取失败，请重新打开预览。'
+})
 detail.onchange=()=>{
   if(!detail.value){buttons[0].click();return}
   buttons.forEach(b=>b.removeAttribute('aria-pressed'))
