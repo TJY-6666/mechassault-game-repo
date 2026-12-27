@@ -1,0 +1,119 @@
+{
+  "Master": {
+    "triangles": 1989070,
+    "vertices": 1117909,
+    "primitives": 108,
+    "materials": 5,
+    "bytes": 60077280,
+    "textures": [
+      8192,
+      8192
+    ],
+    "rgba8MipMiB": 682.67
+  },
+  "LOD0": {
+    "triangles": 95166,
+    "vertices": 70339,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 33213408,
+    "textures": [
+      4096,
+      4096,
+      4096
+    ],
+    "rgba8MipMiB": 256.0,
+    "yawIoU": [
+      0.99929,
+      0.998495,
+      0.998655,
+      0.998531,
+      0.99929,
+      0.998495,
+      0.998655,
+      0.998531
+    ],
+    "meanIoU": 0.998743
+  },
+  "LOD1": {
+    "triangles": 47660,
+    "vertices": 39898,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 11926772,
+    "textures": [
+      2048,
+      2048,
+      2048
+    ],
+    "rgba8MipMiB": 64.0,
+    "yawIoU": [
+      0.999029,
+      0.998252,
+      0.998314,
+      0.998229,
+      0.999029,
+      0.998252,
+      0.998314,
+      0.998229
+    ],
+    "meanIoU": 0.998456
+  },
+  "LOD2": {
+    "triangles": 19444,
+    "vertices": 17805,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 4096732,
+    "textures": [
+      1024,
+      1024,
+      1024
+    ],
+    "rgba8MipMiB": 16.0,
+    "yawIoU": [
+      0.997822,
+      0.997427,
+      0.997307,
+      0.997201,
+      0.997822,
+      0.997427,
+      0.997307,
+      0.997201
+    ],
+    "meanIoU": 0.997439
+  },
+  "LOD3": {
+    "triangles": 9090,
+    "vertices": 9570,
+    "primitives": 24,
+    "materials": 1,
+    "bytes": 1532568,
+    "textures": [
+      512,
+      512,
+      512
+    ],
+    "rgba8MipMiB": 4.0,
+    "yawIoU": [
+      0.994568,
+      0.995146,
+      0.995043,
+      0.994761,
+      0.994568,
+      0.995146,
+      0.995043,
+      0.994761
+    ],
+    "meanIoU": 0.99488
+  },
+  "Collision": {
+    "triangles": 2208,
+    "vertices": 1152,
+    "primitives": 24,
+    "materials": 0,
+    "bytes": 43024,
+    "textures": [],
+    "rgba8MipMiB": 0.0
+  }
+}

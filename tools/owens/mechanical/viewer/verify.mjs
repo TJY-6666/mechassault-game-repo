@@ -54,7 +54,8 @@ export function verify(bytes, count = 40) {
     if (isThor) {
       assert(Math.abs(degrees(byName.get('Tower').rotation.x)+7)<1e-6)
       assert(Math.abs(degrees(byName.get('Pod'+s).rotation.x)-(s==='.L' ? -5 : 2))<1e-6)
-      const single = count === 40 && s === '.L'
+      const single = count === 40 && !byName.has('MuzzleTower') && s === '.L'
+      if (byName.has('MuzzleTower')) assert(byName.get('MuzzleTower').parent === byName.get('Tower'))
       assert.equal(byName.has('MuzzleLow'+s), !single)
       const tubes = single ? ['MuzzleHigh'] : ['MuzzleHigh','MuzzleLow']
       for (const key of tubes) assert(byName.get(key+s).parent===byName.get('Pod'+s))

@@ -45,4 +45,7 @@ for key, v in mesh.items():
 # The muzzle parent and the aperture axis are both in glTF space.
 # Bank coordinates are surveyed per mesh. No assignment to a weapon type.
 EXTRA = json.loads((ART / "Mechanical/sockets.json").read_text()) if PROFILE else {}
+# Explicit bore surveys override the default forward-facing marker.
+for key in EXTRA:
+    SOCKETS.pop(key, None)
 JOINT_COUNT = 1 + PART_COUNT + len(SOCKETS) + len(EXTRA)

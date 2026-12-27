@@ -234,6 +234,9 @@
 
 - [x] [高模工程及四向渲染](../art/Ragnarok/Hi3D/README.md#原模复检)已复开，存档 1,978,446 面，实测在线和离线交互。
 
+- [x] 提交 `da4c089` 存档原模。[40 件机械拆分](../art/Ragnarok/Mechanical/README.md)分出座舱、右肩炮和双臂，校准膝部液压与前臂双管。复核 35 处连接、展开与试姿。
+- [x] [四级 PBR 和 24 个碰撞凸包](../art/Ragnarok/GameReady/README.md)复检通过。确认 1 个肩炮口和 4 个前臂管口保持凹入，检查 125 条深度射线、100 条管口外环射线和 32 组轮廓。
+
 ## 第四批突击型机甲 · Ymir
 
 - [x] [核对图卡与配装](../art/Ymir/Research/README.md)。攻略第 104 页列双 PPC、四门 Autocannon、Lava Gun 和护盾。仅多人模式。

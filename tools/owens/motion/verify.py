@@ -96,6 +96,11 @@ def check(level):
             )
             assert drift < 3e-6, (name, level, drift)
         assert np.max(abs(np.linalg.det(skin[:, :, :3, :3]) - 1)) < 2e-5
+        if "MuzzleTower" in cfg.EXTRA:
+            axis = np.array(cfg.EXTRA["MuzzleTower"]["axis"])
+            aim = skin[:, index("MuzzleTower"), :3, :3] @ axis
+            actual = pose[:, index("Socket.MuzzleTower"), :3, 2]
+            assert np.max(abs(aim - actual)) < 1e-5
         if cfg.MODEL in {"Uziel", "Belial"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
             axes = [relative @ skin[:, index("Muzzle" + side)] for side in cfg.SIDES]
@@ -115,7 +120,7 @@ def check(level):
                     assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
                     assert np.max(np.abs(stroke[:21])) < 1e-6
                     assert np.max(np.abs(stroke[29:])) < 1e-6
-        if cfg.MODEL in {"Thor", "Summoner"}:
+        if cfg.MODEL in {"Thor", "Summoner", "Ragnarok"}:
             relative = np.linalg.inv(skin[:, index("Chassis")])
             drum = relative @ skin[:, index("Tower")]
             tilt = np.rad2deg(np.arctan2(-drum[:, 1, 2], drum[:, 2, 2]))
@@ -134,11 +139,15 @@ def check(level):
                     assert (
                         np.max(abs(relative @ skin[:, index(tube + side)] - pod)) < 1e-5
                     )
-                assert (
-                    np.max(abs(relative @ skin[:, index("Jet" + side)] - np.eye(4)))
-                    < 1e-5
-                )
-                assert cfg.EXTRA["Thruster" + side]["axis"] == LIB["thruster"]["axis"]
+                if cfg.MODEL == "Ragnarok":
+                    tip = relative @ skin[:, index("MuzzleTower")]
+                    assert np.max(abs(tip - drum)) < 1e-5
+                else:
+                    assert (
+                        np.max(abs(relative @ skin[:, index("Jet" + side)] - np.eye(4)))
+                        < 1e-5
+                    )
+                    assert cfg.EXTRA["Thruster" + side]["axis"] == LIB["thruster"]["axis"]
                 if name == "Recoil":
                     aim = np.rad2deg(np.arctan2(-pod[:, 1, 2], pod[:, 2, 2]))
                     assert np.argmin(aim) == peak and aim.min() < -7.7
@@ -308,8 +317,9 @@ def check(level):
         "Bowman",
         "Thor",
         "Summoner",
+        "Ragnarok",
     }:
-        assert len(response) == (3 if cfg.MODEL in {"Thor", "Summoner"} else 2)
+        assert len(response) == (3 if cfg.MODEL in {"Thor", "Summoner", "Ragnarok"} else 2)
         assert set(strokes) == {"Knee"}
         result["podPitch" if cfg.MODEL in {"Catapult", "Bowman"} else "armPitch"] = (
             response

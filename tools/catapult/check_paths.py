@@ -42,7 +42,11 @@ def scan(level, markers, transforms):
                 continue
             relative = inverses[key] @ transforms[host]
             origins = relative[:, :3, :3] @ points.T + relative[:, :3, 3:4]
-            directions = relative[:, :3, 2:3]
+            if host == "MuzzleTower":
+                axis = np.array(cfg.EXTRA[host]["axis"])
+                directions = relative[:, :3, :3] @ axis[:, None]
+            else:
+                directions = relative[:, :3, 2:3]
             v = meshes[key][0]
             frames, ports = candidates(v.min(0), v.max(0), origins, directions)
             for i, j in zip(frames, ports):
@@ -58,13 +62,16 @@ def scan(level, markers, transforms):
 def main():
     markers = {k: {k: v} for k, v in cfg.SOCKETS.items()}
     for label, spec in cfg.EXTRA.items():
-        if label.startswith("Bank"):
+        if label == "MuzzleTower":
+            assert spec["parent"] == label
+            markers[label] = {label: spec["origin"]}
+        elif label.startswith("Bank"):
             assert spec["axis"] == [0, 0, 1]
             markers.setdefault(spec["parent"], {})[label] = spec["origin"]
     count = sum(map(len, markers.values()))
     assert (
         count
-        == {"Catapult": 36, "Bowman": 34, "Thor": 11, "Summoner": 12, "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6}[
+        == {"Catapult": 36, "Bowman": 34, "Thor": 11, "Summoner": 12, "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6, "Ragnarok": 5}[
             cfg.MODEL
         ]
     )

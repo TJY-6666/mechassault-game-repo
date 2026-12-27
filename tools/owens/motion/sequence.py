@@ -308,7 +308,7 @@ def torso(p, name, t, u):
         p.shift = vec(-0.00043 * yaw, -0.008 * rise)
         for s, k in zip(SIDES, [1, -1]):
             p.arm(s, -5 - 11 * rise + 0.12 * k * yaw, 4 - 6 * rise - 0.065 * k * yaw)
-    elif name == "Recoil" and MODEL in {"Thor", "Summoner"}:
+    elif name == "Recoil" and MODEL in {"Thor", "Summoner", "Ragnarok"}:
         # Shoulder elevation is independent of the two forearm trunnions.
         frame = t * FPS
         brace = glide(frame, 0, 11) * (1 - glide(frame, 35, 53))
@@ -520,7 +520,7 @@ def evaluate(clip, i):
         change_heading(p, name, u)
     else:
         raise KeyError(name)
-    if MODEL in {"Thor", "Summoner"} and name == "Aim":
+    if MODEL in {"Thor", "Summoner", "Ragnarok"} and name == "Aim":
         p.tower = radians(-6.0 * curve(u, (0, 0), (0.32, 1), (0.72, 0.48), (1, 0)))
     if MODEL in {"Catapult", "Bowman"}:
         # The skirt and the nose occupy the same radius outside a narrow sweep.

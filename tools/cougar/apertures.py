@@ -26,6 +26,29 @@ def first_surface(triangles, x, y):
     return float((a[:, 2] + u[:, 2] * s + v[:, 2] * t)[keep].max())
 
 
+def seated_bore(key, tri, load, sockets):
+    """Ragnarok has separately sealed annular tips. Trace into the receiver."""
+    origin = world(key).copy()
+    origin[2] = tri[...,2].max()
+    if key == "MuzzleTower":
+        spec = sockets[key]
+        origin = np.array(spec["origin"])
+        axis = np.array(spec["axis"])
+        assert abs(np.linalg.norm(axis)-1) < 1e-6 and axis[0] == 0
+        right = np.array([1.,0.,0.])
+        axes = np.stack([right,np.cross(axis,right),axis])
+        parent = "Tower"
+    else:
+        axes = np.eye(3)
+        parent = "Pod"+key[-2:]
+    rim = (tri-origin)@axes.T
+    # Prove the barrel surrounds the empty center on four sides.
+    radius = .020 if key.startswith("MuzzleHigh") else .037 if key=="MuzzleTower" else .031
+    for x,y in [(radius,0),(-radius,0),(0,radius),(0,-radius)]:
+        assert first_surface(rim,x,y) > -.028, key
+    return np.concatenate([rim, (load(parent)-origin)@axes.T])
+
+
 def scan(path, sockets):
     doc, _, read = open_glb(path)
     result = {}
@@ -34,16 +57,21 @@ def scan(path, sockets):
     for label, socket in sockets.items():
         if label.startswith("Bank"):
             banks.setdefault(socket["parent"], {})[label] = socket["origin"]
-    for node in doc["nodes"]:
-        key = node["name"]
-        if not (key.startswith(("Muzzle", "RingBrow", "RingAux")) or key in banks):
-            continue
+    nodes = {n["name"]:n for n in doc["nodes"] if "mesh" in n}
+    def load(key):
         chunks = []
-        for prim in doc["meshes"][node["mesh"]]["primitives"]:
+        for prim in doc["meshes"][nodes[key]["mesh"]]["primitives"]:
             v = read(prim["attributes"]["POSITION"]) + world(key)
             chunks.append(v[read(prim["indices"]).reshape(-1, 3)])
-        tri = np.concatenate(chunks)
-        if key in banks:
+        return np.concatenate(chunks)
+    for key in nodes:
+        if not (key.startswith(("Muzzle", "RingBrow", "RingAux")) or key in banks):
+            continue
+        tri = load(key)
+        if MODEL == "Ragnarok":
+            tri = seated_bore(key,tri,load,sockets)
+            points = {key:[0.,0.,0.]}
+        elif key in banks:
             points = banks[key]
         else:
             x, y, z = world(key)
@@ -70,7 +98,7 @@ def main():
         "Bowman": 34,
         "Thor": 11,
         "Summoner": 12,
-        "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6,
+        "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6, "Ragnarok": 5,
     }[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}

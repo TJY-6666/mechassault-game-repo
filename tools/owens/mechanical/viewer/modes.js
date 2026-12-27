@@ -89,6 +89,7 @@ export function assembly(model) {
   model.traverse(node => labels.add(node.userData.name))
   const isCougar = labels.has('Cradle.L'), isUziel = labels.has('AnkleCylinder.L')
   const isVulture = labels.has('Rack.L')
+  const rightGun = labels.has("MuzzleTower")
   const isThor = labels.has('Tower')
   const singleLeft = isThor && !labels.has('MuzzleLow.L')
   const isCatapult = !isThor && labels.has('Jet.L') && labels.has('MuzzleHigh.L')
@@ -107,7 +108,11 @@ export function assembly(model) {
     Roof:[0,512,71], MuzzleHigh:[610,304,347], MuzzleLow:[610,153,347],
     Shoulder:[350,252,0], Pod:[656,189,0], ElbowAxle:[493,230,0]
   }
-  const spread = isAtlas ? atlas : isTimberWolf ? timberWolf : isMadCat ? madCat : isThor ? thor : isCatapult ? catapult : isMadDog ? madDog : isVulture ? vulture : isBelial
+  const cannon = {...thor, Tower:[-265,560,0], TowerAxle:[-190,378,0],
+    MuzzleTower:[-265,610,420], Roof:[110,502,110], Pod:[665,200,0],
+    MuzzleHigh:[660,338,345], MuzzleLow:[660,134,345]}
+  delete cannon.Jet
+  const spread = rightGun ? cannon : isAtlas ? atlas : isTimberWolf ? timberWolf : isMadCat ? madCat : isThor ? thor : isCatapult ? catapult : isMadDog ? madDog : isVulture ? vulture : isBelial
     ? {...uziel, ...details, Jet:[0,25,-358], Vent:[155,150,-369]}
     : isUziel ? {...uziel, ...details} : isCougar ? cougar : original
   const parts = new Map()
@@ -124,11 +129,11 @@ export function assembly(model) {
     return parts.get(name).node
   }
   for (const key of Object.keys(spread)) {
-    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine', 'RingAux', 'Tower', 'TowerAxle'].includes(key) || (key==='Jet' && !isThor && !isCatapult && (!isUziel || isBelial))) get(key)
+    if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine', 'RingAux', 'Tower', 'TowerAxle', 'MuzzleTower'].includes(key) || (key==='Jet' && !isThor && !isCatapult && (!isUziel || isBelial))) get(key)
     else if (singleLeft && key === 'MuzzleLow') get('MuzzleLow.R')
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== (isThor ? (singleLeft ? 40 : 41) : isCatapult ? 39 : (isTimberWolf || isAtlas) ? 41 : isMadCat ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
+  if (parts.size !== (isThor ? ((rightGun || singleLeft) ? 40 : 41) : isCatapult ? 39 : (isTimberWolf || isAtlas) ? 41 : isMadCat ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {

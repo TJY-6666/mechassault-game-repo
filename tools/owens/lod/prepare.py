@@ -58,14 +58,15 @@ def part(name):
     reduce.simplify(name, budget)
 
 
-def coarse_solids():
-    """Close small reconstruction tunnels only on explicitly solid LOD3 shells."""
-    for name in (PROFILE or {}).get("coarseSolidShells", []):
+def coarse_solids(level=3):
+    """Close small reconstruction tunnels only on explicitly solid shells."""
+    key = "mediumSolidShells" if level == 2 else "coarseSolidShells"
+    for name in (PROFILE or {}).get(key, []):
         # Use LOD1 as the reference before the thin tunnels start to distort the
         # surrounding plates. Constrain collapses to existing surface vertices.
         with np.load(CACHE / f"{name}-1.npz") as base:
             points, faces = base["p"].astype(float), base["f"]
-        target = budget(name, 3)
+        target = budget(name, level)
         for threshold in (0.32, 0.25, 0.4, 0.19, 0.34, 0.52, 0.65, 0.1, 0.05):
             ms = reduce.ml.MeshSet()
             ms.add_mesh(reduce.ml.Mesh(points * 1000, faces))
@@ -88,11 +89,11 @@ def coarse_solids():
                     topology["connected_components_number"] == 1
                     and topology["is_mesh_two_manifold"]
                 ):
-                    np.savez(CACHE / f"{name}-3.npz", p=p, f=f)
-                    print(name, "solid LOD3", len(f), flush=True)
+                    np.savez(CACHE / f"{name}-{level}.npz", p=p, f=f)
+                    print(name, f"solid LOD{level}", len(f), flush=True)
                     break
         else:
-            raise ValueError(f"Cannot build closed solid LOD3 for {name}")
+            raise ValueError(f"Cannot build closed solid LOD{level} for {name}")
 
 
 def paired_lod():
@@ -141,6 +142,7 @@ def main():
     ordered = sorted(nodes, key=lambda k: -budget(k, 0))
     with ProcessPoolExecutor(max_workers=int(os.getenv("LOD_WORKERS", "2"))) as pool:
         list(pool.map(part, ordered))
+    coarse_solids(2)
     coarse_solids()
     paired_lod()
     for i in range(4):

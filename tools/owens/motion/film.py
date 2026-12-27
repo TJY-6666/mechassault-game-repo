@@ -100,7 +100,7 @@ def main():
     if cfg.MODEL == "Belial":
         camera.MOVES[8] = ("Aim", (-38, 14, 4.3, 5.15, 10.3), (-15, 13, 5.1, 5.1, 10.0))
         camera.MOVES[9] = ("Recoil", (-13, 13, 5.0, 5.25, 9.7), (27, 14, 4.9, 5.3, 9.8))
-    if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas", "Prometheus"}:
+    if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas", "Prometheus", "Ragnarok"}:
         camera.MOVES[0] = (
             "Startup",
             (-40, 18, 3.85, 3.9, 11.8),
@@ -156,7 +156,7 @@ def main():
             from retime import flight_audio
 
             flight_audio(seq.manifest, wav)
-        elif cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas", "Prometheus"}:
+        elif cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas", "Prometheus", "Ragnarok"}:
             from retime import ground_audio
 
             ground_audio(seq.manifest, wav)
