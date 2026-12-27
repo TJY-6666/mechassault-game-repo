@@ -192,7 +192,7 @@ def inputs(p):
             q["Shoulder" + side] = (None, rx(0.0))
             q["Pod" + side] = (None, rx(np.clip(tilt, -np.deg2rad(12), np.deg2rad(4))))
             continue
-        if cfg.MODEL == "Atlas":
+        if cfg.MODEL in {"Atlas", "Prometheus"}:
             # The upper arm follows the torso under the shoulder guard.
             # The elbow keeps both hand ports together on the target.
             swing = np.clip(0.24 * shoulder, -np.deg2rad(4), np.deg2rad(4))

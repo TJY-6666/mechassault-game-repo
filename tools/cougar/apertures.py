@@ -70,7 +70,7 @@ def main():
         "Bowman": 34,
         "Thor": 11,
         "Summoner": 12,
-        "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6,
+        "Mad Cat": 34, "Timber Wolf": 36, "Atlas": 6, "Prometheus": 6,
     }[MODEL]
     sockets = json.loads((BASE / "Mechanical/sockets.json").read_text())
     results = {"Master": scan(MASTER, sockets)}

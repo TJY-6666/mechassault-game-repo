@@ -105,7 +105,7 @@ export function assembly(model) {
   const atlas = {
     ...arms, ChestPod:[174,282,403], MuzzleChest:[174,157,546],
     Roof:[0,512,71], MuzzleHigh:[610,304,347], MuzzleLow:[610,153,347],
-    Shoulder:[350,252,0], Pod:[590,189,0], ElbowAxle:[493,230,0]
+    Shoulder:[350,252,0], Pod:[656,189,0], ElbowAxle:[493,230,0]
   }
   const spread = isAtlas ? atlas : isTimberWolf ? timberWolf : isMadCat ? madCat : isThor ? thor : isCatapult ? catapult : isMadDog ? madDog : isVulture ? vulture : isBelial
     ? {...uziel, ...details, Jet:[0,25,-358], Vent:[155,150,-369]}

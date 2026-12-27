@@ -221,6 +221,9 @@
 
 - [x] [高模工程及四向渲染](../art/Prometheus/Hi3D/README.md#原模复检)已复开，存档 1,984,210 面，实测在线和离线交互。
 
+- [x] 提交 `c74bcbf` 存档原模。[41 件机械拆分](../art/Prometheus/Mechanical/README.md)分出头甲、胸前装甲和双拳，校准膝部液压、拳部双孔和胸前短管。复核 36 处连接、展开与试姿。
+- [x] [四级 PBR 和 26 个碰撞凸包](../art/Prometheus/GameReady/README.md)复检通过。确认 2 个胸前短管和 4 个拳部管口保持凹入，检查 150 条射线和 32 组轮廓。
+
 ## 第四批突击型机甲 · Ragnarok
 
 - [x] [核对图卡与配装](../art/Ragnarok/Research/README.md)。攻略第 97 页列 Lava Gun、双高斯炮、四组 Javelin 与护盾。开火图指向右肩。

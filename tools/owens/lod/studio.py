@@ -102,7 +102,7 @@ for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
     select(k)
     if MODEL in {"Thor", "Summoner"}:
         aim((1.86, -3.2, 0.71), 1.28, (0, 0, 0.015))
-    elif MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas", "Catapult", "Bowman"}:
+    elif MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas", "Prometheus", "Catapult", "Bowman"}:
         aim((-1.75, -2.9, 0.69), 1.31, (0, 0, 0.025))
     else:
         aim((-1.75, -2.9, 0.69), 1.22)
@@ -116,7 +116,7 @@ for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
             else ("pod", (1.13, -2.8, 0.12), 0.491, (0.215, 0.062, 0.387))
             if MODEL in {"Catapult", "Bowman"}
             else ("pod", (1.03, -2.5, 0.89), 0.52, (0.247, -0.033, 0.30))
-            if MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas"}
+            if MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas", "Prometheus"}
             else ("pod", (2, -1.98, 0.43), 0.57, (0.39, -0.116, 0.26))
             if MODEL in {"Uziel", "Belial"}
             else ("pod", (1.45, -2.3, 0.3), 0.42, (0.446, -0.186, 0.075))

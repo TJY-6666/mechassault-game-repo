@@ -1,0 +1,206 @@
+{
+  "bodies": {
+    "Pelvis": [
+      null,
+      4350
+    ],
+    "Chassis": [
+      "Pelvis",
+      9300
+    ],
+    "Roof": [
+      "Chassis",
+      6650
+    ],
+    "Engine": [
+      "Chassis",
+      3350
+    ]
+  },
+  "limbs": {
+    "ChestPod": [
+      "Chassis",
+      2560
+    ],
+    "MuzzleChest": [
+      "ChestPod",
+      1060
+    ],
+    "Shoulder": [
+      "Chassis",
+      6200
+    ],
+    "Pod": [
+      "Shoulder",
+      6150
+    ],
+    "MuzzleHigh": [
+      "Pod",
+      1000
+    ],
+    "MuzzleLow": [
+      "Pod",
+      1000
+    ],
+    "Thigh": [
+      "Pelvis",
+      5120
+    ],
+    "Shin": [
+      "Thigh",
+      6360
+    ],
+    "Foot": [
+      "Shin",
+      4790
+    ],
+    "Cylinder": [
+      "Thigh",
+      420
+    ],
+    "Piston": [
+      "Shin",
+      308
+    ]
+  },
+  "bearings": {
+    "Turntable": [
+      "Chassis",
+      79,
+      21,
+      160
+    ],
+    "ShoulderAxle": [
+      "Shoulder",
+      34,
+      39,
+      132
+    ],
+    "ElbowAxle": [
+      "Pod",
+      28,
+      18,
+      112
+    ],
+    "HipAxle": [
+      "Thigh",
+      36,
+      42,
+      150
+    ],
+    "KneeAxle": [
+      "Shin",
+      31,
+      32,
+      150
+    ],
+    "AnkleAxle": [
+      "Foot",
+      32,
+      24,
+      126
+    ]
+  },
+  "detailBudget": {
+    "Pelvis": [
+      4350,
+      2176,
+      900,
+      330
+    ],
+    "Chassis": [
+      9300,
+      4650,
+      1926,
+      790
+    ],
+    "Roof": [
+      6650,
+      3324,
+      1376,
+      692
+    ],
+    "Engine": [
+      3350,
+      1676,
+      694,
+      264
+    ],
+    "ChestPod": [
+      2560,
+      1280,
+      530,
+      266
+    ],
+    "MuzzleChest": [
+      1060,
+      530,
+      296,
+      186
+    ],
+    "Shoulder": [
+      6200,
+      3100,
+      1284,
+      560
+    ],
+    "Pod": [
+      6150,
+      3076,
+      1274,
+      536
+    ],
+    "MuzzleHigh": [
+      1000,
+      500,
+      280,
+      176
+    ],
+    "MuzzleLow": [
+      1000,
+      500,
+      280,
+      176
+    ],
+    "Thigh": [
+      5120,
+      2560,
+      1060,
+      444
+    ],
+    "Shin": [
+      6360,
+      3180,
+      1316,
+      556
+    ],
+    "Foot": [
+      4790,
+      2396,
+      992,
+      438
+    ]
+  },
+  "mirrorLowest": [],
+  "mounts": [
+    "ChestPod",
+    "MuzzleChest",
+    "MuzzleHigh",
+    "MuzzleLow",
+    "Roof",
+    "Engine"
+  ],
+  "accent": "df96ca",
+  "ramLength": {
+    "knee": [
+      0.58,
+      0.57
+    ]
+  },
+  "soleSteps": 16400,
+  "stride": 0.183,
+  "coarseSoleBand": 0.003,
+  "forwardKnee": true,
+  "reversePistonAxis": true,
+  "pistonBoneFraction": 0.59
+}
