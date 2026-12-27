@@ -6,7 +6,7 @@ const base64 = url => readFile(url,'base64')
 const {outputFiles} = await build({
   entryPoints:[fileURLToPath(new URL('reference.js',import.meta.url))],
   bundle:true, minify:true, write:false,
-  loader:{'.bin':'binary'}
+  loader:{'.bin':'binary','.glb':'binary'}
 })
 const template=await readFile(new URL('reference.html',import.meta.url),'utf8')
 const img=await base64(new URL('../../art/Summoner/concepts/Summoner.png',import.meta.url))

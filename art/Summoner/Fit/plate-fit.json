@@ -1,0 +1,41 @@
+{
+  "referenceOnly": true,
+  "parts": {
+    "Drum": {
+      "drive": "Tower",
+      "anchor": "Bank05",
+      "triangles": 6588,
+      "depths": {
+        "Bank01": 66,
+        "Bank02": 66,
+        "Bank03": 66,
+        "Bank04": 66,
+        "Bank05": 66,
+        "Bank06": 66,
+        "Bank07": 66,
+        "Bank08": 66,
+        "Bank09": 66
+      }
+    },
+    "LeftOctagon": {
+      "drive": "Pod.L",
+      "anchor": "MuzzleHigh.L",
+      "triangles": 252,
+      "depths": {
+        "MuzzleHigh.L": 50
+      }
+    },
+    "RightDouble": {
+      "drive": "Pod.R",
+      "anchor": "MuzzleHigh.R",
+      "triangles": 1756,
+      "depths": {
+        "MuzzleHigh.R": 56,
+        "MuzzleLow.R": 45
+      }
+    }
+  },
+  "rayTests": 60,
+  "samples": 1207,
+  "maximumOffset": 1.3333208984265686e-07
+}

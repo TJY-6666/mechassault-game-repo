@@ -1,7 +1,11 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {clips,names,fps} from '../../tmp/summoner-reference/points.json'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import plates from '../../tmp/summoner-reference/Summoner-Plates.glb'
+import axes from '../../tmp/summoner-reference/axes.bin'
+import {clips,names,fps,drives} from '../../tmp/summoner-reference/points.json'
 import points from '../../tmp/summoner-reference/points.bin'
+const rotations=new Float32Array(axes.buffer,axes.byteOffset,axes.byteLength/4)
 const samples=new Float32Array(points.buffer,points.byteOffset,points.byteLength/4)
 const el=id=>document.getElementById(id)
 const canvas=document.querySelector('canvas')
@@ -13,7 +17,7 @@ const camera=new T.OrthographicCamera(-1,1,1,-1,.01,15)
 const controls=new OrbitControls(camera,canvas)
 controls.enablePan=false
 controls.minZoom=.55
-controls.maxZoom=4
+controls.maxZoom=18
 controls.maxPolarAngle=Math.PI*.61
 function size() {
   const w=canvas.clientWidth,h=canvas.clientHeight
@@ -30,6 +34,7 @@ size()
 const views=[[-1.85,.86,3],[0,.22,3],[-3,.17,0],[0,.22,-3],[3,.17,0]]
 const buttons=[...document.querySelectorAll('nav button')]
 buttons.forEach((btn,i)=>btn.onclick=()=>{
+  el('detail').value=''
   controls.target.set(0,.04,0)
   camera.position.set(...views[i])
   camera.zoom=1
@@ -39,8 +44,8 @@ buttons.forEach((btn,i)=>btn.onclick=()=>{
 })
 buttons[0].click()
 controls.addEventListener('start',()=>buttons.forEach(b=>b.removeAttribute('aria-pressed')))
-scene.add(new T.HemisphereLight(0xf3fdff,0x959996,1.7))
-for(const [x,y,z,power] of [[3,4,2,2.35],[-2,2,-3,2.1]]){
+scene.add(new T.HemisphereLight(0xf3fdff,0x959996,2.1))
+for(const [x,y,z,power] of [[3,4,2,2.55],[-2,2,-3,2.1],[-1,.85,3,2.1]]){
   const light=new T.DirectionalLight(0xffffff,power)
   light.position.set(x,y,z)
   scene.add(light)
@@ -89,14 +94,7 @@ joint('Pelvis',.045)
 joint('Roof',.035)
 joint('Engine')
 joint('Tower',.031)
-const bank=i=>'Socket.Bank0'+i
-const ring=[1,2,4,7,9,8,6,3]
-link('Tower',bank(5),.021)
-for(let i=1;i<=9;i++)joint(bank(i),.009,'socket')
-ring.forEach((i,n)=>{
-  link(bank(i),bank(ring[(n+1)%8]),.004)
-  link(bank(i),bank(5),.002)
-})
+link('Tower','Socket.Bank05',.021,'fixed',.136)
 const sides=['.L','.R']
 const standing=clips.find(c=>c.key==='Idle').start
 const read=(key,index)=>V().fromArray(samples,(names.length*index+names.indexOf(key))*3)
@@ -120,8 +118,7 @@ for (const s of sides){
   link(end,pin,.007,'metal',.57*original)
   for(const label of s==='.L'?['MuzzleHigh']:['MuzzleHigh','MuzzleLow']){
     link('Pod'+s,label+s,.012)
-    link(label+s,'Socket.'+label+s,.012,'fixed')
-    joint('Socket.'+label+s,.014,'socket')
+    link(label+s,'Socket.'+label+s,.012,'fixed',.036)
   }
   const foot=i=>'Sole'+i+s
   for(const [i,j] of [[0,1],[1,3],[3,2],[2,0]]){
@@ -129,6 +126,42 @@ for (const s of sides){
     link('Foot'+s,foot(i),.004,'fixed')
     joint(foot(i),.008)
   }
+}
+const detail=el('detail')
+const fitted=[]
+const matrix=new T.Matrix4()
+function positionPlates(offset){
+  for(const {part,channel,anchor} of fitted){
+    const k=(offset*drives.length+channel)*9, r=rotations
+    matrix.set(r[k],r[k+1],r[k+2],0,r[k+3],r[k+4],r[k+5],0,r[k+6],r[k+7],r[k+8],0,0,0,0,1)
+    part.position.copy(poses[anchor])
+    part.quaternion.setFromRotationMatrix(matrix)
+  }
+  if(detail.value){
+    const target=poses[detail.value]
+    camera.position.sub(controls.target).add(target)
+    controls.target.copy(target)
+  }
+}
+new GLTFLoader().parse(plates.slice().buffer,'',({scene:assembly})=>{
+  assembly.children.forEach(part=>{
+    const anchor='Socket.'+part.userData.anchor,channel=drives.indexOf(part.userData.drive)
+    if(!poses[anchor]||channel<0)throw new Error('端盖与联动轴不匹配')
+    fitted.push({part,channel,anchor})
+  })
+  if(fitted.length!==3)throw new Error('缺少端盖')
+  scene.add(assembly)
+  positionPlates(active.start+frame)
+  detail.disabled=false
+},()=>{el('report').textContent='端盖数据读取失败'})
+detail.onchange=()=>{
+  if(!detail.value){buttons[0].click();return}
+  buttons.forEach(b=>b.removeAttribute('aria-pressed'))
+  controls.target.copy(poses[detail.value])
+  camera.position.copy(controls.target).add(new T.Vector3(-1.2,.67,3))
+  camera.zoom=Math.min(13,Math.min(camera.top-camera.bottom,camera.right-camera.left)/(detail.value==='Socket.Bank05' ? .27 : .227))
+  camera.updateProjectionMatrix()
+  controls.update()
 }
 const select=el('clip'),scrub=el('scrub'),play=el('play')
 clips.forEach(c=>select.add(new Option(c.label,c.key)))
@@ -145,6 +178,7 @@ function draw(i) {
     p.z-=z
   })
   for (const update of updates)update()
+  positionPlates(offset)
   const stretch=sides.map((s,k)=>(100*poses['UpperPin'+s].distanceTo(poses['LowerPin'+s])/lengths[k]).toFixed(1)+'%')
   el('report').textContent='液压销距　左 '+stretch[0]+'　右 '+stretch[1]
   el('frame').textContent=String(i).padStart(4,'0')+' / '+String(active.frames).padStart(4,'0')+' F'

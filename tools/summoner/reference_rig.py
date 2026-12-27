@@ -126,7 +126,10 @@ def export_points(out, cfg, names, bind, library, samples):
     labels = {c["name"]: c["label"] for c in library["clips"]}
     labels["all"] = "全部动作"
     cursor = 0
-    with (out / "points.bin").open("wb") as f:
+    drives = [names.index(key) for key in ("Tower", "Pod.L", "Pod.R")]
+    result["drives"] = [names[i] for i in drives]
+    rest = np.linalg.inv(bind[drives])
+    with (out / "points.bin").open("wb") as f, (out / "axes.bin").open("wb") as axes:
         for key, stack in samples.items():
             blocks = [stack[:, :, :3, 3][:, indices]]
             for s in cfg.SIDES:
@@ -139,6 +142,9 @@ def export_points(out, cfg, names, bind, library, samples):
             positions = np.concatenate(blocks, axis=1)
             assert np.isfinite(positions).all()
             positions.astype("<f4").tofile(f)
+            rotations = (stack[:, drives] @ rest)[:, :, :3, :3]
+            assert np.allclose(np.linalg.det(rotations), 1, atol=3e-6)
+            rotations.astype("<f4").tofile(axes)
             result["clips"].append(
                 {
                     "key": key,
