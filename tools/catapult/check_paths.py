@@ -62,7 +62,12 @@ def main():
             assert spec["axis"] == [0, 0, 1]
             markers.setdefault(spec["parent"], {})[label] = spec["origin"]
     count = sum(map(len, markers.values()))
-    assert count == {"Catapult": 36, "Bowman": 34, "Thor": 11, "Summoner": 12}[cfg.MODEL]
+    assert (
+        count
+        == {"Catapult": 36, "Bowman": 34, "Thor": 11, "Summoner": 12, "Mad Cat": 34}[
+            cfg.MODEL
+        ]
+    )
     with np.load(cfg.CACHE / "checked.npz") as data:
         # verify.py compared all four exported skeletons before writing this file.
         names, stack = list(data["names"]), data["transforms"]

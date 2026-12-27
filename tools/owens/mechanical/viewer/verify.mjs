@@ -70,6 +70,10 @@ export function verify(bytes, count = 40) {
     if (isVulture) {
       assert(Math.abs(degrees(byName.get('Pod'+s).rotation.x)-(s==='.L' ? -7.5 : 6))<1e-6)
       assert(byName.get('Rack'+s).rotation.x===0)
+      if (byName.has('MuzzleHigh'+s) && !byName.has('RingAux')) {
+        assert(byName.get('MuzzleHigh'+s).parent===byName.get('Pod'+s))
+        assert(byName.get('MuzzleLow'+s).parent===byName.get('Chassis'))
+      }
     }
     for (const prefix of byName.has('AnkleCylinder'+s) ? ['', 'Ankle'] : ['']) {
       for (const [body,start,end] of [['Cylinder','UpperPin','LowerPin'], ['Piston','LowerPin','UpperPin']]) {

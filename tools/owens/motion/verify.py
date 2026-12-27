@@ -166,7 +166,7 @@ def check(level):
                 if name == "Recoil":
                     assert np.argmin(pitch) == peak and pitch[peak] < -8
                     response[side] = {"peakFrame": peak, "degrees": float(-pitch[peak])}
-        if cfg.MODEL in {"Vulture", "Mad Dog"} and name == "Recoil":
+        if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
             left_peak = 24 if cfg.MODEL == "Mad Dog" else 29
             for side, peak in ((".R", 12), (".L", left_peak)):
@@ -177,8 +177,13 @@ def check(level):
                 bores = (
                     ("Muzzle",)
                     if cfg.MODEL == "Mad Dog"
+                    else ("MuzzleHigh",)
+                    if cfg.MODEL == "Mad Cat"
                     else ("MuzzleHigh", "MuzzleLow")
                 )
+                if cfg.MODEL == "Mad Cat":
+                    cheek = relative @ skin[:, index("MuzzleLow" + side)]
+                    assert np.max(np.abs(cheek - np.eye(4))) < 1e-5
                 for bore in bores:
                     assert (
                         np.max(np.abs(relative @ skin[:, index(bore + side)] - pod))
@@ -291,7 +296,15 @@ def check(level):
         }
         assert min(overlap.values()) > 0.04, overlap
         result["minimumRodEngagement"] = overlap
-    if cfg.MODEL in {"Vulture", "Mad Dog", "Catapult", "Bowman", "Thor", "Summoner"}:
+    if cfg.MODEL in {
+        "Vulture",
+        "Mad Dog",
+        "Mad Cat",
+        "Catapult",
+        "Bowman",
+        "Thor",
+        "Summoner",
+    }:
         assert len(response) == (3 if cfg.MODEL in {"Thor", "Summoner"} else 2)
         assert set(strokes) == {"Knee"}
         result["podPitch" if cfg.MODEL in {"Catapult", "Bowman"} else "armPitch"] = (

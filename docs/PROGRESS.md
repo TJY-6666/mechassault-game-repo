@@ -182,6 +182,9 @@
 
 - [x] [高模工程及四向渲染](../art/Mad%20Cat/Hi3D/README.md#原模复检)已复开，存档 1,974,586 面，实测在线和离线交互。
 
+- [x] 提交 `de7e7a0` 存档原模。[39 件机械拆分](../art/Mad%20Cat/Mechanical/README.md)保留两座肩舱、双臂炮管、座舱两侧短管，调整后格栅、顶盖和髋轴。复核 34 处连接、展开与试姿。
+- [x] [四级 PBR 和 24 个碰撞凸包](../art/Mad%20Cat/GameReady/README.md)复检通过。确认 30 个肩舱孔、2 个面颊管和 2 个臂管保持凹入，检查 850 条射线和 32 组轮廓。
+
 ## 第三批重型机甲 · Timber Wolf
 
 - [x] [攻略第 21、99 页与说明书第 8 页](../art/Timber%20Wolf/Research/README.md)核对双脉冲激光、双高斯炮与四组 Crossbow。无目标干扰或跳喷。

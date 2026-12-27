@@ -338,7 +338,7 @@ def torso(p, name, t, u):
         p.shift = vec(0.0037 * roll, -0.009 * brace - 0.002 * load, -0.005 * load)
         p.pelvis = angles(0, -0.37 * roll, 0.42 * brace)
         p.chest = angles(-2.1 * roll, 0.58 * roll, -1.5 * load)
-    elif name == "Recoil" and MODEL in {"Vulture", "Mad Dog"}:
+    elif name == "Recoil" and MODEL in {"Vulture", "Mad Dog", "Mad Cat"}:
         # The heavy shoulder boxes stay with the upper hull. The arm pods
         # acquire in succession, with the waist following the lateral load.
         frame = t * FPS
