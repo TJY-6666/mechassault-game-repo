@@ -1,0 +1,8 @@
+{
+  "task_id": "ec8d75538ccb42f78c0b857f1c04713a",
+  "before": 270,
+  "after": 225,
+  "charged": 45,
+  "basis": "balance_delta",
+  "sha256": "6a07d4ec37642d2997ca87e195b2ed1552e64d97856feef3701f33547f41bf3b"
+}
