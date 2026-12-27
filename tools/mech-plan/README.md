@@ -19,6 +19,8 @@ python tools/mech-plan/check.py
 3. [预算](budget.json)记录同价任务的已确认上限及参数。每台一次，累计不得超出 765 积分。每次核对任务与实际扣费后，先在对应机体的记录中登记任务编号和实扣，再将 [credits.json](credits.json) 中该机体的累计实扣更新为非负整数。键与生产队列的英文机名一致，缺项计零。排除已有的 Kit Fox 和 Uller。报价和未扣费的授权不计入。
 4. 重新执行上述命令。生成文件是静态快照，发布后另行打开真实预览链接，核验所指文件。
 
+生产队列中的 [Ymir 轮廓测量](../../art/Ymir/Research/measurements.json)对应站点的 `/ymir/compare/`。先部署 Ymir 和 Ragnarok 的四视图，再运行 `python tools/ymir/measure.py --site /workspace/uller-preview`。轮廓对照是辅助入口，保留四视图作为建模前的主预览。
+
 ## 批次复检
 
 在构建离线预览和动作包后，可用下列命令检查生产队列前十七台。省略 `--count` 时检查标记为已交付的全部机体。默认读取 tmp/ 的 ZIP。可用 `--archives` 指向实际交付目录。未提供 `--site` 时只查文件。

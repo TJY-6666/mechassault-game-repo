@@ -106,6 +106,8 @@ def load_data():
                             previews["骨架试装"] = site + "kinematics/"
                         else:
                             url = previews["步态"] = site + "fit/"
+                    elif link.endswith("/Research/measurements.json"):
+                        previews["轮廓对照"] = site + "compare/"
                     elif link.endswith("/Hi3D/Review.html"):
                         url = previews["四视图"] = site + "views/"
                     elif link.endswith(".html"):
