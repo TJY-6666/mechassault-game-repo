@@ -19,14 +19,14 @@ python tools/mech-plan/check.py
 3. [预算](budget.json)记录同价任务的已确认上限及参数。每台一次，原上限 765 积分，用户补充最后一台 Ymir 的 45 积分后累计上限为 810 积分。每次核对任务与实际扣费后，先在对应机体的记录中登记任务编号和实扣，再将 [credits.json](credits.json) 中该机体的累计实扣更新为非负整数。键与生产队列的英文机名一致，缺项计零。排除已有的 Kit Fox 和 Uller。报价和未扣费的授权不计入。
 4. 重新执行上述命令。生成文件是静态快照，发布后另行打开真实预览链接，核验所指文件。
 
-生产队列中的 [Ymir 轮廓测量](../../art/Ymir/Research/measurements.json)对应站点的 `/ymir/compare/`。先部署 Ymir 和 Ragnarok 的四视图，再运行 `python tools/ymir/measure.py --site /workspace/uller-preview`。轮廓对照是辅助入口，保留四视图作为建模前的主预览。
+生产队列中的 [Ymir 轮廓测量](../../art/Ymir/Research/measurements.json)对应站点的 `/ymir/compare/`。先部署 Ymir 和 Ragnarok 的四视图，确保两机的拆件渲染和 Ymir 原模渲染已生成，再运行 `python tools/ymir/measure.py --site /workspace/uller-preview`。轮廓对照是辅助入口，交付后主入口为动作库。
 
 ## 批次复检
 
-在构建离线预览和动作包后，可用下列命令检查生产队列前十七台。省略 `--count` 时检查标记为已交付的全部机体。默认读取 tmp/ 的 ZIP。可用 `--archives` 指向实际交付目录。未提供 `--site` 时只查文件。
+在构建离线预览和动作包后，可用下列命令检查生产队列全部十八台。省略 `--count` 时检查标记为已交付的全部机体。默认读取 tmp/ 的 ZIP。可用 `--archives` 指向实际交付目录。未提供 `--site` 时只查文件。
 
 ```sh
-python tools/mech-plan/deliveries.py --count 17 --archives /workspace --site http://127.0.0.1:3000/
+python tools/mech-plan/deliveries.py --count 18 --archives /workspace --site http://127.0.0.1:3000/
 ```
 
 复核原始图、原模和工程摘要，检查四级文件、八向轮廓、碰撞体、跳喷适用性、动作采样、文档相对链接和压缩包成员。指定站点时，逐一访问图卡对照、四图、母版、拆件、LOD 和动作页面。该检查与逐台 WebGL 测试分别进行。

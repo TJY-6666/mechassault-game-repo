@@ -1,24 +1,23 @@
-# Ymir · 突击型 · 第 18 台
+# Ymir · 初代突击型机甲
 
-**已提交一次私密生成，等待下载。** [攻略与配装](Research/README.md) · [前斜图](concepts/README.md) · [四图](Hi3D/Review.html) · [核价记录](Hi3D/quote-only.json)
+[动作与工程](Motion/README.md) · [有声样片](Motion/Ymir-Motion.mp4) · [四级游戏版](GameReady/README.md) · [机械拆件](Mechanical/README.md) · [图卡与说明书](Research/README.md)
 
-Prima 第 104 页列出 100 吨、双 PPC、四门 Autocannon、一门 Lava Gun、Shields，无跳喷。计划按地面动作验收。图卡中的膝上甲、炮管、足趾为黄色，关节保留银色。右肩炮在左右侧视中是同一门。武器的实际发射位置仍待实机画面核实。
+![Ymir 行走](Motion/Ymir-Motion.png)
 
-## 建模前的轮廓检查
+## 来源与范围
 
-以 Ymir 四张参考图为基准，将 [Ragnarok 四图](../Ragnarok/Hi3D/README.md)和[已拆件模型](../Ragnarok/Mechanical/README.md)的正交渲染分别对齐。使用同名方向，按机高等比缩放和水平居中，在 1000 × 1000 网格上计算轮廓交并比。参考图按[四视图阈值](Hi3D/README.md)取前景，渲染图按透明度大于 127 取前景，均填充封闭空洞。仅考虑外轮廓，颜色、分件和内部结构另核。
+依据用户上传的 Prima 攻略第 104 页。突击型，100 吨，速度 20，装备 Lava Gun、PPC ×2、Autocannon ×4 和护盾。仅供多人模式使用，无跳喷。几何挂点只描述模型上的可见开口，具体武器挂位待实机核实。详见[资料核对](Research/README.md)。
 
-| 对照对象 | 正 | 背 | 左 | 右 |
-| --- | ---: | ---: | ---: | ---: |
-| Ragnarok 参考图 | 99.10% | 99.06% | 97.50% | 99.11% |
-| Ragnarok 拆件渲染 | 85.36% | 84.36% | 87.11% | 88.59% |
+[四视图校准](Research/measurements.json)记录了前臂管在参考图中的高度差，以及同一方向下与原模、拆件和 Ragnarok 的轮廓对比。参考图中下管侧视中心比正视约高 1.4% 机高。以本机实测孔心统一三维挂点，两管沿平行轴伸出，未将这处差异作为炮管仰角。
 
-两机的参考图外形相近，现成的 Ragnarok 拆件仍需针对 Ymir 复核肩炮座、双臂间距、膝部和脚底。以上读数不能作为 Ymir 三维验收成绩。
+| 环节 | 文件与记录 |
+| --- | --- |
+| 图像 | [前斜图](concepts/README.md) · [四张独立视图](Hi3D/Review.html) |
+| 重建 | [参数和报价](Hi3D/README.md) · [积分记录](Hi3D/billing-review.json)。唯一任务 cfb82d1a5948473d9f720b3cc7fb8d9f 成功，报价 45，实扣待核，余额由 60 变为 25 |
+| 原件 | [Blender](Hi3D/Ymir-Hi3D.blend) · [原始 GLB](Hi3D/Ymir-Hi3D.glb) |
+| 机构 | [40 个封闭件](Mechanical/README.md)，双膝液压、双臂肘轴、右肩炮和 5 个开口 |
+| 游戏版 | [四级 PBR](GameReady/README.md)，95,166 至 9,090 面，24 个运动组和 24 个[碰撞凸包](GameReady/Collision/Ymir-Collision.glb) |
+| 动作 | [可编辑工程](Motion/Ymir-Motion.blend)、四级动画 GLB、46 个关节、16 个动作和 35.8 秒有声样片 |
+| 测试 | [导出检查](Motion/checks.json) · [复现步骤](Motion/README.md#复现) · [离线包校验清单](Motion/SHA256SUMS) |
 
-[管口中心估读与边界](Research/measurements.json)以图像左上角为原点。正面驾驶员右臂上、下管中心距机顶约为机高的 41.90%、50.41%，右视约为 41.25%、49.00%，左视另一前臂约为 41.23%、49.04%。下管在侧面高约 1.4% 机高。建模时先按正面确定两个管口的中心间距，用侧视确认伸出量，再以同一条三维轴线复查正面和侧面。图中高度差不能直接用作炮管俯仰角。
-
-在仓库根目录执行 `python tools/ymir/measure.py` 更新读数。带 `--site /workspace/uller-preview` 可在已有两台四图的站点构建 `/ymir/compare/`。滑块两端显示单独图像，可在参考图与拆件渲染之间切换。
-
-## 费用和下一步
-
-2026-12-27 的四图报价为 45 积分，已失效。核价时账户余额 10，17 台累计实扣 765，授权剩余 0。用户充值后余额 60，追加 45 积分授权。见[单次重建记录](Hi3D/README.md)。下载后需核实实扣、原模与材质。
+原模和拆件的离线预览分别是 Ymir-360.html、Ymir-Mechanical.html。解压 Ymir-Motion.zip 后打开 Inspect.html 查看动作。MP4 可独立播放。
