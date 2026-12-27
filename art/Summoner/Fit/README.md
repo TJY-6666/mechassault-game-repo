@@ -2,7 +2,7 @@
 
 [带动作的 Blender 工程](Summoner-PlateFit.blend) · [三个端盖的独立 GLB](Summoner-Plates.glb) · [孔深及联动检查](plate-fit.json) · [重建脚本](../../../tools/summoner/faceplates.py)
 
-依据[建模正视图](../Hi3D/front.png)和[临时轴心](../../../tools/summoner/reference_rig.py)单独制作。使用独立网格与 PBR 材质参数，未使用原模贴图。试装仅检验机械端面、孔深与跟随关系。Hi3D 整机尚未取回。
+依据[建模正视图](../Hi3D/front.png)和[临时轴心](../../../tools/summoner/reference_rig.py)单独制作。使用独立网格与 PBR 材质参数，未使用原模贴图。试装仅检验机械端面、孔深与跟随关系。整机使用[原模型](../Hi3D/README.md)重新拆件。实际轴心和间隙见[整机安装检查](../Mechanical/fit.json)。
 
 | 部件 | 骨骼 | 位置参考 | 三角面 | 孔底到定位平面的距离 |
 | --- | --- | --- | ---: | --- |

@@ -213,8 +213,8 @@
     "mount": "Chassis",
     "axis": [
       0,
-      -0.96,
-      -0.28
+      -0.8,
+      -0.6
     ]
   },
   "coarseSolidShells": [],
