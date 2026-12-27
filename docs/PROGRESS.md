@@ -187,6 +187,11 @@
 - [x] [核对图卡与配装](../art/Ragnarok/Research/README.md)。攻略第 97 页列 Lava Gun、双高斯炮、四组 Javelin 与护盾。开火图指向右肩。
 - [x] 提交 `af3e185` 存档[前斜图](../art/Ragnarok/concepts/README.md)和[四张独立视图](../art/Ragnarok/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 95.86%、98.49%。实测在线、离线、五档屏宽和下载。尚未提交重建。
 
+## 第四批突击型机甲 · Ymir
+
+- [x] [核对图卡与配装](../art/Ymir/Research/README.md)。攻略第 104 页列双 PPC、四门 Autocannon、Lava Gun 和护盾。仅多人模式。
+- [x] 提交 `756df5e` 存档[前斜图](../art/Ymir/concepts/README.md)和[四张独立视图](../art/Ymir/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 95.67%、97.61%。实测在线、离线、五档屏宽和下载。尚未提交重建。
+
 ## Uller · 既有基准
 
 - [x] 复核两份上传的 PDF，整理[机甲索引](PRIMA_INDEX.md)。

@@ -49,7 +49,7 @@
 | 15 | 突击型 | Atlas | 21 | 四视图就绪 | 攻略第 21 页列 AMS，说明书第 7 页列无特殊设备。实际射口待核。 | [资料](../art/Atlas/Research/README.md) · [四视图](../art/Atlas/Hi3D/Review.html) · [记录](../art/Atlas/Hi3D/README.md) |
 | 16 | 突击型 | Prometheus | 22 | 四视图就绪 | 攻略第 22 页列三门 Laser、双高斯炮、双 Hammer 和 AMS。具体挂位待核。 | [资料](../art/Prometheus/Research/README.md) · [四视图](../art/Prometheus/Hi3D/Review.html) · [记录](../art/Prometheus/Hi3D/README.md) |
 | 17 | 突击型 | Ragnarok | 97 | 四视图就绪 | 攻略第 97 页列 Lava Gun、双高斯炮、四组 Javelin 与护盾。开火图指向右肩。 | [资料](../art/Ragnarok/Research/README.md) · [四视图](../art/Ragnarok/Hi3D/Review.html) · [记录](../art/Ragnarok/Hi3D/README.md) |
-| 18 | 突击型 | Ymir | 104 | 待制作 | 与 Ragnarok 分开登记，检查四门炮的结构和挂载空间。 | — |
+| 18 | 突击型 | Ymir | 104 | 四视图就绪 | 攻略第 104 页列双 PPC、四门 Autocannon、Lava Gun 和护盾。仅多人模式。 | [资料](../art/Ymir/Research/README.md) · [四视图](../art/Ymir/Hi3D/Review.html) · [记录](../art/Ymir/Hi3D/README.md) |
 
 ## 单机交付标准
 
