@@ -157,9 +157,10 @@
 ## 第三批重型机甲 · Summoner
 
 - [x] [攻略第 20、79 页与说明书第 8 页](../art/Summoner/Research/README.md)核对四门 Pulse Laser、两门 Autocannon、一组 Hammer Missile 和跳跃喷口。
-- [x] 提交 `e36b1c9` 存档[前斜图](../art/Summoner/concepts/README.md)和[四张独立视图](../art/Summoner/Hi3D/Review.html)。两侧背喷口修正后复测网页、离线和五张原图下载。尚未提交重建。
+- [x] 提交 `e36b1c9` 存档[前斜图](../art/Summoner/concepts/README.md)和[四张独立视图](../art/Summoner/Hi3D/Review.html)。两侧背喷口修正后复测网页、离线和五张原图下载。
 
-- [x] 提交 `e36b1c9` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Summoner/Hi3D/README.md)，待核实扣费。
+- [x] 提交 `14761c1` 记录任务编号。已按 45 积分实时报价发起[唯一一次重建](../art/Summoner/Hi3D/README.md)。Hi3D 已报告成功，按余额变化核对 45 积分，余额 225。
+- [ ] 恢复原任务的 GLB 下载。下载链接过期，保留原任务，未重复提交。
 
 ## 第三批重型机甲 · Mad Cat
 

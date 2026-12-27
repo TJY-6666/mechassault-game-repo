@@ -72,6 +72,28 @@ class TestReceipt(unittest.TestCase):
                 self.run_check(**changes)
         self.assertFalse((self.base / "receipt.json").exists())
 
+    def test_recover_charged_task(self):
+        (self.plan / "credits.json").write_text('{"Puma":45,"Uziel":45}')
+        with self.assertRaises(ValueError):
+            self.run_check()
+        data = {
+            "task_id": self.receipt["task_id"],
+            "before": 55,
+            "after": 10,
+            "charged": 45,
+            "basis": "balance_delta",
+        }
+        pending = self.base / "charge.json"
+        pending.write_text(json.dumps(dict(data, task_id="b" * 32)))
+        with self.assertRaises(ValueError):
+            self.run_check()
+        pending.write_text(json.dumps(data))
+        with self.assertRaises(ValueError):
+            self.run_check(sha256="incorrect")
+        self.assertFalse((self.base / "receipt.json").exists())
+        self.assertEqual(self.run_check()[1], 0)
+        self.assertEqual(self.run_check()[1], 0)
+
     def test_limit(self):
         (self.plan / "credits.json").write_text('{"Owens":45,"Puma":45}')
         with self.assertRaises(ValueError):

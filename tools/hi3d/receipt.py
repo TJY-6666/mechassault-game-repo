@@ -87,8 +87,19 @@ def reconcile(root, name, receipt, record=False):
                 row["task_id"] != task and row["sha256"] != digest,
                 "该任务或模型已用于其他机体",
             )
+    # An expired download may be recovered after the balance was reconciled.
+    # Keep its original charge separate from proof of a downloaded file.
+    charge = base / "charge.json"
+    if charge.exists():
+        require(
+            read(charge) == {k: v for k, v in saved.items() if k != "sha256"},
+            "余额记录与下载任务不符",
+        )
     if name in credits:
-        require(credits[name] == amount and entry.exists(), "已有费用记录，需人工核对")
+        require(
+            credits[name] == amount and (entry.exists() or charge.exists()),
+            "已有费用记录，需人工核对",
+        )
     else:
         active = next((r[2] for r in queue if r[4] != "已交付"), None)
         require(active == name, "只能登记当前机体")
