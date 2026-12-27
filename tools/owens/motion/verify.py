@@ -115,7 +115,7 @@ def check(level):
                     assert abs(stroke[21] - cfg.PROFILE["barrelTravel"]) < 1e-6
                     assert np.max(np.abs(stroke[:21])) < 1e-6
                     assert np.max(np.abs(stroke[29:])) < 1e-6
-        if cfg.MODEL == "Thor":
+        if cfg.MODEL in {"Thor", "Summoner"}:
             relative = np.linalg.inv(skin[:, index("Chassis")])
             drum = relative @ skin[:, index("Tower")]
             tilt = np.rad2deg(np.arctan2(-drum[:, 1, 2], drum[:, 2, 2]))
@@ -125,7 +125,12 @@ def check(level):
                 response["Tower"] = float(-tilt.min())
             for side, peak in ((".R", 14), (".L", 32)):
                 pod = relative @ skin[:, index("Pod" + side)]
-                for tube in ("MuzzleHigh", "MuzzleLow"):
+                tubes = (
+                    ("MuzzleHigh",)
+                    if cfg.MODEL == "Summoner" and side == ".L"
+                    else ("MuzzleHigh", "MuzzleLow")
+                )
+                for tube in tubes:
                     assert (
                         np.max(abs(relative @ skin[:, index(tube + side)] - pod)) < 1e-5
                     )
@@ -286,8 +291,8 @@ def check(level):
         }
         assert min(overlap.values()) > 0.04, overlap
         result["minimumRodEngagement"] = overlap
-    if cfg.MODEL in {"Vulture", "Mad Dog", "Catapult", "Bowman", "Thor"}:
-        assert len(response) == (3 if cfg.MODEL == "Thor" else 2)
+    if cfg.MODEL in {"Vulture", "Mad Dog", "Catapult", "Bowman", "Thor", "Summoner"}:
+        assert len(response) == (3 if cfg.MODEL in {"Thor", "Summoner"} else 2)
         assert set(strokes) == {"Knee"}
         result["podPitch" if cfg.MODEL in {"Catapult", "Bowman"} else "armPitch"] = (
             response

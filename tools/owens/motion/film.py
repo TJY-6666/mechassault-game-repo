@@ -116,7 +116,7 @@ def main():
             (-18, 12, 5.1, 4.18, 10.69),
             (29, 15, 5.0, 4.24, 10.68),
         )
-    if cfg.MODEL == "Thor":
+    if cfg.MODEL in {"Thor", "Summoner"}:
         # Allow extra headroom above the drum, especially in profile.
         for i, height in (
             (3, 0.28),

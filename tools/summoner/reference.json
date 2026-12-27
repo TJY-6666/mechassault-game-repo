@@ -1,0 +1,14 @@
+{
+  "referenceOnly": true,
+  "joints": 55,
+  "sockets": 14,
+  "clips": 19,
+  "frames": 1206,
+  "ikError": 5.473954822473645e-07,
+  "soleError": 6.868185172814734e-07,
+  "axisError": 2.474053975132229e-06,
+  "mountError": 6.081738335161901e-08,
+  "minRatio": 0.8644291661924914,
+  "maxRatio": 1.0292807374397364,
+  "reopenError": 0.0
+}

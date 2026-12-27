@@ -90,6 +90,7 @@ export function assembly(model) {
   const isCougar = labels.has('Cradle.L'), isUziel = labels.has('AnkleCylinder.L')
   const isVulture = labels.has('Rack.L')
   const isThor = labels.has('Tower')
+  const singleLeft = isThor && !labels.has('MuzzleLow.L')
   const isCatapult = !isThor && labels.has('Jet.L') && labels.has('MuzzleHigh.L')
   const isMadDog = isVulture && labels.has('Muzzle.L')
   const isBelial = isUziel && labels.has('Vent.L')
@@ -112,9 +113,10 @@ export function assembly(model) {
   }
   for (const key of Object.keys(spread)) {
     if (['Chassis', 'Pelvis', 'Roof', 'Turntable', 'Engine', 'RingAux', 'Tower', 'TowerAxle'].includes(key) || (key==='Jet' && !isThor && !isCatapult && (!isUziel || isBelial))) get(key)
+    else if (singleLeft && key === 'MuzzleLow') get('MuzzleLow.R')
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== (isThor ? 41 : isCatapult ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
+  if (parts.size !== (isThor ? (singleLeft ? 40 : 41) : isCatapult ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {

@@ -100,7 +100,7 @@ assert sum(bool(im.packed_file) for im in bpy.data.images) == 12
 print(f"复开 {MODEL} 四级及碰撞集合通过", flush=True)
 for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
     select(k)
-    if MODEL == "Thor":
+    if MODEL in {"Thor", "Summoner"}:
         aim((1.86, -3.2, 0.71), 1.28, (0, 0, 0.015))
     elif MODEL in {"Vulture", "Mad Dog", "Catapult", "Bowman"}:
         aim((-1.75, -2.9, 0.69), 1.31, (0, 0, 0.025))
@@ -112,7 +112,7 @@ for k in os.getenv("RENDER", "LOD0 LOD1 LOD2 LOD3").split():
         for label, view, span, target in [
             ("back", (0, 3, 0.12), 1.13, (0, 0, 0)),
             ("pod", (1.42, -2.91, 0.29), 0.446, (0.184, 0.016, 0.369))
-            if MODEL == "Thor"
+            if MODEL in {"Thor", "Summoner"}
             else ("pod", (1.13, -2.8, 0.12), 0.491, (0.215, 0.062, 0.387))
             if MODEL in {"Catapult", "Bowman"}
             else ("pod", (1.03, -2.5, 0.89), 0.52, (0.247, -0.033, 0.30))

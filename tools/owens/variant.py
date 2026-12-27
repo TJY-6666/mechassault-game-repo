@@ -16,6 +16,7 @@ PROFILES = {
     "Catapult": "catapult",
     "Bowman": "bowman",
     "Thor": "thor",
+    "Summoner": "summoner",
 }
 if MODEL not in {"Owens", "Hackman", *PROFILES}:
     raise ValueError(f"Unknown chassis {MODEL!r}")
@@ -35,7 +36,9 @@ if MODEL in PROFILES:
     bodies, limbs = PROFILE["bodies"], PROFILE["limbs"]
     for label, (parent, cost) in {**bodies, **limbs}.items():
         BUDGETS[label] = cost
-        for side in ("",) if label in bodies else (".L", ".R"):
+        # Summoner has two stacked openings only on its right forearm.
+        sides = PROFILE.get("limbSides", {}).get(label, (".L", ".R"))
+        for side in ("",) if label in bodies else sides:
             owner = parent if parent in bodies or parent is None else parent + side
             PARENTS[label + side] = owner
     GROUP_COUNT = len(PARENTS)

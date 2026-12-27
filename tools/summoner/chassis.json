@@ -1,0 +1,235 @@
+{
+  "bodies": {
+    "Pelvis": [
+      null,
+      4180
+    ],
+    "Chassis": [
+      "Pelvis",
+      13420
+    ],
+    "Roof": [
+      "Chassis",
+      2130
+    ],
+    "Engine": [
+      "Chassis",
+      2770
+    ],
+    "Tower": [
+      "Chassis",
+      8650
+    ]
+  },
+  "limbs": {
+    "Shoulder": [
+      "Chassis",
+      3720
+    ],
+    "Pod": [
+      "Shoulder",
+      4820
+    ],
+    "Jet": [
+      "Chassis",
+      1370
+    ],
+    "MuzzleHigh": [
+      "Pod",
+      1460
+    ],
+    "MuzzleLow": [
+      "Pod",
+      900
+    ],
+    "Thigh": [
+      "Pelvis",
+      5580
+    ],
+    "Shin": [
+      "Thigh",
+      6950
+    ],
+    "Foot": [
+      "Shin",
+      6420
+    ],
+    "Cylinder": [
+      "Thigh",
+      420
+    ],
+    "Piston": [
+      "Shin",
+      308
+    ]
+  },
+  "bearings": {
+    "Turntable": [
+      "Chassis",
+      93,
+      18,
+      160
+    ],
+    "ShoulderAxle": [
+      "Shoulder",
+      26,
+      18,
+      128
+    ],
+    "ElbowAxle": [
+      "Pod",
+      21,
+      29,
+      112
+    ],
+    "HipAxle": [
+      "Thigh",
+      39,
+      55,
+      150
+    ],
+    "KneeAxle": [
+      "Shin",
+      34,
+      36,
+      150
+    ],
+    "AnkleAxle": [
+      "Foot",
+      28,
+      23,
+      124
+    ],
+    "TowerAxle": [
+      "Tower",
+      22,
+      41,
+      118
+    ]
+  },
+  "detailBudget": {
+    "MuzzleHigh": [
+      1460,
+      730,
+      360,
+      184
+    ],
+    "MuzzleLow": [
+      900,
+      510,
+      230,
+      150
+    ],
+    "Pod": [
+      4820,
+      2450,
+      940,
+      360
+    ],
+    "Roof": [
+      2130,
+      1064,
+      426,
+      194
+    ],
+    "Engine": [
+      2770,
+      1384,
+      552,
+      220
+    ],
+    "Pelvis": [
+      4180,
+      2090,
+      836,
+      276
+    ],
+    "Shoulder": [
+      3720,
+      1770,
+      680,
+      294
+    ],
+    "Jet": [
+      1370,
+      684,
+      274,
+      88
+    ],
+    "Shin": [
+      6950,
+      3474,
+      1390,
+      550
+    ],
+    "Thigh": [
+      5580,
+      2790,
+      1116,
+      390
+    ],
+    "Tower": [
+      8650,
+      4510,
+      1940,
+      1150
+    ],
+    "Foot": [
+      6420,
+      3210,
+      1284,
+      532
+    ]
+  },
+  "ramLength": {
+    "knee": [
+      0.58,
+      0.57
+    ]
+  },
+  "accent": "ec9a3a",
+  "stride": 0.202,
+  "soleSteps": 16400,
+  "jump": {
+    "frames": {
+      "Jump Takeoff": 30,
+      "Airborne": 57,
+      "Heavy Landing": 45
+    },
+    "height": 0.211,
+    "compression": 0.031,
+    "tuck": 0.019
+  },
+  "mounts": [
+    "Roof",
+    "Engine",
+    "Jet",
+    "MuzzleLow",
+    "MuzzleHigh"
+  ],
+  "pistonBoneFraction": 0.59,
+  "mirrorLowest": [],
+  "thruster": {
+    "mount": "Chassis",
+    "axis": [
+      0,
+      -0.96,
+      -0.28
+    ]
+  },
+  "coarseSolidShells": [],
+  "coarseSoleBand": 0.003,
+  "bearingAxes": {
+    "TowerAxle": [
+      1,
+      0,
+      0
+    ]
+  },
+  "forwardKnee": true,
+  "limbSides": {
+    "MuzzleLow": [
+      ".R"
+    ]
+  }
+}

@@ -171,7 +171,7 @@ def inputs(p):
             q["Pod" + side] = (None, rx(elbow))
             q["Cradle" + side] = (None, rx(pitch - swing - elbow))
             continue
-        if cfg.MODEL == "Thor":
+        if cfg.MODEL in {"Thor", "Summoner"}:
             swing = 0.42 * (shoulder + np.deg2rad(5))
             pitch = 0.65 * (shoulder + cradle + np.deg2rad(1)) + (0.006 - shock)
             q["Shoulder" + side] = (None, rx(swing))
