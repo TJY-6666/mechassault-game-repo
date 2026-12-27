@@ -2,7 +2,7 @@
 
 ## 第一批轻型机甲 · Owens
 
-共 18 台，已交付 5 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
+共 18 台，已交付 11 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
 
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
 - [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。前斜图保留原件。
@@ -94,7 +94,7 @@
 
 ## 第二批中型机甲 · Mad Dog
 
-- [x] 核实[第 18 页图卡与第 81 页大图](../art/Mad%20Dog/Research/README.md)。多人模式，35 mph，三类武器，无特殊装置。
+- [x] 核实[第 18 页图卡与第 81 页大图](../art/Mad%20Dog/Research/README.md)。多人模式，速度 35，三类武器，无特殊装置。
 - [x] [前斜图](../art/Mad%20Dog/concepts/README.md)和[四视图](../art/Mad%20Dog/Hi3D/Review.html)检查通过。原始 PNG 为竖向构图，按实际像素尺寸逐张复核网页和离线下载。
 
 - [x] 提交 `a8d7466` 存档四张视图。已按 45 积分实时报价发起[唯一一次重建](../art/Mad%20Dog/Hi3D/README.md)。提交 `b9eb95f` 记录任务编号，下载成功后核实实扣 45 积分，余额 405。
@@ -161,6 +161,7 @@
 
 - [x] 提交 `14761c1` 记录任务编号。已按 45 积分实时报价发起[唯一一次重建](../art/Summoner/Hi3D/README.md)。Hi3D 已报告成功，按余额变化核对 45 积分，余额 225。
 - [x] [四视图参考骨架预检](../tools/summoner/README.md)共 19 段、1,206 帧。复开后关节矩阵一致。已测[预检回放](../tools/summoner/README.md#直接预览参考骨架)的逐帧、控速和切换。尚待真实模型的贴合、绑定和动作验证。
+- [x] [第 15 关机库交火](../art/Summoner/Research/README.md#第-15-关机库交火)确认四处同步脉冲亮点。暂未确认实际孔位。另核对[本体 20 台图卡和总表](PRIMA_STATS.md)。
 - [ ] 恢复原任务的 GLB 下载。下载链接过期，保留原任务，未重复提交。
 
 ## 第三批重型机甲 · Mad Cat

@@ -1,6 +1,6 @@
 # MechAssault 初代 Xbox · Prima 机甲图鉴索引
 
-[大幅机甲插图](review/plates/README.md) · [Kit Fox 武器资料](KIT_FOX_WARHAMMER.md) · [机甲参数对照](MECH_INVENTORY.md) · [武器参数对照](WEAPON_INVENTORY.md)
+[大幅机甲插图](review/plates/README.md) · [Kit Fox 武器资料](KIT_FOX_WARHAMMER.md) · [攻略总表与图卡逐台对照](PRIMA_STATS.md) · [社区参数表](MECH_INVENTORY.md) · [武器参数对照](WEAPON_INVENTORY.md)
 
 Joe Grant Bell《MechAssault: Prima’s Official Strategy Guide》（2004）的[总表，PDF 13 / 纸 10][p13]列出 **20 款 BattleMech 和 1 款动力装甲**。20 款机甲合计 55 组、120 件武器。Kit Fox 由用户确认已完成，保留现有工程。Uller 已有模型与动作库。各机制作进度详见[机甲队列](MECH_GOAL.md)。
 
@@ -39,7 +39,7 @@ Joe Grant Bell《MechAssault: Prima’s Official Strategy Guide》（2004）的[
 - [18 / 15][p18] 将 Mad Dog 标为仅多人，Vulture 在战役中作为敌机出现，多人可驾驶。[97 / 94][p97] 与 [104 / 101][p104] 补列 Ragnarok 和 Ymir。通关解锁两者的多人使用权，Ymir 仅多人。104 页一处拼作 Rangarok，图卡和总表均作 Ragnarok。
 - [80 / 77][p80]《Size Matters》先驾驶 Elemental，随后换乘 Atlas。敌方 Battle Armor 的 Vehicle SRM 数量在 23 / 20 与 30 / 27 分别为 1 和 2，故与上表的可驾驶配装分开记录。资料不足以判定 Elemental 战役独占。
 - [Xbox 随盒说明书《MechAssault》][manual] 的图卡按扫描 PDF / 跨页标号分布。5 / 4 有 Uller、Owens、Cougar，6 / 5 有 Uziel、Vulture、Catapult、Thor，7 / 6 有 Mad Cat、Atlas。Vulture 的文字明确描述高耸双肩、前伸头部、鸟形腿和两组大型导弹架。8 / 7 的 Hammer 线图只画弹体。
-- **两书有差异。** 说明书将 Uller 写作 Pulse Laser、Chaff，Owens 写作 Null Signature，Uziel 写作 Target Jamming，Vulture 写作 Chaff，Thor 写作中型，Mad Cat 写作突击型 100 吨，Atlas 未列特殊设备。上表统一沿用 Prima 单机图卡。攻略总表与图卡装甲值也有差异，例如 Kit Fox 为 4236 与 2750。
+- **两书有差异。** 说明书将 Uller 写作 Pulse Laser、Chaff，Owens 写作 Null Signature，Uziel 写作 Target Jamming，Vulture 写作 Chaff，Thor 写作中型，Mad Cat 写作突击型 100 吨，Atlas 未列特殊设备。上表统一沿用 Prima 单机图卡。攻略总表和图卡的[装甲值逐台不同](PRIMA_STATS.md)，Thor 四挺机枪的十秒热量分别为 146 与 147。
 - **追加机型图源。** [DLC 清单](MECH_INVENTORY.md)中的 Raven、Corvus、Hellbringer、Loki 在两本书里均未找到具名图卡，另待核图。
 - **逐机建模前核查。** 对照图卡记录躯干与四肢比例、腿部关节结构、装甲分块及武器安装点。两书没有逐台提供尺寸图或全部挂点标注。对未标注的尺寸、机械结构和开火侧保留待核状态，尤其注意 Kit Fox 在 25 / 22 和 34 / 31 的插图相对于 15 / 12 有水平翻转。
 
