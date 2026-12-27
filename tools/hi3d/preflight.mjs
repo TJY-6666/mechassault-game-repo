@@ -17,12 +17,18 @@ export async function prepare(directory = defaultInput) {
   assert.equal(fields.multi_images_bit, '1111');
   assert.equal(form.has('images') || form.has('multi_images'), false);
   assert.equal(new Set(Object.values(sha256)).size, names.length);
+  let dimensions;
   for (const name of names) {
     const data = await readFile(resolve(directory, name));
     assert(data.length > 0 && data.length <= 20_000_000, name + ' 大小超出限制');
     assert.equal(digest(data), sha256[name], name + ' 与已通过的原图不一致');
     assert.equal(data.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-    assert.equal(data.readUInt32BE(16), data.readUInt32BE(20), name + ' 需要方图');
+    assert.equal(data.toString('ascii', 12, 16), 'IHDR');
+    const width = data.readUInt32BE(16), height = data.readUInt32BE(20);
+    assert(width > 0 && height > 0 && (width === height || (width === 1122 && height === 1402)),
+      name + ' 尺寸与已使用的方形或竖版输入不符');
+    dimensions ??= [width, height];
+    assert.deepEqual([width, height], dimensions, name + ' 与正面图尺寸不一致');
     form.append('multi_images', new Blob([data], { type: 'image/png' }), name);
   }
   // Round trip through an in-memory multipart encoder and parser to catch lost or reordered files.
@@ -38,5 +44,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const { form, credits } = await prepare(process.argv[2]);
   const files = form.getAll('multi_images');
   console.log(files.map(f => f.name + ' (' + f.size + ' B)').join(' → '));
-  console.log(form.get('model'), form.get('resolution'), '预计', credits, '积分。已在本地验证四图表单，未提交。');
+  console.log(form.get('model'), form.get('resolution'), '本地记录', credits, '积分。已在本地验证四图表单，未提交。');
 }

@@ -38,3 +38,18 @@ python tools/hi3d/receipt.py Uziel /workspace/uziel-receipt.json --record
 ```
 
 第一条只读，第二条在本地写入精简收据及积分表。重复运行不会累计扣款。两条命令均无网络操作。原始下载地址和授权信息不入库。
+
+## 取回已扣费的原任务
+
+`preflight.mjs` 会核对同组四图的大小、摘要、尺寸和顺序，支持前期的方图和已提交的 1122 × 1402 竖图。显示的是存档费用，不能代替实时核价。
+
+下载地址失效时，保留原任务。先查询该编号的输出，如服务端仍返回过期链接，可由账户持有人取回原文件。在仓库外保留下载原件。以下检查只读，不访问网络。
+
+```sh
+python tools/hi3d/recover.py Summoner ec8d75538ccb42f78c0b857f1c04713a /workspace/Summoner-Hi3D.glb
+python tools/hi3d/test_recover.py
+```
+
+也可传入仅含一个 GLB 的 ZIP。脚本会检查已登记的 charge.json、原始四视图、报价参数、模型重复、单图元 UV 和内嵌基础色、金属粗糙度贴图。若需要解包到新的仓库外目录，可附加 `--stage /workspace/review-summoner`。暂存状态固定为 pending_review，不能用作下载收据。它不能从没有标识的模型推断任务编号。
+
+核对文件确实来自原任务，再比对母版渲染和四视图。确认后记录实际文件的长度和摘要，并用 receipt.py 核查和存档。已计入账本的原任务不重复计费。
