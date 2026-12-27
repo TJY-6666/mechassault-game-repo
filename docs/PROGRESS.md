@@ -172,6 +172,9 @@
 - [x] 提交 `4a5701a` 存档原模。[40 件机械拆分](../art/Summoner/Mechanical/README.md)单独分出九孔肩筒、两只前臂和后部喷口，修正肩环切线、下管轴心和膝部液压销轴。35 处接触、展开与试姿通过。
 - [x] [四级 PBR 和 24 个碰撞凸包](../art/Summoner/GameReady/README.md)复检通过。确认三个前臂管口与 9 个肩筒孔保持凹入，检查 300 条射线和 32 组轮廓。
 
+- [x] 提交 `6a6b0ce` 存档机械与 LOD。复开[动作工程与 19 段动作](../art/Summoner/Motion/README.md)。55 个关节含 14 个挂点，四级分别复测 1,180 个姿态、每帧 251 对部件，未见相交。
+- [x] [整机交付](../art/Summoner/README.md)。左右臂与肩筒独立响应、液压、起跳与重落地、40.20 秒有声样片、在线与离线预览通过，已核对 Summoner-Motion.zip。
+
 ## 第三批重型机甲 · Mad Cat
 
 - [x] [攻略第 20、46 页与说明书第 7 页](../art/Mad%20Cat/Research/README.md)核对两门 PPC、两挺机枪与四组 Javelin LRM。保留分类、吨位、速度和特殊装备的差异。

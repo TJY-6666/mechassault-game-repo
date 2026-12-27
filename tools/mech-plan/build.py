@@ -76,12 +76,6 @@ def load_data():
                 previews["前斜图"] = site
             if (unit / "Research/index.html").is_file():
                 previews["实机"] = site + "reference/"
-            if (
-                name == "Summoner"
-                and status == "待取回原模"
-                and (ROOT / "tools/summoner/reference.json").is_file()
-            ):
-                previews["骨架预检"] = site + "kinematics/"
             for link in links:
                 if link.startswith("../art/"):
                     if not (DOCS / unquote(link.split("#")[0])).is_file():
@@ -107,7 +101,11 @@ def load_data():
                     elif "/Hi3D/" in link and link.endswith("-Hi3D.glb"):
                         url = previews["原模"] = site + "360/"
                     elif link.endswith("/Fit/README.md"):
-                        url = previews["步态"] = site + "fit/"
+                        if name == "Summoner":
+                            # This fit study uses the four-view reference rig.
+                            previews["骨架试装"] = site + "kinematics/"
+                        else:
+                            url = previews["步态"] = site + "fit/"
                     elif link.endswith("/Hi3D/Review.html"):
                         url = previews["四视图"] = site + "views/"
                     elif link.endswith(".html"):
