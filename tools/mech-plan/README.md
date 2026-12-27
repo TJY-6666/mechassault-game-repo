@@ -16,7 +16,7 @@ python tools/mech-plan/check.py
 
 1. 修改 [生产队列](../../docs/MECH_GOAL.md)，保留表头和两位序号。首页聚焦第一台尚未交付的机体。仅在复检通过并补上交付链接后，将当前阶段写作“已交付”。
 2. [攻略索引](../../docs/PRIMA_INDEX.md) 提供分类、吨位和配装。[图卡清单](../../docs/review/roster/mapping.json) 保存用户上传的 Prima 攻略中原始 JPEG 的页码、栏位、PDF 对象号和 SHA-256。Owens 和 Uller 引用原有图卡。构建时核对名称、顺序、分类、页码和图片摘要。
-3. [预算](budget.json)记录同价任务的已确认上限及参数。每台一次，累计不得超出 765 积分。每次核对任务与实际扣费后，先在对应机体的记录中登记任务编号和实扣，再将 [credits.json](credits.json) 中该机体的累计实扣更新为非负整数。键与生产队列的英文机名一致，缺项计零。排除已有的 Kit Fox 和 Uller。报价和未扣费的授权不计入。
+3. [预算](budget.json)记录同价任务的已确认上限及参数。每台一次，原上限 765 积分，用户补充最后一台 Ymir 的 45 积分后累计上限为 810 积分。每次核对任务与实际扣费后，先在对应机体的记录中登记任务编号和实扣，再将 [credits.json](credits.json) 中该机体的累计实扣更新为非负整数。键与生产队列的英文机名一致，缺项计零。排除已有的 Kit Fox 和 Uller。报价和未扣费的授权不计入。
 4. 重新执行上述命令。生成文件是静态快照，发布后另行打开真实预览链接，核验所指文件。
 
 生产队列中的 [Ymir 轮廓测量](../../art/Ymir/Research/measurements.json)对应站点的 `/ymir/compare/`。先部署 Ymir 和 Ragnarok 的四视图，再运行 `python tools/ymir/measure.py --site /workspace/uller-preview`。轮廓对照是辅助入口，保留四视图作为建模前的主预览。
