@@ -1,0 +1,17 @@
+{
+  "estimated_points": 45,
+  "available_points": 10,
+  "expires_at": "2026-12-27T15:17:12.279Z",
+  "can_submit": false,
+  "parameters": {
+    "version": "v3.0",
+    "model_type": "quality",
+    "generation_type": "both",
+    "output_format": "GLB",
+    "license": "private",
+    "pbr": true,
+    "backend_model_type": "standard",
+    "prompt": "",
+    "source_image_index": 0
+  }
+}

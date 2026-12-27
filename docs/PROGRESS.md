@@ -2,7 +2,7 @@
 
 ## 第一批轻型机甲 · Owens
 
-共 18 台，已交付 11 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
+共 18 台，已交付 17 台。参见[逐机清单](MECH_GOAL.md)和[交付索引复检](../tools/mech-plan/README.md)。Kit Fox 和 Uller 不重复生成。
 
 - [x] 核对攻略第 16 页左栏、说明书第 5 页右上和[配装差异](../art/Owens/Research/README.md)。两侧开口未对应到具体武器。
 - [x] 制作单张 [Owens 前斜图](../art/Owens/concepts/Owens.png)并实测[双来源对照页](../art/Owens/concepts/Review.html)。前斜图保留原件。
@@ -245,6 +245,8 @@
 - [x] [核对图卡与配装](../art/Ymir/Research/README.md)。攻略第 104 页列双 PPC、四门 Autocannon、Lava Gun 和护盾。仅多人模式。
 - [x] 提交 `756df5e` 存档[前斜图](../art/Ymir/concepts/README.md)和[四张独立视图](../art/Ymir/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 95.67%、97.61%。实测在线、离线、五档屏宽和下载。尚未提交重建。
 - [x] 2026-12-27 UTC 用四图核价。Hi3D v3.0 Quality，私密，模型与贴图、PBR、GLB，以正面为主图。计划将近景控制在 6–10 万面，保留肩炮、黄色护板与分趾。报价 45 积分，余额 10，服务返回 `can_submit=false`。现有 17 笔扣费共 765 积分，授权余额为零。未创建任务，未充值。报价于当日 15 时 17 分 UTC 到期。
+- [x] [对照 Ragnarok 参考图和拆件渲染](../art/Ymir/README.md)，测量 Ymir 双管中心高度。侧视下管约高 1.4% 机高。复核桌面和手机尺寸下的四方向、两组对照、拖动与链接。
+- [ ] 确定建模方式后制作 Ymir 母版。当前未交付。
 
 ## Uller · 既有基准
 
