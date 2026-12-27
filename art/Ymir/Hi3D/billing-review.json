@@ -1,0 +1,10 @@
+{
+  "task_id": "cfb82d1a5948473d9f720b3cc7fb8d9f",
+  "before": 60,
+  "after": 25,
+  "estimated_points": 45,
+  "actual_points": null,
+  "sha256": "ebf8e453dbbdf0c6c191b507d09d7dd45f3e4f3a493d5fc1b2e98e70da60d95e",
+  "balance_delta": 35,
+  "basis": "pending_reconciliation"
+}
