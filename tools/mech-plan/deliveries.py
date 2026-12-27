@@ -85,7 +85,11 @@ def check(item, site, archives):
     raw = unit / "Hi3D"
     game = unit / "GameReady"
     motion = unit / "Motion"
-    assert item["spent"] == 45
+    assert item["spent"] + item["reserved"] == 45
+    if item["reserved"]:
+        pending = read(raw / "billing-review.json")
+        assert not item["spent"] and pending["actual_points"] is None
+        assert pending["sha256"] == digest(raw / f"{name}-Hi3D.glb")
     orig = read(raw / "inputs.json")
     assert set(orig["sha256"]) == {
         s + ".png" for s in ("front", "back", "left", "right")

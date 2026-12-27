@@ -34,3 +34,7 @@ python tools/mech-plan/deliveries.py --count 17 --archives /workspace --site htt
 在机体验收通过后，将其零件数、活动组数、凸包数和挂点数加入 [roster.mjs](roster.mjs)。运行 `npm test` 会核对该清单与生产队列的交付顺序，并逐台检查静态和动画导出。预览构建 `npm run lod` 和 `npm run motion` 使用同一清单。
 
 指定 `--site` 还会检查预览内容。逐台核对原始 GLB、拆件 GLB、LOD 页面六个模型、动画近景 GLB 和有声样片的分段清单，逐段通过 HTTP 读回并与仓库原件逐字节比较。站点仅返回 HTML 或仍引用旧版时检查会失败。测试用本机端口，避免重新下载外网文件。
+
+## 单笔实扣未返回时
+
+余额差与报价不一致时，记录任务、源文件哈希、报价、余额和空的单笔实扣字段，见 [Ymir 的待核记录](../../art/Ymir/Hi3D/billing-review.json)。索引按全额报价预留预算，计入实扣的仍只有 credits.json 中核实过的金额。不得重发该机体的订单。取得平台明细后核对记录，再同时解除预留和登记实际费用。

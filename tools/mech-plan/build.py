@@ -38,7 +38,28 @@ def load_data():
     ):
         raise ValueError("Invalid name or charge in credits.json")
 
-    if sum(credits.values()) > BUDGET["limit"] or any(
+    # Keep unresolved quotes separate from verified charges.
+    reviews = {}
+    for name in queue:
+        folder = ROOT / "art" / name / "Hi3D"
+        pending = folder / "billing-review.json"
+        if not pending.is_file():
+            continue
+        data = json.loads(pending.read_text())
+        quote = json.loads((folder / "inputs.json").read_text())["quoteSnapshot"]
+        if (name in credits or (folder / "receipt.json").exists()
+                or data["actual_points"] is not None
+                or data["basis"] != "pending_reconciliation"
+                or not re.fullmatch(r"[a-z0-9]{32}", data["task_id"])
+                or data["task_id"] not in (folder / "README.md").read_text()
+                or data["estimated_points"] != quote["estimated_points"]
+                or data["estimated_points"] != BUDGET["pointsPerModel"]
+                or data["sha256"] != json.loads((folder / "geometry.json").read_text())["sha256"]
+                or data["balance_delta"] != data["before"] - data["after"]):
+            raise ValueError(f"Review unresolved quote for {name}")
+        reviews[name] = data
+    held = sum(row["estimated_points"] for row in reviews.values())
+    if sum(credits.values()) + held > BUDGET["limit"] or any(
         amount not in (0, BUDGET["pointsPerModel"]) for amount in credits.values()
     ):
         raise ValueError("Review recorded charges against the approved budget")
@@ -135,6 +156,8 @@ def load_data():
                 "page": ref["pdf_page"],
                 "pos": ref["position"],
                 "spent": credits.get(name, 0),
+                "reserved": reviews.get(name, {}).get("estimated_points", 0),
+                "delta": reviews.get(name, {}).get("balance_delta"),
                 "url": url,
                 "previews": {
                     key: path for key, path in previews.items() if path != url

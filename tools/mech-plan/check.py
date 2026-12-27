@@ -27,7 +27,10 @@ def check(page, filename, items):
     assert page.locator(".card").count() == 18
     spent = sum(item["spent"] for item in items)
     assert f"实扣 {spent} / {BUDGET['limit']} 积分" in page.inner_text("#spend")
-    assert f"剩余预算 {BUDGET['limit'] - spent} 积分" in page.inner_text("#spend")
+    reserved = sum(item["reserved"] for item in items)
+    if reserved:
+        assert f"待核 {reserved} 积分" in page.inner_text("#spend")
+    assert f"剩余预算 {BUDGET['limit'] - spent - reserved} 积分" in page.inner_text("#spend")
     assert "不自动重试或充值" in page.inner_text("#estimate")
     groups = page.locator("#batches button")
     assert groups.count() == 4
@@ -45,6 +48,9 @@ def check(page, filename, items):
             card.click()
             assert page.inner_text("#title") == name
             assert page.inner_text("#stage") == item["status"]
+            if item["reserved"]:
+                assert "实扣待核" in page.inner_text("#paid")
+                assert f"净减 {item['delta']}" in page.inner_text("#paid")
             page.locator("#art").evaluate("el=>el.decode()")
             preview = page.locator("#preview")
             target = item["url"] if filename == "index.html" else None
