@@ -1,0 +1,99 @@
+{
+  "sha256": "06622eb06aa206f17ba531c6fc16ddb7df54cb284639c0ab59ae3b65a3f11eaa",
+  "bounds": {
+    "min": [
+      -0.36188793182373047,
+      -0.5000386834144592,
+      -0.23243646323680878
+    ],
+    "max": [
+      0.36173778772354126,
+      0.4999239444732666,
+      0.2324415147304535
+    ]
+  },
+  "topology": {
+    "vertices": 1023899,
+    "unused_vertices": 0,
+    "welded_positions": 988927,
+    "triangles": 1978446,
+    "zero_area_faces": 0,
+    "edges": 2967669,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_conflicts": 0,
+    "components": 1,
+    "largest_component_triangles": [
+      1978446
+    ]
+  },
+  "feet_estimate": {
+    "center_x": 0,
+    "left": {
+      "vertices": 76556,
+      "min": [
+        0.009826100431382656,
+        -0.5000386834144592,
+        -0.1709350198507309
+      ],
+      "max": [
+        0.27277252078056335,
+        -0.49004048109054565,
+        0.11760140210390091
+      ]
+    },
+    "right": {
+      "vertices": 79693,
+      "min": [
+        -0.2734746038913727,
+        -0.4999378025531769,
+        -0.17118316888809204
+      ],
+      "max": [
+        -0.011579380370676517,
+        -0.489940345287323,
+        0.11737695336341858
+      ]
+    }
+  },
+  "images": [
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "2a3a223a55d41beb18af5301ef4f05ce56b2e0848dd2ad24b7dca5350de9cfcb"
+    },
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "88aa4a193d00856e8e8d426cd650fa8d4ed7c43a9ef6db6f0048257dbce1a366"
+    }
+  ],
+  "material_textures": [
+    {
+      "baseColorTexture": 0,
+      "metallicRoughnessTexture": 1
+    }
+  ],
+  "primitives": [
+    {
+      "triangles": 1978446,
+      "material": 0,
+      "uv": {
+        "min": [
+          6.119999852671754e-06,
+          7.748603820800781e-07
+        ],
+        "max": [
+          0.9999907612800598,
+          0.9999986886978149
+        ]
+      }
+    }
+  ]
+}

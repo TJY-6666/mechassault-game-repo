@@ -18,3 +18,19 @@
 ## Hi3D 重建与积分
 
 提交 `af3e185` 的四张 PNG 与 ZIP、[输入及实时报价](inputs.json)逐字节核对。Hi3D 最近成功任务为 Prometheus。提交前账户余额 55，授权预算剩余 45。按实时价格 45 积分提交一次，任务编号 `5d9d0440103a4f7284f0bd54e0b9febf`。
+
+[下载及扣费摘要](receipt.json)记录余额由 55 降至 10，实扣 45，剩余授权预算 0。[原始 GLB](Ragnarok-Hi3D.glb) 共 50,420,872 字节，SHA-256 为 `06622eb06aa206f17ba531c6fc16ddb7df54cb284639c0ab59ae3b65a3f11eaa`。
+
+## 原模复检
+
+![Ragnarok 原始重建](renders/Ragnarok.png)
+
+[未压缩模型](Ragnarok-Hi3D.glb) · [压缩模型](Ragnarok-Meshopt.glb) · [Blender 母版](Ragnarok-Hi3D.blend) · [拓扑与材质](geometry.json) · [复开检查](blender.json) · [四向比较](comparison.json)
+
+GLB 有 1,023,899 个顶点、1,978,446 个三角面。未检出零面积面、开放边、非流形边或反向共边。Blender 4.5.3 复开检查 5,935,338 个 UV 角点，内置两张 8192 × 8192 贴图。基础色使用 sRGB，金属度与粗糙度按非颜色数据读取。
+
+| 视图 | 正 | 背 | 左 | 右 |
+| --- | ---: | ---: | ---: | ---: |
+| 原模与参考图同高对齐后的轮廓交并比 | [93.97%](renders/front.png) | [95.68%](renders/back.png) | [92.73%](renders/left.png) | [92.52%](renders/right.png) |
+
+原模为一体壳，可辨认驾驶员右肩单炮、银边上管、红圈下管、座舱与红色足趾。右肩炮明显上仰，俯仰轴和实际管口待在拆件阶段实测。攻略第 97 页支持右肩为 Lava Gun 的候选位置。 保留原件，后续在副本上拆件。已验证网页与离线版绘制、旋转、缩放、参考图、灰模、线框与触控。
