@@ -237,10 +237,14 @@
 - [x] 提交 `da4c089` 存档原模。[40 件机械拆分](../art/Ragnarok/Mechanical/README.md)分出座舱、右肩炮和双臂，校准膝部液压与前臂双管。复核 35 处连接、展开与试姿。
 - [x] [四级 PBR 和 24 个碰撞凸包](../art/Ragnarok/GameReady/README.md)复检通过。确认 1 个肩炮口和 4 个前臂管口保持凹入，检查 125 条深度射线、100 条管口外环射线和 32 组轮廓。
 
+- [x] 提交 `b2999e4` 存档机械与 LOD。复开[动作工程与 16 段动作](../art/Ragnarok/Motion/README.md)。46 个关节含 5 个挂点，四级分别复测 1,045 个姿态、每帧 251 对部件，未见相交。
+- [x] [整机交付](../art/Ragnarok/README.md)。肩炮和双臂独立响应、膝部液压、脚掌落地、35.8 秒有声样片、在线与离线预览通过，已核对 Ragnarok-Motion.zip。
+
 ## 第四批突击型机甲 · Ymir
 
 - [x] [核对图卡与配装](../art/Ymir/Research/README.md)。攻略第 104 页列双 PPC、四门 Autocannon、Lava Gun 和护盾。仅多人模式。
 - [x] 提交 `756df5e` 存档[前斜图](../art/Ymir/concepts/README.md)和[四张独立视图](../art/Ymir/Hi3D/Review.html)。正背与左右对齐后的轮廓交并比分别为 95.67%、97.61%。实测在线、离线、五档屏宽和下载。尚未提交重建。
+- [x] 2026-12-27 UTC 用四图核价。Hi3D v3.0 Quality，私密，模型与贴图、PBR、GLB，以正面为主图。计划将近景控制在 6–10 万面，保留肩炮、黄色护板与分趾。报价 45 积分，余额 10，服务返回 `can_submit=false`。现有 17 笔扣费共 765 积分，授权余额为零。未创建任务，未充值。报价于当日 15 时 17 分 UTC 到期。
 
 ## Uller · 既有基准
 

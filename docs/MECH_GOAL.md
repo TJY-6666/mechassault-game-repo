@@ -2,7 +2,7 @@
 
 [攻略图鉴](PRIMA_INDEX.md) · [项目总计划](PRODUCTION_PLAN.md) · [Uller 动作标准](../art/Uller/Motion/README.md) · [Owens 资料卡](../art/Owens/Research/README.md)
 
-**已交付 16 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md)、[Belial](../art/Belial/README.md)、[Vulture](../art/Vulture/README.md)、[Mad Dog](../art/Mad%20Dog/README.md)、[Catapult](../art/Catapult/README.md)、[Bowman](../art/Bowman/README.md)、[Thor](../art/Thor/README.md)、[Summoner](../art/Summoner/README.md)、[Mad Cat](../art/Mad%20Cat/README.md)、[Timber Wolf](../art/Timber%20Wolf/README.md)、[Atlas](../art/Atlas/README.md) 和 [Prometheus](../art/Prometheus/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型、中型与重型批次已完成，Ragnarok 正在复检动画与样片。累计实扣 765 积分，剩余预算 0。见[交付索引生成及复检](../tools/mech-plan/README.md)。
+**已交付 17 / 18 台。** [Owens](../art/Owens/README.md)、[Hackman](../art/Hackman/README.md)、[Cougar](../art/Cougar/README.md)、[Puma](../art/Puma/README.md)、[Uziel](../art/Uziel/README.md)、[Belial](../art/Belial/README.md)、[Vulture](../art/Vulture/README.md)、[Mad Dog](../art/Mad%20Dog/README.md)、[Catapult](../art/Catapult/README.md)、[Bowman](../art/Bowman/README.md)、[Thor](../art/Thor/README.md)、[Summoner](../art/Summoner/README.md)、[Mad Cat](../art/Mad%20Cat/README.md)、[Timber Wolf](../art/Timber%20Wolf/README.md)、[Atlas](../art/Atlas/README.md)、[Prometheus](../art/Prometheus/README.md) 和 [Ragnarok](../art/Ragnarok/README.md) 已完成四级动画、工程、交互预览和有声样片。轻型、中型与重型批次已完成，Ymir 四视图已就绪，等待预算安排。累计实扣 765 积分，剩余预算 0。见[交付索引生成及复检](../tools/mech-plan/README.md)。
 
 ## 目标原文
 
@@ -48,7 +48,7 @@
 | 14 | 重型 | Timber Wolf | 21 | 已交付 | 双高斯、四组 Crossbow，无目标干扰。肩舱内角封盖与各管口分工待核。 | [资料](../art/Timber%20Wolf/Research/README.md) · [四视图](../art/Timber%20Wolf/Hi3D/Review.html) · [记录](../art/Timber%20Wolf/Hi3D/README.md) · [原模](../art/Timber%20Wolf/Hi3D/Timber%20Wolf-Hi3D.glb) · [拆件](../art/Timber%20Wolf/Mechanical/README.md) · [LOD](../art/Timber%20Wolf/GameReady/README.md) · [交付](../art/Timber%20Wolf/README.md) · [动作](../art/Timber%20Wolf/Motion/README.md) |
 | 15 | 突击型 | Atlas | 21 | 已交付 | 攻略第 21 页列 AMS，说明书第 7 页列无特殊设备。实际射口待核。 | [资料](../art/Atlas/Research/README.md) · [四视图](../art/Atlas/Hi3D/Review.html) · [记录](../art/Atlas/Hi3D/README.md) · [原模](../art/Atlas/Hi3D/Atlas-Hi3D.glb) · [拆件](../art/Atlas/Mechanical/README.md) · [LOD](../art/Atlas/GameReady/README.md) · [交付](../art/Atlas/README.md) · [动作](../art/Atlas/Motion/README.md) |
 | 16 | 突击型 | Prometheus | 22 | 已交付 | 攻略第 22 页列三门 Laser、双高斯炮、双 Hammer 和 AMS。具体挂位待核。 | [资料](../art/Prometheus/Research/README.md) · [四视图](../art/Prometheus/Hi3D/Review.html) · [记录](../art/Prometheus/Hi3D/README.md) · [原模](../art/Prometheus/Hi3D/Prometheus-Hi3D.glb) · [拆件](../art/Prometheus/Mechanical/README.md) · [LOD](../art/Prometheus/GameReady/README.md) · [交付](../art/Prometheus/README.md) · [动作](../art/Prometheus/Motion/README.md) |
-| 17 | 突击型 | Ragnarok | 97 | 动作复检 | 攻略第 97 页列 Lava Gun、双高斯炮、四组 Javelin 与护盾。开火图指向右肩。 | [资料](../art/Ragnarok/Research/README.md) · [四视图](../art/Ragnarok/Hi3D/Review.html) · [记录](../art/Ragnarok/Hi3D/README.md) · [原模](../art/Ragnarok/Hi3D/Ragnarok-Hi3D.glb) · [拆件](../art/Ragnarok/Mechanical/README.md) · [LOD](../art/Ragnarok/GameReady/README.md) |
+| 17 | 突击型 | Ragnarok | 97 | 已交付 | 攻略第 97 页列 Lava Gun、双高斯炮、四组 Javelin 与护盾。开火图指向右肩。 | [资料](../art/Ragnarok/Research/README.md) · [四视图](../art/Ragnarok/Hi3D/Review.html) · [记录](../art/Ragnarok/Hi3D/README.md) · [原模](../art/Ragnarok/Hi3D/Ragnarok-Hi3D.glb) · [拆件](../art/Ragnarok/Mechanical/README.md) · [LOD](../art/Ragnarok/GameReady/README.md) · [交付](../art/Ragnarok/README.md) · [动作](../art/Ragnarok/Motion/README.md) |
 | 18 | 突击型 | Ymir | 104 | 四视图就绪 | 攻略第 104 页列双 PPC、四门 Autocannon、Lava Gun 和护盾。仅多人模式。 | [资料](../art/Ymir/Research/README.md) · [四视图](../art/Ymir/Hi3D/Review.html) · [记录](../art/Ymir/Hi3D/README.md) |
 
 ## 单机交付标准
@@ -71,5 +71,5 @@
 - 每台在机体目录保留一份记录，写明已通过的检查、证据链接、阶段、下一动作、未决项、最近一次生成任务状态和实扣。更新上表并在[进度](PROGRESS.md)保留提交记录。恢复时先读记录和实际文件，避免重复生成或覆盖母版。
 - 遇到阻塞或缺少资料时，先做当前机体可独立进行的核对、测试或整理。仍受阻时写清阻塞项，保留未完成状态。批准范围、未解决的资料冲突和已验证的文件分别记录。
 - 用户已确认 Owens 45 积分及后续同价任务，合计上限 **765 积分**。每台一次，v3.0 Quality、私密、模型与贴图、PBR、GLB。逐台核对当前报价、余额、累计实扣和既有任务。不自动重试、不充值。遇到价格或参数变化、余额不足或超过上限时暂停该笔付费。
-- 18 台若同价各一次，四批分别为 180、270、180、180，共 **810 积分**。已确认预算覆盖 17 台，最后一台 Ymir 预计差 45 积分，届时另行安排。Uller 的既有费用不计入新目标。
+- 18 台若同价各一次，四批分别为 180、270、180、180，共 **810 积分**。17 台实际累计 765 积分，已用完授权预算。Ymir 四图核价 45 积分，核价时账户余额 10，差 35。未创建 Ymir 任务。Uller 的既有费用不计入新目标。
 - 总验收逐项核对 18 个不同名称、每台可打开的源文件和交付记录、四级动画 GLB、预览与测试。缺文件、未生成或未通过复检的机体都不能计为交付。已验证的交付与用户审阅结论分开记载。

@@ -24,6 +24,7 @@
 | 14 | [Timber Wolf](art/Timber%20Wolf/README.md) | [攻略与图卡](art/Timber%20Wolf/Research/README.md) · [修模和机械拆件](art/Timber%20Wolf/Mechanical/README.md) | [四级游戏版](art/Timber%20Wolf/GameReady/README.md) · [16 段动作与样片](art/Timber%20Wolf/Motion/README.md) |
 | 15 | [Atlas](art/Atlas/README.md) | [攻略与图卡](art/Atlas/Research/README.md) · [修模和机械拆件](art/Atlas/Mechanical/README.md) | [四级游戏版](art/Atlas/GameReady/README.md) · [16 段动作与样片](art/Atlas/Motion/README.md) |
 | 16 | [Prometheus](art/Prometheus/README.md) | [攻略与图卡](art/Prometheus/Research/README.md) · [修模和机械拆件](art/Prometheus/Mechanical/README.md) | [四级游戏版](art/Prometheus/GameReady/README.md) · [16 段动作与样片](art/Prometheus/Motion/README.md) |
+| 17 | [Ragnarok](art/Ragnarok/README.md) | [攻略与图卡](art/Ragnarok/Research/README.md) · [修模和机械拆件](art/Ragnarok/Mechanical/README.md) | [四级游戏版](art/Ragnarok/GameReady/README.md) · [16 段动作与样片](art/Ragnarok/Motion/README.md) |
 
 运行 `npm test` 核对已交付机体的四级静态模型、碰撞体、蒙皮和动作。用 `npm run lod` 和 `npm run motion` 生成相应预览。Kit Fox 与 Uller 作为原有基准保留。
 
