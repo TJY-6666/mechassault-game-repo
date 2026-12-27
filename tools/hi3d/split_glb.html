@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>GLB · 离线分片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d161a;color:#eaf1eb;min-height:100svh;display:grid;place-items:center;font:16px/1.7 system-ui,sans-serif}
+main{background:#17272d;padding:clamp(20px,6vw,42px);border-radius:16px;max-width:min(calc(100% - 24px),530px);border:1px solid #34505a}
+h1{margin:0;font-size:25px}p{color:#bed1d3;font-size:14px}
+label,a{display:block;background:#77e2d7;color:#0c2728;border-radius:8px;cursor:pointer;font-weight:650;text-align:center;padding:12px;text-decoration:none}
+a{background:#20363e;color:#93eade;border:1px solid #487079;margin-top:10px}
+input{position:absolute;opacity:0;width:1px}input:focus-visible+label{outline:2px solid white}
+output{display:block;margin-top:15px;font-size:14px;overflow-wrap:anywhere}small{color:#ffcb7f}
+</style>
+<main>
+<small>Hi3D　/　GLB</small>
+<h1>离线分片</h1>
+<p>仅在直接导入失败时使用。文件在这台电脑上分成每份不超过 24 MiB 的小文件，原件保持不变。将所有分片一起发到聊天里即可。</p>
+<input id="src" type="file" accept=".glb">
+<label for="src">选择已下载的 GLB</label>
+<output role="status">本页不会联网或上传文件。</output>
+<div id="parts"></div>
+</main>
+<script>
+const input=document.querySelector('input'), statusBox=document.querySelector('output'), parts=document.querySelector('#parts')
+input.onchange=async()=>{
+  const file=input.files[0]
+  if(!file)return
+  input.disabled=true
+  input.value=''
+  for(const link of parts.children)URL.revokeObjectURL(link.href)
+  parts.replaceChildren()
+  try{
+    if(file.size<28||file.size>512*1024*1024)throw Error('文件大小无效，最大支持 512 MiB。')
+    const header=new DataView(await file.slice(0,20).arrayBuffer())
+    if(header.getUint32(0,true)!==0x46546c67||header.getUint32(4,true)!==2||header.getUint32(8,true)!==file.size)throw Error('请检查 GLB 是否已下载完整。')
+    statusBox.textContent='正在核对文件…'
+    const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer())
+    const sha=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')
+    const step=24*1024*1024,count=Math.ceil(file.size/step)
+    for(let i=0;i<count;i++){
+      const link=document.createElement('a')
+      const chunk=file.slice(i*step,(i+1)*step)
+      link.href=URL.createObjectURL(chunk)
+      link.download='HiModel-'+sha+'-'+(i+1)+'-of-'+count+'.bin'
+      link.textContent='保存第 '+(i+1)+' / '+count+' 份　'+(chunk.size/1048576).toFixed(2)+' MiB'
+      parts.append(link)
+    }
+    statusBox.textContent='请依次保存下方 '+count+' 份文件，保留文件名。'
+  }catch(e){statusBox.textContent=e.message}
+  finally{input.disabled=false}
+}
+</script></html>
