@@ -1,0 +1,100 @@
+{
+  "sha256": "221e5c1fb04fb28cdbbf06eac5073451652547cd110fd852b4cab022731ce6c9",
+  "bounds": {
+    "min": [
+      -0.33173421025276184,
+      -0.5000206828117371,
+      -0.19349323213100433
+    ],
+    "max": [
+      0.33165496587753296,
+      0.4999428391456604,
+      0.1938404142856598
+    ]
+  },
+  "topology": {
+    "vertices": 1013549,
+    "unused_vertices": 0,
+    "welded_positions": 992093,
+    "triangles": 1984210,
+    "zero_area_faces": 0,
+    "edges": 2976315,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_conflicts": 0,
+    "components": 2,
+    "largest_component_triangles": [
+      1983962,
+      248
+    ]
+  },
+  "feet_estimate": {
+    "center_x": 0,
+    "left": {
+      "vertices": 9065,
+      "min": [
+        0.024796169251203537,
+        -0.5000054836273193,
+        -0.12694649398326874
+      ],
+      "max": [
+        0.2196410447359085,
+        -0.4900170862674713,
+        0.13815084099769592
+      ]
+    },
+    "right": {
+      "vertices": 9232,
+      "min": [
+        -0.2207060605287552,
+        -0.5000206828117371,
+        -0.12695583701133728
+      ],
+      "max": [
+        -0.02585948072373867,
+        -0.49002805352211,
+        0.13809560239315033
+      ]
+    }
+  },
+  "images": [
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "09f4dd1e4776da7fd1bef05ce9bb88bda813eaf1611406da1cb71a408636f588"
+    },
+    {
+      "size": [
+        8192,
+        8192
+      ],
+      "format": "JPEG",
+      "sha256": "a5bc23a9df763da9384e7c98074df5be518733e5b64d4e3833f7c67333ec76c6"
+    }
+  ],
+  "material_textures": [
+    {
+      "baseColorTexture": 0,
+      "metallicRoughnessTexture": 1
+    }
+  ],
+  "primitives": [
+    {
+      "triangles": 1984210,
+      "material": 0,
+      "uv": {
+        "min": [
+          1.5490000805584714e-05,
+          0.032328784465789795
+        ],
+        "max": [
+          0.999987006187439,
+          0.9999379515647888
+        ]
+      }
+    }
+  ]
+}
