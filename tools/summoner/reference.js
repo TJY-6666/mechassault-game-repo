@@ -7,6 +7,12 @@ import lod1 from '../../tmp/summoner-reference/Summoner-Plates-LOD1.glb'
 import lod2 from '../../tmp/summoner-reference/Summoner-Plates-LOD2.glb'
 import lod3 from '../../tmp/summoner-reference/Summoner-Plates-LOD3.glb'
 import stats from '../../tmp/summoner-reference/plate-lods.json'
+import ramMaster from '../../tmp/summoner-reference/Summoner-Rams-Master.glb'
+import ram0 from '../../tmp/summoner-reference/Summoner-Rams-LOD0.glb'
+import ram1 from '../../tmp/summoner-reference/Summoner-Rams-LOD1.glb'
+import ram2 from '../../tmp/summoner-reference/Summoner-Rams-LOD2.glb'
+import ram3 from '../../tmp/summoner-reference/Summoner-Rams-LOD3.glb'
+import rams from '../../tmp/summoner-reference/ram-fit.json'
 import axes from '../../tmp/summoner-reference/axes.bin'
 import {clips,names,fps,drives} from '../../tmp/summoner-reference/points.json'
 import points from '../../tmp/summoner-reference/points.bin'
@@ -37,9 +43,11 @@ function size() {
 new ResizeObserver(size).observe(canvas)
 size()
 const views=[[-1.85,.86,3],[0,.22,3],[-3,.17,0],[0,.22,-3],[3,.17,0]]
+let guideReady=false
 const buttons=[...document.querySelectorAll('nav button')]
 buttons.forEach((btn,i)=>btn.onclick=()=>{
   el('detail').value=''
+  if(guideReady)inspection()
   controls.target.set(0,.04,0)
   camera.position.set(...views[i])
   camera.zoom=1
@@ -55,9 +63,11 @@ for(const [x,y,z,power] of [[3,4,2,2.55],[-2,2,-3,2.1],[-1,.85,3,2.1]]){
   light.position.set(x,y,z)
   scene.add(light)
 }
+const guide=new T.Group()
+scene.add(guide)
 const grid=new T.GridHelper(5,50,0x42676f,0x2c4549)
 grid.position.y=-.503
-scene.add(grid)
+guide.add(grid)
 const color={body:0x88a5b3,metal:0xdde8e3,socket:0xffb24e,hydraulic:0x50e7db,fixed:0x456477}
 const materials={}
 for(const [key,value] of Object.entries(color)){
@@ -71,7 +81,7 @@ const rod=new T.CylinderGeometry(1,1,1,16)
 const unit=new T.Vector3(0,1,0)
 function object(geometry,mat) {
   const mesh=new T.Mesh(geometry,materials[mat])
-  scene.add(mesh)
+  guide.add(mesh)
   return mesh
 }
 function link(a,b,r=.012,mat='body',length){
@@ -118,10 +128,6 @@ for (const s of sides){
   }
   joint('Socket.Thruster'+s,.016,'socket')
   for(const k of ['Thigh','Foot','Shin','Pod','Shoulder'])joint(k+s,.029)
-  joint(pin,.017,'hydraulic')
-  joint(end,.017,'hydraulic')
-  link(pin,end,.013,'hydraulic',.58*original)
-  link(end,pin,.007,'metal',.57*original)
   for(const label of s==='.L'?['MuzzleHigh']:['MuzzleHigh','MuzzleLow']){
     link('Pod'+s,label+s,.012)
     link(label+s,'Socket.'+label+s,.012,'fixed',.036)
@@ -136,8 +142,35 @@ for (const s of sides){
 const detail=el('detail')
 const lod=el('lod')
 let fitted=[]
+const hydraulic=()=>detail.value.startsWith('Ram.')?detail.value.slice(-2):''
+const cut=el('cut'), plane=new T.Plane(), focus=V(), normal=V(), direction=V()
+const inSection=()=>cut.getAttribute('aria-pressed')==='true'
+function updateSection(){
+  const side=hydraulic()
+  if(!side||!inSection())return
+  // Cut only the casing. Rotate the plane around the actual moving rod,
+  // so the piston stays visible when orbiting to the other side.
+  direction.subVectors(poses['LowerPin'+side],poses['UpperPin'+side]).normalize()
+  camera.getWorldDirection(normal)
+  normal.addScaledVector(direction,-normal.dot(direction))
+  if(normal.lengthSq()<1e-7)normal.set(1,0,0).projectOnPlane(direction)
+  plane.setFromNormalAndCoplanarPoint(normal.normalize(),focus)
+}
+function inspection(){
+  const s=hydraulic()
+  guide.visible=!s
+  el('gauge').hidden=cut.hidden=!s
+  renderer.localClippingEnabled=!!s&&inSection()
+  for(const item of fitted){
+    item.part.visible=!s||(item.isRam&&item.anchor.endsWith(s))
+  }
+}
+cut.onclick=()=>{
+  cut.setAttribute('aria-pressed',String(!inSection()))
+  inspection()
+}
 const matrix=new T.Matrix4()
-function positionPlates(offset){
+function positionParts(offset){
   for(const {part,channel,anchor} of fitted){
     const k=(offset*drives.length+channel)*9, r=rotations
     matrix.set(r[k],r[k+1],r[k+2],0,r[k+3],r[k+4],r[k+5],0,r[k+6],r[k+7],r[k+8],0,0,0,0,1)
@@ -145,27 +178,50 @@ function positionPlates(offset){
     part.quaternion.setFromRotationMatrix(matrix)
   }
   if(detail.value){
-    const target=poses[detail.value]
+    const s=hydraulic()
+    const target=s?focus.lerpVectors(poses['UpperPin'+s],poses['LowerPin'+s],.5):poses[detail.value]
+    if(s){
+      const span=poses['UpperPin'+s].distanceTo(poses['LowerPin'+s])*rams.scale
+      const t=rams.levels[lod.selectedIndex].travel[s]
+      const overlap=t.barrel+t.rod-span
+      const fraction=overlap/t.boreDepth
+      el('fill').style.width=(100*fraction)+'%'
+      el('depth').textContent=(100*fraction).toFixed(1)+'%'
+      el('reserve').textContent=(100*(1-fraction)).toFixed(1)+'%'
+    }
     camera.position.sub(controls.target).add(target)
     controls.target.copy(target)
   }
 }
 const loader=new GLTFLoader()
 const models=[plates,lod0,lod1,lod2,lod3]
+const linkage=[ramMaster,ram0,ram1,ram2,ram3]
 async function loadLevel(data,index) {
-  const {scene:assembly}=await loader.parseAsync(data.slice().buffer,'')
-  const parts=assembly.children.map(part=>{
-    const anchor='Socket.'+part.userData.anchor,channel=drives.indexOf(part.userData.drive)
-    if(!poses[anchor]||channel<0)throw new Error('端盖与联动轴不匹配')
-    return {part,channel,anchor}
-  })
-  if(parts.length!==3)throw new Error('缺少端盖')
+  const assembly=new T.Group()
+  const parts=[]
   let triangles=0
-  assembly.traverse(mesh=>{
-    if(mesh.isMesh)triangles+=mesh.geometry.index.count/3
-  })
-  const expected=index===0?stats.sourceTriangles:stats.levels[index-1].triangles
-  if(triangles!==expected)throw new Error('端盖面数与报告不符')
+  for(const isRam of [false,true]){
+    const file=isRam?linkage[index]:data
+    const {scene:loaded}=await loader.parseAsync(file.slice().buffer,'')
+    if(loaded.children.length!==(isRam?8:3))throw new Error('试装件数量不符')
+    let count=0
+    for(const part of loaded.children){
+      const anchor=(isRam?'':'Socket.')+part.userData.anchor
+      const drive=part.userData.drive,channel=drives.indexOf(drive)
+      if(!poses[anchor]||channel<0)throw new Error('试装件与联动轴不匹配')
+      if(drive.startsWith('Cylinder.')){
+        part.material=part.material.clone()
+        part.material.clippingPlanes=[plane]
+        part.material.side=T.DoubleSide
+      }
+      parts.push({part,channel,anchor,isRam})
+      part.traverse(child=>{if(child.isMesh)count+=child.geometry.index.count/3})
+    }
+    const expected=isRam?rams.levels[index].triangles:(index===0?stats.sourceTriangles:stats.levels[index-1].triangles)
+    if(count!==expected)throw new Error('试装件面数与报告不符')
+    triangles+=count
+    assembly.add(loaded)
+  }
   assembly.visible=false
   return {assembly,parts,triangles}
 }
@@ -178,20 +234,31 @@ Promise.all(models.map(loadLevel)).then(levels=>{
     const current=levels[lod.selectedIndex]
     for(const level of levels)level.assembly.visible=level===current
     fitted=current.parts
-    positionPlates(active.start+frame)
+    inspection()
+    positionParts(active.start+frame)
   }
   lod.onchange()
+  guideReady=true
   detail.disabled=lod.disabled=false
+  if(location.hash==='#hydraulics'){
+    select.value='Heavy Landing'
+    select.onchange()
+    detail.value='Ram.L'
+    detail.onchange()
+    el('speed').value='0.5×'
+  }
 }).catch(error=>{
   console.error(error)
-  el('controls').textContent='端盖读取失败，请重新打开预览。'
+  el('controls').textContent='试装件读取失败，请重新打开预览。'
 })
 detail.onchange=()=>{
   if(!detail.value){buttons[0].click();return}
   buttons.forEach(b=>b.removeAttribute('aria-pressed'))
-  controls.target.copy(poses[detail.value])
-  camera.position.copy(controls.target).add(new T.Vector3(-1.2,.67,3))
-  camera.zoom=Math.min(13,Math.min(camera.top-camera.bottom,camera.right-camera.left)/(detail.value==='Socket.Bank05' ? .27 : .227))
+  inspection()
+  const s=hydraulic()
+  positionParts(active.start+frame)
+  camera.position.copy(controls.target).add(s?new T.Vector3(s==='.L'?2.85:-2.85,.16,1.25):new T.Vector3(-1.2,.67,3))
+  camera.zoom=Math.min(13,Math.min(camera.top-camera.bottom,camera.right-camera.left)/(s ? .367 : detail.value==='Socket.Bank05' ? .27 : .227))
   camera.updateProjectionMatrix()
   controls.update()
 }
@@ -210,7 +277,7 @@ function draw(i) {
     p.z-=z
   })
   for (const update of updates)update()
-  positionPlates(offset)
+  positionParts(offset)
   const stretch=sides.map((s,k)=>(100*poses['UpperPin'+s].distanceTo(poses['LowerPin'+s])/lengths[k]).toFixed(1)+'%')
   el('report').textContent='液压销距　左 '+stretch[0]+'　右 '+stretch[1]
   el('frame').textContent=String(i).padStart(4,'0')+' / '+String(active.frames).padStart(4,'0')+' F'
@@ -248,6 +315,7 @@ function animate(now){
     }
   }
   last=now
+  updateSection()
   renderer.render(scene,camera)
   requestAnimationFrame(animate)
 }

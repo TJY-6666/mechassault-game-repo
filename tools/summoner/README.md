@@ -12,10 +12,13 @@
 
 19 个动作合成 1,206 帧，30 fps，40.20 秒。复开工程后对比全部 1,207 个采样时刻，包含结束点。见[本次结果](reference.json)。缸杆销间距为初始距离的 86.44% 至 102.93%。位置误差以归一化机体高度为单位。
 
-原任务 GLB 尚未取回。此检查没有装甲网格，无法判断穿插、杆件实际套接、足底接触或真实挂位。取得原模后，需重新测量轴心、杆件、脚底与喷口并复测各级导出。
+原任务 GLB 尚未取回。参考骨架本身没有装甲网格。液压试装件的套接另测，整机穿插、足底接触和实际挂位仍待核。取得原模后，需重新测量轴心、杆件、脚底与喷口并复测各级导出。
 
 ## 直接预览参考骨架
 
-先运行上面的参考骨架脚本，再使用同一个 Python 依次执行 `python tools/summoner/faceplates.py` 和 `python tools/summoner/plate_lods.py`。最后执行 `node tools/summoner/preview.mjs`，生成 `tmp/summoner-reference/index.html`。部署到 `/summoner/kinematics/`，四视图位于相邻的 `/summoner/views/`。离线时把网页另存为 `Summoner-Reference.html`，把 `Summoner-Views.html` 放在同一目录即可打开对照。
+先运行上面的参考骨架脚本，再使用同一个 Python 依次执行 `python tools/summoner/faceplates.py`、`python tools/summoner/plate_lods.py` 和 `python tools/summoner/ram_fit.py`。最后执行 `node tools/summoner/preview.mjs`，生成 `tmp/summoner-reference/index.html`。部署到 `/summoner/kinematics/`，四视图位于相邻的 `/summoner/views/`。离线时把网页另存为 `Summoner-Reference.html`，把 `Summoner-Views.html` 放在同一目录即可打开对照。
 
-可旋转、缩放、选择完整回放或任一动作，拖动进度条、逐帧检查或减速。青色标示两腿液压缸，橙色标示两处后喷口，右下角可选三个[试装端盖](../../art/Summoner/Fit/README.md)的跟随特写，也可以在同一姿态下切换高模与四级 LOD。显示的左右百分比是当前上下销距离相对待机初始帧的比值。回放时视点跟随根节点在水平面上的移动，地面网格相应反向移动。
+可旋转、缩放、选择完整回放或任一动作，拖动进度条、逐帧检查或减速。橙色圆点标示两处后喷口，右下角可选三个[试装端盖](../../art/Summoner/Fit/README.md)的跟随特写，也可以在同一姿态下切换高模与四级 LOD。显示的左右百分比是当前上下销距离相对待机初始帧的比值。回放时视点跟随根节点在水平面上的移动，地面网格相应反向移动。
+
+
+在预览地址末尾加 `#hydraulics` 可直接打开[左膝液压试装](../../art/Summoner/Fit/README.md#膝部液压试装)，以半速回放重落地。选择右膝可切换到另一侧。“剖开缸筒”只剖切外壳，剖面跟随视角旋转。青色表示活塞杆套入深度占内腔深度的比例。点斜视、正面或侧面即可返回整机参考骨架。面数为三个端盖与八个液压件的合计。

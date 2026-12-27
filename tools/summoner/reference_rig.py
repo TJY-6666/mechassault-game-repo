@@ -126,7 +126,12 @@ def export_points(out, cfg, names, bind, library, samples):
     labels = {c["name"]: c["label"] for c in library["clips"]}
     labels["all"] = "全部动作"
     cursor = 0
-    drives = [names.index(key) for key in ("Tower", "Pod.L", "Pod.R")]
+    # Use the sampled rigid transforms even for the piston rods. Position
+    # interpolation alone loses the wrist angle of each cross pin.
+    moving = ["Tower", "Pod.L", "Pod.R"]
+    for side in cfg.SIDES:
+        moving.extend(k + side for k in ("Thigh", "Shin", "Cylinder", "Piston"))
+    drives = [names.index(key) for key in moving]
     result["drives"] = [names[i] for i in drives]
     rest = np.linalg.inv(bind[drives])
     with (out / "points.bin").open("wb") as f, (out / "axes.bin").open("wb") as axes:

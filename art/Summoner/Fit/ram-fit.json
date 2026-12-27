@@ -1,0 +1,242 @@
+{
+  "referenceOnly": true,
+  "radius": 14.4,
+  "scale": 1322,
+  "ratios": [
+    0.58,
+    0.57
+  ],
+  "blendVertexError": 1.3333208984265686e-07,
+  "levels": [
+    {
+      "triangles": 19232,
+      "parts": {
+        "Cylinder.L": 3644,
+        "Cylinder.R": 3644,
+        "LowerPin.L": 2108,
+        "LowerPin.R": 2108,
+        "Piston.L": 1756,
+        "Piston.R": 1756,
+        "UpperPin.L": 2108,
+        "UpperPin.R": 2108
+      },
+      "bytes": 972340,
+      "travel": {
+        ".L": {
+          "samples": 2387,
+          "intersectionChecks": 15,
+          "barrel": 139.30495881138697,
+          "rod": 136.90314908237156,
+          "boreDepth": 105.60895881138698,
+          "axisError": 2.156324971073889e-06,
+          "minRadialClearanceBound": 1.2700314168092677,
+          "overlapRange": [
+            28.99452356073421,
+            68.58875017003493
+          ],
+          "floorClearance": 37.02020864135204,
+          "collarClearance": 36.202398912336626
+        },
+        ".R": {
+          "samples": 2387,
+          "intersectionChecks": 18,
+          "barrel": 139.30495881138697,
+          "rod": 136.90314908237156,
+          "boreDepth": 105.60895881138698,
+          "axisError": 2.0672554777913726e-06,
+          "minRadialClearanceBound": 1.2700560185254783,
+          "overlapRange": [
+            28.994485495565133,
+            62.233115253813025
+          ],
+          "floorClearance": 43.375843557573944,
+          "collarClearance": 42.558033828558536
+        }
+      }
+    },
+    {
+      "triangles": 5456,
+      "parts": {
+        "Cylinder.L": 996,
+        "Cylinder.R": 996,
+        "LowerPin.L": 596,
+        "LowerPin.R": 596,
+        "Piston.L": 540,
+        "Piston.R": 540,
+        "UpperPin.L": 596,
+        "UpperPin.R": 596
+      },
+      "bytes": 301096,
+      "travel": {
+        ".L": {
+          "samples": 2387,
+          "intersectionChecks": 15,
+          "barrel": 139.30495902520934,
+          "rod": 136.90314881713311,
+          "boreDepth": 105.60895902520933,
+          "axisError": 2.156324971073889e-06,
+          "minRadialClearanceBound": 1.2700315389890653,
+          "overlapRange": [
+            28.99452350931814,
+            68.58875011861886
+          ],
+          "floorClearance": 37.020208906590476,
+          "collarClearance": 36.20239869851426
+        },
+        ".R": {
+          "samples": 2387,
+          "intersectionChecks": 18,
+          "barrel": 139.30495902520934,
+          "rod": 136.90314881713311,
+          "boreDepth": 105.60895902520933,
+          "axisError": 2.0672554777913726e-06,
+          "minRadialClearanceBound": 1.2700561407052713,
+          "overlapRange": [
+            28.994485444149067,
+            62.23311520239696
+          ],
+          "floorClearance": 43.375843822812385,
+          "collarClearance": 42.55803361473617
+        }
+      }
+    },
+    {
+      "triangles": 2328,
+      "parts": {
+        "Cylinder.L": 416,
+        "Cylinder.R": 416,
+        "LowerPin.L": 256,
+        "LowerPin.R": 256,
+        "Piston.L": 236,
+        "Piston.R": 236,
+        "UpperPin.L": 256,
+        "UpperPin.R": 256
+      },
+      "bytes": 153048,
+      "travel": {
+        ".L": {
+          "samples": 2387,
+          "intersectionChecks": 15,
+          "barrel": 139.3049586228042,
+          "rod": 136.90314901366287,
+          "boreDepth": 105.60895862280422,
+          "axisError": 2.156324971073889e-06,
+          "minRadialClearanceBound": 1.2700321986417327,
+          "overlapRange": [
+            28.99452330344277,
+            68.5887499127435
+          ],
+          "floorClearance": 37.02020871006074,
+          "collarClearance": 36.20239910091938
+        },
+        ".R": {
+          "samples": 2387,
+          "intersectionChecks": 18,
+          "barrel": 139.3049586228042,
+          "rod": 136.90314901366287,
+          "boreDepth": 105.60895862280422,
+          "axisError": 2.0672554777913726e-06,
+          "minRadialClearanceBound": 1.2700568003579205,
+          "overlapRange": [
+            28.994485238273697,
+            62.233114996521586
+          ],
+          "floorClearance": 43.37584362628265,
+          "collarClearance": 42.55803401714129
+        }
+      }
+    },
+    {
+      "triangles": 1272,
+      "parts": {
+        "Cylinder.L": 176,
+        "Cylinder.R": 176,
+        "LowerPin.L": 172,
+        "LowerPin.R": 172,
+        "Piston.L": 116,
+        "Piston.R": 116,
+        "UpperPin.L": 172,
+        "UpperPin.R": 172
+      },
+      "bytes": 105920,
+      "travel": {
+        ".L": {
+          "samples": 2387,
+          "intersectionChecks": 15,
+          "barrel": 139.30495908736663,
+          "rod": 136.90314858696635,
+          "boreDepth": 105.60895908736661,
+          "axisError": 2.156324971073889e-06,
+          "minRadialClearanceBound": 1.270032171390554,
+          "overlapRange": [
+            28.99452334130864,
+            68.58874995060935
+          ],
+          "floorClearance": 37.02020913675726,
+          "collarClearance": 36.202398636356975
+        },
+        ".R": {
+          "samples": 2387,
+          "intersectionChecks": 18,
+          "barrel": 139.30495908736663,
+          "rod": 136.90314858696635,
+          "boreDepth": 105.60895908736661,
+          "axisError": 2.0672554777913726e-06,
+          "minRadialClearanceBound": 1.2700567731067451,
+          "overlapRange": [
+            28.994485276139564,
+            62.23311503438745
+          ],
+          "floorClearance": 43.37584405297917,
+          "collarClearance": 42.558033552578884
+        }
+      }
+    },
+    {
+      "triangles": 432,
+      "parts": {
+        "Cylinder.L": 60,
+        "Cylinder.R": 60,
+        "LowerPin.L": 56,
+        "LowerPin.R": 56,
+        "Piston.L": 44,
+        "Piston.R": 44,
+        "UpperPin.L": 56,
+        "UpperPin.R": 56
+      },
+      "bytes": 43816,
+      "travel": {
+        ".L": {
+          "samples": 2387,
+          "intersectionChecks": 15,
+          "barrel": 139.30495849830896,
+          "rod": 136.90314887054376,
+          "boreDepth": 105.60895849830895,
+          "axisError": 2.156324971073889e-06,
+          "minRadialClearanceBound": 1.2700298518378994,
+          "overlapRange": [
+            28.99452303582838,
+            68.5887496451291
+          ],
+          "floorClearance": 37.02020885317986,
+          "collarClearance": 36.20239922541464
+        },
+        ".R": {
+          "samples": 2387,
+          "intersectionChecks": 18,
+          "barrel": 139.30495849830896,
+          "rod": 136.90314887054376,
+          "boreDepth": 105.60895849830895,
+          "axisError": 2.0672554777913726e-06,
+          "minRadialClearanceBound": 1.2700539918508968,
+          "overlapRange": [
+            28.994484970659304,
+            62.233114728907196
+          ],
+          "floorClearance": 43.37584376940176,
+          "collarClearance": 42.55803414163655
+        }
+      }
+    }
+  ]
+}
