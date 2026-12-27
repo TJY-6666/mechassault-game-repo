@@ -208,6 +208,9 @@
 
 - [x] [高模工程及四向渲染](../art/Atlas/Hi3D/README.md#原模复检)已复开，存档 1,980,814 面，实测在线和离线交互。
 
+- [x] 提交 `4e02f63` 存档原模。[41 件机械拆分](../art/Atlas/Mechanical/README.md)分出头甲、胸前装甲和双拳，校准膝部液压、拳部双孔和胸前短管。复核 36 处连接、展开与试姿。
+- [x] [四级 PBR 和 26 个碰撞凸包](../art/Atlas/GameReady/README.md)复检通过。确认 2 个胸前短管和 4 个拳部管口保持凹入，检查 150 条射线和 32 组轮廓。
+
 ## 第四批突击型机甲 · Prometheus
 
 - [x] [核对图卡与配装](../art/Prometheus/Research/README.md)。攻略第 22 页列三门 Laser、双高斯炮、双 Hammer 和 AMS。具体挂位待核。

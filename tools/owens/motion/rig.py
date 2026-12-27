@@ -35,6 +35,9 @@ def skeleton(sc):
     for key in ("Drive", "Links", "Pins", "Sockets"):
         arm.collections.new(key)
 
+    # A piston nearly antiparallel to its parent loses precision in Blender.
+    reverse = (cfg.PROFILE or {}).get("reversePistonAxis", False)
+
     def add(name, head, parent, end=None, group="Links"):
         b = arm.edit_bones.new(name)
         b.head = bv(head)
@@ -75,6 +78,8 @@ def skeleton(sc):
             # A nearly reversed Blender rest bone is sensitive to float rounding.
             # Move only its display tip, never the pivot, target or mesh.
             tip = (cfg.PROFILE or {}).get("pistonBoneFraction", 0.56)
+            if reverse:
+                tip = -tip
             end = pos + (0.655 if key.endswith("Cylinder") else tip) * (end - pos)
         b = add(name, pos, record["parent"] or "Root", end, group)
         if key in ("Thigh", "Shin"):
@@ -131,7 +136,11 @@ def skeleton(sc):
                 continue
             for part, pin in [("Cylinder", "LowerPin"), ("Piston", "UpperPin")]:
                 c = target(prefix + part + s, "DAMPED_TRACK", prefix + pin + s)
-                c.track_axis = "TRACK_Y"
+                if reverse and part == "Piston":
+                    c.track_axis = "TRACK_NEGATIVE_Y"
+                    arm.bones[prefix + part + s]["reverse_piston_axis"] = True
+                else:
+                    c.track_axis = "TRACK_Y"
     arm.display_type = "BBONE"
     for b in arm.bones:
         b.bbone_x = b.bbone_z = 0.007
@@ -182,6 +191,14 @@ def inputs(p):
             tilt = 0.58 * (shoulder + np.deg2rad(5)) + 0.32 * (cradle - np.deg2rad(4))
             q["Shoulder" + side] = (None, rx(0.0))
             q["Pod" + side] = (None, rx(np.clip(tilt, -np.deg2rad(12), np.deg2rad(4))))
+            continue
+        if cfg.MODEL == "Atlas":
+            # The upper arm follows the torso under the shoulder guard.
+            # The elbow keeps both hand ports together on the target.
+            swing = np.clip(0.24 * shoulder, -np.deg2rad(4), np.deg2rad(4))
+            pitch = 0.52 * shoulder + 0.46 * cradle + (0.006 - shock)
+            q["Shoulder" + side] = (None, rx(swing))
+            q["Pod" + side] = (None, rx(pitch - swing))
             continue
         if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf"}:
             # Short shoulder travel keeps the angled braces under the fixed rack.

@@ -1,0 +1,119 @@
+{
+  "Master": {
+    "triangles": 2141818,
+    "vertices": 1159056,
+    "primitives": 109,
+    "materials": 5,
+    "bytes": 63608468,
+    "textures": [
+      8192,
+      8192
+    ],
+    "rgba8MipMiB": 682.67
+  },
+  "LOD0": {
+    "triangles": 95422,
+    "vertices": 71045,
+    "primitives": 26,
+    "materials": 1,
+    "bytes": 34148504,
+    "textures": [
+      4096,
+      4096,
+      4096
+    ],
+    "rgba8MipMiB": 256.0,
+    "yawIoU": [
+      0.999243,
+      0.998566,
+      0.997811,
+      0.998553,
+      0.999243,
+      0.998566,
+      0.997806,
+      0.998553
+    ],
+    "meanIoU": 0.998543
+  },
+  "LOD1": {
+    "triangles": 47782,
+    "vertices": 39495,
+    "primitives": 26,
+    "materials": 1,
+    "bytes": 12120492,
+    "textures": [
+      2048,
+      2048,
+      2048
+    ],
+    "rgba8MipMiB": 64.0,
+    "yawIoU": [
+      0.998772,
+      0.998107,
+      0.997234,
+      0.998132,
+      0.998772,
+      0.998107,
+      0.997229,
+      0.998132
+    ],
+    "meanIoU": 0.998061
+  },
+  "LOD2": {
+    "triangles": 20464,
+    "vertices": 19831,
+    "primitives": 26,
+    "materials": 1,
+    "bytes": 4393204,
+    "textures": [
+      1024,
+      1024,
+      1024
+    ],
+    "rgba8MipMiB": 16.0,
+    "yawIoU": [
+      0.997603,
+      0.9971,
+      0.996122,
+      0.997129,
+      0.997603,
+      0.9971,
+      0.996117,
+      0.997129
+    ],
+    "meanIoU": 0.996988
+  },
+  "LOD3": {
+    "triangles": 9312,
+    "vertices": 10230,
+    "primitives": 26,
+    "materials": 1,
+    "bytes": 1627052,
+    "textures": [
+      512,
+      512,
+      512
+    ],
+    "rgba8MipMiB": 4.0,
+    "yawIoU": [
+      0.99355,
+      0.995419,
+      0.992086,
+      0.995111,
+      0.99355,
+      0.995419,
+      0.992091,
+      0.995111
+    ],
+    "meanIoU": 0.994042
+  },
+  "Collision": {
+    "triangles": 2392,
+    "vertices": 1248,
+    "primitives": 26,
+    "materials": 0,
+    "bytes": 46476,
+    "textures": [],
+    "rgba8MipMiB": 0.0
+  }
+}

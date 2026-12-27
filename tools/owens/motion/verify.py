@@ -166,7 +166,7 @@ def check(level):
                 if name == "Recoil":
                     assert np.argmin(pitch) == peak and pitch[peak] < -8
                     response[side] = {"peakFrame": peak, "degrees": float(-pitch[peak])}
-        if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf"} and name == "Recoil":
+        if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf", "Atlas"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
             left_peak = 24 if cfg.MODEL == "Mad Dog" else 29
             for side, peak in ((".R", 12), (".L", left_peak)):
@@ -190,10 +190,10 @@ def check(level):
                         np.max(np.abs(relative @ skin[:, index(bore + side)] - pod))
                         < 1e-5
                     )
-                assert (
-                    np.max(np.abs(relative @ skin[:, index("Rack" + side)] - np.eye(4)))
-                    < 1e-5
-                )
+                fixed_parts = ("ChestPod", "MuzzleChest") if cfg.MODEL == "Atlas" else ("Rack",)
+                for fixed in fixed_parts:
+                    offset = relative @ skin[:, index(fixed + side)]
+                    assert np.max(np.abs(offset - np.eye(4))) < 1e-5
                 response[side] = {"peakFrame": peak, "degrees": float(delta[peak])}
         if cfg.MODEL == "Puma" and name == "Recoil":
             # Measure actual wrist elevation in chest space on the serialized skin.
@@ -302,6 +302,7 @@ def check(level):
         "Mad Dog",
         "Mad Cat",
         "Timber Wolf",
+        "Atlas",
         "Catapult",
         "Bowman",
         "Thor",

@@ -100,7 +100,14 @@ export function assembly(model) {
   const madCat = {...paired, Rack:[227,469,357], MuzzleHigh:[580,107,352], MuzzleLow:[194,176,440]}
   const isTimberWolf = labels.has('MuzzleCheek.L')
   const timberWolf = {...madCat, MuzzleHigh:[580,202,352], MuzzleLow:[580,61,352], MuzzleCheek:madCat.MuzzleLow}
-  const spread = isTimberWolf ? timberWolf : isMadCat ? madCat : isThor ? thor : isCatapult ? catapult : isMadDog ? madDog : isVulture ? vulture : isBelial
+  const isAtlas = labels.has('ChestPod.L')
+  const {Rack, ...arms} = paired
+  const atlas = {
+    ...arms, ChestPod:[174,282,403], MuzzleChest:[174,157,546],
+    Roof:[0,512,71], MuzzleHigh:[610,304,347], MuzzleLow:[610,153,347],
+    Shoulder:[350,252,0], Pod:[590,189,0], ElbowAxle:[493,230,0]
+  }
+  const spread = isAtlas ? atlas : isTimberWolf ? timberWolf : isMadCat ? madCat : isThor ? thor : isCatapult ? catapult : isMadDog ? madDog : isVulture ? vulture : isBelial
     ? {...uziel, ...details, Jet:[0,25,-358], Vent:[155,150,-369]}
     : isUziel ? {...uziel, ...details} : isCougar ? cougar : original
   const parts = new Map()
@@ -121,7 +128,7 @@ export function assembly(model) {
     else if (singleLeft && key === 'MuzzleLow') get('MuzzleLow.R')
     else { get(key + '.L'); get(key + '.R') }
   }
-  if (parts.size !== (isThor ? (singleLeft ? 40 : 41) : isCatapult ? 39 : isTimberWolf ? 41 : isMadCat ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
+  if (parts.size !== (isThor ? (singleLeft ? 40 : 41) : isCatapult ? 39 : (isTimberWolf || isAtlas) ? 41 : isMadCat ? 39 : isMadDog ? 38 : isBelial ? 49 : isUziel ? (labels.has('RingAux') ? 48 : 45) : isCougar ? 41 : 40)) throw Error('机械拆件数量错误')
   // 预存缸、杆各自局部坐标系中的轴向。试姿时由新销轴中心求解，保留两段原长。
   const rods = []
   for (const side of ['.L', '.R']) {
@@ -145,8 +152,8 @@ export function assembly(model) {
         moves.set(node, new T.Vector3(right ? -x : x, y, z).multiplyScalar(.001))
       } else if (id === 2) {
         if (key==='Chassis') node.rotateY(T.MathUtils.degToRad(-10))
-        if (isThor) {
-          const test = {Tower:[-7,-7], Shoulder:[-4,3], Pod:[-5,2], Thigh:[-7,5], Shin:[11,-5], Foot:[-4,0]}
+        if (isThor || isAtlas) {
+          const test = {Tower:[-7,-7], Shoulder:[-4,3], Pod:isAtlas ? [-7,5] : [-5,2], Thigh:[-7,5], Shin:[11,-5], Foot:[-4,0]}
           if (test[key]) node.rotateX(T.MathUtils.degToRad(test[key][right ? 1 : 0]))
           continue
         }

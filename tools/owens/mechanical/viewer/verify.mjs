@@ -64,7 +64,14 @@ export function verify(bytes, count = 40) {
       assert(Math.abs(degrees(byName.get('Pod'+s).rotation.x)-(s==='.L' ? -8 : 4))<1e-6)
       for (const key of ['MuzzleHigh', 'MuzzleLow']) assert(byName.get(key+s).parent===byName.get('Chassis'))
     }
-    const expected = isThor ? (s==='.L' ? [-4,-7,11,-4] : [3,5,-5,0]) : isCatapult ? (s==='.L' ? [0,-4,6,-2] : [0,8,-6,-2]) : isVulture ? (s==='.L' ? [-.75,-4,6,-2] : [.75,8,-6,-2]) : s==='.L' ? [-12,-10,12,-2] : [8,9,-7,-2]
+    const isAtlas = byName.has('ChestPod'+s)
+    if (isAtlas) {
+      assert(byName.get('ChestPod'+s).parent === byName.get('Chassis'))
+      assert(byName.get('MuzzleChest'+s).parent === byName.get('ChestPod'+s))
+      for (const key of ['MuzzleHigh','MuzzleLow']) assert(byName.get(key+s).parent === byName.get('Pod'+s))
+      assert(Math.abs(degrees(byName.get('Pod'+s).rotation.x) - (s==='.L' ? -7 : 5))<1e-6)
+    }
+    const expected = (isThor || isAtlas) ? (s==='.L' ? [-4,-7,11,-4] : [3,5,-5,0]) : isCatapult ? (s==='.L' ? [0,-4,6,-2] : [0,8,-6,-2]) : isVulture ? (s==='.L' ? [-.75,-4,6,-2] : [.75,8,-6,-2]) : s==='.L' ? [-12,-10,12,-2] : [8,9,-7,-2]
     for (const [i,key] of ['Shoulder','Thigh','Shin','Foot'].entries())
       assert(Math.abs(degrees(byName.get(key+s).rotation.x)-expected[i])<1e-6)
     if (isVulture) {
@@ -87,7 +94,7 @@ export function verify(bytes, count = 40) {
       }
       const current = pos(prefix+'UpperPin'+s).distanceTo(pos(prefix+'LowerPin'+s))
       const initial = rest(prefix+'UpperPin'+s).distanceTo(rest(prefix+'LowerPin'+s))
-      const [minimum, maximum] = isThor ? [.58, 1.15] : (isVulture || isCatapult) ? [.60, 1.16] : [.655, 1.215]
+      const [minimum, maximum] = (isThor || isAtlas) ? [.58, 1.15] : (isVulture || isCatapult) ? [.60, 1.16] : [.655, 1.215]
       assert(current > minimum*initial && current < maximum*initial, s+' 活塞超出行程')
     }
   }

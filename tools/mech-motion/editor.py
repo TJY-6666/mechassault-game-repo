@@ -91,6 +91,11 @@ def skeleton(rig):
         names.index(rig.data.bones[n].parent.name) if n != "Root" else -1 for n in names
     ]
     axes = np.array([C if n.startswith("Socket.") else np.eye(4) for n in names])
+    # Keep exported +Y pointing to the opposite pin, even when Blender
+    # tracks via -Y. This proper rotation is applied to bind and pose alike.
+    for i, name in enumerate(names):
+        if rig.data.bones[name].get("reverse_piston_axis"):
+            axes[i] = np.diag([1, -1, -1, 1])
     bind = C @ np.array([rig.data.bones[k].matrix_local for k in names]) @ axes
     return names, parents, axes, bind
 
