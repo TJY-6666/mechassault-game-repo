@@ -72,7 +72,9 @@ export function verify(bytes, count = 40) {
       assert(byName.get('Rack'+s).rotation.x===0)
       if (byName.has('MuzzleHigh'+s) && !byName.has('RingAux')) {
         assert(byName.get('MuzzleHigh'+s).parent===byName.get('Pod'+s))
-        assert(byName.get('MuzzleLow'+s).parent===byName.get('Chassis'))
+        const cheek = byName.get('MuzzleCheek'+s)
+        if (cheek) assert(cheek.parent===byName.get('Chassis'))
+        assert(byName.get('MuzzleLow'+s).parent===byName.get(cheek ? 'Pod'+s : 'Chassis'))
       }
     }
     for (const prefix of byName.has('AnkleCylinder'+s) ? ['', 'Ankle'] : ['']) {

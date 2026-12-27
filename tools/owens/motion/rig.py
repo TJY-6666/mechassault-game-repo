@@ -183,7 +183,7 @@ def inputs(p):
             q["Shoulder" + side] = (None, rx(0.0))
             q["Pod" + side] = (None, rx(np.clip(tilt, -np.deg2rad(12), np.deg2rad(4))))
             continue
-        if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat"}:
+        if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf"}:
             # Short shoulder travel keeps the angled braces under the fixed rack.
             # The pod contributes the rest of the commanded elevation.
             swing = np.clip(0.0625 * shoulder, -np.deg2rad(1), np.deg2rad(1))

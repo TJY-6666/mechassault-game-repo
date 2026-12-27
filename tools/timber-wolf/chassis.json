@@ -1,0 +1,181 @@
+{
+  "bodies": {
+    "Pelvis": [
+      null,
+      6400
+    ],
+    "Chassis": [
+      "Pelvis",
+      11980
+    ],
+    "Roof": [
+      "Chassis",
+      4220
+    ],
+    "Engine": [
+      "Chassis",
+      2830
+    ]
+  },
+  "limbs": {
+    "Rack": [
+      "Chassis",
+      8180
+    ],
+    "Shoulder": [
+      "Chassis",
+      2540
+    ],
+    "Pod": [
+      "Shoulder",
+      3500
+    ],
+    "MuzzleHigh": [
+      "Pod",
+      1588
+    ],
+    "MuzzleLow": [
+      "Pod",
+      844
+    ],
+    "Thigh": [
+      "Pelvis",
+      5120
+    ],
+    "Shin": [
+      "Thigh",
+      6300
+    ],
+    "Foot": [
+      "Shin",
+      6660
+    ],
+    "Cylinder": [
+      "Thigh",
+      420
+    ],
+    "Piston": [
+      "Shin",
+      308
+    ],
+    "MuzzleCheek": [
+      "Chassis",
+      810
+    ]
+  },
+  "bearings": {
+    "Turntable": [
+      "Chassis",
+      68,
+      21,
+      160
+    ],
+    "ShoulderAxle": [
+      "Shoulder",
+      29,
+      26,
+      132
+    ],
+    "ElbowAxle": [
+      "Pod",
+      28,
+      18,
+      112
+    ],
+    "HipAxle": [
+      "Thigh",
+      46,
+      49,
+      150
+    ],
+    "KneeAxle": [
+      "Shin",
+      31,
+      32,
+      150
+    ],
+    "AnkleAxle": [
+      "Foot",
+      32,
+      24,
+      126
+    ]
+  },
+  "detailBudget": {
+    "Rack": [
+      8180,
+      4240,
+      2460,
+      1700
+    ],
+    "Chassis": [
+      11980,
+      6060,
+      2424,
+      880
+    ],
+    "Roof": [
+      4220,
+      2110,
+      844,
+      214
+    ],
+    "Pelvis": [
+      6400,
+      3200,
+      1280,
+      272
+    ],
+    "Foot": [
+      6660,
+      3330,
+      1332,
+      416
+    ],
+    "Shin": [
+      6300,
+      3150,
+      1260,
+      408
+    ],
+    "MuzzleLow": [
+      844,
+      486,
+      254,
+      138
+    ],
+    "MuzzleHigh": [
+      1588,
+      860,
+      400,
+      180
+    ],
+    "MuzzleCheek": [
+      810,
+      426,
+      244,
+      130
+    ]
+  },
+  "mirrorLowest": [
+    "Rack"
+  ],
+  "mounts": [
+    "Rack",
+    "Roof",
+    "Engine",
+    "MuzzleLow",
+    "MuzzleHigh",
+    "MuzzleCheek"
+  ],
+  "accent": "e14b41",
+  "ramLength": {
+    "knee": [
+      0.6,
+      0.56
+    ]
+  },
+  "soleSteps": 16400,
+  "stride": 0.245,
+  "coarseSoleBand": 0.003
+}

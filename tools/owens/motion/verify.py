@@ -166,7 +166,7 @@ def check(level):
                 if name == "Recoil":
                     assert np.argmin(pitch) == peak and pitch[peak] < -8
                     response[side] = {"peakFrame": peak, "degrees": float(-pitch[peak])}
-        if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat"} and name == "Recoil":
+        if cfg.MODEL in {"Vulture", "Mad Dog", "Mad Cat", "Timber Wolf"} and name == "Recoil":
             relative = np.linalg.inv(skin[:, index("Chassis")])
             left_peak = 24 if cfg.MODEL == "Mad Dog" else 29
             for side, peak in ((".R", 12), (".L", left_peak)):
@@ -181,8 +181,9 @@ def check(level):
                     if cfg.MODEL == "Mad Cat"
                     else ("MuzzleHigh", "MuzzleLow")
                 )
-                if cfg.MODEL == "Mad Cat":
-                    cheek = relative @ skin[:, index("MuzzleLow" + side)]
+                if cfg.MODEL in {"Mad Cat", "Timber Wolf"}:
+                    tube = "MuzzleCheek" if cfg.MODEL == "Timber Wolf" else "MuzzleLow"
+                    cheek = relative @ skin[:, index(tube + side)]
                     assert np.max(np.abs(cheek - np.eye(4))) < 1e-5
                 for bore in bores:
                     assert (
@@ -300,6 +301,7 @@ def check(level):
         "Vulture",
         "Mad Dog",
         "Mad Cat",
+        "Timber Wolf",
         "Catapult",
         "Bowman",
         "Thor",
