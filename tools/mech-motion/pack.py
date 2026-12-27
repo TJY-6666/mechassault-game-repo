@@ -44,7 +44,7 @@ def validate(folder, stem):
     level = np.sqrt(np.mean(pcm**2, axis=0))
     assert np.isfinite(pcm).all() and (level > 0.01).all() and np.max(abs(pcm)) < 1
     assert np.max(abs(pcm[:, 0] - pcm[:, 1])) > 0.01
-    if manifest["mech"] in {"Puma", "Uziel", "Belial", "Mad Dog"}:
+    if manifest["mech"] in {"Puma", "Uziel", "Belial", "Mad Dog", "Mad Cat"}:
         cues = manifest["playlist"]
         start = sum(frames[name] for name in cues[: cues.index("Recoil")])
         samples = 48000 // manifest["fps"]
@@ -53,9 +53,12 @@ def validate(folder, stem):
         )
         rms = np.sqrt(np.mean(shot**2, axis=(1, 2)))
         attack = np.flatnonzero(rms > 0.26)
-        if manifest["mech"] == "Mad Dog":
-            assert len(attack) and attack.min() == 10 and 22 in attack
-            assert all(10 <= frame <= 14 or 22 <= frame <= 26 for frame in attack)
+        if manifest["mech"] in {"Mad Dog", "Mad Cat"}:
+            second = 22 if manifest["mech"] == "Mad Dog" else 27
+            assert len(attack) and attack.min() == 10 and second in attack
+            assert all(
+                10 <= frame <= 14 or second <= frame <= second + 4 for frame in attack
+            )
         else:
             assert len(attack) and 20 <= attack.min() <= 22 and attack.max() < 27
         assert rms.min() > 0.01

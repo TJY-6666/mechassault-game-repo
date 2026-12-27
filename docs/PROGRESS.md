@@ -185,6 +185,9 @@
 - [x] 提交 `de7e7a0` 存档原模。[39 件机械拆分](../art/Mad%20Cat/Mechanical/README.md)保留两座肩舱、双臂炮管、座舱两侧短管，调整后格栅、顶盖和髋轴。复核 34 处连接、展开与试姿。
 - [x] [四级 PBR 和 24 个碰撞凸包](../art/Mad%20Cat/GameReady/README.md)复检通过。确认 30 个肩舱孔、2 个面颊管和 2 个臂管保持凹入，检查 850 条射线和 32 组轮廓。
 
+- [x] 提交 `0a51db3` 存档机械与 LOD。复开[动作工程与 16 段动作](../art/Mad%20Cat/Motion/README.md)。74 个关节含 34 个挂点，四级分别复测 1,045 个姿态、每帧 251 对部件，未见相交。
+- [x] [整机交付](../art/Mad%20Cat/README.md)。双臂独立响应、肩舱跟随、膝部液压、脚掌落地、35.8 秒有声样片、在线与离线预览通过，已核对 Mad Cat-Motion.zip。
+
 ## 第三批重型机甲 · Timber Wolf
 
 - [x] [攻略第 21、99 页与说明书第 8 页](../art/Timber%20Wolf/Research/README.md)核对双脉冲激光、双高斯炮与四组 Crossbow。无目标干扰或跳喷。
