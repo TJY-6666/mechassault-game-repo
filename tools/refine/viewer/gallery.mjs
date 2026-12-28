@@ -22,7 +22,7 @@ for (const name of (await readdir('art')).sort()) {
   const record = await optional(join(art,'Refined','build.json'))
   if (!record) continue
   const {bytes} = JSON.parse(record)
-  const {clips} = JSON.parse(await readFile(join(art,'Motion','motion.json')))
+  const {clips} = JSON.parse(await readFile(join(art,name==='KitFox'?'Refined':'Motion','motion.json')))
   const slug = name.toLowerCase().replaceAll(' ','-')
   // check.py produces a 1100 x 750 home shot at device scale 1. Keep the
   // controls outside the card with a CSS viewport. Other sizes fall back to

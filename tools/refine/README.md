@@ -1,5 +1,34 @@
 # 近景模型与对照预览
 
+点击机体名称可查看截图、下载独立 GLB 和查阅运动检查记录。近景版单独保存，游戏模型与源贴图保留在原位置。
+
+| 机体 | 动作数 | 检查帧数 | 新增三角面 | GLB 大小 |
+|---|---:|---:|---:|---:|
+| [Atlas](../../art/Atlas/Refined/README.md) | 16 | 1,045 | 36,140 | 50.1 MB |
+| [Belial](../../art/Belial/Refined/README.md) | 19 | 1,189 | 29,908 | 52.9 MB |
+| [Bowman](../../art/Bowman/Refined/README.md) | 19 | 1,186 | 37,352 | 53.0 MB |
+| [Catapult](../../art/Catapult/Refined/README.md) | 19 | 1,188 | 36,620 | 50.1 MB |
+| [Cougar](../../art/Cougar/Refined/README.md) | 19 | 1,195 | 30,852 | 50.1 MB |
+| [Hackman](../../art/Hackman/Refined/README.md) | 16 | 1,045 | 17,288 | 48.7 MB |
+| [Kit Fox](../../art/KitFox/Refined/README.md) | 1 | 61 | 31,120 | 102.7 MB |
+| [Mad Cat](../../art/Mad%20Cat/Refined/README.md) | 16 | 1,045 | 37,820 | 52.9 MB |
+| [Mad Dog](../../art/Mad%20Dog/Refined/README.md) | 16 | 1,045 | 26,604 | 48.4 MB |
+| [Owens](../../art/Owens/Refined/README.md) | 16 | 1,045 | 13,460 | 50.5 MB |
+| [Prometheus](../../art/Prometheus/Refined/README.md) | 16 | 1,045 | 33,524 | 49.1 MB |
+| [Puma](../../art/Puma/Refined/README.md) | 19 | 1,193 | 30,904 | 50.8 MB |
+| [Ragnarok](../../art/Ragnarok/Refined/README.md) | 16 | 1,045 | 41,644 | 49.5 MB |
+| [Summoner](../../art/Summoner/Refined/README.md) | 19 | 1,180 | 29,940 | 49.7 MB |
+| [Thor](../../art/Thor/Refined/README.md) | 19 | 1,183 | 30,916 | 51.1 MB |
+| [Timber Wolf](../../art/Timber%20Wolf/Refined/README.md) | 16 | 1,045 | 44,388 | 51.1 MB |
+| [Uller](../../art/Uller/Refined/README.md) | 18 | 1,098 | 24,072 | 53.1 MB |
+| [Uziel](../../art/Uziel/Refined/README.md) | 19 | 1,190 | 31,516 | 52.6 MB |
+| [Vulture](../../art/Vulture/Refined/README.md) | 16 | 1,045 | 27,896 | 52.1 MB |
+| [Ymir](../../art/Ymir/Refined/README.md) | 16 | 1,045 | 43,488 | 49.5 MB |
+
+检查帧数按导出的关键帧统计，另检验初始姿势。检查不覆盖所有插值时刻。
+
+## 构建
+
 在仓库根目录运行。使用 Node.js、项目内的 Three.js 和 esbuild、Python 3.11+、NumPy、SciPy、Pillow、支持 OpenMP 的 g++、bpy 4.5、Playwright 和 Chromium。碰撞检查可使用安装了 bpy 的单独 Python 环境。
 
 生成贴图时选择空的输出目录。每次构建只写入所选机甲的 Refined 目录。下面的命令以 Ymir 为例。
@@ -29,3 +58,18 @@ node tools/refine/viewer/gallery.mjs ./tmp/preview/refined
 画廊从已构建的模型和截图生成。各机体页面放在站点根目录下的小写机体名路径中，空格替换为短横线，例如 `/ragnarok/refined/`。
 
 和总览一起发布时，为单台预览构建命令加上 `--gallery`，左上角会显示「全部机甲」链接。独立发布时省略即可。
+
+## Kit Fox 的节点动画
+
+Kit Fox 使用旧版 Walk 文件，16 个网格分别附着在运动节点上。构建会给局部网格追加零件，并为新法线贴图补全切线。原始三角面和运动轨迹保持不变。贴图使用 8K 底色和两张 4K 数据贴图。保留循环终点，可在时间轴上单独查看第 61 帧。
+
+```bash
+mkdir -p ./tmp
+maps=$(mktemp -d -p ./tmp)
+python tools/refine/surface/kitfox.py art/KitFox/Walk/KitFox-Walk.glb "$maps"
+node tools/refine/build.mjs KitFox "$maps"
+python tools/refine/verify.py KitFox
+python tools/refine/clearance.py KitFox
+node tools/refine/viewer/build.mjs KitFox ./tmp/preview/kitfox/refined --gallery
+python tools/refine/viewer/check.py KitFox ./tmp/preview/kitfox/refined
+```

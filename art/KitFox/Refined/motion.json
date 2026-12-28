@@ -1,0 +1,8 @@
+{
+  "mech": "KitFox",
+  "ground": 0,
+  "fps": 30,
+  "clips": [
+    {"name": "KitFox_HeavyWalk", "label": "负重行走", "group": "行进", "frames": 61}
+  ]
+}

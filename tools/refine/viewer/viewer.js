@@ -8,11 +8,29 @@ const $ = id => document.getElementById(id)
 const variants = [...document.querySelectorAll('[data-asset]')]
 const views = [...document.querySelectorAll('[data-view]')]
 const cache = new Map()
-const ground = motion.ground ?? -.5
+// KitFox is authored in metres with a floor at zero. Fit its eight-metre
+// walk to the same studio as the unit-height rigs without baking transforms.
+const kitFox = motion.mech==='KitFox'
+const ground = kitFox ? -.5 : motion.ground ?? -.5
 
 // Each row is a tracking joint, bind-pose target, camera direction, and
 // minimum vertical and horizontal framing. Tune individual rigs here.
 function cameras(bones) {
+  if (kitFox) {
+    // The starting frame already has a full stride. Specify targets relative
+    // to each moving part in its original metre coordinates.
+    function detail(key,xyz,dir,height,width) {
+      return [key,bones.get(key).localToWorld(new T.Vector3(...xyz)).toArray(),dir,height,width]
+    }
+    return {
+      home:    [null,[0,-.055,0],[-.54,.21,1],1.49,1.12],
+      chassis: detail('Cabin',[0,1.56,1.84],[.38,.15,1],.485,.545),
+      arm:     detail('ForearmR',[0,-.65,1.33],[-.63,.23,1],.273,.289),
+      tower:   detail('Cabin',[0,1.52,-1.52],[.44,.22,-1],.481,.546),
+      leg:     detail('RamL',[.04,-.65,-.055],[1,.11,.51],.331,.33),
+      left:    detail('ForearmL',[0,-.65,1.18],[.57,.2,1],.273,.278)
+    }
+  }
   if (motion.mech==='Ymir') return {
     home:    [null,[-.014,-.031,0],[-.47,.23,1],1.41,1.03],
     chassis: ['Chassis',[0,.192,.1],[.32,.27,1],.56,.52],
@@ -266,21 +284,29 @@ async function load(asset) {
   }
   await Promise.all(Array.from({length:4},worker))
   $('loading').textContent = '正在准备贴图与动作'
-  const {scene:model,animations} = await new GLTFLoader().parseAsync(bytes.buffer,'')
+  const {scene:model,animations,parser} = await new GLTFLoader().parseAsync(bytes.buffer,'')
   const mixer = new T.AnimationMixer(model)
   const actions = new Map(animations.map(clip=>[clip.name,mixer.clipAction(clip)]))
   for (const item of motion.clips) if (!actions.has(item.name)) throw Error('模型缺少动作 ' + item.name)
   const bones = new Map()
   let triangles = 0
   model.traverse(node=>{
+    // Both KitFox variants animate rigid nodes. Exclude the extra objects
+    // GLTFLoader creates for the individual primitives of each part.
     if (node.isBone) bones.set(node.name.replace(/[._]/g,''),node)
+    else if (kitFox && parser.associations.get(node)?.nodes!=null)
+      bones.set(node.userData.name.replace(/_/g,''),node)
     if (!node.isMesh) return
     node.castShadow = node.receiveShadow = true
     if (node.isSkinnedMesh) node.frustumCulled = false
     triangles += (node.geometry.index?.count ?? node.geometry.attributes.position.count)/3
   })
+  if (kitFox) {
+    model.scale.setScalar(1/8)
+    model.position.y = ground
+  }
   model.updateMatrixWorld(true)
-  const root = bones.get('Root')
+  const root = bones.get(kitFox ? 'Travel' : 'Root')
   const origin = root.position.clone()
   const feet = []
   const {footX,footZ} = motion.soles ?? (bones.has('SocketCamera') && bones.has('RodR')
@@ -288,6 +314,10 @@ async function load(asset) {
   for (const [i,side] of ['L','R'].entries()) {
     const bone = bones.get('Foot'+side)
     if (!bone) continue
+    if (kitFox) {
+      for (const z of [-.96,.16,1.32]) feet.push({bone,local:new T.Vector3(0,-.81,z)})
+      continue
+    }
     for (const z of [footZ[0],(footZ[0]+footZ[1])/2,footZ[1]]) {
       feet.push({bone,local:bone.worldToLocal(new T.Vector3(footX[i],ground,z))})
     }
@@ -315,7 +345,8 @@ async function load(asset) {
     action.time = Math.min(time,action.getClip().duration)
     mixer.update(0)
     // Keep the tracked chassis over the plate. Retain bounce, recoil and yaw.
-    model.position.set(origin.x-root.position.x,0,origin.z-root.position.z)
+    model.position.x = (origin.x-root.position.x)*model.scale.x
+    model.position.z = (origin.z-root.position.z)*model.scale.z
     model.updateMatrixWorld(true)
   }
   return {model,presets,pose,feet,triangles,asset,bytes}
@@ -326,7 +357,11 @@ function setupViews(presets) {
   if (presets.back || presets.left || presets.ring) {
     const twin = launcher?.startsWith('Pod') && presets.left
     const spotlight = launcher==='Roof' && presets.arm.bone?.children.some(node=>node.name.startsWith('Hex'))
-    if (spotlight) {
+    if (kitFox) {
+      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
+      views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右臂'
+      views.find(b=>b.dataset.view==='tower').lastChild.textContent = '背部'
+    } else if (spotlight) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右舱'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '顶灯'
@@ -508,7 +543,8 @@ async function start() {
     const dt = previous?Math.min(.15,(now-previous)/1000):0
     previous = now
     if (!playing && !dirty && !controls.autoRotate) return
-    if (playing) frame = (frame+dt*motion.fps)%current.frames
+    // KitFox sample 61 closes the loop. Keep it available to the scrubber.
+    if (playing) frame = (frame+dt*motion.fps)%(kitFox ? current.frames-1 : current.frames)
     active.pose(current.name,frame/motion.fps)
     updateFeet(active.feet)
     move.subVectors(tracking(),focus)

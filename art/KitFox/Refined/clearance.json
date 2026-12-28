@@ -1,0 +1,1 @@
+{"asset": "KitFox", "clips": 1, "bind": 1, "frames": 61, "pairs": 330, "mounted": 50, "sliding": [{"rod": "Slide_L", "minOverlap": 0.09564927574080473, "maxTipError": 1.5150015885939184e-07}, {"rod": "Slide_R", "minOverlap": 0.09594863359787964, "maxTipError": 1.9578725597238334e-07}], "failures": []}

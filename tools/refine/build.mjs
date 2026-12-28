@@ -44,6 +44,11 @@ const finishes = {
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
 const recipes = {
+  KitFox: async (doc,blocks)=>{
+    const {addTangents,kitfox}=await import('./kitfox.mjs')
+    addTangents(doc,blocks)
+    return kitfox()
+  },
   'Uller': (doc,blocks)=>[...uller(doc,blocks),...hydraulics(doc,blocks)],
   'Owens': (doc,blocks)=>[...owens(doc,blocks),...hydraulics(doc,blocks)],
   'Hackman': (doc,blocks)=>[...hackman(doc,blocks),...hydraulics(doc,blocks)],
@@ -112,15 +117,18 @@ function fittingsMaps(doc,blocks,glass) {
 }
 function attach(doc,blocks,hardware) {
   const [grain,orm,visor]=fittingsMaps(doc,blocks,hardware.some(p=>p.finish==='glass'))
-  const skin=doc.skins[0]
-  const names=skin.joints.map(i=>doc.nodes[i].name)
+  // Kit Fox predates the Motion exports. It animates rigid mesh nodes
+  // directly. Keep their hierarchy and add local primitives to those meshes.
+  const rigid=name==='KitFox'
+  const names=rigid ? doc.nodes.map(n=>n.name) : doc.skins[0].joints.map(i=>doc.nodes[i].name)
   const groups=new Map(), edges=new Map(), counts={}
   const keyOf = v=>v.map(x=>Math.round(x*1e8)).join(',')
   for(const {bone,finish,vertices,faces,normals} of hardware) {
     const joint=names.indexOf(bone)
     if (joint<0 || joint>255 || !finishes[finish]) throw Error('Unknown joint or material '+bone+' / '+finish)
-    if(!groups.has(finish))groups.set(finish,{pos:[],norm:[],uv:[],ids:[],weights:[],tri:[],lookup:new Map()})
-    const {pos,norm,uv,ids,weights,tri,lookup}=groups.get(finish)
+    const batch=rigid ? joint+'/'+finish : finish
+    if(!groups.has(batch))groups.set(batch,{joint,finish,pos:[],norm:[],uv:[],ids:[],weights:[],tri:[],lookup:new Map()})
+    const {pos,norm,uv,ids,weights,tri,lookup}=groups.get(batch)
     counts[bone]=(counts[bone]||0)+faces.length
     const keys=vertices.map(v=>joint+':'+keyOf(v))
     for(const f of faces) {
@@ -148,7 +156,10 @@ function attach(doc,blocks,hardware) {
             const [centre,height]=name==='Ragnarok'?[.2745,.0204]:[.273,.0225]
             uv.push(.5+v[0]/.089,.5-(v[1]-centre)/height)
           }
-          else uv.push(v[(face+1)%3]/.056,v[(face+2)%3]/.056)
+          else {
+            const pitch=rigid ? .448:.056
+            uv.push(v[(face+1)%3]/pitch,v[(face+2)%3]/pitch)
+          }
           ids.push(joint,0,0,0)
           weights.push(1,0,0,0)
         }
@@ -173,7 +184,8 @@ function attach(doc,blocks,hardware) {
     return doc.accessors.push(acc)-1
   }
   const mesh={name:'Machined fittings',primitives:[]}
-  for (const [finish,{pos,norm,uv,ids,weights,tri}] of groups) {
+  const materials=new Map()
+  for (const {joint,finish,pos,norm,uv,ids,weights,tri} of groups.values()) {
     if(pos.length/3>=65535)throw Error('Requires wider indices')
     const [rgb,metallicFactor,roughnessFactor,emissiveFactor]=finishes[finish]
     const optic=['glass','wine','lens'].includes(finish)
@@ -183,18 +195,22 @@ function attach(doc,blocks,hardware) {
       baseColorTexture:{index:finish==='glass'?visor:grain},
       metallicRoughnessTexture:optic?undefined:{index:orm}
     }
-    const material=doc.materials.push({name:finish,emissiveFactor,pbrMetallicRoughness,
-      emissiveTexture:finish==='glass'?{index:visor}:undefined})-1
-    mesh.primitives.push({material,indices:append(new Uint16Array(tri),'SCALAR'),
+    if (!materials.has(finish)) materials.set(finish,doc.materials.push({name:finish,emissiveFactor,pbrMetallicRoughness,
+      emissiveTexture:finish==='glass'?{index:visor}:undefined})-1)
+    const material=materials.get(finish)
+    const target=rigid?doc.meshes[doc.nodes[joint].mesh]:mesh
+    target.primitives.push({material,indices:append(new Uint16Array(tri),'SCALAR'),
       attributes:{POSITION:append(new Float32Array(pos),'VEC3',true),
         NORMAL:append(new Float32Array(norm),'VEC3'),TEXCOORD_0:append(new Float32Array(uv),'VEC2'),
-        JOINTS_0:append(new Uint8Array(ids),'VEC4'),
-        WEIGHTS_0:append(new Float32Array(weights),'VEC4')}})
+        ...(!rigid&&{JOINTS_0:append(new Uint8Array(ids),'VEC4'),
+        WEIGHTS_0:append(new Float32Array(weights),'VEC4')})}})
   }
   // Reuse the existing skin. Each vertex has precisely one owner even when
   // different joints share one draw call. All positions are in bind-pose space.
-  const node=doc.nodes.push({name:mesh.name,skin:0,mesh:doc.meshes.push(mesh)-1})-1
-  doc.scenes[doc.scene??0].nodes.push(node)
+  if(!rigid) {
+    const node=doc.nodes.push({name:mesh.name,skin:0,mesh:doc.meshes.push(mesh)-1})-1
+    doc.scenes[doc.scene??0].nodes.push(node)
+  }
   return {byJoint:counts,triangles:Object.values(counts).reduce((a,b)=>a+b,0),
           closedEdges:edges.size,additionalPrimitives:groups.size}
 }
@@ -203,9 +219,20 @@ function extract(v,bin) {return bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v
 const [name,textures]=process.argv.slice(2)
 if (!Object.hasOwn(recipes,name)||!textures) throw Error('Usage: node tools/refine/build.mjs Ymir TEXTURE_DIRECTORY')
 const parent=join('art',name), out=join(parent,'Refined')
-const source=readFileSync(join(parent,'Motion',name+'-Motion-LOD0.glb'))
+const source=readFileSync(name==='KitFox'?join(parent,'Walk','KitFox-Walk.glb'):join(parent,'Motion',name+'-Motion-LOD0.glb'))
 const {doc,bin}=unpack(source)
 const blocks=doc.bufferViews.map(v=>extract(v,bin))
+if (name==='KitFox') {
+  // Keep the original color UVs and packed metal/rough coordinates.
+  const bufferView=doc.bufferViews.push({buffer:0})-1
+  blocks.push(Buffer.alloc(0))
+  doc.images[1].mimeType='image/png'
+  const source=doc.images.push({bufferView,mimeType:'image/png'})-1
+  const index=doc.textures.push({source})-1
+  const paint=doc.materials[0]
+  paint.normalTexture={index}
+  paint.occlusionTexture={index:paint.pbrMetallicRoughness.metallicRoughnessTexture.index}
+}
 const images=doc.images.map(({bufferView,mimeType},i)=>{
   const bytes=readFileSync(join(textures,i+(mimeType==='image/jpeg'?'.jpg':'.png')))
   if(mimeType==='image/jpeg'?bytes.readUInt16BE(0)!==0xffd8:bytes.readUInt32BE(0)!==0x89504e47)throw Error('Image encoding mismatch')

@@ -10,7 +10,7 @@ if (!/^[\w -]+$/.test(name || '') || !dest)
   throw Error('Usage: node tools/refine/viewer/build.mjs Ymir OUTPUT_DIR')
 const here = fileURLToPath(new URL('.', import.meta.url))
 const source = resolve('art', name)
-const motion = JSON.parse(await readFile(join(source, 'Motion', 'motion.json'), 'utf8'))
+const motion = JSON.parse(await readFile(join(source, name==='KitFox'?'Refined':'Motion', 'motion.json'), 'utf8'))
 const file = part => readFile(join(here, part), 'utf8')
 const modules = join(here, '../../../node_modules')
 const chunk = 4_000_000
@@ -27,7 +27,9 @@ async function pack(stage, filename) {
 }
 
 const refined = await pack('Refined', name + '-Refined.glb')
-const original = await pack('Motion', name + '-Motion-LOD0.glb')
+const original = name==='KitFox'
+  ? await pack('Walk','KitFox-Walk.glb')
+  : await pack('Motion', name + '-Motion-LOD0.glb')
 const {outputFiles} = await build({
   entryPoints:[join(here, 'viewer.js')], bundle:true, write:false, minify:true,
   define:{ASSETS:JSON.stringify({refined,original}), MOTION:JSON.stringify(motion)}

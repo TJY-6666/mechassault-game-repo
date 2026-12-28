@@ -17,9 +17,9 @@ from playwright.sync_api import expect, sync_playwright
 
 name, location = sys.argv[1:3]
 art = Path(__file__).resolve().parents[3] / "art" / name
-motion = json.loads((art / "Motion" / "motion.json").read_text())
+motion = json.loads((art / ("Refined" if name == "KitFox" else "Motion") / "motion.json").read_text())
 models = {
-    "original": art / "Motion" / f"{name}-Motion-LOD0.glb",
+    "original": art / "Walk/KitFox-Walk.glb" if name == "KitFox" else art / "Motion" / f"{name}-Motion-LOD0.glb",
     "refined": art / "Refined" / f"{name}-Refined.glb",
 }
 
@@ -110,7 +110,10 @@ with sync_playwright() as p:
     )
     print(len(motion["clips"]), "clips sampled", flush=True)
     names = {clip["name"] for clip in motion["clips"]}
-    page.select_option("#clips", "Walk In Place" if "Walk In Place" in names else "Walk Forward")
+    walk = next(s for s in ("Walk In Place", "Walk Forward", "KitFox_HeavyWalk") if s in names)
+    page.select_option("#clips", walk)
+    if page.locator("#play").get_attribute("aria-pressed") == "false":
+        page.click("#play")
     page.wait_for_function("Number(document.querySelector('#seek').value)>2")
     page.click("#play")
     page.click('[data-view="leg"]')
@@ -124,7 +127,7 @@ with sync_playwright() as p:
         "aria-pressed", "true"
     )
     assert frame == page.input_value("#seek")
-    page.select_option("#clips", "Idle")
+    page.select_option("#clips", "Idle" if "Idle" in names else walk)
     page.click("#play")
     for view in page.locator("[data-view]").evaluate_all("buttons=>buttons.slice(1).map(b=>b.dataset.view)"):
         page.click(f'[data-view="{view}"]')

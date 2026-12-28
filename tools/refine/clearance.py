@@ -48,12 +48,11 @@ def load(path):
 
 
 def tracks(doc, read):
-    skin = doc["skins"][0]
-    joints = skin["joints"]
+    skin = doc.get("skins", [None])[0]
+    joints = skin["joints"] if skin else list(range(len(doc["nodes"])))
     # Motion exports list joint parents before children and use no scale keys.
     assert joints == list(range(len(joints)))
     nodes = doc["nodes"][: len(joints)]
-    bind = read(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
     local = np.tile(np.eye(4), (len(nodes), 1, 1))
     for i, node in enumerate(nodes):
         assert "matrix" not in node and node.get("scale", [1] * 3) == [1] * 3
@@ -88,6 +87,11 @@ def tracks(doc, read):
         for child in node.get("children", []):
             assert i < child < len(nodes)
             poses[:, child] = poses[:, i] @ poses[:, child]
+    if not skin:
+        # All triangles in this variant are already local to their node.
+        assert np.isfinite(poses).all()
+        return labels, [n["name"] for n in nodes], poses, poses[:, :, :3, 3]
+    bind = read(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
     motion = poses @ bind
     assert np.isfinite(motion).all()
     assert np.allclose(motion[0], np.eye(4), atol=5e-6)
@@ -108,6 +112,30 @@ def parts(mesh, read):
             keep = ids[faces[:, 0]] == joint
             out.setdefault(int(joint), []).append(v[faces[keep]])
     return {k: np.concatenate(v) for k, v in out.items()}
+
+
+def rigid_parts(doc, read, source):
+    """Separate local fittings from the exact source primitives on each node."""
+    layers = ({}, {})
+    for i, node in enumerate(doc["nodes"]):
+        if "mesh" not in node:
+            continue
+        j = node["mesh"]
+        base = source["meshes"][j]["primitives"]
+        primitives = doc["meshes"][j]["primitives"]
+        assert len(primitives) >= len(base)
+        for old, new in zip(base, primitives):
+            assert old["indices"] == new["indices"]
+            assert old["attributes"]["POSITION"] == new["attributes"]["POSITION"]
+        for group, subset in zip(layers, (base, primitives[len(base):])):
+            if not subset:
+                continue
+            group[i] = np.concatenate([
+                read(p["attributes"]["POSITION"])[read(p["indices"]).reshape(-1, 3)]
+                for p in subset
+            ]).astype(float)
+            assert np.isfinite(group[i]).all()
+    return layers
 
 
 def bounds(tri):
@@ -192,6 +220,32 @@ def sliding_joints(names, motion, pins, base, extra):
     return pairs
 
 
+def rigid_strokes(names, motion, pins, base):
+    """KitFox exports its barrel and slide in independent, pin-local frames."""
+    measurements = []
+    for side in ("L", "R"):
+        ram, slide = (names.index(prefix + side) for prefix in ("Ram_", "Slide_"))
+        delta = pins[:, slide] - pins[:, ram]
+        travel = np.linalg.norm(delta, axis=1)
+        assert travel.min() > 0
+        axis = delta / travel[:, None]
+        reach = 0.0
+        miss = 0.0
+        for joint, sign in ((ram, 1), (slide, -1)):
+            # Transform the initial pin direction to the node's local space.
+            rotations = motion[:, joint, :3, :3]
+            local = rotations[0].T @ axis[0]
+            length = float((base[joint].reshape(-1, 3) @ (sign * local)).max())
+            assert length > 0
+            reach += length
+            miss = max(miss, np.linalg.norm(rotations @ local - axis, axis=1).max() * length)
+        overlap = reach - travel.max()
+        if overlap <= 0 or miss > 3e-6:
+            raise ValueError((names[slide], "unseated or misaligned slide", overlap, miss))
+        measurements.append({"rod": names[slide], "minOverlap": overlap, "maxTipError": miss})
+    return measurements
+
+
 def check_seats(original, added, joint):
     """Every added assembly must touch its own moving support in bind space."""
     def tree(g):
@@ -238,10 +292,19 @@ def check(name):
     doc, read = load(path)
     labels, names, motion, pins = tracks(doc, read)
     inverse = np.linalg.inv(motion)
-    base, extra = [parts(mesh, read) for mesh in doc["meshes"]]
+    if name == "KitFox":
+        source, _ = load(path.parents[1] / "Walk/KitFox-Walk.glb")
+        base, extra = rigid_parts(doc, read, source)
+    else:
+        base, extra = [parts(mesh, read) for mesh in doc["meshes"]]
     assert extra and base and len(labels) > 1
     mounted = sum(check_seats(base[i], a, names[i]) for i, a in extra.items())
     sliding = sliding_joints(names, motion, pins, base, extra)
+    measures = list(sliding.values())
+    if name == "KitFox":
+        # The new rings never enter the opposing shell. Keep every pair
+        # in the triangle sweep in addition to checking the original stroke.
+        measures.extend(rigid_strokes(names, motion, pins, base))
     failures, count = [], 0
     for i, a in extra.items():
         for layer, group in [("original", base), ("added", extra)]:
@@ -266,7 +329,7 @@ def check(name):
                 "frames": len(labels) - 1,
                 "pairs": count,
                 "mounted": mounted,
-                "sliding": list(sliding.values()),
+                "sliding": measures,
                 "failures": failures,
             }
         )

@@ -1,0 +1,32 @@
+{
+  "source": "418901de97598b80771331268eb5316020bad7ec8007ba712c93932602a322b1",
+  "output": "be366f072df93664e85542feea65adfd031893672d18967b9badc0961fb2eb44",
+  "bytes": 102655836,
+  "images": [
+    "0c1d0dd33800e3c24155992606ac915945c27c159a77ff4c7c9d4ddaf7400bdf",
+    "fef726c704021c76f5f22a8ad21119fd799f2690b2e04e263727931af0ffeb6a",
+    "3f8ef50bb61267bd6016cdef1594f74f0a493ac4a029d004c02b4dfb1497d945"
+  ],
+  "hardware": {
+    "byJoint": {
+      "Forearm_L": 3360,
+      "Forearm_R": 800,
+      "UpperArm_R": 2592,
+      "Cabin": 3688,
+      "UpperArm_L": 2592,
+      "Shin_L": 3688,
+      "Foot_L": 2080,
+      "Thigh_L": 1200,
+      "Ram_L": 1740,
+      "Slide_L": 336,
+      "Shin_R": 3688,
+      "Foot_R": 2080,
+      "Thigh_R": 1200,
+      "Ram_R": 1740,
+      "Slide_R": 336
+    },
+    "triangles": 31120,
+    "closedEdges": 46680,
+    "additionalPrimitives": 94
+  }
+}
