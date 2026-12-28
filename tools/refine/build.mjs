@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto'
 import {Vector3} from 'three'
 import {upperDetails} from './ymir.mjs'
 import {prometheus} from './prometheus.mjs'
+import {atlas} from './atlas.mjs'
 import {hydraulics} from './hydraulics.mjs'
 import {legDetails} from './legs.mjs'
 
@@ -21,12 +22,15 @@ const finishes = {
   rubber: [[.013,.016,.018], .025,.71],
   brass: [[.386,.226,.092], .87,.36],
   glass: [[.257,.021,.015], .28,.133,[.028,.001,.0006]],
+  ruby: [[.31,.007,.004], .32,.12,[.29,.003,.001]],
+  signal: [[.65,.018,.006], .24,.11,[.95,.035,.005]],
   lens: [[.036,.011,.004], .51,.16,[.057,.013,.001]],
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
 const recipes = {
   Ymir: doc=>[...upperDetails('Ymir'),...legDetails(doc)],
   Ragnarok: (doc,blocks)=>[...upperDetails('Ragnarok'),...hydraulics(doc,blocks)],
+  Atlas: (doc,blocks)=>[...atlas(doc,blocks),...hydraulics(doc,blocks)],
   Prometheus: (doc,blocks)=>[...prometheus(doc,blocks),...hydraulics(doc,blocks)]
 }
 const sha = data=>createHash('sha256').update(data).digest('hex')

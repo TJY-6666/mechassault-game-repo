@@ -227,6 +227,32 @@ function prometheusCovers(w,side) {
   w.plate(0,3.25,3.81,4.6,1.28,.53,.4,'brass','brass',.12)
 }
 
+// Atlas has a deep annular groove between the small pivot face and
+// the gold housing. A split retainer sits below the lip of that housing.
+function atlasCovers(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Shin.'+side,[226.45*s,-126,33],[.989*s,.149,0])
+  w.turn([[26.55,-4.78,'oxide'],[26.55,-.22,'edge'],[25.95,.31,'steel'],
+          [23.34,.31,'titanium'],[22.75,-.29,'oxide'],[22.75,-4.78,'oxide']],
+         26,0,0,Math.PI+.055,Math.PI-.11)
+  w.turn([[14.62,-.43,'oxide'],[14.62,.88,'edge'],[14.16,1.63,'steel'],
+          [10.12,1.63,'oxide'],[9.84,1.05,'brass'],[9.61,1.05,'brass'],
+          [9.61,1.85,'oxide'],[0,1.85,'oxide'],[0,-.43,'dark']],36)
+  w.boltCircle(8,12.1,1.59,1.64,Math.PI/8)
+  w.turn([[8.62,1.6,'titanium'],[8.62,3.68,'edge'],[7.75,4.52,'steel'],
+          [3.84,4.52,'edge'],[3.32,3.93,'oxide'],[3.32,2.32,'dark'],
+          [0,2.32,'dark'],[0,1.6,'dark']],6,0,0,.13)
+
+  // Keep the four coloured cooling vanes on the inclined lower shin.
+  // Attach guards at the surveyed ends and a pair of thin internal stays.
+  w.mount('Shin.'+side,[225*s,-268,35],[.81*s,.15,.56],[-.29*s,.94,-.18])
+  for(const x of [-24.6,16.8]) {
+    w.plate(x*s,-3.6,5.78,4.75,44.6,9,1.78,'oxide','steel',.5)
+    for(const y of [-21,14]) w.screw(x*s,y,5.78,1.81,.11*y)
+  }
+  for(const x of [-11.8,4.6]) w.plate(x*s,-3.6,3.92,1.6,39.8,7.8,.52,'oxide','titanium',.22)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   for(const side of ['L','R']) {
@@ -235,6 +261,7 @@ export function hydraulics(doc, blocks, tuning={}) {
     mechanism(w,doc,rig,side,tuning[side] ?? {})
     if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)
     if(doc.meshes[0].name?.startsWith('Prometheus-')) prometheusCovers(w,side)
+    if(doc.meshes[0].name?.startsWith('Atlas-')) atlasCovers(w,side)
   }
   return w.parts()
 }

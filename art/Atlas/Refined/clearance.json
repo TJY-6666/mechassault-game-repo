@@ -1,0 +1,1 @@
+{"asset": "Atlas", "clips": 16, "bind": 1, "frames": 1045, "pairs": 733, "mounted": 117, "sliding": [{"rod": "Piston.L", "minOverlap": 0.008877065387235261, "maxTipError": 2.524768208038374e-07}, {"rod": "Piston.R", "minOverlap": 0.014760223742669665, "maxTipError": 3.0483021920385183e-07}], "failures": []}

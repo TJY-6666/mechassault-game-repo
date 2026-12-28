@@ -36,6 +36,14 @@ function cameras(bones) {
     leg:     ['CylinderL',[.133,-.176,-.036],[1,.16,-.66],.51,.407],
     left:    ['PodL',[.267,.134,.14],[.57,.2,1],.302,.33]
   }
+  if (motion.mech==='Atlas') return {
+    home:    [null,[0,-.047,0],[-.48,.195,1],1.45,1.055],
+    chassis: ['Chassis',[0,.287,.093],[.215,.105,1],.418,.52],
+    arm:     ['PodR',[-.306,.151,.147],[-.498,.212,1],.331,.369],
+    tower:   ['Roof',[0,.448,.025],[-.365,.115,1],.249,.295],
+    leg:     ['CylinderL',[.155,-.141,-.054],[1,.135,-.625],.49,.425],
+    left:    ['PodL',[.306,.151,.147],[.498,.212,1],.331,.369]
+  }
   // Other motion rigs can have shoulder banks, arm banks or a single pod.
   // Scope the average to the chosen pod so a chest socket cannot pull the
   // arm camera away from its target.
@@ -140,8 +148,8 @@ async function load(asset) {
 }
 
 async function start() {
-  if (motion.mech==='Ragnarok' || motion.mech==='Prometheus') {
-    const fists = motion.mech==='Prometheus'
+  const fists = motion.mech==='Prometheus' || motion.mech==='Atlas'
+  if (motion.mech==='Ragnarok' || fists) {
     if (fists) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '胸甲'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右臂'
