@@ -121,8 +121,8 @@ function retain(w, parent, pin, out, r) {
   w.screw(0,0,.02*r,size,.15)
 }
 
-function mechanism(w, doc, rig, side, tune) {
-  const body=rig.groups.get('Cylinder.'+side), shaft=rig.groups.get('Piston.'+side)
+function mechanism(w, doc, rig, side, tune, prefix='') {
+  const body=rig.groups.get(prefix+'Cylinder.'+side), shaft=rig.groups.get(prefix+'Piston.'+side)
   const down=axisOf(body.pin,shaft.pin), up=down.clone().negate()
   const out=vec([side==='L'?1:-1,0,0])
   const radial=out.clone().addScaledVector(down,-out.dot(down)).normalize()
@@ -397,6 +397,17 @@ function vultureShield(w,side) {
   w.screw(0,0,3.1,7.36,.26)
 }
 
+// The middle shin bearing has a slightly convex face. Its small
+// recessed grease plug and five-bolt flange follow the shin alone.
+function belialBearing(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Shin.'+side,[395*s,-204,-81],[s,.03,.07])
+  w.turn([[14.3,-4.62,'oxide'],[14.3,.95,'edge'],[13.6,1.68,'steel'],
+          [8.6,1.68,'brass'],[8.09,2.18,'oxide'],[0,2.18,'dark'],[0,-4.62,'oxide']],32)
+  w.boltCircle(5,11.28,1.68,1.96,.31)
+  w.screw(0,0,2.18,6.2,.16)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -406,12 +417,18 @@ export function hydraulics(doc, blocks, tuning={}) {
   const madDog=doc.meshes[0].name?.startsWith('Mad Dog-')
   // Mad Dog's pin spacing falls to 120.42 on compression.
   const vulture=doc.meshes[0].name?.startsWith('Vulture-')
+  const belial=doc.meshes[0].name?.startsWith('Belial-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
-    : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true} : {}
+    : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true}
+    : belial ? {lower:6.8,bareRod:true} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
     mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
+    if(belial) {
+      mechanism(w,doc,rig,side,{lower:8.4,bareRod:true},'Ankle')
+      belialBearing(w,side)
+    }
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
     if(madDog) madDogHub(w,side)

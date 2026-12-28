@@ -67,6 +67,24 @@ function cameras(bones) {
   const chest = bones.get('Chassis').getWorldPosition(new T.Vector3())
   const rear = bones.get('Engine')?.getWorldPosition(new T.Vector3()) ??
     chest.clone().add(new T.Vector3(0,.13,-.14))
+  // Roof bank with a secondary gun on the right arm. Track the common
+  // pod for both barrels and the shin between the knee and ankle rams.
+  if (bones.has('Roof') && !socketBounds('Roof').isEmpty() && bones.has('MuzzleR') &&
+      bones.has('PodR') && bones.get('RingAux')?.parent===bones.get('PodR')) {
+    const bank = center('Roof')
+    const barrels = center('MuzzleR').lerp(center('RingAux'),.62)
+    const face = bank.clone().lerp(chest,.37)
+    const ankle = bones.has('AnkleCylinderL') && bones.has('AnklePistonL')
+    if (ankle) linkage.lerp(center('AnkleCylinderL').lerp(center('AnklePistonL'),.5),.5)
+    return {
+      home:    [null,[0,ground+.428,0],[-.48,.21,1],1.47,1.33],
+      chassis: ['Chassis',face.toArray(),[.34,.16,1],.514,.632],
+      arm:     ['PodR',barrels.toArray(),[-.72,.04,1],.218,.266],
+      tower:   ['Roof',bank.toArray(),[-.21,.18,1],.194,.24],
+      leg:     [ankle?'ShinL':leg,linkage.toArray(),[1,.1,.66],.49,.419],
+      back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.29,-.12,-1],.53,.508]
+    }
+  }
   // The central barrel and the sloped panel above it have separate sockets.
   // Exclude arm weapons when framing the four caps in the chassis.
   if (bones.has('RingAux') && bones.has('MuzzleR')) {
@@ -253,7 +271,7 @@ function setupViews(presets) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '机炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '右舱'
-    } else if (launcher==='Tower' || launcher?.startsWith('Rack')) {
+    } else if (launcher==='Tower' || launcher?.startsWith('Rack') || (launcher==='Roof' && presets.back)) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '导弹'

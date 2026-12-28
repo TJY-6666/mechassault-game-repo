@@ -58,7 +58,7 @@ def axial_depth(local):
     return min(depths)
 
 
-def aperture(tri, world, depth):
+def aperture(tri, world, depth, inset=0):
     """Measure the first wall on 24 radial rays, partway into a known socket."""
     origin = world[:3, 3] * 1000
     frame = world[:3, :3]
@@ -70,7 +70,7 @@ def aperture(tri, world, depth):
         depth = axial_depth(local)
         if depth is None:
             return None
-    level = -min(8, depth * 0.34)
+    level = -inset - min(8, (depth - inset) * 0.34)
     section = local[(local[:, :, 2].min(1) <= level) & (local[:, :, 2].max(1) > level)]
     if not len(section):
         return None
@@ -164,7 +164,10 @@ def sockets(doc, material, path, pos, faces):
         legacy = not depths and label.startswith(("Muzzle", "Ring", "Hex"))
         if not spec and name.startswith("Socket.") and (legacy or label in depths):
             depth = None if legacy else depths[label] * 1000
-            row = aperture(tri, world, depth)
+            # Belial's launcher sockets sit on the projecting bezel, 10 units
+            # in front of the actual six holes in its recessed face.
+            inset = 10 if material == "Belial LOD0" and label.startswith("Bank") else 0
+            row = aperture(tri, world, depth, inset)
             if row is None:
                 print(f"Uncertain rim {label}, kept original lining")
             else:

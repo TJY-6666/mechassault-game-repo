@@ -170,7 +170,7 @@ def sliding_joints(names, motion, pins, base, extra):
     """Verify rod seating independent of the initial cylinder/rod overlap."""
     pairs = {}
     for i, rod in extra.items():
-        if not names[i].startswith("Piston."):
+        if not names[i].startswith(("Piston.", "AnklePiston.")):
             continue
         j = names.index(names[i].replace("Piston.", "Cylinder."))
         # Local stroke axis comes from the opposite pin in the bind pose.
