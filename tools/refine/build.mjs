@@ -9,6 +9,7 @@ import {upperDetails} from './ymir.mjs'
 import {prometheus} from './prometheus.mjs'
 import {atlas} from './atlas.mjs'
 import {wolf} from './wolf.mjs'
+import {puma} from './puma.mjs'
 import {uziel} from './uziel.mjs'
 import {belial} from './belial.mjs'
 import {vulture} from './vulture.mjs'
@@ -35,9 +36,11 @@ const finishes = {
   ruby: [[.31,.007,.004], .32,.12,[.29,.003,.001]],
   signal: [[.65,.018,.006], .24,.11,[.95,.035,.005]],
   lens: [[.036,.011,.004], .51,.16,[.057,.013,.001]],
+  amber: [[.23,.083,.007],.29,.15,[.086,.03,.001]],
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
 const recipes = {
+  'Puma': (doc,blocks)=>[...puma(doc,blocks),...hydraulics(doc,blocks)],
   'Uziel': (doc,blocks)=>[...uziel(doc,blocks),...hydraulics(doc,blocks)],
   'Belial': (doc,blocks)=>[...belial(doc,blocks),...hydraulics(doc,blocks)],
   'Vulture': (doc,blocks)=>[...vulture(doc,blocks),...hydraulics(doc,blocks)],

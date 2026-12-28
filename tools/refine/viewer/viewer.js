@@ -67,6 +67,29 @@ function cameras(bones) {
   const chest = bones.get('Chassis').getWorldPosition(new T.Vector3())
   const rear = bones.get('Engine')?.getWorldPosition(new T.Vector3()) ??
     chest.clone().add(new T.Vector3(0,.13,-.14))
+  // Early rigs mount both missile banks directly on the chassis.
+  // Isolate the starboard sockets, excluding the opposite bank and wrists.
+  if (bones.has('CradleR') && bones.has('Jet')) {
+    const sockets = bones.get('Chassis').children
+      .filter(node=>/^Socket[._]?Bank/.test(node.name))
+      .map(node=>node.getWorldPosition(new T.Vector3()))
+      .filter(point=>point.x<chest.x)
+    if (sockets.length) {
+      const grid = new T.Box3().setFromPoints(sockets)
+      const bank = grid.getCenter(new T.Vector3())
+      const size = grid.getSize(new T.Vector3())
+      const barrels = center('CradleR').lerp(bones.get('CradleR').getWorldPosition(new T.Vector3()),.28)
+      const jet = bones.get('Jet').getWorldPosition(new T.Vector3())
+      return {
+        home:    [null,[0,ground+.437,0],[-.46,.205,1],1.48,1.31],
+        chassis: ['Chassis',[chest.x,bank.y-.01,bank.z+.044],[.29,.17,1],.48,.54],
+        arm:     ['CradleR',barrels.toArray(),[-.58,.185,1],.238,.264],
+        tower:   ['Chassis',bank.toArray(),[-.25,.16,1],Math.max(.18,size.y+.135),Math.max(.21,size.x+.135)],
+        leg:     [leg,linkage.toArray(),[1,.09,-.79],.333,.326],
+        back:    ['Jet',jet.toArray(),[.33,-.07,-1],.52,.77]
+      }
+    }
+  }
   // Track the pod that carries the secondary gun, and measure the slope
   // of the roof bank from the top and bottom socket rows.
   const side = ['R','L'].find(s=>bones.has('Muzzle'+s) && bones.has('Pod'+s) &&
@@ -275,7 +298,7 @@ function setupViews(presets) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '机炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '右舱'
-    } else if (launcher==='Tower' || launcher?.startsWith('Rack') || (launcher==='Roof' && presets.back)) {
+    } else if (launcher==='Tower' || launcher?.startsWith('Rack') || (presets.back && (launcher==='Roof' || launcher==='Chassis'))) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '导弹'

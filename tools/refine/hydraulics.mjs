@@ -151,17 +151,19 @@ function mechanism(w, doc, rig, side, tune, prefix='') {
     [lip,end-.29*R,'oxide']])
 
   // Pressure port and cap-end clamp stay clear of the moving pin seat.
-  const seat=Math.max(tube.start+R,tube.end*(tune.port ?? .26))
-  const band=seat+.64*R
-  if(band+R>shoulder-R) throw Error('No room for hydraulic collar '+body.name)
-  lathe([[.96*R,band,'edge'],[1.095*R,band+.1*R,'steel'],
-    [1.095*R,band+.4*R,'oxide'],[1.03*R,band+.47*R,'rubber'],
-    [1.03*R,band+.62*R,'brass'],[1.08*R,band+.66*R,'brass'],
-    [1.08*R,band+.77*R,'oxide'],[.96*R,band+.85*R,'oxide']])
-  w.mount(body.name,along(body.pin,down,seat).toArray(),radial.toArray(),down.toArray())
-  lathe([[.52*R,.76*R,'oxide'],[.52*R,1.14*R,'edge'],[.44*R,1.22*R,'brass'],
-    [.44*R,1.3*R,'dark'],[0,1.3*R,'dark'],[0,.76*R,'oxide']],16)
-  w.screw(0,0,1.31*R,.39*R,.21)
+  if(tune.port!==false) {
+    const seat=Math.max(tube.start+R,tube.end*(tune.port ?? .26))
+    const band=seat+.64*R
+    if(band+R>shoulder-R) throw Error('No room for hydraulic collar '+body.name)
+    lathe([[.96*R,band,'edge'],[1.095*R,band+.1*R,'steel'],
+      [1.095*R,band+.4*R,'oxide'],[1.03*R,band+.47*R,'rubber'],
+      [1.03*R,band+.62*R,'brass'],[1.08*R,band+.66*R,'brass'],
+      [1.08*R,band+.77*R,'oxide'],[.96*R,band+.85*R,'oxide']])
+    w.mount(body.name,along(body.pin,down,seat).toArray(),radial.toArray(),down.toArray())
+    lathe([[.52*R,.76*R,'oxide'],[.52*R,1.14*R,'edge'],[.44*R,1.22*R,'brass'],
+      [.44*R,1.3*R,'dark'],[0,1.3*R,'dark'],[0,.76*R,'oxide']],16)
+    w.screw(0,0,1.31*R,.39*R,.21)
+  }
 
   // The chrome jacket slides inside the wiper, sharing the rod's single
   // weight. Retain part of the original shaft inside the barrel at full reach.
@@ -422,6 +424,19 @@ function uzielPin(w,side) {
           [0,2.29,'dark'],[0,1.36,'dark']],6,0,0,.32)
 }
 
+// Puma's round silver inspection plates sit at slightly different
+// depths. Match the six perimeter screws and leave the cap exposed.
+function pumaKnee(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[s>0?248.01:-247.62,-115.6,-132.9],[s,.01,.003])
+  w.turn([[23.66,-2.3,'oxide'],[23.66,-.15,'edge'],[23.14,.43,'titanium'],
+          [17.23,.43,'steel'],[16.55,-.15,'oxide'],[16.55,-2.3,'oxide']],36)
+  w.boltCircle(6,20.16,.43,2.32,Math.PI/2)
+  w.turn([[8.54,-.45,'oxide'],[8.54,1.1,'edge'],[7.85,1.79,'brass'],
+          [6.82,1.79,'steel'],[6.36,1.24,'dark'],[0,1.24,'dark'],[0,-.45,'dark']],24)
+  w.plate(0,0,2.86,10.54,2.98,1.87,.92,'steel','titanium',.42)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -433,9 +448,12 @@ export function hydraulics(doc, blocks, tuning={}) {
   const vulture=doc.meshes[0].name?.startsWith('Vulture-')
   const belial=doc.meshes[0].name?.startsWith('Belial-')
   const uziel=doc.meshes[0].name?.startsWith('Uziel-')
+  // The upper Puma barrel sits inside the thigh throughout startup.
+  const puma=doc.meshes[0].name?.startsWith('Puma-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
     : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true}
-    : belial ? {lower:6.8,bareRod:true} : uziel ? {lower:6.9,bareRod:true} : {}
+    : belial ? {lower:6.8,bareRod:true} : uziel ? {lower:6.9,bareRod:true}
+    : puma ? {lower:4.5,bareRod:true,port:false} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
@@ -448,6 +466,7 @@ export function hydraulics(doc, blocks, tuning={}) {
       mechanism(w,doc,rig,side,{lower:6.3,bareRod:true},'Ankle')
       uzielPin(w,side)
     }
+    if(puma) pumaKnee(w,side)
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
     if(madDog) madDogHub(w,side)
