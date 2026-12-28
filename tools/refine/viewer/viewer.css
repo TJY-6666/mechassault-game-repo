@@ -8,6 +8,8 @@ main {position:fixed;inset:0;background:radial-gradient(ellipse at 50% 39%,#fbfc
 header, footer {display:flex;justify-content:space-between;align-items:flex-start;position:absolute;left:var(--space);right:var(--space);pointer-events:none}
 header {top:max(4.6vh,env(safe-area-inset-top))}
 .edition {display:flex;align-items:center;gap:9px;font-size:12px;font-weight:bold;letter-spacing:.14em}
+a.edition {color:inherit;pointer-events:auto;width:fit-content;text-decoration:none;padding:6px 3px;margin:-6px -3px}
+a.edition:hover, a.edition:focus-visible {text-decoration:underline;text-underline-offset:4px}
 i {display:inline-block;width:6px;height:12px;transform:skew(-23deg);background:#ee9400;box-shadow:9px 0 #ee9400,18px 0 #ee9400;margin-right:19px}
 h1 {font:700 clamp(54px,6.4vw,108px)/.92 Barlow,sans-serif;letter-spacing:-.02em;margin:9px 0 0 -2px;max-width:24vw;text-transform:uppercase}
 nav, #controls, #tools {pointer-events:auto;display:flex}

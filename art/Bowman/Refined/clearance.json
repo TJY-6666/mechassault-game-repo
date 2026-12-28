@@ -1,0 +1,1 @@
+{"asset": "Bowman", "clips": 19, "bind": 1, "frames": 1186, "pairs": 486, "mounted": 68, "sliding": [{"rod": "Piston.L", "minOverlap": 0.01735327309617163, "maxTipError": 1.6683558989990005e-07}, {"rod": "Piston.R", "minOverlap": 0.021100497914153388, "maxTipError": 1.9066446336280182e-07}], "failures": []}

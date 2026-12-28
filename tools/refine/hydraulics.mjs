@@ -331,6 +331,22 @@ function thorFoot(w,side) {
   for(const y of [-3,3]) w.plate(0,y,4.48,10,5.52,3.1,1.32,'steel','titanium',.65)
 }
 
+// Bowman's white bearing face is split at the knee. Keep each brake
+// shoe on its own half with room for the shin to rotate under the thigh.
+function bowmanKnee(w,side) {
+  const s=side==='L'?1:-1
+  for(const [part,a] of [['Thigh',Math.PI/2],['Shin',-Math.PI/2]]) {
+    w.mount(part+'.'+side,[255.5*s,-169,-174],[s,0,0])
+    w.turn([[29.5,-3.25,'oxide'],[29.5,.73,'edge'],[28.72,1.58,'steel'],
+            [19.1,1.58,'edge'],[18.36,.85,'oxide'],[18.36,-3.25,'rubber']],
+           18,0,0,a-.88,1.76)
+    w.turn([[17.2,-1.68,'oxide'],[17.2,.94,'brass'],[16.66,1.49,'brass'],
+            [14.94,1.49,'steel'],[14.43,.94,'oxide'],[14.43,-1.68,'oxide']],
+           16,0,0,a-.79,1.58)
+    for(const t of [a-.6,a,a+.6]) w.screw(23.84*Math.cos(t),23.84*Math.sin(t),1.58,3.64,t)
+  }
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -344,6 +360,7 @@ export function hydraulics(doc, blocks, tuning={}) {
     mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
+    if(doc.meshes[0].name?.startsWith('Bowman-')) bowmanKnee(w,side)
     if(doc.meshes[0].name?.startsWith('Thor-')) thorFoot(w,side)
     if(doc.meshes[0].name?.startsWith('Summoner-')) summonerKeeper(w,side)
     if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)

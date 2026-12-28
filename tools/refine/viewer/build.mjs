@@ -35,7 +35,10 @@ const {outputFiles} = await build({
 const font = await readFile(join(modules, '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2'))
 const licenses = await Promise.all(['three','@fontsource/barlow-condensed'].map(
   dep => readFile(join(modules, dep, 'LICENSE'), 'utf8')))
+const mark = '<div class="edition"><i></i> 机甲精修</div>'
+const back = '<a class="edition" href="../../refined/" title="返回机甲精修总览"><i></i> 全部机甲 <span aria-hidden="true">↗</span></a>'
 const page = (await file('index.html'))
+  .replace(mark,process.argv.includes('--gallery') ? back : mark)
   .replaceAll('__NAME__', name)
   .replace('__CSS__', await file('viewer.css'))
   .replace('__FONT__', font.toString('base64'))

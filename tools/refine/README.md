@@ -27,3 +27,5 @@ node tools/refine/viewer/gallery.mjs ./tmp/preview/refined
 ```
 
 画廊从已构建的模型和截图生成。各机体页面放在站点根目录下的小写机体名路径中，空格替换为短横线，例如 `/ragnarok/refined/`。
+
+和总览一起发布时，为单台预览构建命令加上 `--gallery`，左上角会显示「全部机甲」链接。独立发布时省略即可。

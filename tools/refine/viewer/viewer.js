@@ -98,6 +98,30 @@ function cameras(bones) {
       back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.36,.23,-1],.49,.5]
     }
   }
+  // Twin pod banks with independently mounted guns below the canopy.
+  const muzzles = ['MuzzleHighL','MuzzleHighR','MuzzleLowL','MuzzleLowR']
+  if (muzzles.every(key=>bones.has(key)) && ['PodL','PodR'].every(key=>
+    bones.get(key)?.children.some(node=>/^Socket[._]?Bank/.test(node.name)))) {
+    function bankView(key) {
+      const bounds = socketBounds(key)
+      const bank = bounds.getCenter(new T.Vector3())
+      const size = bounds.getSize(new T.Vector3())
+      return [key,bank.toArray(),[Math.sign(bank.x)*.31,.17,1],
+        Math.max(.29,size.y+.193),Math.max(.31,size.x+.20)]
+    }
+    const guns = new T.Box3().setFromPoints(muzzles.map(center))
+    const aim = guns.getCenter(new T.Vector3())
+    const roof = bones.get('Roof')?.getWorldPosition(new T.Vector3())
+    const cab = roof ? aim.clone().lerp(roof,.41) : chest.clone().lerp(aim,.6)
+    return {
+      home:    [null,[0,ground+.435,0],[-.46,.21,1],1.51,1.13],
+      chassis: ['Chassis',cab.toArray(),[.29,.19,1],.51,.565],
+      arm:     ['Chassis',aim.toArray(),[-.3,.12,1],.317,guns.getSize(new T.Vector3()).x+.16],
+      tower:   bankView('PodR'),
+      leg:     [leg,linkage.toArray(),[1,.12,-.64],.327,.34],
+      left:    bankView('PodL')
+    }
+  }
   return {
     // Give the longest muzzles and forward toes room above the playback bar.
     home:    [null,[0,ground+.435,0],[-.47,.23,1],1.5,1.34],
@@ -185,7 +209,12 @@ async function load(asset) {
 function setupViews(presets) {
   const launcher = presets.tower.bone?.name
   if (presets.back || presets.left) {
-    if (launcher==='Tower' || launcher?.startsWith('Rack')) {
+    const twin = launcher?.startsWith('Pod') && presets.left
+    if (twin) {
+      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
+      views.find(b=>b.dataset.view==='arm').lastChild.textContent = '机炮'
+      views.find(b=>b.dataset.view==='tower').lastChild.textContent = '右舱'
+    } else if (launcher==='Tower' || launcher?.startsWith('Rack')) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '导弹'
@@ -196,7 +225,7 @@ function setupViews(presets) {
     }
     const extra = document.createElement('button')
     extra.dataset.view = presets.left ? 'left' : 'back'
-    extra.innerHTML = '<b>06</b>' + (presets.left ? '左臂' : '背部')
+    extra.innerHTML = '<b>06</b>' + (twin ? '左舱' : presets.left ? '左臂' : '背部')
     $('cameras').append(extra)
     views.push(extra)
   } else if (motion.mech!=='Ymir') {
