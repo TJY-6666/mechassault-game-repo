@@ -468,6 +468,24 @@ function hackmanClip(w,side) {
   }
 }
 
+// The bare beam between Owens' pivots slopes 23.5 degrees. Use its
+// shallow inset to carry a ribbed inspection cover with two end clamps.
+function owensCover(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[246*s,20,-108],[s,.024,.002],[0,.917,-.398])
+  w.plate(0,0,1.47,80,28,3.01,4.85,'oxide','steel',.6)
+  w.plate(0,0,2.08,76,25.4,1.05,4.4,'armor','titanium',.39)
+  w.plate(0,0,2.36,60,19.7,.76,3.18,'dark','oxide',.24)
+  for(const y of [-6,0,6]) {
+    w.plate(0,y,4.94,y?52:56,3.41,2.82,1.16,'steel','titanium',.61)
+  }
+  for(const x of [-33.69,33.69]) {
+    w.plate(x,0,3.64,7.63,24.4,1.89,2.18,'steel','edge',.53)
+    for(const y of [-7.68,7.68]) w.screw(x,y,3.64,2.78,x*.023+y*.09)
+    w.plate(x,0,4.24,4.9,2.66,.85,.81,'brass','brass',.28)
+  }
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -483,11 +501,12 @@ export function hydraulics(doc, blocks, tuning={}) {
   const puma=doc.meshes[0].name?.startsWith('Puma-')
   const cougar=doc.meshes[0].name?.startsWith('Cougar-')
   const hackman=doc.meshes[0].name?.startsWith('Hackman-')
+  const owens=doc.meshes[0].name?.startsWith('Owens-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
     : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true}
     : belial ? {lower:6.8,bareRod:true} : uziel ? {lower:6.9,bareRod:true}
     : (puma || cougar) ? {lower:4.5,bareRod:true,port:false}
-    : hackman ? {lower:4.3,bareRod:true,port:.39} : {}
+    : (hackman || owens) ? {lower:4.3,bareRod:true,port:.39} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
@@ -500,6 +519,7 @@ export function hydraulics(doc, blocks, tuning={}) {
       mechanism(w,doc,rig,side,{lower:6.3,bareRod:true},'Ankle')
       uzielPin(w,side)
     }
+    if(owens) owensCover(w,side)
     if(hackman) hackmanClip(w,side)
     if(puma) pumaKnee(w,side)
     if(cougar) cougarAnkle(w,side)

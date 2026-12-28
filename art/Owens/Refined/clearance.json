@@ -1,0 +1,1 @@
+{"asset": "Owens", "clips": 16, "bind": 1, "frames": 1045, "pairs": 708, "mounted": 29, "sliding": [{"rod": "Piston.L", "minOverlap": 0.022172227945699202, "maxTipError": 2.0931459859342645e-07}, {"rod": "Piston.R", "minOverlap": 0.02210348728074385, "maxTipError": 2.021034100761411e-07}], "failures": []}
