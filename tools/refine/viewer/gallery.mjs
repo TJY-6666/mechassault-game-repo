@@ -15,6 +15,7 @@ async function optional(path) {
   }
 }
 
+const banks = await optional(join(dest,'..','banks','index.html'))
 const machines = []
 for (const name of (await readdir('art')).sort()) {
   if (!/^[\w -]+$/.test(name)) continue
@@ -73,6 +74,9 @@ h1,h2,p {margin:0}
 h1 {font-size:clamp(24px,3vw,34px);letter-spacing:.05em;line-height:1.1}
 h1::before {content:"";width:.24em;height:.75em;transform:skew(-23deg);background:#eb9300;box-shadow:.36em 0 #eb9300,.72em 0 #eb9300;margin:0 1.2em 0 .15em}
 header p {font-weight:bold;color:#555e63}
+header a {padding:10px 14px;border-radius:8px;font-weight:bold}
+header a:hover {background:#ffb124}
+@media(max-width:480px){header:has(a) p{display:none}header a{font-size:13px}}
 section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:clamp(17px,2.2vw,30px)}
 a {display:block;border-radius:16px;overflow:hidden;color:inherit;background:white;text-decoration:none;box-shadow:0 3px 10px #1423280e,0 0 0 1px #1b242913}
 a:focus-visible {outline:3px solid #20282d;outline-offset:4px}
@@ -102,7 +106,7 @@ a:is(:hover,:focus-visible) svg {color:inherit}
 }
 </style>
 <main>
-<header><h1>机甲精修</h1><p>共 ${machines.length} 台</p></header>
+<header><h1>机甲精修</h1><p>共 ${machines.length} 台</p>${banks?'<a href="../banks/">4×4 导弹舱 ↗</a>':''}</header>
 <section>${machines.map(card).join('\n')}</section>
 </main>
 <!--

@@ -19,7 +19,7 @@
 | [Ragnarok](../../art/Ragnarok/Refined/README.md) | 16 | 1,045 | 41,644 | 49.5 MB |
 | [Summoner](../../art/Summoner/Refined/README.md) | 19 | 1,180 | 29,940 | 49.7 MB |
 | [Thor](../../art/Thor/Refined/README.md) | 19 | 1,183 | 30,916 | 51.1 MB |
-| [Timber Wolf](../../art/Timber%20Wolf/Refined/README.md) | 16 | 1,045 | 44,388 | 51.1 MB |
+| [Timber Wolf](../../art/Timber%20Wolf/Refined/README.md) | 16 | 1,045 | 45,108 | 51.3 MB |
 | [Uller](../../art/Uller/Refined/README.md) | 18 | 1,098 | 24,072 | 53.1 MB |
 | [Uziel](../../art/Uziel/Refined/README.md) | 19 | 1,190 | 31,516 | 52.6 MB |
 | [Vulture](../../art/Vulture/Refined/README.md) | 16 | 1,045 | 27,896 | 52.1 MB |
@@ -61,7 +61,7 @@ node tools/refine/viewer/gallery.mjs ./tmp/preview/refined
 
 ## 4×4 导弹舱
 
-精修版与新版四级动画模型的左右舱各有 16 个开放孔。各机体的 `Motion` 和 `GameReady` 保留原始文件。精修版从原始 LOD0 在内存中重建两个内侧管口，沿用同排相邻管口的 UV 和材质，再安装衬圈。每个新挂点都跟随本侧肩舱。重建和验证这些机体需要同一版本的 manifold3d。
+Mad Cat、Bowman 和 Timber Wolf 的精修版与新版四级动画模型均改为每舱 16 孔。Catapult 原有的两舱都已开齐 16 孔，直接使用原版四级动画模型。各机体的 `Motion` 和 `GameReady` 保留原始文件。精修版从原始 LOD0 在内存中重建两个内侧管口，沿用同排相邻管口的 UV 和材质，再安装衬圈。每个新挂点都跟随本侧肩舱。重建和验证这些机体需要同一版本的 manifold3d。
 
 以下命令可将游戏版单独导出到空目录。仓库中已导出的版本位于各机体的 `Refined/LODs`。导出程序拒绝覆盖已有文件。
 
@@ -77,6 +77,17 @@ python tools/refine/check_banks.py "art/$name/Refined/$name-Refined.glb" "$out"/
 ```
 
 检查脚本按绑定姿势核对每侧的 16 个挂点和父关节。每孔用 25 条射线测量内部深度，用 12 个采样点检查外圈。Mad Cat 另测 32 个中心位置的红色贴图。
+
+可在仓库根目录用 Bash 一次检查全部 20 个文件。生成左右舱近景页时，用各机体 `Refined` 目录下 920 × 770 像素的 `-tower.png` 和 `-left.png`。截图取待机第 1 帧，按驾驶员视角区分左右。先生成近景页，再生成总览，总览会自动显示导弹舱入口。
+
+```bash
+python tools/refine/check_banks.py \
+    art/{Bowman,'Mad Cat','Timber Wolf',Catapult}/Refined/*-Refined.glb \
+    art/{Bowman,'Mad Cat','Timber Wolf'}/Refined/LODs/*.glb \
+    art/Catapult/Motion/Catapult-Motion-LOD*.glb
+node tools/refine/viewer/banks.mjs ./tmp/preview/banks
+node tools/refine/viewer/gallery.mjs ./tmp/preview/refined
+```
 
 ## Kit Fox 的节点动画
 

@@ -10,7 +10,7 @@ export function wolf(doc,blocks) {
     MuzzleLow:[7.4,11.64,6,28],
     MuzzleCheek:[7.32,10.61,4,24]
   })
-  banks(w,doc,blocks,30,[11.82,3.87,-.48])
+  banks(w,doc,blocks,32,[11.82,3.87,-.48])
   // Instrument at the base of the curved canopy, inside the painted arch.
   mount('Chassis',[0,290,239.6])
   scope(w,34,16,'lens',7)
