@@ -8,7 +8,7 @@ export function madcat(doc,blocks) {
   const {mount,plate,screw}=w
   ports(w,doc,blocks,{MuzzleHigh:[15.2,21.06,8,32],MuzzleLow:[6.19,9,4,24]})
   // The lowest row has larger sockets. Keep the red inserts visible.
-  banks(w,doc,blocks,30,(name,pos)=>[pos.y<350?10.77:10.33,3.08])
+  banks(w,doc,blocks,32,(name,pos)=>[pos.y<350?10.77:10.33,3.08])
   seat('Chassis',[0,263,0],[0,0,1],8)
   scope(w,43,14,'lens')
   for(const s of [-1,1]) {

@@ -220,14 +220,24 @@ function cameras(bones) {
         back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.35,.11,-1],.48,.49]
       }
     }
+    // The paired racks have their own pivots. Aim almost square on to
+    // keep the inboard corners clear of the canopy in both variants.
+    function rackView(key, bounds) {
+      const aim = bounds.getCenter(new T.Vector3())
+      const span = bounds.getSize(new T.Vector3())
+      return [key,aim.toArray(),[Math.sign(aim.x)*.145,.11,1],
+        Math.max(.26,span.y+.18),Math.max(.28,span.x+.2)]
+    }
     const cockpitY = roof ? T.MathUtils.lerp(chest.y,roof.y,.61) : chest.y+.17
+    const left = rack==='RackR' && bones.has('RackL') && socketBounds('RackL')
     return {
       home:    [null,[0,ground+.445,0],[-.51,.215,1],1.47,1.06],
       chassis: ['Chassis',[chest.x,cockpitY,chest.z+.2],[.28,.13,1],.385,.405],
       arm:     [pod,guns.toArray(),[Math.sign(guns.x)*.54,.24,1],.29,.32],
-      tower:   [rack,bank.toArray(),[Math.sign(bank.x)*.3,.16,1],Math.max(.26,size.y+.17),Math.max(.28,size.x+.18)],
+      tower:   rackView(rack,grid),
       leg:     [leg,linkage.toArray(),[1,.13,-.67],.48,.36],
-      back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.36,.23,-1],.49,.5]
+      back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.36,.23,-1],.49,.5],
+      ...(left && !left.isEmpty() ? {left:rackView('RackL',left)} : {})
     }
   }
   // Twin pod banks with independently mounted guns below the canopy.
@@ -355,7 +365,7 @@ async function load(asset) {
 function setupViews(presets) {
   const launcher = presets.tower.bone?.name
   if (presets.back || presets.left || presets.ring) {
-    const twin = launcher?.startsWith('Pod') && presets.left
+    const twin = presets.left && (launcher?.startsWith('Pod') || launcher?.startsWith('Rack'))
     const spotlight = launcher==='Roof' && presets.arm.bone?.children.some(node=>node.name.startsWith('Hex'))
     if (kitFox) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
@@ -371,7 +381,7 @@ function setupViews(presets) {
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '副炮'
     } else if (twin) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
-      views.find(b=>b.dataset.view==='arm').lastChild.textContent = '机炮'
+      views.find(b=>b.dataset.view==='arm').lastChild.textContent = launcher.startsWith('Rack') ? '臂炮' : '机炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '右舱'
     } else if (launcher==='Tower' || launcher?.startsWith('Rack') || (presets.back && (launcher==='Roof' || launcher==='Chassis'))) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
@@ -383,11 +393,14 @@ function setupViews(presets) {
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右臂'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = vents ? '格栅' : '头甲'
     }
-    const extra = document.createElement('button')
-    extra.dataset.view = presets.ring ? 'ring' : presets.left ? 'left' : 'back'
-    extra.innerHTML = '<b>06</b>' + (presets.ring ? '副炮' : twin || spotlight ? '左舱' : presets.left ? '左臂' : '背部')
-    $('cameras').append(extra)
-    views.push(extra)
+    for (const [key,label] of [['back','背部'],['ring','副炮'],['left',twin || spotlight ? '左舱' : '左臂']]) {
+      if (!presets[key]) continue
+      const extra = document.createElement('button')
+      extra.dataset.view = key
+      extra.innerHTML = '<b>0'+(views.length+1)+'</b>' + label
+      $('cameras').append(extra)
+      views.push(extra)
+    }
   } else if (motion.mech!=='Ymir') {
     views.find(b=>b.dataset.view==='arm').lastChild.textContent = '挂舱'
     views.find(b=>b.dataset.view==='tower').lastChild.textContent = '背部'

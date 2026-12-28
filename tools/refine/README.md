@@ -11,7 +11,7 @@
 | [Cougar](../../art/Cougar/Refined/README.md) | 19 | 1,195 | 30,852 | 50.1 MB |
 | [Hackman](../../art/Hackman/Refined/README.md) | 16 | 1,045 | 17,288 | 48.7 MB |
 | [Kit Fox](../../art/KitFox/Refined/README.md) | 1 | 61 | 31,120 | 102.7 MB |
-| [Mad Cat](../../art/Mad%20Cat/Refined/README.md) | 16 | 1,045 | 37,820 | 52.9 MB |
+| [Mad Cat](../../art/Mad%20Cat/Refined/README.md) | 16 | 1,045 | 38,540 | 53.1 MB |
 | [Mad Dog](../../art/Mad%20Dog/Refined/README.md) | 16 | 1,045 | 26,604 | 48.4 MB |
 | [Owens](../../art/Owens/Refined/README.md) | 16 | 1,045 | 13,460 | 50.5 MB |
 | [Prometheus](../../art/Prometheus/Refined/README.md) | 16 | 1,045 | 33,524 | 49.1 MB |
@@ -47,7 +47,7 @@ python tools/refine/viewer/check.py "$name" "./tmp/preview/ymir/refined"
 
 将预览目录作为静态站点发布。页面按 4,000,000 字节分块读取 GLB，原版只在首次切换时下载。测试可传入完整网页地址，也可设置 CAPTURE 为目标截图目录。下载测试会对照本地两份 GLB 的 SHA-256。
 
-模型轴向遵循 glTF。零件设计尺寸以千分之一模型单位计。新增件各自给出骨骼名、绑定空间顶点、三角面、法线及材质。构建时按材质合并并写入单关节权重。原始顶点和动作数据直接复制。新机体需要实测的安装位置和运动复检。
+模型轴向遵循 glTF。零件设计尺寸以千分之一模型单位计。新增件各自给出骨骼名、绑定空间顶点、三角面、法线及材质。构建时按材质合并并写入单关节权重。保留原始动作数据。下方列出的肩舱需要在装配前单独处理几何和挂点。新机体需要实测的安装位置和运动复检。
 
 Ragnarok 的液压组件按原始关节定位，逐侧测量缸筒半径、活塞半径、销距和动作行程。运行检查时先合并共点或相接的附加件，检查各组是否接触所属原件，再做跨关节的三角面检查。
 
@@ -58,6 +58,25 @@ node tools/refine/viewer/gallery.mjs ./tmp/preview/refined
 画廊从已构建的模型和截图生成。各机体页面放在站点根目录下的小写机体名路径中，空格替换为短横线，例如 `/ragnarok/refined/`。
 
 和总览一起发布时，为单台预览构建命令加上 `--gallery`，左上角会显示「全部机甲」链接。独立发布时省略即可。
+
+## 4×4 导弹舱
+
+精修版与新版四级动画模型的左右舱各有 16 个开放孔。各机体的 `Motion` 和 `GameReady` 保留原始文件。精修版从原始 LOD0 在内存中重建两个内侧管口，沿用同排相邻管口的 UV 和材质，再安装衬圈。每个新挂点都跟随本侧肩舱。重建和验证这些机体需要同一版本的 manifold3d。
+
+以下命令可将游戏版单独导出到空目录。仓库中已导出的版本位于各机体的 `Refined/LODs`。导出程序拒绝覆盖已有文件。
+
+```bash
+python -m pip install manifold3d==3.5.5
+name='Mad Cat'
+out=$(mktemp -d)
+for i in 0 1 2 3; do
+    file="$name-Motion-LOD$i.glb"
+    python tools/refine/open_banks.py "art/$name/Motion/$file" "$out/$file"
+done
+python tools/refine/check_banks.py "art/$name/Refined/$name-Refined.glb" "$out"/*.glb
+```
+
+检查脚本按绑定姿势核对每侧的 16 个挂点和父关节。每孔用 25 条射线测量内部深度，用 12 个采样点检查外圈。Mad Cat 另测 32 个中心位置的红色贴图。
 
 ## Kit Fox 的节点动画
 

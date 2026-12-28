@@ -96,3 +96,14 @@ progress::-webkit-progress-value {background:var(--accent)}
 }
 @media(max-width:360px) {b {display:none}}
 @media(max-width:435px) {#cameras:has(button:nth-child(6)) b {display:none}}
+/* Leave space for the header and timeline with seven tracking views. */
+@media(max-height:465px) and (orientation:landscape) {
+  main:has(#cameras button:nth-child(7)) h1 {font-size:26px;max-width:none}
+  #cameras:has(button:nth-child(7)) {top:82px;bottom:16px;transform:none;justify-content:center}
+}
+@media(max-height:465px) and (orientation:landscape) and (max-width:610px) {
+  #cameras:has(button:nth-child(7)) {bottom:60px}
+}
+@media(max-height:570px) and (orientation:portrait) {
+  #cameras:has(button:nth-child(7)) {top:auto}
+}

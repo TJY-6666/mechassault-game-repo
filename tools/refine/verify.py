@@ -34,7 +34,7 @@ def load(path):
 
 
 def verify_madcat_inserts(doc, old, new):
-    """Trace the 30 launcher centers through the fittings to the shared UVs."""
+    """Trace the 32 launcher centers through the fittings to the shared UVs."""
     import numpy as np
 
     def read(index):
@@ -60,7 +60,7 @@ def verify_madcat_inserts(doc, old, new):
     matrices = read(skin["inverseBindMatrices"]).reshape(-1, 4, 4).transpose(0, 2, 1)
     banks = {doc["nodes"][j]["name"]: pose for j, pose in zip(skin["joints"], np.linalg.inv(matrices))
              if doc["nodes"][j]["name"].startswith("Socket.Bank")}
-    assert set(banks) == {f"Socket.Bank{s}{n:02}" for s in "LR" for n in range(1, 17) if n != 13}
+    assert set(banks) == {f"Socket.Bank{s}{n:02}" for s in "LR" for n in range(1, 17)}
     lo, hi = xyz.min(axis=1), xyz.max(axis=1)
     with Image.open(io.BytesIO(old[image])) as source, Image.open(io.BytesIO(new[image])) as result:
         for name, pose in banks.items():
@@ -81,7 +81,7 @@ def verify_madcat_inserts(doc, old, new):
             before, after = source.getpixel(pixel), result.getpixel(pixel)
             r, g, b = after
             assert r >= max(100, before[0] * .7, 2*g, 2*b), (name, before, after)
-    print("Mad Cat: 30 red insert centers verified")
+    print("Mad Cat: 32 red insert centers verified")
 
 
 def verify(name):
@@ -90,6 +90,11 @@ def verify(name):
     original, old, h0 = load(folder / "Walk/KitFox-Walk.glb" if name == "KitFox" else folder / "Motion" / f"{name}-Motion-LOD0.glb")
     refined, new, h1 = load(folder / "Refined" / f"{name}-Refined.glb")
     assert h0 == report["source"] and h1 == report["output"]
+    if name in {"Mad Cat"}:
+        # Require exact reproduction of the new shoulder geometry, vertex
+        # weights and socket transforms before checking the untouched buffers.
+        from open_banks import open_banks
+        open_banks(original, old, name)
     if name == "KitFox":
         assert len(refined["meshes"]) == len(original["meshes"]) == 16
         for k in ("nodes", "animations", "scenes"):

@@ -219,8 +219,14 @@ function extract(v,bin) {return bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v
 const [name,textures]=process.argv.slice(2)
 if (!Object.hasOwn(recipes,name)||!textures) throw Error('Usage: node tools/refine/build.mjs Ymir TEXTURE_DIRECTORY')
 const parent=join('art',name), out=join(parent,'Refined')
-const source=readFileSync(name==='KitFox'?join(parent,'Walk','KitFox-Walk.glb'):join(parent,'Motion',name+'-Motion-LOD0.glb'))
-const {doc,bin}=unpack(source)
+const sourcePath=name==='KitFox'?join(parent,'Walk','KitFox-Walk.glb'):join(parent,'Motion',name+'-Motion-LOD0.glb')
+const source=readFileSync(sourcePath)
+// Graft the two inboard tubes before fitting the rings. Do this after baking:
+// the replacement shares UVs with the donor, so each texel is painted once.
+const fullBank=['Mad Cat'].includes(name)
+const {doc,bin}=unpack(fullBank ? execFileSync(process.env.PYTHON || 'python',[
+  fileURLToPath(new URL('open_banks.py',import.meta.url)),sourcePath,'-'
+],{maxBuffer:96*1024*1024}) : source)
 const blocks=doc.bufferViews.map(v=>extract(v,bin))
 if (name==='KitFox') {
   // Keep the original color UVs and packed metal/rough coordinates.
