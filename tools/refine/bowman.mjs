@@ -7,10 +7,10 @@ export function bowman(doc,blocks) {
   const w=workshop(), seat=seats(w,doc,blocks)
   const {mount,plate,screw,turn}=w
   ports(w,doc,blocks,{MuzzleLow:[10.78,17.6,8],MuzzleHigh:[6.63,12.63,6]})
-  // Keep the blocked lower inboard cells intact, with a narrow web of
+  // Fit the new inboard tubes with the same narrow web of
   // painted metal between neighboring liners on the sloped front panels.
   const rowRadii=[18.48,17.9,17.94,18.29]
-  banks(w,doc,blocks,30,name=>[rowRadii[Math.floor((Number(name.slice(-2))-1)/4)],3.12])
+  banks(w,doc,blocks,32,name=>[rowRadii[Math.floor((Number(name.slice(-2))-1)/4)],3.12])
   mount('Chassis',[0,99,304.46],[0,-.325,1])
   scope(w,48,15,'lens')
   for(const s of [-1,1]) {

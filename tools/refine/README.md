@@ -6,7 +6,7 @@
 |---|---:|---:|---:|---:|
 | [Atlas](../../art/Atlas/Refined/README.md) | 16 | 1,045 | 36,140 | 50.1 MB |
 | [Belial](../../art/Belial/Refined/README.md) | 19 | 1,189 | 29,908 | 52.9 MB |
-| [Bowman](../../art/Bowman/Refined/README.md) | 19 | 1,186 | 37,352 | 53.0 MB |
+| [Bowman](../../art/Bowman/Refined/README.md) | 19 | 1,186 | 38,072 | 53.1 MB |
 | [Catapult](../../art/Catapult/Refined/README.md) | 19 | 1,188 | 36,620 | 50.1 MB |
 | [Cougar](../../art/Cougar/Refined/README.md) | 19 | 1,195 | 30,852 | 50.1 MB |
 | [Hackman](../../art/Hackman/Refined/README.md) | 16 | 1,045 | 17,288 | 48.7 MB |

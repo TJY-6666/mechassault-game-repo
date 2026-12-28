@@ -223,7 +223,7 @@ const sourcePath=name==='KitFox'?join(parent,'Walk','KitFox-Walk.glb'):join(pare
 const source=readFileSync(sourcePath)
 // Graft the two inboard tubes before fitting the rings. Do this after baking:
 // the replacement shares UVs with the donor, so each texel is painted once.
-const fullBank=['Mad Cat'].includes(name)
+const fullBank=['Mad Cat','Bowman'].includes(name)
 const {doc,bin}=unpack(fullBank ? execFileSync(process.env.PYTHON || 'python',[
   fileURLToPath(new URL('open_banks.py',import.meta.url)),sourcePath,'-'
 ],{maxBuffer:96*1024*1024}) : source)
