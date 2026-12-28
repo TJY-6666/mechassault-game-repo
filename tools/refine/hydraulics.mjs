@@ -347,6 +347,25 @@ function bowmanKnee(w,side) {
   }
 }
 
+// Catapult's hip has a flat black centre inside the red painted rim.
+// Fit a bearing flange and a six-slot castle nut on that 30-unit seat.
+function catapultHip(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[250*s,19,-50],[s,0,0])
+  w.turn([[28.7,-.54,'oxide'],[28.7,.92,'edge'],[27.92,1.82,'armor'],
+          [19.4,1.82,'steel'],[18.7,2.52,'titanium'],[17.2,2.52,'oxide'],
+          [16.5,1.82,'rubber'],[15,1.82,'rubber'],[15,-.54,'oxide']],40)
+  w.boltCircle(8,23.47,1.82,3.29,Math.PI/8)
+  w.turn([[15.64,-.58,'steel'],[15.64,3.45,'edge'],[14.95,4.12,'steel'],
+          [8.91,4.12,'brass'],[8.38,4.65,'oxide'],[0,4.65,'dark'],[0,-.58,'oxide']],24)
+  for(let j=0;j<6;j++) {
+    w.turn([[14.53,3.85,'steel'],[14.53,6.09,'edge'],[13.94,6.72,'titanium'],
+            [10.38,6.72,'edge'],[9.76,6.08,'oxide'],[9.76,3.85,'oxide']],
+           5,0,0,j*Math.PI/3+.16,Math.PI/3-.32)
+  }
+  w.screw(0,0,4.65,6.84,.17)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -360,6 +379,7 @@ export function hydraulics(doc, blocks, tuning={}) {
     mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
+    if(doc.meshes[0].name?.startsWith('Catapult-')) catapultHip(w,side)
     if(doc.meshes[0].name?.startsWith('Bowman-')) bowmanKnee(w,side)
     if(doc.meshes[0].name?.startsWith('Thor-')) thorFoot(w,side)
     if(doc.meshes[0].name?.startsWith('Summoner-')) summonerKeeper(w,side)

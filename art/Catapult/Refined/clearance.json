@@ -1,0 +1,1 @@
+{"asset": "Catapult", "clips": 19, "bind": 1, "frames": 1188, "pairs": 486, "mounted": 65, "sliding": [{"rod": "Piston.L", "minOverlap": 0.016029797024643966, "maxTipError": 1.1181943938386094e-07}, {"rod": "Piston.R", "minOverlap": 0.017594349862129516, "maxTipError": 1.2769059996920252e-07}], "failures": []}
