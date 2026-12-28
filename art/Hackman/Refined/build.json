@@ -1,0 +1,35 @@
+{
+  "source": "1479f9653e8f5dc267f2cafd5f5bc50d2d29ae88a92c0aef832e89ffb340381b",
+  "output": "1d7e9074c16ccb26d36d486449eba71f98942d7b7f72ce2268b87825593652c7",
+  "bytes": 48708668,
+  "images": [
+    "cea528b23e59a80a46e1c860bf59ae63d3937e2808c7d231217c38e725292fe9",
+    "cc5e7cded277434e897ca0547f7b6e4f0cab987991062d3b84643696f8a0e1e7",
+    "f48134627017c913fb4835c98b3309f739a12a78b0730cb61c9ae85d28f27bdb"
+  ],
+  "hardware": {
+    "byJoint": {
+      "HexLow.L": 144,
+      "HexLow.R": 144,
+      "HexHigh.L": 144,
+      "HexHigh.R": 144,
+      "RingLow.L": 576,
+      "RingLow.R": 576,
+      "RingMiddle.L": 576,
+      "RingMiddle.R": 576,
+      "RingHigh.L": 576,
+      "RingHigh.R": 576,
+      "Roof": 672,
+      "Chassis": 2328,
+      "Cylinder.L": 1544,
+      "Piston.L": 192,
+      "Thigh.L": 3392,
+      "Cylinder.R": 1544,
+      "Piston.R": 192,
+      "Thigh.R": 3392
+    },
+    "triangles": 17288,
+    "closedEdges": 25932,
+    "additionalPrimitives": 10
+  }
+}

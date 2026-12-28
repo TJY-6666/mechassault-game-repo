@@ -451,6 +451,23 @@ function cougarAnkle(w,side) {
   w.screw(0,0,13.27,6.96,.09)
 }
 
+// The annular channel on Hackman's knee is off centre relative to
+// the rig. Fit a split spring clip below the raised central bushing.
+function hackmanClip(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[s>0?257.54:-257.18,-10.35,-193.74],[s,s>0?.01:.02,.003])
+  w.turn([[24.16,-10.3,'oxide'],[24.16,.64,'edge'],[23.57,1.23,'steel'],
+          [20.16,1.23,'brass'],[19.63,.7,'oxide'],[19.63,-10.3,'rubber']],
+         42,0,0,Math.PI/2+.16,2*Math.PI-.32)
+  for(const x of [-6.38,6.38]) w.screw(x,20.94,1.23,1.61,x*.04)
+  for(let j=0;j<8;j++) {
+    const a=(j+.5)*Math.PI/4
+    w.turn([[3.31,-1.45,'oxide'],[3.31,1.06,'edge'],[3,1.38,'steel'],
+            [0,1.38,'oxide'],[0,-1.45,'oxide']],16,30.5*Math.cos(a),30.5*Math.sin(a))
+    w.screw(30.5*Math.cos(a),30.5*Math.sin(a),1.38,2.47,a+.16*j)
+  }
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -465,10 +482,12 @@ export function hydraulics(doc, blocks, tuning={}) {
   // The upper Puma barrel sits inside the thigh throughout startup.
   const puma=doc.meshes[0].name?.startsWith('Puma-')
   const cougar=doc.meshes[0].name?.startsWith('Cougar-')
+  const hackman=doc.meshes[0].name?.startsWith('Hackman-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
     : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true}
     : belial ? {lower:6.8,bareRod:true} : uziel ? {lower:6.9,bareRod:true}
-    : (puma || cougar) ? {lower:4.5,bareRod:true,port:false} : {}
+    : (puma || cougar) ? {lower:4.5,bareRod:true,port:false}
+    : hackman ? {lower:4.3,bareRod:true,port:.39} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
@@ -481,6 +500,7 @@ export function hydraulics(doc, blocks, tuning={}) {
       mechanism(w,doc,rig,side,{lower:6.3,bareRod:true},'Ankle')
       uzielPin(w,side)
     }
+    if(hackman) hackmanClip(w,side)
     if(puma) pumaKnee(w,side)
     if(cougar) cougarAnkle(w,side)
     if(timberWolf) timberWolfCovers(w,side)

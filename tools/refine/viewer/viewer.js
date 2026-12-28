@@ -67,6 +67,25 @@ function cameras(bones) {
   const chest = bones.get('Chassis').getWorldPosition(new T.Vector3())
   const rear = bones.get('Engine')?.getWorldPosition(new T.Vector3()) ??
     chest.clone().add(new T.Vector3(0,.13,-.14))
+  // A pair of hexagonal openings spans the three round ports on each pod.
+  // Keep the entire array in view while the two shoulders move independently.
+  if (['HexLowR','HexHighR','RingMiddleR','PodR','PodL','Roof'].every(key=>bones.has(key))) {
+    function podView(key) {
+      const bounds = socketBounds(key)
+      const aim = bounds.getCenter(new T.Vector3())
+      const size = bounds.getSize(new T.Vector3())
+      return [key,aim.toArray(),[Math.sign(aim.x)*.29,.14,1],size.y+.224,size.x+.235]
+    }
+    const light = center('Roof').add(new T.Vector3(0,.045,.069))
+    return {
+      home:    [null,[0,ground+.439,0],[-.46,.205,1],1.46,1.28],
+      chassis: ['Chassis',[chest.x,chest.y+.124,chest.z+.159],[.31,.17,1],.429,.588],
+      arm:     podView('PodR'),
+      tower:   ['Roof',light.toArray(),[-.31,.2,1],.178,.212],
+      leg:     [leg,linkage.toArray(),[1,.08,.76],.325,.344],
+      left:    podView('PodL')
+    }
+  }
   // Early rigs mount both missile banks directly on the chassis.
   // Isolate the starboard sockets, excluding the opposite bank and wrists.
   if (bones.has('CradleR') && bones.has('Jet')) {
@@ -290,7 +309,12 @@ function setupViews(presets) {
   const launcher = presets.tower.bone?.name
   if (presets.back || presets.left || presets.ring) {
     const twin = launcher?.startsWith('Pod') && presets.left
-    if (launcher==='RingAux') {
+    const spotlight = launcher==='Roof' && presets.arm.bone?.children.some(node=>node.name.startsWith('Hex'))
+    if (spotlight) {
+      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
+      views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右舱'
+      views.find(b=>b.dataset.view==='tower').lastChild.textContent = '顶灯'
+    } else if (launcher==='RingAux') {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '前甲'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '副炮'
@@ -309,7 +333,7 @@ function setupViews(presets) {
     }
     const extra = document.createElement('button')
     extra.dataset.view = presets.ring ? 'ring' : presets.left ? 'left' : 'back'
-    extra.innerHTML = '<b>06</b>' + (presets.ring ? '副炮' : twin ? '左舱' : presets.left ? '左臂' : '背部')
+    extra.innerHTML = '<b>06</b>' + (presets.ring ? '副炮' : twin || spotlight ? '左舱' : presets.left ? '左臂' : '背部')
     $('cameras').append(extra)
     views.push(extra)
   } else if (motion.mech!=='Ymir') {
