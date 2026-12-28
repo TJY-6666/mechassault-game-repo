@@ -167,16 +167,18 @@ function mechanism(w, doc, rig, side, tune) {
   // weight. Retain part of the original shaft inside the barrel at full reach.
   w.mount(shaft.name,shaft.pin.toArray(),up.toArray(),radial.toArray())
   const collar=Math.max(rod.start+.16*r,(tune.lower ?? 4.2)*r)
-  if(collar+2*r>=free-.25*R) throw Error('Rod-end gland encroaches on piston')
+  if(collar+(tune.bareRod ? 0 : 2*r)>=free-.25*R) throw Error('Rod-end gland encroaches on piston')
   const tip=rod.end-Math.min(.74*r,(rod.end+end-travel.max)*.4)
   lathe([[sleeve,collar-.06*r,'chrome'],[sleeve,tip,'steel'],
     [.97*r,tip,'steel'],[.97*r,collar-.06*r,'oxide']])
-  lathe([[1.28*r,collar,'edge'],[1.46*r,collar+.16*r,'titanium'],
-    [1.46*r,collar+.62*r,'edge'],[1.28*r,collar+.76*r,'oxide'],
-    [.97*r,collar+.76*r,'oxide'],[.97*r,collar,'dark']],10,.1)
-  lathe([[1.27*r,collar+.71*r,'rubber'],[1.27*r,collar+.96*r,'steel'],
-    [1.31*r,collar+1.02*r,'steel'],[1.31*r,collar+1.37*r,'edge'],
-    [1.2*r,collar+1.47*r,'oxide'],[r,collar+1.47*r,'oxide'],[r,collar+.71*r,'oxide']])
+  if(!tune.bareRod) {
+    lathe([[1.28*r,collar,'edge'],[1.46*r,collar+.16*r,'titanium'],
+      [1.46*r,collar+.62*r,'edge'],[1.28*r,collar+.76*r,'oxide'],
+      [.97*r,collar+.76*r,'oxide'],[.97*r,collar,'dark']],10,.1)
+    lathe([[1.27*r,collar+.71*r,'rubber'],[1.27*r,collar+.96*r,'steel'],
+      [1.31*r,collar+1.02*r,'steel'],[1.31*r,collar+1.37*r,'edge'],
+      [1.2*r,collar+1.47*r,'oxide'],[r,collar+1.47*r,'oxide'],[r,collar+.71*r,'oxide']])
+  }
   for(const part of [body,shaft]) retain(w,rig.groups.get(part.parent),part.pin,out,R)
 }
 
@@ -280,16 +282,32 @@ function timberWolfCovers(w,side) {
   for(let j=-2;j<=2;j++) w.plate(0,7*j,5.14,26.6,3.8,3.15,1.24,'steel','titanium',.68)
 }
 
+// Three transverse traction bars follow the slope of the central toe.
+// Leave the raised checkerboard panels on knee and shin uninterrupted.
+function madCatToe(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Foot.'+side,[194*s,-445.9,143.4],[0,.9,.436],[0,.436,-.9])
+  w.plate(0,0,1.54,36,30,3.6,4.2,'oxide','steel',.56)
+  for(const y of [-9,0,9]) {
+    w.plate(0,y,4.7,33,6.95,3.5,1.94,'steel','titanium',.73)
+    w.plate(0,y,5.31,19,4.2,1.2,1.15,'rubber','armor',.46)
+    for(const x of [-12.82,12.82]) w.screw(x,y,4.7,2.09,y*.04)
+  }
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
   // Timber Wolf's thigh shroud encloses the upper half of the barrel.
-  const defaults=timberWolf ? {port:.635} : {}
+  const madCat=doc.meshes[0].name?.startsWith('Mad Cat-')
+  // Mad Cat's armor crosses the first 58 units of piston travel.
+  const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
     mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
     if(timberWolf) timberWolfCovers(w,side)
+    if(madCat) madCatToe(w,side)
     if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)
     if(doc.meshes[0].name?.startsWith('Prometheus-')) prometheusCovers(w,side)
     if(doc.meshes[0].name?.startsWith('Atlas-')) atlasCovers(w,side)

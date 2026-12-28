@@ -23,3 +23,13 @@ export function plug(w,r,studs=6,depth=4) {
           [0,1.65,'armor'],[0,.13,'oxide']],8)
   w.screw(0,0,1.65,r*.3)
 }
+
+// Concentric lens elements inside the dark baffle. The curved front has
+// no emission by default and picks up the light of the surrounding studio.
+export function optic(w,r,finish='lens') {
+  const scaled=profile=>profile.map(([a,b,f])=>[a*r,b*r,f])
+  w.turn(scaled([[1,-.55,'oxide'],[1,.12,'edge'],[.92,.21,'steel'],[.76,.21,'oxide'],
+    [.72,.15,'brass'],[.68,.15,'dark'],[.68,-.55,'dark']]),28)
+  w.turn(scaled([[.73,-.21,'dark'],[.73,.08,finish],[.61,.14,finish],[.4,.185,finish],
+    [.24,.201,finish],[0,.21,finish],[0,-.21,'dark']]),28)
+}
