@@ -32,3 +32,27 @@ export function band(w,inside,outside,studs=6,sides=32) {
   w.turn(profile,sides)
   if(studs>0) w.boltCircle(studs,inside+.452*width,.61*relief,Math.min(.158*width,2.1),Math.PI/studs)
 }
+
+// Fit only open tubes with a socket in the source rig. A capped cell may
+// occupy the missing position in an otherwise regular grid.
+export function banks(w,doc,blocks,count,profile) {
+  const skin=doc.skins[0], acc=doc.accessors[skin.inverseBindMatrices]
+  const data=blocks[acc.bufferView],stride=doc.bufferViews[acc.bufferView].byteStride??64
+  let built=0
+  for (const [index,id] of skin.joints.entries()) {
+    const name=doc.nodes[id].name
+    if (!/^Socket\.Bank/.test(name)) continue
+    const parent=doc.nodes.find(n=>n.children?.includes(id)).name
+    const base=(acc.byteOffset??0)+stride*index
+    const m=new Matrix4().fromArray(Array.from({length:16},(_,i)=>data.readFloatLE(base+i*4))).invert()
+    const pos=new Vector3().setFromMatrixPosition(m).multiplyScalar(1000)
+    const axis=new Vector3().setFromMatrixColumn(m,2).normalize()
+    const [r,d,offset=0]=typeof profile==='function'?profile(name,pos):profile
+    w.mount(parent,pos.addScaledVector(axis,offset).toArray(),axis.toArray())
+    w.turn([[r+d,-4.8,'oxide'],[r+d,.2,'steel'],[r+.87*d,.78,'titanium'],
+            [r+.61*d,.78,'oxide'],[r+.53*d,.3,'dark'],[r+.26*d,.3,'steel'],
+            [r+.20*d,.86,'edge'],[r,.58,'oxide'],[r,-4.8,'oxide']],20)
+    built++
+  }
+  if(built!==count) throw Error('Expected '+count+' bank tubes, found '+built)
+}

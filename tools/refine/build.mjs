@@ -8,6 +8,7 @@ import {Vector3} from 'three'
 import {upperDetails} from './ymir.mjs'
 import {prometheus} from './prometheus.mjs'
 import {atlas} from './atlas.mjs'
+import {wolf} from './wolf.mjs'
 import {hydraulics} from './hydraulics.mjs'
 import {legDetails} from './legs.mjs'
 
@@ -28,6 +29,7 @@ const finishes = {
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
 const recipes = {
+  'Timber Wolf': (doc,blocks)=>[...wolf(doc,blocks),...hydraulics(doc,blocks)],
   Ymir: doc=>[...upperDetails('Ymir'),...legDetails(doc)],
   Ragnarok: (doc,blocks)=>[...upperDetails('Ragnarok'),...hydraulics(doc,blocks)],
   Atlas: (doc,blocks)=>[...atlas(doc,blocks),...hydraulics(doc,blocks)],

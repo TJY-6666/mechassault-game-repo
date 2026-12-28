@@ -253,12 +253,43 @@ function atlasCovers(w,side) {
   for(const x of [-11.8,4.6]) w.plate(x*s,-3.6,3.92,1.6,39.8,7.8,.52,'oxide','titanium',.22)
 }
 
+// The bright face of the knee axle rides on the thigh. Keep its outer
+// silver lip and recess the grease fitting between three paired keepers.
+function timberWolfCovers(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[243.2*s,-128.45,-115.2],[s,.012,.002])
+  w.turn([[17.8,-.7,'oxide'],[17.8,.92,'edge'],[17.12,1.64,'steel'],
+          [16.58,1.64,'rubber'],[16.16,1.24,'oxide'],[8.2,1.24,'brass'],
+          [7.71,1.82,'brass'],[7.08,1.82,'dark'],[6.5,1.2,'dark'],
+          [0,1.2,'dark'],[0,-.7,'oxide']],36)
+  for(let j=0;j<3;j++) {
+    const a=Math.PI*(2*j/3+.5)
+    w.turn([[15.56,1,'steel'],[15.56,2.22,'edge'],[15.1,2.68,'titanium'],
+            [9.5,2.68,'edge'],[9.04,2.22,'oxide'],[9.04,1,'oxide']],12,0,0,a-.9,1.8)
+    for(const t of [a-.55,a+.55]) w.screw(12.24*Math.cos(t),12.24*Math.sin(t),2.68,2.24,t)
+  }
+  w.screw(0,0,1.2,5.81,.28)
+
+  // The flat back of each shin tapers above the cylinder. Offset the
+  // louvres outboard so the central strip stays clear for the moving rod.
+  w.mount('Shin.'+side,[243*s,-250,-87],[0,-.3,-.954])
+  w.plate(0,0,1.76,39,50,3.1,4.5,'armor','steel',.6)
+  w.plate(0,0,2.22,30,40,.88,3.5,'oxide','edge',.34)
+  w.plate(0,0,2.46,28.6,38.6,.52,3,'dark','dark',.18)
+  for(const x of [-14.1,14.1]) for(const y of [-21,21]) w.screw(x,y,1.76,2.06,y*.04)
+  for(let j=-2;j<=2;j++) w.plate(0,7*j,5.14,26.6,3.8,3.15,1.24,'steel','titanium',.68)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
+  const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
+  // Timber Wolf's thigh shroud encloses the upper half of the barrel.
+  const defaults=timberWolf ? {port:.635} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
-    mechanism(w,doc,rig,side,tuning[side] ?? {})
+    mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
+    if(timberWolf) timberWolfCovers(w,side)
     if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)
     if(doc.meshes[0].name?.startsWith('Prometheus-')) prometheusCovers(w,side)
     if(doc.meshes[0].name?.startsWith('Atlas-')) atlasCovers(w,side)

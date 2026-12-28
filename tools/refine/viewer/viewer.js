@@ -47,22 +47,45 @@ function cameras(bones) {
   // Other motion rigs can have shoulder banks, arm banks or a single pod.
   // Scope the average to the chosen pod so a chest socket cannot pull the
   // arm camera away from its target.
-  function center(bone) {
+  function socketBounds(bone) {
     const pivot = bones.get(bone)
     const sockets = new T.Box3()
     pivot.traverse(node=>{
       if (node.name.startsWith('Socket')) sockets.expandByPoint(node.getWorldPosition(new T.Vector3()))
     })
-    if (sockets.isEmpty()) return pivot.getWorldPosition(new T.Vector3())
+    return sockets
+  }
+  function center(bone) {
+    const sockets = socketBounds(bone)
+    if (sockets.isEmpty()) return bones.get(bone).getWorldPosition(new T.Vector3())
     return sockets.getCenter(new T.Vector3())
   }
   const leg = bones.has('CylinderL') ? 'CylinderL' : 'ShinL'
   const linkage = center(leg)
   if (leg==='CylinderL' && bones.has('PistonL')) linkage.lerp(center('PistonL'),.5)
-  const pod = bones.has('PodR') ? 'PodR' : 'ShoulderR'
+  const pod = ['PodR','ShoulderR','PodL','ShoulderL'].find(key=>bones.has(key)) ?? 'Chassis'
   const chest = bones.get('Chassis').getWorldPosition(new T.Vector3())
   const rear = bones.get('Engine')?.getWorldPosition(new T.Vector3()) ??
     chest.clone().add(new T.Vector3(0,.13,-.14))
+  // A separate missile rack sits above and behind the arm guns. Frame its
+  // socket grid from the outboard side so the cockpit stays clear of it.
+  const rack = ['RackR','RackL'].find(key=>bones.has(key) && !socketBounds(key).isEmpty())
+  if (rack) {
+    const grid = socketBounds(rack)
+    const size = grid.getSize(new T.Vector3())
+    const bank = grid.getCenter(new T.Vector3())
+    const guns = center(pod).lerp(bones.get(pod).getWorldPosition(new T.Vector3()),.13)
+    const roof = bones.get('Roof')?.getWorldPosition(new T.Vector3())
+    const cockpitY = roof ? T.MathUtils.lerp(chest.y,roof.y,.61) : chest.y+.17
+    return {
+      home:    [null,[0,ground+.445,0],[-.51,.215,1],1.47,1.06],
+      chassis: ['Chassis',[chest.x,cockpitY,chest.z+.2],[.28,.13,1],.385,.405],
+      arm:     [pod,guns.toArray(),[Math.sign(guns.x)*.54,.24,1],.29,.32],
+      tower:   [rack,bank.toArray(),[Math.sign(bank.x)*.3,.16,1],Math.max(.26,size.y+.17),Math.max(.28,size.x+.18)],
+      leg:     [leg,linkage.toArray(),[1,.13,-.67],.48,.36],
+      back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.36,.23,-1],.49,.5]
+    }
+  }
   return {
     // Give the longest muzzles and forward toes room above the playback bar.
     home:    [null,[0,ground+.435,0],[-.47,.23,1],1.5,1.34],
@@ -147,23 +170,30 @@ async function load(asset) {
   return {model,presets,pose,feet,triangles,asset,bytes}
 }
 
-async function start() {
-  const fists = motion.mech==='Prometheus' || motion.mech==='Atlas'
-  if (motion.mech==='Ragnarok' || fists) {
-    if (fists) {
+function setupViews(presets) {
+  const rack = presets.tower.bone?.name.startsWith('Rack')
+  if (presets.back || presets.left) {
+    if (rack) {
+      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
+      views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
+      views.find(b=>b.dataset.view==='tower').lastChild.textContent = '导弹'
+    } else if (presets.left) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '胸甲'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右臂'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '头甲'
     }
     const extra = document.createElement('button')
-    extra.dataset.view = fists ? 'left' : 'back'
-    extra.innerHTML = '<b>06</b>' + (fists ? '左臂' : '背部')
+    extra.dataset.view = presets.left ? 'left' : 'back'
+    extra.innerHTML = '<b>06</b>' + (presets.left ? '左臂' : '背部')
     $('cameras').append(extra)
     views.push(extra)
   } else if (motion.mech!=='Ymir') {
     views.find(b=>b.dataset.view==='arm').lastChild.textContent = '挂舱'
     views.find(b=>b.dataset.view==='tower').lastChild.textContent = '背部'
   }
+}
+
+async function start() {
   const canvas = $('stage')
   const renderer = new T.WebGLRenderer({canvas,antialias:true,alpha:true})
   renderer.shadowMap.enabled = true
@@ -276,7 +306,11 @@ async function start() {
     active = cache.get(key)
     scene.add(active.model)
     active.pose(current.name,frame/motion.fps)
-    if (first) preset(view)
+    if (first) {
+      setupViews(active.presets)
+      views.forEach(el=>el.onclick=()=>preset(el.dataset.view))
+      preset(view)
+    }
     $('stats').textContent = active.triangles.toLocaleString('en-US')+' 三角面　·　'+(active.asset.size/1e6).toFixed(1)+' MB'
     $('save').disabled = false
     variants.forEach(el=>{
@@ -289,7 +323,6 @@ async function start() {
   }
 
   variants.forEach(el=>el.onclick=()=>change(el.dataset.asset).catch(fail))
-  views.forEach(el=>el.onclick=()=>preset(el.dataset.view))
   window.addEventListener('keydown',e=>{
     if (e.altKey||e.ctrlKey||e.metaKey) return
     if (e.code==='KeyA') change('original').catch(fail)
