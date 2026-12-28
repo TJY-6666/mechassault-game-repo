@@ -437,6 +437,20 @@ function pumaKnee(w,side) {
   w.plate(0,0,2.86,10.54,2.98,1.87,.92,'steel','titanium',.42)
 }
 
+// Cougar's silver ankle bosses project from the red foot plates. Seat
+// matching lock washers at the surveyed heights, clear of the shin.
+function cougarAnkle(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Foot.'+side,[s>0?246.4:-245.9,-324,5.2],[s,.033,0])
+  w.turn([[24.65,-1.46,'oxide'],[24.65,1.32,'edge'],[23.9,2.09,'steel'],
+          [19.38,2.09,'titanium'],[18.88,2.7,'oxide'],[18.88,3.65,'steel'],
+          [17.96,4.28,'rubber'],[16.97,4.28,'rubber'],[16.97,-1.46,'oxide']],36)
+  w.boltCircle(8,21.66,2.09,2.05,Math.PI/8)
+  w.turn([[8.9,8.38,'oxide'],[8.9,12.64,'edge'],[8.27,13.27,'titanium'],
+          [0,13.27,'oxide'],[0,8.38,'oxide']],24)
+  w.screw(0,0,13.27,6.96,.09)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -450,10 +464,11 @@ export function hydraulics(doc, blocks, tuning={}) {
   const uziel=doc.meshes[0].name?.startsWith('Uziel-')
   // The upper Puma barrel sits inside the thigh throughout startup.
   const puma=doc.meshes[0].name?.startsWith('Puma-')
+  const cougar=doc.meshes[0].name?.startsWith('Cougar-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
     : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true}
     : belial ? {lower:6.8,bareRod:true} : uziel ? {lower:6.9,bareRod:true}
-    : puma ? {lower:4.5,bareRod:true,port:false} : {}
+    : (puma || cougar) ? {lower:4.5,bareRod:true,port:false} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
@@ -467,6 +482,7 @@ export function hydraulics(doc, blocks, tuning={}) {
       uzielPin(w,side)
     }
     if(puma) pumaKnee(w,side)
+    if(cougar) cougarAnkle(w,side)
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
     if(madDog) madDogHub(w,side)

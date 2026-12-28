@@ -9,6 +9,7 @@ import {upperDetails} from './ymir.mjs'
 import {prometheus} from './prometheus.mjs'
 import {atlas} from './atlas.mjs'
 import {wolf} from './wolf.mjs'
+import {cougar} from './cougar.mjs'
 import {puma} from './puma.mjs'
 import {uziel} from './uziel.mjs'
 import {belial} from './belial.mjs'
@@ -40,6 +41,7 @@ const finishes = {
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
 const recipes = {
+  'Cougar': (doc,blocks)=>[...cougar(doc,blocks),...hydraulics(doc,blocks)],
   'Puma': (doc,blocks)=>[...puma(doc,blocks),...hydraulics(doc,blocks)],
   'Uziel': (doc,blocks)=>[...uziel(doc,blocks),...hydraulics(doc,blocks)],
   'Belial': (doc,blocks)=>[...belial(doc,blocks),...hydraulics(doc,blocks)],
