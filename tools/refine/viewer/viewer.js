@@ -67,6 +67,24 @@ function cameras(bones) {
   const chest = bones.get('Chassis').getWorldPosition(new T.Vector3())
   const rear = bones.get('Engine')?.getWorldPosition(new T.Vector3()) ??
     chest.clone().add(new T.Vector3(0,.13,-.14))
+  // The central barrel and the sloped panel above it have separate sockets.
+  // Exclude arm weapons when framing the four caps in the chassis.
+  if (bones.has('RingAux') && bones.has('MuzzleR')) {
+    const ring = center('RingAux')
+    const caps = new T.Box3()
+    for (const node of bones.get('Chassis').children)
+      if (/^Socket[._]?Cap/.test(node.name)) caps.expandByPoint(node.getWorldPosition(new T.Vector3()))
+    const nose = caps.isEmpty() ? ring.clone().lerp(chest,.28) : caps.getCenter(new T.Vector3()).lerp(ring,.24)
+    const gun = center('MuzzleR').lerp(bones.get('MuzzleR').getWorldPosition(new T.Vector3()),.35)
+    return {
+      home:    [null,[0,ground+.455,0],[-.61,.225,1],1.46,1.05],
+      chassis: ['Chassis',nose.toArray(),[.45,.42,1],.38,.42],
+      arm:     ['MuzzleR',gun.toArray(),[-.68,.245,1],.183,.23],
+      tower:   ['RingAux',ring.toArray(),[.39,.18,1],.136,.168],
+      leg:     [leg,linkage.toArray(),[.86,.08,1],.263,.26],
+      back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.42,.26,-1],.52,.63]
+    }
+  }
   // A separate missile rack sits above and behind the arm guns. Frame its
   // socket grid from the outboard side so the cockpit stays clear of it.
   const rack = ['RackR','RackL','Tower'].find(key=>bones.has(key) && !socketBounds(key).isEmpty())
@@ -210,7 +228,11 @@ function setupViews(presets) {
   const launcher = presets.tower.bone?.name
   if (presets.back || presets.left) {
     const twin = launcher?.startsWith('Pod') && presets.left
-    if (twin) {
+    if (launcher==='RingAux') {
+      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '前甲'
+      views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
+      views.find(b=>b.dataset.view==='tower').lastChild.textContent = '副炮'
+    } else if (twin) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '机炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '右舱'

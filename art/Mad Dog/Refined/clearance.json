@@ -1,0 +1,1 @@
+{"asset": "Mad Dog", "clips": 16, "bind": 1, "frames": 1045, "pairs": 508, "mounted": 41, "sliding": [{"rod": "Piston.L", "minOverlap": 0.008609180534202537, "maxTipError": 1.3782426270238124e-07}, {"rod": "Piston.R", "minOverlap": 0.013629213067676643, "maxTipError": 1.485971295541238e-07}], "failures": []}

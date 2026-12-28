@@ -366,19 +366,39 @@ function catapultHip(w,side) {
   w.screw(0,0,4.65,6.84,.17)
 }
 
+// Mad Dog's slotted centre plug sits five units below the steel bezel.
+// Keep that plug visible through the open bore of a thin lock ring.
+function madDogHub(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[214*s,82,-57],[s,0,0])
+  w.turn([[13.38,-.65,'oxide'],[13.38,2.59,'steel'],[12.86,3.14,'brass'],
+          [11.76,3.14,'edge'],[11.31,2.6,'oxide'],[11.31,-.65,'rubber']],32)
+  for(let j=0;j<6;j++) {
+    const a=(j+.5)*Math.PI/3
+    w.turn([[26.84,3.52,'oxide'],[26.84,5.38,'edge'],[26.25,5.94,'steel'],
+            [20.63,5.94,'titanium'],[20.12,5.38,'rubber'],[20.12,3.52,'rubber']],
+           8,0,0,a-.35,.7)
+    w.screw(23.5*Math.cos(a),23.5*Math.sin(a),5.94,2.55,a*.7)
+  }
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
   // Timber Wolf's thigh shroud encloses the upper half of the barrel.
   const madCat=doc.meshes[0].name?.startsWith('Mad Cat-')
   // Mad Cat's armor crosses the first 58 units of piston travel.
-  const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73} : {}
+  const madDog=doc.meshes[0].name?.startsWith('Mad Dog-')
+  // Mad Dog's pin spacing falls to 120.42 on compression.
+  const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
+    : madDog ? {lower:3.3,port:.41} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
     mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
+    if(madDog) madDogHub(w,side)
     if(doc.meshes[0].name?.startsWith('Catapult-')) catapultHip(w,side)
     if(doc.meshes[0].name?.startsWith('Bowman-')) bowmanKnee(w,side)
     if(doc.meshes[0].name?.startsWith('Thor-')) thorFoot(w,side)
