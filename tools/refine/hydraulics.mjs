@@ -313,6 +313,24 @@ function summonerKeeper(w,side) {
   w.screw(0,0,1.87,5.46,.15)
 }
 
+// Thor's toe side plates curve towards the nose. Each fastener is
+// seated at its measured depth, leaving the enamel between them exposed.
+function thorFoot(w,side) {
+  const s=side==='L'?1:-1
+  for(const [x,y,z] of [[261.77,-432,45],[257.1,-432,85],[254.12,-446,125],
+                        [253.42,-461,139],[259.01,-474,100],[263.38,-474,65]]) {
+    w.mount('Foot.'+side,[x*s,y,z],[.99*s,y<-460?.053:.099,.119])
+    w.turn([[4.46,-.74,'oxide'],[4.46,.54,'edge'],[3.96,1.05,'steel'],
+            [0,1.05,'oxide'],[0,-.74,'oxide']],16)
+    w.screw(0,0,1.05,3.01,.03*z)
+  }
+  // Slim hinge on the heel end of the removable blue plate.
+  w.mount('Foot.'+side,[264.81*s,-446,32],[.988*s,.101,.121])
+  w.plate(0,0,1.78,11,27,2.8,2.1,'oxide','steel',.48)
+  for(const y of [-9,9]) w.screw(0,y,1.78,2.57,.08*y)
+  for(const y of [-3,3]) w.plate(0,y,4.48,10,5.52,3.1,1.32,'steel','titanium',.65)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -326,6 +344,7 @@ export function hydraulics(doc, blocks, tuning={}) {
     mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
+    if(doc.meshes[0].name?.startsWith('Thor-')) thorFoot(w,side)
     if(doc.meshes[0].name?.startsWith('Summoner-')) summonerKeeper(w,side)
     if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)
     if(doc.meshes[0].name?.startsWith('Prometheus-')) prometheusCovers(w,side)

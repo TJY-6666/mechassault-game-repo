@@ -9,6 +9,7 @@ import {upperDetails} from './ymir.mjs'
 import {prometheus} from './prometheus.mjs'
 import {atlas} from './atlas.mjs'
 import {wolf} from './wolf.mjs'
+import {thor} from './thor.mjs'
 import {summoner} from './summoner.mjs'
 import {madcat} from './madcat.mjs'
 import {hydraulics} from './hydraulics.mjs'
@@ -31,6 +32,7 @@ const finishes = {
   wine: [[.11,.015,.009], .35,.22,[.018,.003,.002]]
 }
 const recipes = {
+  'Thor': (doc,blocks)=>[...thor(doc,blocks),...hydraulics(doc,blocks)],
   'Summoner': (doc,blocks)=>[...summoner(doc,blocks),...hydraulics(doc,blocks)],
   'Mad Cat': (doc,blocks)=>[...madcat(doc,blocks),...hydraulics(doc,blocks)],
   'Timber Wolf': (doc,blocks)=>[...wolf(doc,blocks),...hydraulics(doc,blocks)],

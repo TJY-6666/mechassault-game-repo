@@ -1,0 +1,1 @@
+{"asset": "Thor", "clips": 19, "bind": 1, "frames": 1183, "pairs": 757, "mounted": 46, "sliding": [{"rod": "Piston.L", "minOverlap": 0.022998058218944628, "maxTipError": 2.967745944653019e-07}, {"rod": "Piston.R", "minOverlap": 0.02299805810244704, "maxTipError": 2.455161259413415e-07}], "failures": []}
