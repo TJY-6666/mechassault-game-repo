@@ -1,5 +1,7 @@
 # Uziel · 初代中型机甲
 
+[精修版与对比预览](Refined/README.md)
+
 [动作与工程](Motion/README.md) · [有声样片](Motion/Uziel-Motion.mp4) · [四级游戏模型](GameReady/README.md) · [机械拆件](Mechanical/README.md) · [第四关实机对照](Research/index.html)
 
 ![Uziel 行走](Motion/Uziel-Motion.png)

@@ -408,6 +408,20 @@ function belialBearing(w,side) {
   w.screw(0,0,2.18,6.2,.16)
 }
 
+// Uziel's knee pivots sit in deep, irregular recesses. Centre the
+// stepped pin retainers on the rig axes and keep clear of the pale rims.
+function uzielPin(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[308.9*s,-84,-115],[s,0,0])
+  w.turn([[13.82,-9.5,'oxide'],[13.82,.69,'edge'],[13.16,1.32,'steel'],
+          [8.36,1.32,'oxide'],[7.99,.92,'rubber'],[7.27,.92,'brass'],
+          [6.91,1.56,'oxide'],[0,1.56,'dark'],[0,-9.5,'dark']],28)
+  w.boltCircle(4,10.72,1.32,2.13,Math.PI/4)
+  w.turn([[6.39,1.36,'titanium'],[6.39,3.77,'edge'],[5.71,4.35,'steel'],
+          [3.33,4.35,'edge'],[2.87,3.87,'oxide'],[2.87,2.29,'dark'],
+          [0,2.29,'dark'],[0,1.36,'dark']],6,0,0,.32)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -418,9 +432,10 @@ export function hydraulics(doc, blocks, tuning={}) {
   // Mad Dog's pin spacing falls to 120.42 on compression.
   const vulture=doc.meshes[0].name?.startsWith('Vulture-')
   const belial=doc.meshes[0].name?.startsWith('Belial-')
+  const uziel=doc.meshes[0].name?.startsWith('Uziel-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
     : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true}
-    : belial ? {lower:6.8,bareRod:true} : {}
+    : belial ? {lower:6.8,bareRod:true} : uziel ? {lower:6.9,bareRod:true} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
@@ -428,6 +443,10 @@ export function hydraulics(doc, blocks, tuning={}) {
     if(belial) {
       mechanism(w,doc,rig,side,{lower:8.4,bareRod:true},'Ankle')
       belialBearing(w,side)
+    }
+    if(uziel) {
+      mechanism(w,doc,rig,side,{lower:6.3,bareRod:true},'Ankle')
+      uzielPin(w,side)
     }
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
