@@ -69,13 +69,25 @@ function cameras(bones) {
     chest.clone().add(new T.Vector3(0,.13,-.14))
   // A separate missile rack sits above and behind the arm guns. Frame its
   // socket grid from the outboard side so the cockpit stays clear of it.
-  const rack = ['RackR','RackL'].find(key=>bones.has(key) && !socketBounds(key).isEmpty())
+  const rack = ['RackR','RackL','Tower'].find(key=>bones.has(key) && !socketBounds(key).isEmpty())
   if (rack) {
     const grid = socketBounds(rack)
     const size = grid.getSize(new T.Vector3())
     const bank = grid.getCenter(new T.Vector3())
     const guns = center(pod).lerp(bones.get(pod).getWorldPosition(new T.Vector3()),.13)
     const roof = bones.get('Roof')?.getWorldPosition(new T.Vector3())
+    if (rack==='Tower') {
+      // The roof locates an offset cab opposite the single launcher.
+      const cab = roof ?? chest.clone().add(new T.Vector3(0,.23,0))
+      return {
+        home:    [null,[0,ground+.45,0],[-.49,.21,1],1.46,1.01],
+        chassis: ['Chassis',[cab.x*.8,cab.y-.014,cab.z+.025],[Math.sign(cab.x)*.42,.32,1],.32,.35],
+        arm:     [pod,guns.toArray(),[Math.sign(guns.x)*.49,.22,1],.26,.31],
+        tower:   [rack,bank.toArray(),[Math.sign(bank.x)*.35,.16,1],Math.max(.235,size.y+.18),Math.max(.255,size.x+.2)],
+        leg:     [leg,linkage.toArray(),[1,.13,-.54],.376,.34],
+        back:    [bones.has('Engine')?'Engine':'Chassis',rear.toArray(),[.35,.11,-1],.48,.49]
+      }
+    }
     const cockpitY = roof ? T.MathUtils.lerp(chest.y,roof.y,.61) : chest.y+.17
     return {
       home:    [null,[0,ground+.445,0],[-.51,.215,1],1.47,1.06],
@@ -171,9 +183,9 @@ async function load(asset) {
 }
 
 function setupViews(presets) {
-  const rack = presets.tower.bone?.name.startsWith('Rack')
+  const launcher = presets.tower.bone?.name
   if (presets.back || presets.left) {
-    if (rack) {
+    if (launcher==='Tower' || launcher?.startsWith('Rack')) {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '座舱'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '导弹'

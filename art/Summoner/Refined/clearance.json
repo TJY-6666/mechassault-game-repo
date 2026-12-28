@@ -1,0 +1,1 @@
+{"asset": "Summoner", "clips": 19, "bind": 1, "frames": 1180, "pairs": 525, "mounted": 58, "sliding": [{"rod": "Piston.L", "minOverlap": 0.020980253616612488, "maxTipError": 2.27871647721434e-07}, {"rod": "Piston.R", "minOverlap": 0.0243669013438422, "maxTipError": 1.933131274930865e-07}], "failures": []}

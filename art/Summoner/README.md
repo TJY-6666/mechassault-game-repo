@@ -1,5 +1,7 @@
 # Summoner · 初代重型机甲
 
+[精修版与对比预览](Refined/README.md)
+
 [动作与工程](Motion/README.md) · [有声样片](Motion/Summoner-Motion.mp4) · [四级游戏版](GameReady/README.md) · [机械拆件](Mechanical/README.md) · [图卡与说明书](Research/README.md)
 
 ![Summoner 行走](Motion/Summoner-Motion.png)

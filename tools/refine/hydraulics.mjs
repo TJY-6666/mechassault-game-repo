@@ -295,6 +295,24 @@ function madCatToe(w,side) {
   }
 }
 
+// The lower ram clevis crosses the silver shin boss. Leave an open
+// sector around the pin, and keep the painted green and orange rims.
+function summonerKeeper(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Shin.'+side,[248.6*s,-327,-49.5],[s,.021,-.012])
+  const pin=Math.atan2(11,18.5*s)
+  for(let j=0;j<3;j++) {
+    const a=pin+Math.PI+(j-1)*1.52
+    w.turn([[29.6,-3.2,'oxide'],[29.6,1.21,'edge'],[28.8,2.01,'steel'],
+            [22.4,2.01,'titanium'],[21.6,1.21,'rubber'],[21.6,-3.2,'oxide']],
+           14,0,0,a-.7,1.4)
+    for(const t of [a-.43,a+.43]) w.screw(25.6*Math.cos(t),25.6*Math.sin(t),2.01,2.91,t)
+  }
+  w.turn([[8.3,-1,'oxide'],[8.3,1.76,'edge'],[7.77,2.38,'brass'],[6.89,2.38,'oxide'],
+          [6.36,1.87,'dark'],[0,1.87,'dark'],[0,-1,'oxide']],24)
+  w.screw(0,0,1.87,5.46,.15)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -308,6 +326,7 @@ export function hydraulics(doc, blocks, tuning={}) {
     mechanism(w,doc,rig,side,{...defaults,...tuning[side]})
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
+    if(doc.meshes[0].name?.startsWith('Summoner-')) summonerKeeper(w,side)
     if(doc.meshes[0].name?.startsWith('Ragnarok-')) ragnarokCover(w,side)
     if(doc.meshes[0].name?.startsWith('Prometheus-')) prometheusCovers(w,side)
     if(doc.meshes[0].name?.startsWith('Atlas-')) atlasCovers(w,side)

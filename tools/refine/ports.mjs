@@ -8,7 +8,7 @@ export function ports(w,doc,blocks,specs) {
   const data=blocks[acc.bufferView]
   const stride=doc.bufferViews[acc.bufferView].byteStride ?? 64
   for (const [key,dimensions] of Object.entries(specs)) {
-    for(const side of ['.L','.R']) {
+    for(const side of (/\.[LR]$/.test(key)?['']:['.L','.R'])) {
       const bone=key+side, joint=names.indexOf('Socket.'+bone)
       if (joint<0 || !names.includes(bone))throw Error('Unmeasured socket '+bone)
       const base=(acc.byteOffset??0)+joint*stride
