@@ -1,0 +1,36 @@
+{
+  "source": "e0c425421fe2402f53c92b48e947d559dce43af2eb3d623eb5c73bd31407aeb9",
+  "output": "9b5c0e84f346ce4dee133a7d9e8b2fdcb98d1c88603352f61c6d7e44e7b80eb5",
+  "bytes": 52105260,
+  "images": [
+    "4dbce90799ec04dc134344513dcfb54dc82ecd3f65ef03706b673bf11b4fb850",
+    "c297b97eec564c5e5b067fdad1ce80e39f8899e66d46101395ff9a2d12cb9b43",
+    "bf90ecbffcebda2bf96c115c39c70326f69777fdcd28d3945117cc23b1d5c16c"
+  ],
+  "hardware": {
+    "byJoint": {
+      "MuzzleLow.L": 1824,
+      "MuzzleLow.R": 1824,
+      "MuzzleHigh.L": 1824,
+      "MuzzleHigh.R": 1824,
+      "RingAux": 1440,
+      "Rack.R": 3456,
+      "Pod.R": 944,
+      "Chassis": 1564,
+      "Rack.L": 3456,
+      "Pod.L": 944,
+      "Roof": 484,
+      "Cylinder.L": 1544,
+      "Piston.L": 192,
+      "Thigh.L": 2228,
+      "Shin.L": 192,
+      "Cylinder.R": 1544,
+      "Piston.R": 192,
+      "Thigh.R": 2228,
+      "Shin.R": 192
+    },
+    "triangles": 27896,
+    "closedEdges": 41844,
+    "additionalPrimitives": 10
+  }
+}

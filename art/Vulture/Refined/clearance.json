@@ -1,0 +1,1 @@
+{"asset": "Vulture", "clips": 16, "bind": 1, "frames": 1045, "pairs": 625, "mounted": 49, "sliding": [{"rod": "Piston.L", "minOverlap": 0.004517259161059772, "maxTipError": 1.0329217104695512e-07}, {"rod": "Piston.R", "minOverlap": 0.004517200780869646, "maxTipError": 9.592170623985884e-08}], "failures": []}

@@ -382,6 +382,21 @@ function madDogHub(w,side) {
   }
 }
 
+// The Vulture knee dome is split between two moving owners. Anchor
+// the dust shield on the top arc only and float its lip over the shin.
+function vultureShield(w,side) {
+  const s=side==='L'?1:-1
+  w.mount('Thigh.'+side,[306.4*s,-123,-235],[s,0,0])
+  w.turn([[17,-3.6,'oxide'],[17,1.45,'steel'],[7,1.45,'oxide'],
+          [7,-3.6,'oxide']],14,0,0,Math.PI/2-.73,1.46)
+  w.turn([[20.63,-1.83,'steel'],[20.63,.1,'edge'],[19.61,1.04,'armor'],
+          [11.8,2.92,'titanium'],[10.52,3.57,'steel'],[9.46,3.57,'brass'],
+          [8.94,3.1,'oxide'],[0,3.1,'oxide'],[0,.69,'oxide'],[13.8,.69,'oxide'],
+          [19.43,-1.83,'rubber']],32)
+  w.boltCircle(6,15.88,1.94,2.64,Math.PI/6)
+  w.screw(0,0,3.1,7.36,.26)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -390,8 +405,9 @@ export function hydraulics(doc, blocks, tuning={}) {
   // Mad Cat's armor crosses the first 58 units of piston travel.
   const madDog=doc.meshes[0].name?.startsWith('Mad Dog-')
   // Mad Dog's pin spacing falls to 120.42 on compression.
+  const vulture=doc.meshes[0].name?.startsWith('Vulture-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
-    : madDog ? {lower:3.3,port:.41} : {}
+    : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
@@ -399,6 +415,7 @@ export function hydraulics(doc, blocks, tuning={}) {
     if(timberWolf) timberWolfCovers(w,side)
     if(madCat) madCatToe(w,side)
     if(madDog) madDogHub(w,side)
+    if(vulture) vultureShield(w,side)
     if(doc.meshes[0].name?.startsWith('Catapult-')) catapultHip(w,side)
     if(doc.meshes[0].name?.startsWith('Bowman-')) bowmanKnee(w,side)
     if(doc.meshes[0].name?.startsWith('Thor-')) thorFoot(w,side)

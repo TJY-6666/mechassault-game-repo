@@ -94,6 +94,23 @@ function cameras(bones) {
     const bank = grid.getCenter(new T.Vector3())
     const guns = center(pod).lerp(bones.get(pod).getWorldPosition(new T.Vector3()),.13)
     const roof = bones.get('Roof')?.getWorldPosition(new T.Vector3())
+    if (pod==='PodR' && bones.has('RingAux') && bones.has('MuzzleHighR') && bones.has('MuzzleLowR')) {
+      const ring = center('RingAux')
+      const cab = roof ? ring.clone().lerp(roof,.4) : chest.clone().lerp(ring,.7)
+      // The barrels project well beyond the pod. Track their length from
+      // the breeches to their socket plane, independently of the pod pivot.
+      const breech = bones.get('MuzzleHighR').getWorldPosition(new T.Vector3())
+        .lerp(bones.get('MuzzleLowR').getWorldPosition(new T.Vector3()),.5)
+      const barrels = breech.lerp(center('PodR'),.65)
+      return {
+        home:    [null,[0,ground+.45,0],[-.53,.2,1],1.51,1.25],
+        chassis: ['Chassis',cab.toArray(),[.49,.25,1],.46,.51],
+        arm:     ['PodR',barrels.toArray(),[-.77,.19,1],.216,.292],
+        tower:   [rack,bank.toArray(),[Math.sign(bank.x)*.2,.48,1],size.y+.124,size.x+.137],
+        leg:     [leg,linkage.toArray(),[.86,.1,1],.26,.27],
+        ring:    ['RingAux',ring.toArray(),[.55,.08,1],.178,.193]
+      }
+    }
     if (rack==='Tower') {
       // The roof locates an offset cab opposite the single launcher.
       const cab = roof ?? chest.clone().add(new T.Vector3(0,.23,0))
@@ -226,7 +243,7 @@ async function load(asset) {
 
 function setupViews(presets) {
   const launcher = presets.tower.bone?.name
-  if (presets.back || presets.left) {
+  if (presets.back || presets.left || presets.ring) {
     const twin = launcher?.startsWith('Pod') && presets.left
     if (launcher==='RingAux') {
       views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '前甲'
@@ -246,8 +263,8 @@ function setupViews(presets) {
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '头甲'
     }
     const extra = document.createElement('button')
-    extra.dataset.view = presets.left ? 'left' : 'back'
-    extra.innerHTML = '<b>06</b>' + (twin ? '左舱' : presets.left ? '左臂' : '背部')
+    extra.dataset.view = presets.ring ? 'ring' : presets.left ? 'left' : 'back'
+    extra.innerHTML = '<b>06</b>' + (presets.ring ? '副炮' : twin ? '左舱' : presets.left ? '左臂' : '背部')
     $('cameras').append(extra)
     views.push(extra)
   } else if (motion.mech!=='Ymir') {
