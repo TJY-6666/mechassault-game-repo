@@ -171,6 +171,10 @@ def sockets(doc, material, path, pos, faces):
             if row is None:
                 print(f"Uncertain rim {label}, kept original lining")
             else:
+                # Mad Cat's launch tubes end in painted red inserts. Stop the
+                # lining fade at the shallowest measured point on each face.
+                if material == "Mad Cat LOD0" and label.startswith("Bank"):
+                    row[-1] = depth
                 print(f"{label} radius {row[-2]:.2f} coated length {row[-1]:.2f}")
                 bores.append(row)
         elif name.startswith("Socket.") and kind in spec:

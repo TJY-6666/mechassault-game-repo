@@ -510,7 +510,8 @@ async function start() {
     if (first) {
       setupViews(active.presets)
       views.forEach(el=>el.onclick=()=>preset(el.dataset.view))
-      preset(view)
+      const requested = new URLSearchParams(location.search).get('view')
+      preset(views.some(el=>el.dataset.view===requested) ? requested : 'home')
     }
     $('stats').textContent = active.triangles.toLocaleString('en-US')+' 三角面　·　'+(active.asset.size/1e6).toFixed(1)+' MB'
     $('save').disabled = false
