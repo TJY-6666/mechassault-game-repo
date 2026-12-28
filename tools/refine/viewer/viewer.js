@@ -67,6 +67,21 @@ function cameras(bones) {
   const chest = bones.get('Chassis').getWorldPosition(new T.Vector3())
   const rear = bones.get('Engine')?.getWorldPosition(new T.Vector3()) ??
     chest.clone().add(new T.Vector3(0,.13,-.14))
+  // Uller predates the mech field in motion.json. Its shoulder vents
+  // belong to Chassis, and only the right pod carries a long lower barrel.
+  if (['SocketCamera','LinkR','RodR','UpperR','LowerR','UpperL','LowerL'].every(key=>bones.has(key))) {
+    const cab = center('SocketCamera').lerp(chest,.14)
+    const right = center('UpperR').lerp(center('LowerR'),.39)
+    const left = center('UpperL').lerp(center('LowerL'),.5)
+    return {
+      home:    [null,[chest.x,ground+.449,-.05],[-.52,.218,1],1.47,1.14],
+      chassis: ['Chassis',cab.toArray(),[.37,.14,1],.431,.469],
+      arm:     ['PodR',right.toArray(),[-.69,.22,1],.254,.327],
+      tower:   ['Chassis',[-.172,.407,-.148],[-.72,.22,1],.302,.283],
+      leg:     [leg,linkage.toArray(),[1,.1,-.74],.366,.338],
+      left:    ['PodL',left.toArray(),[.54,.18,1],.23,.248]
+    }
+  }
   // A pair of hexagonal openings spans the three round ports on each pod.
   // Keep the entire array in view while the two shoulders move independently.
   if (['HexLowR','HexHighR','RingMiddleR','PodR','PodL','Roof'].every(key=>bones.has(key))) {
@@ -268,7 +283,8 @@ async function load(asset) {
   const root = bones.get('Root')
   const origin = root.position.clone()
   const feet = []
-  const {footX,footZ} = motion.soles ?? {footX:[.16,-.16],footZ:[-.13,.09]}
+  const {footX,footZ} = motion.soles ?? (bones.has('SocketCamera') && bones.has('RodR')
+    ? {footX:[.18,-.162],footZ:[-.231,.146]} : {footX:[.16,-.16],footZ:[-.13,.09]})
   for (const [i,side] of ['L','R'].entries()) {
     const bone = bones.get('Foot'+side)
     if (!bone) continue
@@ -327,9 +343,10 @@ function setupViews(presets) {
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '臂炮'
       views.find(b=>b.dataset.view==='tower').lastChild.textContent = '导弹'
     } else if (presets.left) {
-      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = '胸甲'
+      const vents = launcher==='Chassis'
+      views.find(b=>b.dataset.view==='chassis').lastChild.textContent = vents ? '座舱' : '胸甲'
       views.find(b=>b.dataset.view==='arm').lastChild.textContent = '右臂'
-      views.find(b=>b.dataset.view==='tower').lastChild.textContent = '头甲'
+      views.find(b=>b.dataset.view==='tower').lastChild.textContent = vents ? '格栅' : '头甲'
     }
     const extra = document.createElement('button')
     extra.dataset.view = presets.ring ? 'ring' : presets.left ? 'left' : 'back'

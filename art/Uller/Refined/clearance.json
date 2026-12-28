@@ -1,0 +1,1 @@
+{"asset": "Uller", "clips": 18, "bind": 1, "frames": 1098, "pairs": 478, "mounted": 48, "sliding": [{"rod": "Piston.L", "minOverlap": 0.037314447188336264, "maxTipError": 2.4743682147052173e-07}, {"rod": "Piston.R", "minOverlap": 0.03658105392409536, "maxTipError": 2.4277356555177617e-07}], "failures": []}

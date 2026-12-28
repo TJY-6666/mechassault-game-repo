@@ -486,6 +486,26 @@ function owensCover(w,side) {
   }
 }
 
+// Uller is asymmetric. The painted knee bezels are offset from the
+// animation pivots, and the two exposed arm pins have different heights.
+function ullerJoints(w,side) {
+  const left=side==='L', s=left?1:-1
+  w.mount('Thigh.'+side,left?[230.36,-153.64,-194.79]:[-212.27,-153.83,-194.76],[s,0,0])
+  w.turn([[20.61,-4.96,'oxide'],[20.61,.17,'edge'],[20.09,.64,'steel'],
+          [17.23,.64,'brass'],[16.62,.13,'rubber'],[16.62,-4.96,'oxide']],36)
+  w.boltCircle(8,25.07,.09,2.11,Math.PI/8)
+  w.turn([[7.51,-2.38,'oxide'],[7.51,.92,'edge'],[6.91,1.52,'titanium'],
+          [0,1.52,'dark'],[0,-2.38,'oxide']],24)
+  w.screw(0,0,1.52,5.58,.16)
+
+  // The Link casting already contains the sleeve. Keep its existing
+  // bore intact and fit the moving Rod's outboard cross-pin instead.
+  w.mount('Rod.'+side,left?[360.7,121.36,-70]:[-340.7,106.36,-81],[s,0,0])
+  w.turn([[6.44,-.72,'oxide'],[6.44,.74,'steel'],[5.91,1.26,'brass'],
+          [5.09,1.26,'oxide'],[4.77,.97,'dark'],[0,.97,'dark'],[0,-.72,'oxide']],24)
+  w.screw(0,0,.97,4.28,.27)
+}
+
 export function hydraulics(doc, blocks, tuning={}) {
   const rig=survey(doc,blocks), w=workshop()
   const timberWolf=doc.meshes[0].name?.startsWith('Timber Wolf-')
@@ -502,11 +522,13 @@ export function hydraulics(doc, blocks, tuning={}) {
   const cougar=doc.meshes[0].name?.startsWith('Cougar-')
   const hackman=doc.meshes[0].name?.startsWith('Hackman-')
   const owens=doc.meshes[0].name?.startsWith('Owens-')
+  const uller=doc.meshes[0].name?.startsWith('Uller-')
   const defaults=timberWolf ? {port:.635} : madCat ? {bareRod:true,lower:8.73}
     : madDog ? {lower:3.3,port:.41} : vulture ? {lower:3.7,bareRod:true}
     : belial ? {lower:6.8,bareRod:true} : uziel ? {lower:6.9,bareRod:true}
     : (puma || cougar) ? {lower:4.5,bareRod:true,port:false}
-    : (hackman || owens) ? {lower:4.3,bareRod:true,port:.39} : {}
+    : (hackman || owens) ? {lower:4.3,bareRod:true,port:.39}
+    : uller ? {port:.52} : {}
   for(const side of ['L','R']) {
     if(!rig.groups.has('Cylinder.'+side) || !rig.groups.has('Piston.'+side))
       throw Error('No independent cylinder and piston for '+side)
@@ -519,6 +541,7 @@ export function hydraulics(doc, blocks, tuning={}) {
       mechanism(w,doc,rig,side,{lower:6.3,bareRod:true},'Ankle')
       uzielPin(w,side)
     }
+    if(uller) ullerJoints(w,side)
     if(owens) owensCover(w,side)
     if(hackman) hackmanClip(w,side)
     if(puma) pumaKnee(w,side)
