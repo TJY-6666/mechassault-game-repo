@@ -1,3 +1,4 @@
+import {knee} from './knee.mjs'
 import {workshop} from './machining.mjs'
 import {banks,ports} from './ports.mjs'
 import {scope,louver,plug} from './fittings.mjs'
@@ -17,6 +18,7 @@ export function puma(doc,blocks) {
   mount('Jet',[0,267,-338.55],[0,0,-1])
   plug(w,17,6,6)
   for(const s of [-1,1]) {
+    knee(w,s,'Puma')
     const key=s>0?'L':'R'
     mount('Shoulder.'+key,[448.52*s,258,-22],[s,.022,.03])
     plug(w,25,8,7)

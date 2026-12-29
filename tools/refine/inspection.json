@@ -1,0 +1,22 @@
+{
+  "Atlas": {"fixed":false,"view":"chassis","note":"双臂四孔、胸前两孔均畅通。"},
+  "Belial": {"fixed":false,"view":"tower","note":"顶舱六孔沿外圈分布，保留实心中央。"},
+  "Bowman": {"fixed":false,"view":"left","note":"两侧各 16 孔，复查了底排内侧衬圈。"},
+  "Catapult": {"fixed":false,"view":"tower","note":"两侧各 16 孔，四排衬圈互不遮挡。"},
+  "Cougar": {"fixed":true,"view":"leg","note":"两膝补上销轴和连接臂。查看后退第 46 帧。"},
+  "Hackman": {"fixed":false,"view":"left","note":"每侧两处六角口、三处圆口，黄边未遮孔。"},
+  "KitFox": {"fixed":false,"view":"arm","note":"右长管、左双管和两侧液压杆已检查。"},
+  "Mad Cat": {"fixed":false,"view":"tower","note":"左右舱各 16 枚红色嵌件，衬圈未遮挡。"},
+  "Mad Dog": {"fixed":false,"view":"chassis","note":"三处管口畅通，保留机首四枚红色凸盖。"},
+  "Owens": {"fixed":false,"view":"arm","note":"两舱的六角口和圆口均有凹入深度。"},
+  "Prometheus": {"fixed":false,"view":"chassis","note":"胸前两组错列椭圆槽共 20 处，保留原布局。"},
+  "Puma": {"fixed":true,"view":"leg","note":"两膝增加轴套和挡肩。查看后退第 46 帧。"},
+  "Ragnarok": {"fixed":false,"view":"tower","note":"沿肩炮仰角和前臂四个管口检查了出射方向。"},
+  "Summoner": {"fixed":false,"view":"tower","note":"肩塔九孔畅通，保留左单管和右双管。"},
+  "Thor": {"fixed":false,"view":"tower","note":"肩塔中央孔和外围六孔均有完整内壁。"},
+  "Timber Wolf": {"fixed":false,"view":"left","note":"两舱各 16 孔，复查了六处机身和手臂管口。"},
+  "Uller": {"fixed":false,"view":"left","note":"保留左臂两个短管和右臂下方的长管。"},
+  "Uziel": {"fixed":true,"view":"tower","note":"校正顶舱八孔内壁，消除孔底漏出的亮斑。"},
+  "Vulture": {"fixed":true,"view":"tower","note":"重做两座斜面舱的 24 个衬圈和水平内管。"},
+  "Ymir": {"fixed":false,"view":"tower","note":"肩炮与前臂四处管口均无轴向遮挡。"}
+}

@@ -15,7 +15,7 @@
 | [Mad Dog](../../art/Mad%20Dog/Refined/README.md) | 16 | 1,045 | 26,604 | 48.4 MB |
 | [Owens](../../art/Owens/Refined/README.md) | 16 | 1,045 | 13,460 | 50.5 MB |
 | [Prometheus](../../art/Prometheus/Refined/README.md) | 16 | 1,045 | 33,524 | 49.1 MB |
-| [Puma](../../art/Puma/Refined/README.md) | 19 | 1,193 | 30,904 | 50.8 MB |
+| [Puma](../../art/Puma/Refined/README.md) | 19 | 1,193 | 34,488 | 51.1 MB |
 | [Ragnarok](../../art/Ragnarok/Refined/README.md) | 16 | 1,045 | 41,644 | 49.5 MB |
 | [Summoner](../../art/Summoner/Refined/README.md) | 19 | 1,180 | 29,940 | 49.7 MB |
 | [Thor](../../art/Thor/Refined/README.md) | 19 | 1,183 | 30,916 | 51.1 MB |
@@ -58,6 +58,50 @@ node tools/refine/viewer/gallery.mjs ./tmp/preview/refined
 画廊从已构建的模型和截图生成。各机体页面放在站点根目录下的小写机体名路径中，空格替换为短横线，例如 `/ragnarok/refined/`。
 
 和总览一起发布时，为单台预览构建命令加上 `--gallery`，左上角会显示「全部机甲」链接。独立发布时省略即可。
+
+## 炮口、导弹舱与机械关节检查
+
+[逐台记录](inspection.json)和[检查结果](inspection-results.json)对应 20 个精修模型。查阅每台的 `Refined/README.md` 可下载模型。下表的四台另有独立的 `Refined/LODs` 目录，保留原始 `Motion` 和贴图。表格顶部的新增面数只统计精修件，重切管壁产生的面数计入各自的基础模型。
+
+| 机甲 | 修正部位 | 3D 预览路径 |
+|---|---|---|
+| [Vulture](../../art/Vulture/Refined/README.md) | 两座斜面舱、24 个水平导管和阶梯衬圈 | `/vulture/refined/?view=tower` 和 `?view=left` |
+| [Uziel](../../art/Uziel/Refined/README.md) | 顶舱八孔内壁和底面 | `/uziel/refined/?view=tower` |
+| [Cougar](../../art/Cougar/Refined/README.md) | 两膝销轴、轴套与小腿连接臂 | `/cougar/refined/?view=leg&clip=Walk+Backward&frame=46` |
+| [Puma](../../art/Puma/Refined/README.md) | 两膝销轴、挡肩与小腿连接臂 | `/puma/refined/?view=leg&clip=Walk+Backward&frame=46` |
+
+全机共测 322 处开口和凹槽，包括 Prometheus 的 20 个胸前椭圆槽。以绑定姿势测量中心深度和 16 个方位的净空。沿其余 302 处的中心轴检查绑定姿势和各动作关键帧前方的机体遮挡。这些是可见模型的几何检查，不能据此推断游戏中的武器分配或发射顺序。Mad Dog 的四处凸盖未计入开口。Kit Fox 没有动画骨架挂点，按三处局部管口坐标和原始刚体动画单独检查。
+
+精修版 331 段动作共 21,113 个关键帧。精修件相交检查使用绑定姿势和关键帧，液压与转轴检查将相邻关键帧等分八段，另测 145,474 个帧间姿势。销轴与轴套有意保留转动间隙，检查同时验证轴向间隙和挡肩覆盖量。未覆盖跨动作混合、物理碰撞体或游戏运行时的弹道。
+
+```bash
+# 前两条使用安装了 bpy 的 Python。第二条检查 19 台机甲的 76 份动画 LOD。
+python tools/refine/check_ports.py
+python tools/refine/check_ports.py --lods
+python tools/refine/check_joints.py --steps 8
+python tools/refine/check_joints.py --steps 8 --lods Cougar Puma
+python tools/refine/clearance.py Cougar "art/Cougar/Refined/LODs/Cougar-Motion-LOD3.glb"
+# 构建各机甲预览后，可在同一站点的 /inspection/ 查看整机及各部位。
+node tools/refine/viewer/inspection.mjs ./tmp/preview/inspection tools/refine/inspection.json
+```
+
+`check_ports.py` 输出的每个数对表示中心深度和采样得到的净空半径。Kit Fox 每单位为 0.01 glTF 单位，其余机甲每单位为 0.001 glTF 单位。关节距离直接用 glTF 单位。测量结果仅用于检查几何。
+
+Vulture 和 Uziel 沿原始挂点轴线切削直孔，在斜面上使用斜切管口。新切面的 UV 采自对应管底。两者使用下节相同的 manifold3d 版本。Cougar、Puma 的四级游戏版使用同一组膝部枢轴，圆周分段分别为 32、24、20 和 16。下列命令将复现结果放在新目录。
+
+```bash
+python -m pip install manifold3d==3.5.5
+out=$(mktemp -d)
+for name in Vulture Uziel; do
+    for i in 0 1 2 3; do
+        file="$name-Motion-LOD$i.glb"
+        python tools/refine/open_banks.py "art/$name/Motion/$file" "$out/$file"
+    done
+done
+for name in Cougar Puma; do
+    node tools/refine/build.mjs "$name" --linkage-lods "$out"
+done
+```
 
 ## 4×4 导弹舱
 

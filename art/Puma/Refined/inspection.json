@@ -1,0 +1,521 @@
+{
+  "refinedSha256": "2101ea3d682a3247786d381cf8c3ed5f45ada4f111c77ea5f7893fbce4bb862c",
+  "units": "1/1000 glTF unit for [center depth, sampled radius] in openings, glTF units for joint distances",
+  "refined": {
+    "model": "Puma",
+    "file": "Puma-Refined.glb",
+    "frames": 1193,
+    "openings": {
+      "MuzzleHigh.L": [
+        56.67,
+        10
+      ],
+      "MuzzleLow.L": [
+        61.97,
+        18
+      ],
+      "MuzzleHigh.R": [
+        56.78,
+        10
+      ],
+      "MuzzleLow.R": [
+        61.85,
+        20
+      ],
+      "Bank1.L": [
+        45.19,
+        9
+      ],
+      "Bank2.L": [
+        45.19,
+        10
+      ],
+      "Bank3.L": [
+        44.76,
+        9
+      ],
+      "Bank4.L": [
+        47.94,
+        12
+      ],
+      "Bank5.L": [
+        47.68,
+        10
+      ],
+      "Bank6.L": [
+        47.73,
+        12
+      ],
+      "Bank1.R": [
+        46.01,
+        10
+      ],
+      "Bank2.R": [
+        45.6,
+        9
+      ],
+      "Bank3.R": [
+        45.25,
+        9
+      ],
+      "Bank4.R": [
+        48.6,
+        10
+      ],
+      "Bank5.R": [
+        48.27,
+        10
+      ],
+      "Bank6.R": [
+        48.29,
+        10
+      ]
+    },
+    "hits": []
+  },
+  "motion": {
+    "name": "Puma",
+    "clips": 19,
+    "keys": 1193,
+    "between": 8218,
+    "owners": 24,
+    "maxBindError": 1.668929335174596e-06,
+    "maxPinError": 0.0,
+    "pairs": [
+      {
+        "rod": "Piston.L",
+        "minDistance": 0.1904750672459115,
+        "maxDistance": 0.19860296956557935,
+        "minOverlap": 0.027994587243501734,
+        "maxAxisError": 7.151725943954146e-06,
+        "maxMouthOffset": 1.0641666274878311e-05,
+        "worstPose": "Jump Takeoff key 27.5",
+        "minRadialMargin": 0.0004069675415320646,
+        "aperture": 0.011116774976767949,
+        "rodRadius": 0.010699165768960177
+      },
+      {
+        "rod": "Piston.R",
+        "minDistance": 0.19115736320852936,
+        "maxDistance": 0.19796535624417225,
+        "minOverlap": 0.02863220317790438,
+        "maxAxisError": 8.271691908793527e-06,
+        "maxMouthOffset": 1.2341336370608643e-05,
+        "worstPose": "Heavy Stop key 23.5",
+        "minRadialMargin": 0.00040526153793225887,
+        "aperture": 0.01111677008152267,
+        "rodRadius": 0.010699167207219359
+      }
+    ],
+    "journals": [
+      {
+        "shin": "Shin.L",
+        "minRadialMargin": 0.00017869396419295525,
+        "minEndClearance": 9.998601465216472e-05,
+        "minFlangeOverlap": 0.003966368772468055,
+        "minJournalLength": 0.009100019931793213
+      },
+      {
+        "shin": "Shin.R",
+        "minRadialMargin": 0.00017869618869712292,
+        "minEndClearance": 9.998596884563948e-05,
+        "minFlangeOverlap": 0.003966369853078202,
+        "minJournalLength": 0.009100019931793213
+      }
+    ]
+  },
+  "lods": [
+    {
+      "model": "Puma",
+      "file": "Puma-Motion-LOD0.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          56.67,
+          10
+        ],
+        "MuzzleLow.L": [
+          61.97,
+          18
+        ],
+        "MuzzleHigh.R": [
+          56.78,
+          10
+        ],
+        "MuzzleLow.R": [
+          61.85,
+          20
+        ],
+        "Bank1.L": [
+          45.19,
+          9
+        ],
+        "Bank2.L": [
+          45.19,
+          10
+        ],
+        "Bank3.L": [
+          44.76,
+          9
+        ],
+        "Bank4.L": [
+          47.94,
+          12
+        ],
+        "Bank5.L": [
+          47.68,
+          10
+        ],
+        "Bank6.L": [
+          47.73,
+          12
+        ],
+        "Bank1.R": [
+          46.01,
+          10
+        ],
+        "Bank2.R": [
+          45.6,
+          9
+        ],
+        "Bank3.R": [
+          45.25,
+          9
+        ],
+        "Bank4.R": [
+          48.6,
+          10
+        ],
+        "Bank5.R": [
+          48.27,
+          10
+        ],
+        "Bank6.R": [
+          48.29,
+          10
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 0.00016674026766332582,
+          "minEndClearance": 9.9986015218545e-05,
+          "minFlangeOverlap": 0.003947486436820053,
+          "minJournalLength": 0.009100019931793213
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 0.00016674254691783665,
+          "minEndClearance": 9.998597247401486e-05,
+          "minFlangeOverlap": 0.003947487540466206,
+          "minJournalLength": 0.009100019931793213
+        }
+      ],
+      "clearance": {
+        "asset": "Puma",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1193,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    },
+    {
+      "model": "Puma",
+      "file": "Puma-Motion-LOD1.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          56.65,
+          10
+        ],
+        "MuzzleLow.L": [
+          61.96,
+          20
+        ],
+        "MuzzleHigh.R": [
+          56.76,
+          10
+        ],
+        "MuzzleLow.R": [
+          61.84,
+          20
+        ],
+        "Bank1.L": [
+          45.19,
+          9
+        ],
+        "Bank2.L": [
+          45.17,
+          9
+        ],
+        "Bank3.L": [
+          44.74,
+          9
+        ],
+        "Bank4.L": [
+          47.9,
+          12
+        ],
+        "Bank5.L": [
+          47.6,
+          10
+        ],
+        "Bank6.L": [
+          47.71,
+          12
+        ],
+        "Bank1.R": [
+          45.98,
+          10
+        ],
+        "Bank2.R": [
+          45.6,
+          9
+        ],
+        "Bank3.R": [
+          45.24,
+          9
+        ],
+        "Bank4.R": [
+          48.52,
+          10
+        ],
+        "Bank5.R": [
+          48.29,
+          10
+        ],
+        "Bank6.R": [
+          48.29,
+          10
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 0.0001409389630785433,
+          "minEndClearance": 9.998601882277303e-05,
+          "minFlangeOverlap": 0.003906720662257731,
+          "minJournalLength": 0.009100019931793213
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 0.00014094107673294325,
+          "minEndClearance": 9.998596904869927e-05,
+          "minFlangeOverlap": 0.003906722868564256,
+          "minJournalLength": 0.009100019931793213
+        }
+      ],
+      "clearance": {
+        "asset": "Puma",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1193,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    },
+    {
+      "model": "Puma",
+      "file": "Puma-Motion-LOD2.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          56.59,
+          10
+        ],
+        "MuzzleLow.L": [
+          61.95,
+          18
+        ],
+        "MuzzleHigh.R": [
+          56.73,
+          10
+        ],
+        "MuzzleLow.R": [
+          61.83,
+          20
+        ],
+        "Bank1.L": [
+          45.1,
+          9
+        ],
+        "Bank2.L": [
+          45.13,
+          10
+        ],
+        "Bank3.L": [
+          44.66,
+          9
+        ],
+        "Bank4.L": [
+          47.87,
+          12
+        ],
+        "Bank5.L": [
+          47.53,
+          10
+        ],
+        "Bank6.L": [
+          47.67,
+          12
+        ],
+        "Bank1.R": [
+          45.96,
+          10
+        ],
+        "Bank2.R": [
+          45.54,
+          9
+        ],
+        "Bank3.R": [
+          45.27,
+          9
+        ],
+        "Bank4.R": [
+          48.52,
+          10
+        ],
+        "Bank5.R": [
+          48.23,
+          10
+        ],
+        "Bank6.R": [
+          48.27,
+          10
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 0.00011501402727956845,
+          "minEndClearance": 9.998601465216472e-05,
+          "minFlangeOverlap": 0.0038657763393801373,
+          "minJournalLength": 0.009100019931793213
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 0.00011501625178373612,
+          "minEndClearance": 9.998596884563948e-05,
+          "minFlangeOverlap": 0.0038657757633484323,
+          "minJournalLength": 0.009100019931793213
+        }
+      ],
+      "clearance": {
+        "asset": "Puma",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1193,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    },
+    {
+      "model": "Puma",
+      "file": "Puma-Motion-LOD3.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          56.58,
+          10
+        ],
+        "MuzzleLow.L": [
+          61.9,
+          18
+        ],
+        "MuzzleHigh.R": [
+          56.74,
+          10
+        ],
+        "MuzzleLow.R": [
+          61.84,
+          20
+        ],
+        "Bank1.L": [
+          44.91,
+          8
+        ],
+        "Bank2.L": [
+          44.74,
+          9
+        ],
+        "Bank3.L": [
+          44.76,
+          8
+        ],
+        "Bank4.L": [
+          47.92,
+          10
+        ],
+        "Bank5.L": [
+          47.73,
+          7
+        ],
+        "Bank6.L": [
+          47.69,
+          10
+        ],
+        "Bank1.R": [
+          46.0,
+          8
+        ],
+        "Bank2.R": [
+          45.42,
+          9
+        ],
+        "Bank3.R": [
+          44.2,
+          8
+        ],
+        "Bank4.R": [
+          48.5,
+          10
+        ],
+        "Bank5.R": [
+          48.29,
+          8
+        ],
+        "Bank6.R": [
+          48.32,
+          10
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 6.738625892743766e-05,
+          "minEndClearance": 9.99860243438011e-05,
+          "minFlangeOverlap": 0.0037905326301885317,
+          "minJournalLength": 0.009100019931793213
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 6.738801496112938e-05,
+          "minEndClearance": 9.99859727648933e-05,
+          "minFlangeOverlap": 0.0037905350580164,
+          "minJournalLength": 0.009100019931793213
+        }
+      ],
+      "clearance": {
+        "asset": "Puma",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1193,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    }
+  ]
+}
