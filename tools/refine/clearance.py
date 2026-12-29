@@ -281,8 +281,8 @@ def check_seats(original, added, joint):
     return len(mounted)
 
 
-def check(name):
-    path = (
+def check(name, path=None):
+    path = path or (
         Path(__file__).resolve().parents[2]
         / "art"
         / name
@@ -339,4 +339,4 @@ def check(name):
 
 
 if __name__ == "__main__":
-    check(sys.argv[1])
+    check(sys.argv[1], Path(sys.argv[2]) if len(sys.argv) > 2 else None)

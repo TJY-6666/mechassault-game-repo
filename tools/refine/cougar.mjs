@@ -1,3 +1,4 @@
+import {knee} from './knee.mjs'
 import {workshop} from './machining.mjs'
 import {banks,ports} from './ports.mjs'
 import {scope,louver,plug} from './fittings.mjs'
@@ -14,6 +15,7 @@ export function cougar(doc,blocks) {
   mount('Jet',[0,276,-329.86],[0,0,-1])
   plug(w,22.42,8,8)
   for(const s of [-1,1]) {
+    knee(w,s,'Cougar')
     const side=s>0?'.L':'.R'
     mount('Shoulder'+side,[s*447.4,275,-22],[s,0,0])
     plug(w,29.42,8,6)

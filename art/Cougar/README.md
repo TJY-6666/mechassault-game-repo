@@ -1,6 +1,6 @@
 # Cougar · 初代轻型机甲
 
-[精修版与对比预览](Refined/README.md)
+[精修版与对比预览](Refined/README.md) · [修正版游戏模型](Refined/README.md#修正版游戏模型)
 
 [动作与工程](Motion/README.md) · [有声样片](Motion/Cougar-Motion.mp4) · [四级游戏模型](GameReady/README.md) · [机械拆件](Mechanical/README.md) · [跳喷对照](Research/index.html)
 

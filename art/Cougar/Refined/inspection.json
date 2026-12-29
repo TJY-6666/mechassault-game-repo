@@ -1,0 +1,441 @@
+{
+  "refinedSha256": "fb1ae2acfb2a43077676e85aa6d1605e7b0f09bfdc3565b19110ba435b9b54d8",
+  "units": "1/1000 glTF unit for [center depth, sampled radius] in openings, glTF units for joint distances",
+  "refined": {
+    "model": "Cougar",
+    "file": "Cougar-Refined.glb",
+    "frames": 1195,
+    "openings": {
+      "MuzzleHigh.L": [
+        43.08,
+        7
+      ],
+      "MuzzleLow.L": [
+        58.3,
+        14
+      ],
+      "MuzzleHigh.R": [
+        43.1,
+        8
+      ],
+      "MuzzleLow.R": [
+        58.19,
+        14
+      ],
+      "Bank1.L": [
+        51.89,
+        10
+      ],
+      "Bank2.L": [
+        50.01,
+        10
+      ],
+      "Bank3.L": [
+        46.4,
+        10
+      ],
+      "Bank4.L": [
+        43.45,
+        10
+      ],
+      "Bank1.R": [
+        52.15,
+        12
+      ],
+      "Bank2.R": [
+        49.79,
+        10
+      ],
+      "Bank3.R": [
+        46.12,
+        12
+      ],
+      "Bank4.R": [
+        43.13,
+        12
+      ]
+    },
+    "hits": []
+  },
+  "motion": {
+    "name": "Cougar",
+    "clips": 19,
+    "keys": 1195,
+    "between": 8232,
+    "owners": 24,
+    "maxBindError": 2.572305964898547e-06,
+    "maxPinError": 0.0,
+    "pairs": [
+      {
+        "rod": "Piston.L",
+        "minDistance": 0.19536706252645877,
+        "maxDistance": 0.20215822379933393,
+        "minOverlap": 0.029844431221377976,
+        "maxAxisError": 6.406585450650436e-06,
+        "maxMouthOffset": 9.513005905684553e-06,
+        "worstPose": "Jump Takeoff key 27.5",
+        "minRadialMargin": 0.0004072655078878124,
+        "aperture": 0.011095238308606434,
+        "rodRadius": 0.010678459794811093
+      },
+      {
+        "rod": "Piston.R",
+        "minDistance": 0.19593621710510956,
+        "maxDistance": 0.20144883258636306,
+        "minOverlap": 0.030553826420350608,
+        "maxAxisError": 7.064090602068134e-06,
+        "maxMouthOffset": 1.054131158883493e-05,
+        "worstPose": "Heavy Stop key 23.5",
+        "minRadialMargin": 0.00040625168215033676,
+        "aperture": 0.011095238308606453,
+        "rodRadius": 0.01067844531486723
+      }
+    ],
+    "journals": [
+      {
+        "shin": "Shin.L",
+        "minRadialMargin": 0.00017869744551614157,
+        "minEndClearance": 9.999776368910251e-05,
+        "minFlangeOverlap": 0.003966370329412981,
+        "minJournalLength": 0.009100005030632602
+      },
+      {
+        "shin": "Shin.R",
+        "minRadialMargin": 0.0001787041641592461,
+        "minEndClearance": 9.999789200301756e-05,
+        "minFlangeOverlap": 0.0039663596444729325,
+        "minJournalLength": 0.009100005030632546
+      }
+    ]
+  },
+  "lods": [
+    {
+      "model": "Cougar",
+      "file": "Cougar-Motion-LOD0.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          43.08,
+          7
+        ],
+        "MuzzleLow.L": [
+          58.3,
+          14
+        ],
+        "MuzzleHigh.R": [
+          43.1,
+          8
+        ],
+        "MuzzleLow.R": [
+          58.19,
+          14
+        ],
+        "Bank1.L": [
+          51.89,
+          10
+        ],
+        "Bank2.L": [
+          50.01,
+          10
+        ],
+        "Bank3.L": [
+          46.4,
+          10
+        ],
+        "Bank4.L": [
+          43.45,
+          10
+        ],
+        "Bank1.R": [
+          52.15,
+          12
+        ],
+        "Bank2.R": [
+          49.79,
+          10
+        ],
+        "Bank3.R": [
+          46.12,
+          12
+        ],
+        "Bank4.R": [
+          43.13,
+          12
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 0.0001667445588834117,
+          "minEndClearance": 9.999776368910251e-05,
+          "minFlangeOverlap": 0.0039474892564516,
+          "minJournalLength": 0.009100005030632602
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 0.00016674854573865954,
+          "minEndClearance": 9.999789200301756e-05,
+          "minFlangeOverlap": 0.003947478536589829,
+          "minJournalLength": 0.009100005030632546
+        }
+      ],
+      "clearance": {
+        "asset": "Cougar",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1195,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    },
+    {
+      "model": "Cougar",
+      "file": "Cougar-Motion-LOD1.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          43.08,
+          7
+        ],
+        "MuzzleLow.L": [
+          58.33,
+          14
+        ],
+        "MuzzleHigh.R": [
+          43.12,
+          8
+        ],
+        "MuzzleLow.R": [
+          58.17,
+          14
+        ],
+        "Bank1.L": [
+          51.87,
+          10
+        ],
+        "Bank2.L": [
+          49.98,
+          10
+        ],
+        "Bank3.L": [
+          46.46,
+          10
+        ],
+        "Bank4.L": [
+          43.51,
+          10
+        ],
+        "Bank1.R": [
+          52.22,
+          12
+        ],
+        "Bank2.R": [
+          49.84,
+          10
+        ],
+        "Bank3.R": [
+          46.2,
+          12
+        ],
+        "Bank4.R": [
+          43.19,
+          12
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 0.00014093808191691093,
+          "minEndClearance": 9.999776368910251e-05,
+          "minFlangeOverlap": 0.00390672336067172,
+          "minJournalLength": 0.009100005030632602
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 0.00014094465171111958,
+          "minEndClearance": 9.999789200301756e-05,
+          "minFlangeOverlap": 0.003906712271861592,
+          "minJournalLength": 0.009100005030632546
+        }
+      ],
+      "clearance": {
+        "asset": "Cougar",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1195,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    },
+    {
+      "model": "Cougar",
+      "file": "Cougar-Motion-LOD2.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          43.08,
+          6
+        ],
+        "MuzzleLow.L": [
+          58.33,
+          12
+        ],
+        "MuzzleHigh.R": [
+          43.12,
+          7
+        ],
+        "MuzzleLow.R": [
+          58.17,
+          12
+        ],
+        "Bank1.L": [
+          51.81,
+          10
+        ],
+        "Bank2.L": [
+          50.01,
+          9
+        ],
+        "Bank3.L": [
+          46.4,
+          10
+        ],
+        "Bank4.L": [
+          43.43,
+          10
+        ],
+        "Bank1.R": [
+          52.24,
+          10
+        ],
+        "Bank2.R": [
+          49.93,
+          10
+        ],
+        "Bank3.R": [
+          46.22,
+          10
+        ],
+        "Bank4.R": [
+          43.21,
+          12
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 0.00011501998923618868,
+          "minEndClearance": 9.999776512958913e-05,
+          "minFlangeOverlap": 0.0038657758104735087,
+          "minJournalLength": 0.009100005030632602
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 0.00011502670787929582,
+          "minEndClearance": 9.999789200301756e-05,
+          "minFlangeOverlap": 0.0038657651255334553,
+          "minJournalLength": 0.009100005030632546
+        }
+      ],
+      "clearance": {
+        "asset": "Cougar",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1195,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    },
+    {
+      "model": "Cougar",
+      "file": "Cougar-Motion-LOD3.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleHigh.L": [
+          43.08,
+          3
+        ],
+        "MuzzleLow.L": [
+          58.34,
+          14
+        ],
+        "MuzzleHigh.R": [
+          43.1,
+          6
+        ],
+        "MuzzleLow.R": [
+          58.15,
+          14
+        ],
+        "Bank1.L": [
+          51.88,
+          10
+        ],
+        "Bank2.L": [
+          50.13,
+          7
+        ],
+        "Bank3.L": [
+          46.68,
+          9
+        ],
+        "Bank4.L": [
+          43.44,
+          10
+        ],
+        "Bank1.R": [
+          52.51,
+          9
+        ],
+        "Bank2.R": [
+          50.21,
+          9
+        ],
+        "Bank3.R": [
+          46.37,
+          9
+        ],
+        "Bank4.R": [
+          43.32,
+          9
+        ]
+      },
+      "hits": [],
+      "journals": [
+        {
+          "shin": "Shin.L",
+          "minRadialMargin": 6.739204250751345e-05,
+          "minEndClearance": 9.999776368910251e-05,
+          "minFlangeOverlap": 0.003790536917117924,
+          "minJournalLength": 0.009100005030632574
+        },
+        {
+          "shin": "Shin.R",
+          "minRadialMargin": 6.739394732356574e-05,
+          "minEndClearance": 9.999789200301756e-05,
+          "minFlangeOverlap": 0.0037905259031602336,
+          "minJournalLength": 0.009100005030632546
+        }
+      ],
+      "clearance": {
+        "asset": "Cougar",
+        "clips": 19,
+        "bind": 1,
+        "frames": 1195,
+        "pairs": 98,
+        "mounted": 4,
+        "sliding": [],
+        "failures": []
+      }
+    }
+  ]
+}
