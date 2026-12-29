@@ -1,5 +1,5 @@
 import {workshop} from './machining.mjs'
-import {ports,band} from './ports.mjs'
+import {ports,band,slopedBanks} from './ports.mjs'
 import {scope,louver,plug} from './fittings.mjs'
 import {seats} from './fit.mjs'
 
@@ -9,14 +9,7 @@ export function uziel(doc,blocks) {
   ports(w,doc,blocks,{Muzzle:[14.85,20.72,8],RingBrow:[7.94,12.12,4,28]})
   mount('RingAux',[434,194,283])
   band(w,7.46,11.37,4,24)
-  // Survey the recessed surface along the normal of the inclined plate.
-  // The closely spaced side rows have less room than the central two.
-  for(const [x,y,r,d] of [[0,394.6,6.9,2.54],[0,368,7.25,2.5],
-      ...[-1,1].flatMap(s=>[[24*s,381.25,7.18,1.52],[25*s,363.5,6.94,1.64],[12.5*s,343,7.44,2.47]])]) {
-    mount('Roof',[x,y,233.16-.258*(y-368)],[0,.258,1])
-    turn([[r+d,-4,'oxide'],[r+d,.71,'edge'],[r+.78*d,1.13,'steel'],
-          [r+.17*d,1.13,'titanium'],[r,.73,'oxide'],[r,-4,'dark']],24)
-  }
+  slopedBanks(w,doc,blocks,'Uziel')
   mount('Chassis',[0,276,305])
   scope(w,37,13,'lens')
   mount('Chassis',[0,216,301],[0,.28,1])

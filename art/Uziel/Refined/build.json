@@ -1,7 +1,7 @@
 {
   "source": "0aabb9725f0b2a995a1ab314abb09514075420e2a11f167f9c4fa0b0e3246d15",
-  "output": "a64ce6d7a07b3cf18922ae98bbb34278492527501b6e985df2d3c58f8638033e",
-  "bytes": 52639244,
+  "output": "8f3c9dc809e08c50ef05066d9ed1c699f1bda0a0d98dee69f956d0b25860d397",
+  "bytes": 53154588,
   "images": [
     "adcbbdc903a4df11dd5f5d02b8e10d22fd917e360c189db5f917ffcad266e5a2",
     "d0d20afda5824372dd623fb0aa3d21712b135026fae3c1b193681adab4fd7ebb",
@@ -14,7 +14,7 @@
       "RingBrow.L": 1440,
       "RingBrow.R": 1440,
       "RingAux": 1344,
-      "Roof": 2304,
+      "Roof": 4992,
       "Chassis": 572,
       "Pod.R": 1984,
       "Pod.L": 1984,
@@ -34,8 +34,8 @@
       "AnklePiston.R": 192,
       "Foot.R": 192
     },
-    "triangles": 31516,
-    "closedEdges": 47274,
-    "additionalPrimitives": 10
+    "triangles": 34204,
+    "closedEdges": 51306,
+    "additionalPrimitives": 11
   }
 }

@@ -21,7 +21,7 @@
 | [Thor](../../art/Thor/Refined/README.md) | 19 | 1,183 | 30,916 | 51.1 MB |
 | [Timber Wolf](../../art/Timber%20Wolf/Refined/README.md) | 16 | 1,045 | 45,108 | 51.3 MB |
 | [Uller](../../art/Uller/Refined/README.md) | 18 | 1,098 | 24,072 | 53.1 MB |
-| [Uziel](../../art/Uziel/Refined/README.md) | 19 | 1,190 | 31,516 | 52.6 MB |
+| [Uziel](../../art/Uziel/Refined/README.md) | 19 | 1,190 | 34,204 | 53.2 MB |
 | [Vulture](../../art/Vulture/Refined/README.md) | 16 | 1,045 | 35,960 | 53.4 MB |
 | [Ymir](../../art/Ymir/Refined/README.md) | 16 | 1,045 | 43,488 | 49.5 MB |
 

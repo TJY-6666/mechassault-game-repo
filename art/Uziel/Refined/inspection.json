@@ -1,0 +1,365 @@
+{
+  "refinedSha256": "8f3c9dc809e08c50ef05066d9ed1c699f1bda0a0d98dee69f956d0b25860d397",
+  "units": "1/1000 glTF unit for [center depth, sampled radius] in openings, glTF units for joint distances",
+  "refined": {
+    "model": "Uziel",
+    "file": "Uziel-Refined.glb",
+    "frames": 1190,
+    "openings": {
+      "Bank1": [
+        38.0,
+        6
+      ],
+      "Bank2": [
+        38.0,
+        6
+      ],
+      "Bank3": [
+        38.0,
+        6
+      ],
+      "Bank4": [
+        38.0,
+        6
+      ],
+      "Bank5": [
+        38.0,
+        6
+      ],
+      "Bank6": [
+        38.0,
+        6
+      ],
+      "Bank7": [
+        38.0,
+        6
+      ],
+      "Bank8": [
+        38.0,
+        6
+      ],
+      "Muzzle.L": [
+        10.3,
+        12
+      ],
+      "RingAux": [
+        48.97,
+        6
+      ],
+      "Muzzle.R": [
+        10.3,
+        12
+      ],
+      "RingBrow.L": [
+        46.02,
+        7
+      ],
+      "RingBrow.R": [
+        46.02,
+        7
+      ]
+    },
+    "hits": []
+  },
+  "motion": {
+    "name": "Uziel",
+    "clips": 19,
+    "keys": 1190,
+    "between": 8197,
+    "owners": 29,
+    "maxBindError": 4.703243561499093e-06,
+    "maxPinError": 0.0,
+    "pairs": [
+      {
+        "rod": "Piston.L",
+        "minDistance": 0.14060535723406006,
+        "maxDistance": 0.15246839035500567,
+        "minOverlap": 0.006902202943691482,
+        "maxAxisError": 5.817821027534305e-06,
+        "maxMouthOffset": 9.795263127776563e-06,
+        "worstPose": "Heavy Landing key 3.5",
+        "minRadialMargin": 0.000282929445062782,
+        "aperture": 0.007793112181528357,
+        "rodRadius": 0.007500387472561204
+      },
+      {
+        "rod": "AnklePiston.L",
+        "minDistance": 0.11098374028292105,
+        "maxDistance": 0.12249962470587471,
+        "minOverlap": 0.004482107511879836,
+        "maxAxisError": 6.3461987285376634e-06,
+        "maxMouthOffset": 9.60730304364473e-06,
+        "worstPose": "Heavy Stop key 1.5",
+        "minRadialMargin": 0.00022892855452758264,
+        "aperture": 0.006352450452675836,
+        "rodRadius": 0.006113914578438663
+      },
+      {
+        "rod": "Piston.R",
+        "minDistance": 0.1422118547390748,
+        "maxDistance": 0.1521665872805576,
+        "minOverlap": 0.007083282831111384,
+        "maxAxisError": 4.673715555004523e-06,
+        "maxMouthOffset": 7.942849357100543e-06,
+        "worstPose": "Jump Takeoff key 27.5",
+        "minRadialMargin": 0.0002847694076372867,
+        "aperture": 0.007793099729996862,
+        "rodRadius": 0.007500387472561204
+      },
+      {
+        "rod": "AnklePiston.R",
+        "minDistance": 0.10746194237904075,
+        "maxDistance": 0.12189034605264867,
+        "minOverlap": 0.004847666501999824,
+        "maxAxisError": 7.2341130596110826e-06,
+        "maxMouthOffset": 1.0640852642873843e-05,
+        "worstPose": "Decelerate key 31.5",
+        "minRadialMargin": 0.00022789541909911719,
+        "aperture": 0.006352406740286622,
+        "rodRadius": 0.0061138704446731
+      }
+    ]
+  },
+  "lods": [
+    {
+      "model": "Uziel",
+      "file": "Uziel-Motion-LOD0.glb",
+      "frames": 0,
+      "openings": {
+        "Bank1": [
+          38.0,
+          6
+        ],
+        "Bank2": [
+          38.0,
+          6
+        ],
+        "Bank3": [
+          38.0,
+          6
+        ],
+        "Bank4": [
+          38.0,
+          6
+        ],
+        "Bank5": [
+          38.0,
+          6
+        ],
+        "Bank6": [
+          38.0,
+          6
+        ],
+        "Bank7": [
+          38.0,
+          6
+        ],
+        "Bank8": [
+          38.0,
+          6
+        ],
+        "Muzzle.L": [
+          10.3,
+          12
+        ],
+        "RingAux": [
+          48.97,
+          6
+        ],
+        "Muzzle.R": [
+          10.3,
+          12
+        ],
+        "RingBrow.L": [
+          46.02,
+          7
+        ],
+        "RingBrow.R": [
+          46.02,
+          7
+        ]
+      },
+      "hits": []
+    },
+    {
+      "model": "Uziel",
+      "file": "Uziel-Motion-LOD1.glb",
+      "frames": 0,
+      "openings": {
+        "Bank1": [
+          38.0,
+          6
+        ],
+        "Bank2": [
+          38.0,
+          6
+        ],
+        "Bank3": [
+          38.0,
+          6
+        ],
+        "Bank4": [
+          38.0,
+          6
+        ],
+        "Bank5": [
+          38.0,
+          6
+        ],
+        "Bank6": [
+          38.0,
+          6
+        ],
+        "Bank7": [
+          38.0,
+          6
+        ],
+        "Bank8": [
+          38.0,
+          6
+        ],
+        "Muzzle.L": [
+          10.31,
+          12
+        ],
+        "RingAux": [
+          48.98,
+          6
+        ],
+        "Muzzle.R": [
+          10.31,
+          12
+        ],
+        "RingBrow.L": [
+          46.03,
+          7
+        ],
+        "RingBrow.R": [
+          46.03,
+          7
+        ]
+      },
+      "hits": []
+    },
+    {
+      "model": "Uziel",
+      "file": "Uziel-Motion-LOD2.glb",
+      "frames": 0,
+      "openings": {
+        "Bank1": [
+          38.0,
+          6
+        ],
+        "Bank2": [
+          38.0,
+          6
+        ],
+        "Bank3": [
+          38.0,
+          6
+        ],
+        "Bank4": [
+          38.0,
+          6
+        ],
+        "Bank5": [
+          38.0,
+          6
+        ],
+        "Bank6": [
+          38.0,
+          6
+        ],
+        "Bank7": [
+          38.0,
+          6
+        ],
+        "Bank8": [
+          38.0,
+          6
+        ],
+        "Muzzle.L": [
+          10.0,
+          12
+        ],
+        "RingAux": [
+          48.96,
+          5
+        ],
+        "Muzzle.R": [
+          10.0,
+          12
+        ],
+        "RingBrow.L": [
+          45.99,
+          6
+        ],
+        "RingBrow.R": [
+          45.99,
+          6
+        ]
+      },
+      "hits": []
+    },
+    {
+      "model": "Uziel",
+      "file": "Uziel-Motion-LOD3.glb",
+      "frames": 0,
+      "openings": {
+        "Bank1": [
+          38.0,
+          6
+        ],
+        "Bank2": [
+          38.0,
+          6
+        ],
+        "Bank3": [
+          38.0,
+          6
+        ],
+        "Bank4": [
+          38.0,
+          6
+        ],
+        "Bank5": [
+          38.0,
+          6
+        ],
+        "Bank6": [
+          38.0,
+          6
+        ],
+        "Bank7": [
+          38.0,
+          6
+        ],
+        "Bank8": [
+          38.0,
+          6
+        ],
+        "Muzzle.L": [
+          10.0,
+          14
+        ],
+        "RingAux": [
+          48.95,
+          5
+        ],
+        "Muzzle.R": [
+          10.0,
+          14
+        ],
+        "RingBrow.L": [
+          46.0,
+          5
+        ],
+        "RingBrow.R": [
+          46.0,
+          5
+        ]
+      },
+      "hits": []
+    }
+  ]
+}

@@ -246,7 +246,7 @@ if (textures==='--linkage-lods') {
 const sourcePath=name==='KitFox'?join(parent,'Walk','KitFox-Walk.glb'):join(parent,'Motion',name+'-Motion-LOD0.glb')
 const source=readFileSync(sourcePath)
 // Work from baked maps, reusing the original tube or floor UVs for new cuts.
-const reworkBanks=['Mad Cat','Bowman','Timber Wolf','Vulture'].includes(name)
+const reworkBanks=['Mad Cat','Bowman','Timber Wolf','Vulture','Uziel'].includes(name)
 const {doc,bin}=unpack(reworkBanks ? execFileSync(process.env.PYTHON || 'python',[
   fileURLToPath(new URL('open_banks.py',import.meta.url)),sourcePath,'-'
 ],{maxBuffer:96*1024*1024}) : source)
