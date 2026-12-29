@@ -5,6 +5,8 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {Vector3} from 'three'
+import {workshop} from './machining.mjs'
+import {knee} from './knee.mjs'
 import {upperDetails} from './ymir.mjs'
 import {prometheus} from './prometheus.mjs'
 import {atlas} from './atlas.mjs'
@@ -27,6 +29,8 @@ import {hydraulics} from './hydraulics.mjs'
 import {legDetails} from './legs.mjs'
 
 const finishes = {
+  // Oiled guide tubes sit inside deep apertures, shielded from direct light.
+  bore: [[.0019,.0026,.0034], 1,.71],
   oxide: [[.042,.052,.063], .63,.48],
   edge: [[.47,.49,.51], .9,.25],
   steel: [[.164,.181,.199], .88,.39],
@@ -115,8 +119,8 @@ function fittingsMaps(doc,blocks,glass) {
     return doc.textures.push({source})-1
   })
 }
-function attach(doc,blocks,hardware) {
-  const [grain,orm,visor]=fittingsMaps(doc,blocks,hardware.some(p=>p.finish==='glass'))
+function attach(doc,blocks,hardware,game=false) {
+  const [grain,orm,visor]=game ? [] : fittingsMaps(doc,blocks,hardware.some(p=>p.finish==='glass'))
   // Kit Fox predates the Motion exports. It animates rigid mesh nodes
   // directly. Keep their hierarchy and add local primitives to those meshes.
   const rigid=name==='KitFox'
@@ -192,8 +196,8 @@ function attach(doc,blocks,hardware) {
     const pbrMetallicRoughness={
       baseColorFactor:[...rgb.map(x=>optic?x:x*1.27),1],metallicFactor,
       roughnessFactor:roughnessFactor*(optic?1:1.25),
-      baseColorTexture:{index:finish==='glass'?visor:grain},
-      metallicRoughnessTexture:optic?undefined:{index:orm}
+      baseColorTexture:game?undefined:{index:finish==='glass'?visor:grain},
+      metallicRoughnessTexture:game || optic || finish==='bore'?undefined:{index:orm}
     }
     if (!materials.has(finish)) materials.set(finish,doc.materials.push({name:finish,emissiveFactor,pbrMetallicRoughness,
       emissiveTexture:finish==='glass'?{index:visor}:undefined})-1)
@@ -219,12 +223,31 @@ function extract(v,bin) {return bin.subarray(v.byteOffset||0,(v.byteOffset||0)+v
 const [name,textures]=process.argv.slice(2)
 if (!Object.hasOwn(recipes,name)||!textures) throw Error('Usage: node tools/refine/build.mjs Ymir TEXTURE_DIRECTORY')
 const parent=join('art',name), out=join(parent,'Refined')
+// Reuse the same pivots on the four animated gameplay models. Keep the
+// original PBR maps; only the close-up variant needs extra fasteners and grain.
+if (textures==='--linkage-lods') {
+  if (!['Cougar','Puma'].includes(name)) throw Error('No measured linkage for '+name)
+  const dest=process.argv[4] || join(out,'LODs')
+  mkdirSync(dest,{recursive:true})
+  for (let lod=0;lod<4;lod++) {
+    const file=name+'-Motion-LOD'+lod+'.glb'
+    const {doc,bin}=unpack(readFileSync(join(parent,'Motion',file)))
+    const blocks=doc.bufferViews.map(v=>extract(v,bin))
+    const w=workshop()
+    for (const s of [-1,1]) knee(w,s,name,lod)
+    const links=w.parts()
+    for(const part of links) part.finish=['armor','oxide','dark'].includes(part.finish)?'armor':'steel'
+    const result=attach(doc,blocks,links,true)
+    writeFileSync(join(dest,file),repack(doc,blocks),{flag:'wx'})
+    console.log(file,result.triangles,'linkage triangles')
+  }
+  process.exit(0)
+}
 const sourcePath=name==='KitFox'?join(parent,'Walk','KitFox-Walk.glb'):join(parent,'Motion',name+'-Motion-LOD0.glb')
 const source=readFileSync(sourcePath)
-// Graft the two inboard tubes before fitting the rings. Do this after baking:
-// the replacement shares UVs with the donor, so each texel is painted once.
-const fullBank=['Mad Cat','Bowman','Timber Wolf'].includes(name)
-const {doc,bin}=unpack(fullBank ? execFileSync(process.env.PYTHON || 'python',[
+// Work from baked maps, reusing the original tube or floor UVs for new cuts.
+const reworkBanks=['Mad Cat','Bowman','Timber Wolf','Vulture'].includes(name)
+const {doc,bin}=unpack(reworkBanks ? execFileSync(process.env.PYTHON || 'python',[
   fileURLToPath(new URL('open_banks.py',import.meta.url)),sourcePath,'-'
 ],{maxBuffer:96*1024*1024}) : source)
 const blocks=doc.bufferViews.map(v=>extract(v,bin))

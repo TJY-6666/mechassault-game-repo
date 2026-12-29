@@ -199,11 +199,13 @@ function cameras(bones) {
       const breech = bones.get('MuzzleHighR').getWorldPosition(new T.Vector3())
         .lerp(bones.get('MuzzleLowR').getWorldPosition(new T.Vector3()),.5)
       const barrels = breech.lerp(center('PodR'),.65)
+      const port = socketBounds('RackL').getCenter(new T.Vector3())
       return {
         home:    [null,[0,ground+.45,0],[-.53,.2,1],1.51,1.25],
         chassis: ['Chassis',cab.toArray(),[.49,.25,1],.46,.51],
         arm:     ['PodR',barrels.toArray(),[-.77,.19,1],.216,.292],
-        tower:   [rack,bank.toArray(),[Math.sign(bank.x)*.2,.48,1],size.y+.124,size.x+.137],
+        tower:   [rack,bank.toArray(),[-.135,.19,1],size.y+.124,size.x+.137],
+        left:    ['RackL',port.toArray(),[.135,.19,1],size.y+.124,size.x+.137],
         leg:     [leg,linkage.toArray(),[.86,.1,1],.26,.27],
         ring:    ['RingAux',ring.toArray(),[.55,.08,1],.178,.193]
       }
@@ -502,8 +504,15 @@ async function start() {
     setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   }
   $('save').disabled = true
-  select(current.name)
-  play(playing)
+  // Share the same pose the inspector measured. Public frame numbers are
+  // one-based, just like the timeline. Ignore unknown clips and frames.
+  const query = new URLSearchParams(location.search)
+  const clip = motion.clips.find(c=>c.name===query.get('clip'))
+  select((clip || current).name)
+  const requestedFrame = Number(query.get('frame'))
+  if (clip && Number.isInteger(requestedFrame) && requestedFrame>=1 && requestedFrame<=current.frames)
+    seek(requestedFrame-1)
+  else play(playing)
 
   async function change(key) {
     if (busy || (active && active===cache.get(key))) return
@@ -523,7 +532,7 @@ async function start() {
     if (first) {
       setupViews(active.presets)
       views.forEach(el=>el.onclick=()=>preset(el.dataset.view))
-      const requested = new URLSearchParams(location.search).get('view')
+      const requested = query.get('view')
       preset(views.some(el=>el.dataset.view===requested) ? requested : 'home')
     }
     $('stats').textContent = active.triangles.toLocaleString('en-US')+' 三角面　·　'+(active.asset.size/1e6).toFixed(1)+' MB'

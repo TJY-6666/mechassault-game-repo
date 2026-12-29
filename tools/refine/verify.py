@@ -90,7 +90,7 @@ def verify(name):
     original, old, h0 = load(folder / "Walk/KitFox-Walk.glb" if name == "KitFox" else folder / "Motion" / f"{name}-Motion-LOD0.glb")
     refined, new, h1 = load(folder / "Refined" / f"{name}-Refined.glb")
     assert h0 == report["source"] and h1 == report["output"]
-    if name in {"Mad Cat", "Bowman", "Timber Wolf"}:
+    if name in {"Mad Cat", "Bowman", "Timber Wolf", "Vulture"}:
         # Require exact reproduction of the new shoulder geometry, vertex
         # weights and socket transforms before checking the untouched buffers.
         from open_banks import open_banks

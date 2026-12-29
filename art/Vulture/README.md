@@ -1,8 +1,8 @@
 # Vulture · 初代中型机甲
 
-[精修版与对比预览](Refined/README.md)
+[精修版与对比预览](Refined/README.md) · [修正版游戏模型](Refined/README.md#修正版游戏模型)
 
-[动作与工程](Motion/README.md) · [有声样片](Motion/Vulture-Motion.mp4) · [四级游戏版](GameReady/README.md) · [机械拆件](Mechanical/README.md) · [图卡与说明书](Research/README.md)
+[动作与工程](Motion/README.md) · [有声样片](Motion/Vulture-Motion.mp4) · [原始四级游戏版](GameReady/README.md) · [机械拆件](Mechanical/README.md) · [图卡与说明书](Research/README.md)
 
 ![Vulture 行走](Motion/Vulture-Motion.png)
 

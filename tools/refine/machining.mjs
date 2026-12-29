@@ -35,9 +35,11 @@ export function workshop() {
     vertices.push(...pts)
     for (let i = 2; i < pts.length; i++) faces.push([start,start+i-1,start+i])
   }
+  // Optional shear cuts a sloping lip on a straight, axial tube. Apply
+  // the inverse transpose to normals so the wall remains cylindrical.
   // A closed meridian profile. Each row defines radius, axial position and next finish.
-  function turn(profile,sides,x=0,y=0,phase=0,arc=tau,aspect=1) {
-    const point = (r,z,a)=>[x+Math.cos(a)*r*aspect,y+Math.sin(a)*r,z]
+  function turn(profile,sides,x=0,y=0,phase=0,arc=tau,aspect=1,slope=0) {
+    const point = (r,z,a)=>[x+Math.cos(a)*r*aspect,y+Math.sin(a)*r,z-slope*Math.sin(a)*r]
     if (arc < tau) {
       // The start cap faces decreasing azimuth. End caps close segmented bearings.
       const cut = profile.map(([r,z])=>new Vector2(r,z))
@@ -50,7 +52,7 @@ export function workshop() {
     for (let i=0;i<profile.length;i++) {
       const [r,z,finish]=profile[i], [s,h]=profile[(i+1)%profile.length]
       if (r===0 && s===0) continue
-      const normal = a=>[Math.cos(a)*(h-z)/aspect,Math.sin(a)*(h-z),r-s]
+      const normal = a=>[Math.cos(a)*(h-z)/aspect,Math.sin(a)*(h-z)+slope*(r-s),r-s]
       for (let j=0;j<sides;j++) {
         const a=phase+j*arc/sides, b=phase+(j+1)*arc/sides
         const v=[point(r,z,a),point(r,z,b),point(s,h,b),point(s,h,a)]

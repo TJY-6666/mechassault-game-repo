@@ -1,0 +1,661 @@
+{
+  "refinedSha256": "157ca767ca1d8288a87d1e51dff5bc14e895473712af6797c966a9c0d0f8dc36",
+  "units": "1/1000 glTF unit for [center depth, sampled radius] in openings, glTF units for joint distances",
+  "refined": {
+    "model": "Vulture",
+    "file": "Vulture-Refined.glb",
+    "frames": 1045,
+    "openings": {
+      "MuzzleLow.L": [
+        118.35,
+        7
+      ],
+      "MuzzleHigh.L": [
+        118.58,
+        8
+      ],
+      "MuzzleLow.R": [
+        118.35,
+        7
+      ],
+      "MuzzleHigh.R": [
+        118.58,
+        8
+      ],
+      "BankL1": [
+        48.0,
+        9
+      ],
+      "BankL2": [
+        48.0,
+        9
+      ],
+      "BankL3": [
+        48.0,
+        9
+      ],
+      "BankL4": [
+        53.0,
+        9
+      ],
+      "BankL5": [
+        53.0,
+        9
+      ],
+      "BankL6": [
+        53.0,
+        9
+      ],
+      "BankL7": [
+        60.0,
+        9
+      ],
+      "BankL8": [
+        60.0,
+        9
+      ],
+      "BankL9": [
+        60.0,
+        9
+      ],
+      "BankL10": [
+        68.0,
+        9
+      ],
+      "BankL11": [
+        68.0,
+        9
+      ],
+      "BankL12": [
+        68.0,
+        9
+      ],
+      "BankR1": [
+        48.0,
+        9
+      ],
+      "BankR2": [
+        48.0,
+        9
+      ],
+      "BankR3": [
+        48.0,
+        9
+      ],
+      "BankR4": [
+        53.0,
+        9
+      ],
+      "BankR5": [
+        53.0,
+        9
+      ],
+      "BankR6": [
+        53.0,
+        9
+      ],
+      "BankR7": [
+        60.0,
+        9
+      ],
+      "BankR8": [
+        60.0,
+        9
+      ],
+      "BankR9": [
+        60.0,
+        9
+      ],
+      "BankR10": [
+        68.0,
+        9
+      ],
+      "BankR11": [
+        68.0,
+        9
+      ],
+      "BankR12": [
+        68.0,
+        9
+      ],
+      "RingAux": [
+        31.6,
+        8
+      ]
+    },
+    "hits": []
+  },
+  "motion": {
+    "name": "Vulture",
+    "clips": 16,
+    "keys": 1045,
+    "between": 7203,
+    "owners": 25,
+    "maxBindError": 9.813198369457155e-07,
+    "maxPinError": 0.0,
+    "pairs": [
+      {
+        "rod": "Piston.L",
+        "minDistance": 0.10562074649482299,
+        "maxDistance": 0.13184519696957836,
+        "minOverlap": 0.004517247523928666,
+        "maxAxisError": 7.015077665726321e-06,
+        "maxMouthOffset": 1.0464936790645082e-05,
+        "worstPose": "Heavy Stop key 24.5",
+        "minRadialMargin": 0.0002504594566164128,
+        "aperture": 0.006947978717689828,
+        "rodRadius": 0.00668705432314386
+      },
+      {
+        "rod": "Piston.R",
+        "minDistance": 0.104227227618726,
+        "maxDistance": 0.13184520921307186,
+        "minOverlap": 0.0045172334954773075,
+        "maxAxisError": 1.9741145604853342e-05,
+        "maxMouthOffset": 2.979079402962601e-05,
+        "worstPose": "Heavy Stop key 23.5",
+        "minRadialMargin": 0.0002311262196064778,
+        "aperture": 0.006947969230552435,
+        "rodRadius": 0.006687052207958889
+      }
+    ]
+  },
+  "lods": [
+    {
+      "model": "Vulture",
+      "file": "Vulture-Motion-LOD0.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleLow.L": [
+          118.35,
+          7
+        ],
+        "MuzzleHigh.L": [
+          118.58,
+          8
+        ],
+        "MuzzleLow.R": [
+          118.35,
+          7
+        ],
+        "MuzzleHigh.R": [
+          118.58,
+          8
+        ],
+        "BankL1": [
+          48.0,
+          9
+        ],
+        "BankL2": [
+          48.0,
+          9
+        ],
+        "BankL3": [
+          48.0,
+          9
+        ],
+        "BankL4": [
+          53.0,
+          9
+        ],
+        "BankL5": [
+          53.0,
+          9
+        ],
+        "BankL6": [
+          53.0,
+          9
+        ],
+        "BankL7": [
+          60.0,
+          9
+        ],
+        "BankL8": [
+          60.0,
+          9
+        ],
+        "BankL9": [
+          60.0,
+          9
+        ],
+        "BankL10": [
+          68.0,
+          9
+        ],
+        "BankL11": [
+          68.0,
+          9
+        ],
+        "BankL12": [
+          68.0,
+          9
+        ],
+        "BankR1": [
+          48.0,
+          9
+        ],
+        "BankR2": [
+          48.0,
+          9
+        ],
+        "BankR3": [
+          48.0,
+          9
+        ],
+        "BankR4": [
+          53.0,
+          9
+        ],
+        "BankR5": [
+          53.0,
+          9
+        ],
+        "BankR6": [
+          53.0,
+          9
+        ],
+        "BankR7": [
+          60.0,
+          9
+        ],
+        "BankR8": [
+          60.0,
+          9
+        ],
+        "BankR9": [
+          60.0,
+          9
+        ],
+        "BankR10": [
+          68.0,
+          9
+        ],
+        "BankR11": [
+          68.0,
+          9
+        ],
+        "BankR12": [
+          68.0,
+          9
+        ],
+        "RingAux": [
+          31.6,
+          8
+        ]
+      },
+      "hits": []
+    },
+    {
+      "model": "Vulture",
+      "file": "Vulture-Motion-LOD1.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleLow.L": [
+          118.33,
+          7
+        ],
+        "MuzzleHigh.L": [
+          118.53,
+          8
+        ],
+        "MuzzleLow.R": [
+          118.33,
+          7
+        ],
+        "MuzzleHigh.R": [
+          118.53,
+          8
+        ],
+        "BankL1": [
+          48.0,
+          9
+        ],
+        "BankL2": [
+          48.0,
+          9
+        ],
+        "BankL3": [
+          48.0,
+          9
+        ],
+        "BankL4": [
+          53.0,
+          9
+        ],
+        "BankL5": [
+          53.0,
+          9
+        ],
+        "BankL6": [
+          53.0,
+          9
+        ],
+        "BankL7": [
+          60.0,
+          9
+        ],
+        "BankL8": [
+          60.0,
+          9
+        ],
+        "BankL9": [
+          60.0,
+          9
+        ],
+        "BankL10": [
+          68.0,
+          9
+        ],
+        "BankL11": [
+          68.0,
+          9
+        ],
+        "BankL12": [
+          68.0,
+          9
+        ],
+        "BankR1": [
+          48.0,
+          9
+        ],
+        "BankR2": [
+          48.0,
+          9
+        ],
+        "BankR3": [
+          48.0,
+          9
+        ],
+        "BankR4": [
+          53.0,
+          9
+        ],
+        "BankR5": [
+          53.0,
+          9
+        ],
+        "BankR6": [
+          53.0,
+          9
+        ],
+        "BankR7": [
+          60.0,
+          9
+        ],
+        "BankR8": [
+          60.0,
+          9
+        ],
+        "BankR9": [
+          60.0,
+          9
+        ],
+        "BankR10": [
+          68.0,
+          9
+        ],
+        "BankR11": [
+          68.0,
+          9
+        ],
+        "BankR12": [
+          68.0,
+          9
+        ],
+        "RingAux": [
+          31.59,
+          8
+        ]
+      },
+      "hits": []
+    },
+    {
+      "model": "Vulture",
+      "file": "Vulture-Motion-LOD2.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleLow.L": [
+          118.29,
+          7
+        ],
+        "MuzzleHigh.L": [
+          118.52,
+          7
+        ],
+        "MuzzleLow.R": [
+          118.29,
+          7
+        ],
+        "MuzzleHigh.R": [
+          118.52,
+          7
+        ],
+        "BankL1": [
+          48.0,
+          9
+        ],
+        "BankL2": [
+          48.0,
+          9
+        ],
+        "BankL3": [
+          48.0,
+          9
+        ],
+        "BankL4": [
+          53.0,
+          9
+        ],
+        "BankL5": [
+          53.0,
+          9
+        ],
+        "BankL6": [
+          53.0,
+          9
+        ],
+        "BankL7": [
+          60.0,
+          9
+        ],
+        "BankL8": [
+          60.0,
+          9
+        ],
+        "BankL9": [
+          60.0,
+          9
+        ],
+        "BankL10": [
+          68.0,
+          9
+        ],
+        "BankL11": [
+          68.0,
+          9
+        ],
+        "BankL12": [
+          68.0,
+          9
+        ],
+        "BankR1": [
+          48.0,
+          9
+        ],
+        "BankR2": [
+          48.0,
+          9
+        ],
+        "BankR3": [
+          48.0,
+          9
+        ],
+        "BankR4": [
+          53.0,
+          9
+        ],
+        "BankR5": [
+          53.0,
+          9
+        ],
+        "BankR6": [
+          53.0,
+          9
+        ],
+        "BankR7": [
+          60.0,
+          9
+        ],
+        "BankR8": [
+          60.0,
+          9
+        ],
+        "BankR9": [
+          60.0,
+          9
+        ],
+        "BankR10": [
+          68.0,
+          9
+        ],
+        "BankR11": [
+          68.0,
+          9
+        ],
+        "BankR12": [
+          68.0,
+          9
+        ],
+        "RingAux": [
+          31.55,
+          8
+        ]
+      },
+      "hits": []
+    },
+    {
+      "model": "Vulture",
+      "file": "Vulture-Motion-LOD3.glb",
+      "frames": 0,
+      "openings": {
+        "MuzzleLow.L": [
+          118.31,
+          6
+        ],
+        "MuzzleHigh.L": [
+          118.56,
+          8
+        ],
+        "MuzzleLow.R": [
+          118.31,
+          6
+        ],
+        "MuzzleHigh.R": [
+          118.56,
+          8
+        ],
+        "BankL1": [
+          48.0,
+          9
+        ],
+        "BankL2": [
+          48.0,
+          9
+        ],
+        "BankL3": [
+          48.0,
+          9
+        ],
+        "BankL4": [
+          53.0,
+          9
+        ],
+        "BankL5": [
+          53.0,
+          9
+        ],
+        "BankL6": [
+          53.0,
+          9
+        ],
+        "BankL7": [
+          60.0,
+          9
+        ],
+        "BankL8": [
+          60.0,
+          9
+        ],
+        "BankL9": [
+          60.0,
+          9
+        ],
+        "BankL10": [
+          68.0,
+          9
+        ],
+        "BankL11": [
+          68.0,
+          9
+        ],
+        "BankL12": [
+          68.0,
+          9
+        ],
+        "BankR1": [
+          48.0,
+          9
+        ],
+        "BankR2": [
+          48.0,
+          9
+        ],
+        "BankR3": [
+          48.0,
+          9
+        ],
+        "BankR4": [
+          53.0,
+          9
+        ],
+        "BankR5": [
+          53.0,
+          9
+        ],
+        "BankR6": [
+          53.0,
+          9
+        ],
+        "BankR7": [
+          60.0,
+          9
+        ],
+        "BankR8": [
+          60.0,
+          9
+        ],
+        "BankR9": [
+          60.0,
+          9
+        ],
+        "BankR10": [
+          68.0,
+          9
+        ],
+        "BankR11": [
+          68.0,
+          9
+        ],
+        "BankR12": [
+          68.0,
+          9
+        ],
+        "RingAux": [
+          31.17,
+          8
+        ]
+      },
+      "hits": []
+    }
+  ]
+}

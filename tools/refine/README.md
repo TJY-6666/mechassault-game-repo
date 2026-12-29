@@ -22,7 +22,7 @@
 | [Timber Wolf](../../art/Timber%20Wolf/Refined/README.md) | 16 | 1,045 | 45,108 | 51.3 MB |
 | [Uller](../../art/Uller/Refined/README.md) | 18 | 1,098 | 24,072 | 53.1 MB |
 | [Uziel](../../art/Uziel/Refined/README.md) | 19 | 1,190 | 31,516 | 52.6 MB |
-| [Vulture](../../art/Vulture/Refined/README.md) | 16 | 1,045 | 27,896 | 52.1 MB |
+| [Vulture](../../art/Vulture/Refined/README.md) | 16 | 1,045 | 35,960 | 53.4 MB |
 | [Ymir](../../art/Ymir/Refined/README.md) | 16 | 1,045 | 43,488 | 49.5 MB |
 
 检查帧数按导出的关键帧统计，另检验初始姿势。检查不覆盖所有插值时刻。

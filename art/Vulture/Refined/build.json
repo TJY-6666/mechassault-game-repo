@@ -1,7 +1,7 @@
 {
   "source": "e0c425421fe2402f53c92b48e947d559dce43af2eb3d623eb5c73bd31407aeb9",
-  "output": "9b5c0e84f346ce4dee133a7d9e8b2fdcb98d1c88603352f61c6d7e44e7b80eb5",
-  "bytes": 52105260,
+  "output": "157ca767ca1d8288a87d1e51dff5bc14e895473712af6797c966a9c0d0f8dc36",
+  "bytes": 53355008,
   "images": [
     "4dbce90799ec04dc134344513dcfb54dc82ecd3f65ef03706b673bf11b4fb850",
     "c297b97eec564c5e5b067fdad1ce80e39f8899e66d46101395ff9a2d12cb9b43",
@@ -14,10 +14,10 @@
       "MuzzleHigh.L": 1824,
       "MuzzleHigh.R": 1824,
       "RingAux": 1440,
-      "Rack.R": 3456,
+      "Rack.L": 7488,
+      "Rack.R": 7488,
       "Pod.R": 944,
       "Chassis": 1564,
-      "Rack.L": 3456,
       "Pod.L": 944,
       "Roof": 484,
       "Cylinder.L": 1544,
@@ -29,8 +29,8 @@
       "Thigh.R": 2228,
       "Shin.R": 192
     },
-    "triangles": 27896,
-    "closedEdges": 41844,
-    "additionalPrimitives": 10
+    "triangles": 35960,
+    "closedEdges": 53940,
+    "additionalPrimitives": 11
   }
 }

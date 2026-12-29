@@ -56,3 +56,37 @@ export function banks(w,doc,blocks,count,profile) {
   }
   if(built!==count) throw Error('Expected '+count+' bank tubes, found '+built)
 }
+
+// A sloped entry plane and horizontal guide tube. Read the exits from the
+// rig so neither the bevel nor the recessed liner shifts the launch axis.
+export function slopedBanks(w,doc,blocks,plate) {
+  const skin=doc.skins[0], a=doc.accessors[skin.inverseBindMatrices]
+  const data=blocks[a.bufferView], stride=doc.bufferViews[a.bufferView].byteStride??64
+  const wide=plate==='Vulture'
+  if (!wide && plate!=='Uziel') throw Error('No plate measurements for '+plate)
+  let count=0
+  for (const [j,id] of skin.joints.entries()) {
+    const label=doc.nodes[id].name
+    if(!label.startsWith('Socket.Bank')) continue
+    const bone=doc.nodes.find(n=>n.children?.includes(id)).name
+    const start=(a.byteOffset||0)+j*stride
+    const frame=new Matrix4().fromArray(Array.from({length:16},(_,i)=>data.readFloatLE(start+4*i))).invert()
+    const origin=new Vector3().setFromMatrixPosition(frame).multiplyScalar(1000)
+    if(Math.abs(frame.elements[10]-1)>1e-6) throw Error('Unexpected axis on '+label)
+    const n=Number(label.match(/\d+$/)[0])-1
+    const row=Math.floor(n/3)
+    // The lower row of the large bank projects beyond the ramp. The
+    // smaller cluster sits in a recess behind its socket plane.
+    origin.z += wide ? [1.95,3.03,2.15,3.6][row] : [-2.55,-2.3,-2.3,-2.0,-2.35,-2.35,-2.45,-2.45][n]
+    w.mount(bone,origin.toArray())
+    const r=wide?9.52:6.19, outer=wide?12.17:8.66
+    const length=wide?[55,61,68,77][row]:39.5
+    w.turn([[outer,-8,'oxide'],[outer,.03,'oxide'],[outer-.37,.44,'armor'],
+      [outer-.86,.44,'oxide'],[outer-1.03,.21,'steel'],[r+.66,.21,'steel'],
+      [r+.45,.49,'titanium'],[r+.21,.49,'oxide'],[r,.19,'dark'],
+      [r,-.91,'bore'],[r,-length,'bore'],[r+.69,-length,'bore'],[r+.69,-8,'oxide']],
+      24,0,0,0,2*Math.PI,1,wide ? .457 : .258)
+    count++
+  }
+  if (count!==(wide?24:8)) throw Error('Unexpected port count on '+plate)
+}

@@ -1,7 +1,7 @@
-"""Fit cell 13 from the neighboring tube on both sides of a Motion GLB.
+"""Fit missing corner tubes or true the bores behind sloping launcher plates.
 
 Use the bind pose for all surgery. The original motion, textures and archive
-remain intact. Each new tube samples the same UV islands as its neighbor.
+remain intact. New cuts sample the nearest matching tube or its original floor.
 """
 import argparse
 from copy import deepcopy
@@ -28,7 +28,7 @@ def unit(v):
     return v / length
 
 
-def transplant(vertices, faces, centre, shift, name, segments):
+def welded(vertices, faces):
     # Weld coincident positions for solid operations, retaining every UV split,
     # tangent and hard normal as a separate property vertex.
     _, first, rev = np.unique(vertices[:, :3], axis=0, return_index=True, return_inverse=True)
@@ -36,6 +36,11 @@ def transplant(vertices, faces, centre, shift, name, segments):
     fr = np.flatnonzero(to != np.arange(len(to)))
     solid = m.Manifold(m.Mesh64(vertices, faces, merge_from_vert=fr, merge_to_vert=to[fr]))
     assert solid.status() == m.Error.NoError and solid.volume() > 0
+    return solid
+
+
+def transplant(vertices, faces, centre, shift, name, segments):
+    solid = welded(vertices, faces)
     radius, dy = WINDOW[name]
     if name == "Mad Cat":
         # Follow the eight flats of the housing so the yellow paint reaches
@@ -53,6 +58,48 @@ def transplant(vertices, faces, centre, shift, name, segments):
     donor = donor.translate(centre + [0, dy, -65])
     replacement = solid.translate(shift) ^ donor
     result = (solid - window) + replacement
+    return unpack_solid(result)
+
+
+def true_bores(vertices, faces, centers, name, segments):
+    # The two engraved faces slope back but the tube axes are horizontal.
+    # Cut to a common seat below the uneven old floor, well inside the
+    # casing. Minimum rear depths measured on these parts are 76 and 406.
+    # Keep the existing socket transforms and rear walls in place.
+    solid = welded(vertices, faces)
+    cuts = []
+    for label, xyz in centers:
+        number = int(label.removeprefix("Socket.Bank").lstrip("LR"))
+        if name == "Vulture":
+            radius = 10.08
+            depth = (48, 53, 60, 68)[(number-1)//3]
+        elif name == "Uziel":
+            radius, depth = 6.64, 38.0
+        else:
+            raise ValueError(name)
+        cuts.append(m.Manifold.cylinder(depth+11, radius, circular_segments=segments)
+                    .translate(xyz - [0, 0, depth]))
+    assert len(cuts) == (12 if name == "Vulture" else 8)
+    # Use the tube floor for the newly cut (unmapped) facets. An arbitrary
+    # nearest UV could pick up the bright metal of the front panel.
+    uv = []
+    tri = vertices[faces, :3]
+    projected = tri.copy()
+    projected[:, :, 2] = 1
+    valid = abs(np.linalg.det(projected)) > 1e-9
+    lo, hi = tri[:, :, :2].min(1), tri[:, :, :2].max(1)
+    for _, center in centers:
+        idx = np.flatnonzero(valid & (lo <= center[:2]).all(1) & (hi >= center[:2]).all(1))
+        w = np.r_[center[:2], 1] @ np.linalg.inv(projected[idx])
+        depth = np.where((w > -1e-7).all(1), center[2] - (w * tri[idx, :, 2]).sum(1), np.inf)
+        i = depth.argmin()
+        assert 10 < depth[i] < 80
+        uv.append(w[i] @ vertices[faces[idx[i]], 6:8])
+    surface = m.Manifold.batch_boolean([solid, *cuts], m.OpType.Subtract)
+    return unpack_solid(surface, np.array([c for _, c in centers]), np.array(uv))
+
+
+def unpack_solid(result, centers=None, floors=None):
     assert result.status() == m.Error.NoError and result.volume() > 0
     mesh = result.to_mesh64()
     v = mesh.vert_properties.copy()
@@ -68,9 +115,13 @@ def transplant(vertices, faces, centre, shift, name, segments):
         a, b, c = tri.transpose(1, 0, 2)
         n = unit(np.cross(b-a, c-a))
         t = unit(b-a)
-        source = v[~bare]
-        near = cKDTree(source[:, :3]).query(tri.mean(axis=1))[1]
-        uv = source[near, 6:8]
+        if centers is not None:
+            near = cKDTree(centers[:, :2]).query(tri.mean(axis=1)[:, :2])[1]
+            uv = floors[near]
+        else:
+            source = v[~bare]
+            near = cKDTree(source[:, :3]).query(tri.mean(axis=1))[1]
+            uv = source[near, 6:8]
         offset = np.array([[0, 0], [1, 0], [0, 1]]) / 32768
         bridge = np.empty((len(tri), 3, 12))
         bridge[:, :, :3] = tri
@@ -99,6 +150,8 @@ def transplant(vertices, faces, centre, shift, name, segments):
 
 
 def open_banks(doc, blocks, name):
+    if name not in (*WINDOW, "Vulture", "Uziel"):
+        raise ValueError(name)
     prim, = doc["meshes"][0]["primitives"]
     skin, = doc["skins"]
     nodes, joints = doc["nodes"], skin["joints"]
@@ -136,7 +189,23 @@ def open_banks(doc, blocks, name):
     assert (owners[faces] == owners[faces[:, :1]]).all()
     assert (arrays["WEIGHTS_0"] == [1, 0, 0, 0]).all()
     pieces = {}
-    for side in "LR":
+
+    def isolate(parent):
+        part = faces[owners[faces[:, 0]] == parent]
+        ids, remap = np.unique(part.ravel(), return_inverse=True)
+        v = np.column_stack([arrays[k][ids] for k in ("POSITION", "NORMAL", "TEXCOORD_0", "TANGENT")]).astype(float)
+        v[:, :3] *= 1000
+        return v, remap.reshape(-1, 3)
+
+    if name in ("Vulture", "Uziel"):
+        parents = ("Roof",) if name == "Uziel" else ("Rack.L", "Rack.R")
+        for bone in parents:
+            parent = slots[bone]
+            centers = [(nodes[k]["name"], poses[k, :3, 3] * 1000)
+                       for k in nodes[parent]["children"] if nodes[k]["name"].startswith("Socket.Bank")]
+            pieces[parent] = true_bores(*isolate(parent), centers, name, 24 if segments == 32 else 12)
+
+    for side in ("LR" if name in WINDOW else ""):
         parent = slots[("Pod." if name == "Bowman" else "Rack.") + side]
         ref = slots[f"Socket.Bank{side}14"]
         col = slots[f"Socket.Bank{side}09"]
@@ -162,11 +231,7 @@ def open_banks(doc, blocks, name):
             joints.append(index)
             inverse = np.concatenate([inverse, inverse[ref:ref+1]])
         inverse[index] = np.linalg.inv(pose)
-        part = faces[owners[faces[:, 0]] == parent]
-        ids, remap = np.unique(part.ravel(), return_inverse=True)
-        v = np.column_stack([arrays[k][ids] for k in ("POSITION", "NORMAL", "TEXCOORD_0", "TANGENT")]).astype(float)
-        v[:, :3] *= 1000
-        pieces[parent] = transplant(v, remap.reshape(-1, 3), pose[:3, 3]*1000, shift, name, segments)
+        pieces[parent] = transplant(*isolate(parent), pose[:3, 3]*1000, shift, name, segments)
 
     keep = ~np.isin(owners, list(pieces))
     faces = faces[keep[faces[:, 0]]]
